@@ -455,6 +455,25 @@ body{background:#fff}
 }
 @media(prefers-reduced-motion:reduce){.mq-track{animation-duration:90s}}
 </style>
+<style>
+/* v0.5 모바일: AI챗 버튼이 계산기 금액을 가리지 않게 */
+@media(max-width:860px){
+  .chat-fab{padding:10px;gap:0;font-size:0;bottom:86px;right:12px}
+  .chat-fab .dot{width:40px;height:40px;font-size:20px}
+  .chat-fab .live{position:absolute;top:6px;right:6px}
+  .chat-fab.hide-calc{opacity:0;pointer-events:none;transform:translateY(12px)}
+  .chat-fab{transition:opacity .25s,transform .25s}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.getElementById('chatFab'),cs=document.querySelectorAll('.calc');
+  if(!f||!cs.length||!('IntersectionObserver' in window))return;
+  var vis=new Set();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});f.classList.toggle('hide-calc',vis.size>0);},{threshold:.15});
+  cs.forEach(function(c){io.observe(c);});
+});
+</script>
 </head>
 <body>
 
@@ -600,7 +619,6 @@ body{background:#fff}
       {k:['세탁기','건조기','에어컨','공기청정기','퓨리케어','가전','분해','드럼','통돌이','워시타워'],a:['가전 분해세척은 세탁기·건조기·에어컨·공기청정기를 진행해요. 통돌이 80,000원부터, 용량 관계없이 정찰제입니다. 자세한 가격표는 가전 분해세척 페이지에서 확인하세요.'],l:'care'},
       {k:['입주','이사','빈집','새집'],a:['입주·이사청소는 분양평수 평당 12,000원(최소 180,000원)이에요. 입주청소 페이지에서 평수만 넣으면 예상 금액이 바로 나옵니다.'],l:'movein'},
       {k:['계단','빌라','건물','해충','방제','다세대'],a:['계단청소는 수원 장안구 전용이고, 4층 기준 월 70,000원부터예요. 해충방제 옵션도 있습니다. 계단청소 페이지에서 월 관리비를 계산해 보세요.'],l:'stairs'},
-      {k:['승강기','엘리베이터'],a:['승강기 유지보수는 현재 준비 중이에요. 계단청소의 승강기 내부·도어레일 청소 옵션은 지금 이용하실 수 있습니다.'],l:'stairs'},
       {k:['지역','어디','오시'],a:['가전 분해세척·입주청소는 수원 전 지역과 동탄·분당·경기 광주 등 인근, 계단청소는 수원 장안구 전용이에요.']},
       {k:['예약','상담','문의','일정'],a:['예약은 카톡이나 전화로 도와드려요. 대표가 직접 받습니다.'],l:'kakao,tel'},
       {k:['안녕','하이'],a:['안녕하세요, 블링하우스 블링이입니다. 가전 분해세척, 입주청소, 계단청소 중 궁금한 걸 물어보세요.']}

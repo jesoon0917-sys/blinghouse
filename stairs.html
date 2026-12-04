@@ -548,8 +548,7 @@
     f6:90000,     /* 6층 */
     /* 7층 이상: 현장 확인 후 협의 (정찰가 없음) */
     toilet:20000, /* 계단 화장실 옵션 (1곳~) */
-    pest:20000,   /* 정기 해충방제 옵션 */
-    elev:10000    /* 승강기 내부·도어레일 청소 옵션 */
+    pest:20000    /* 정기 해충방제 옵션 */
   };
   window.W=function(k){return PRICE[k].toLocaleString('ko-KR')+'원';};
   document.addEventListener('DOMContentLoaded',function(){
@@ -584,6 +583,25 @@ section[id]{scroll-margin-top:190px}
   section[id]{scroll-margin-top:170px}
 }
 </style>
+<style>
+/* v0.5 모바일: AI챗 버튼이 계산기 금액을 가리지 않게 */
+@media(max-width:860px){
+  .chat-fab{padding:10px;gap:0;font-size:0;bottom:86px;right:12px}
+  .chat-fab .dot{width:40px;height:40px;font-size:20px}
+  .chat-fab .live{position:absolute;top:6px;right:6px}
+  .chat-fab.hide-calc{opacity:0;pointer-events:none;transform:translateY(12px)}
+  .chat-fab{transition:opacity .25s,transform .25s}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.getElementById('chatFab'),cs=document.querySelectorAll('.calc');
+  if(!f||!cs.length||!('IntersectionObserver' in window))return;
+  var vis=new Set();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});f.classList.toggle('hide-calc',vis.size>0);},{threshold:.15});
+  cs.forEach(function(c){io.observe(c);});
+});
+</script>
 </head>
 <body>
 
@@ -609,7 +627,6 @@ section[id]{scroll-margin-top:190px}
       <a href="#process">작업 과정</a>
       <a href="#report">실시간 소통</a>
       <a href="#price">요금·견적</a>
-      <a href="#elevator">승강기·시설관리</a>
       <a href="#faq">FAQ</a>
     </div>
   </div>
@@ -632,7 +649,7 @@ section[id]{scroll-margin-top:190px}
         <span class="chip">🏢 수원 장안구 전용 · 대표 직접 방문</span>
         <h1>매주 한 번,<br /><em>건물 첫인상</em>을 관리합니다</h1>
         <p class="sub">14년 경력의 승강기 유지보수 전문가가 직접 관리하는 우리 동네 건물관리. 빌라·다세대 공용 계단과 현관을 주 1회 정기 관리하고, 끝나면 그 주의 작업 영상을 카톡으로 보내드립니다.</p>
-        <div class="svc-chips"><a href="#scope">🧹 계단 정기청소</a><a href="#pest">🐜 해충 방역</a><a href="#elevator" class="soon-chip">🛠 승강기·시설 점검 <small>준비 중</small></a></div>
+        <div class="svc-chips"><a href="#scope">🧹 계단 정기청소</a><a href="#pest">🐜 해충 방역</a></div>
         <div class="btns">
           <a class="btn btn-blue" href="#price">📋 월 관리비 바로 계산</a>
           <a class="btn btn-kakao" href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener">💬 카톡으로 상담</a>
@@ -641,7 +658,7 @@ section[id]{scroll-margin-top:190px}
       <div class="strength">
         <div class="st-hd"><span>STRENGTH</span><b>블링하우스 계단청소가 다른 점</b></div>
         <ol>
-          <li><b>승강기 유지보수 14년 경력</b><span>건물 동선과 시설을 알기에, 승강기 도어레일 상태까지 눈여겨보고 이상이 보이면 알려드립니다.</span></li>
+          <li><b>승강기 유지보수 14년 경력</b><span>건물 동선과 구조를 잘 알아, 계단·현관 공용부를 꼼꼼하게 관리합니다.</span></li>
           <li><b>해충퇴치 교육 이수</b><span>현관·모서리·배수구 주변처럼 해충이 꼬이기 쉬운 곳을 먼저 살핍니다.</span></li>
           <li><b>하청·알바 없이 대표가 직접</b><span>매주 같은 사람이 같은 기준으로 관리합니다.</span></li>
           <li><b>매주 완료 영상 카톡 전송</b><span>건물별 전용 대화방으로 그 주의 작업 영상을 보내드립니다.</span></li>
@@ -700,14 +717,14 @@ section[id]{scroll-margin-top:190px}
         <ul><li>변기 세척</li><li>바닥 물청소</li><li>세면대·거울</li><li>월 <span data-price="toilet"></span>원~ (개수·상태 확인)</li></ul>
       </div>
       <div class="scope-card">
-        <h3>🛡 해충방제·승강기 <small class="opt">옵션</small></h3>
-        <ul><li>정기 해충방제 월 +<span data-price="pest"></span>원</li><li>승강기 내부 청소</li><li>승강기 도어레일 청소</li><li>승강기 옵션 월 +<span data-price="elev"></span>원</li></ul>
+        <h3>🛡 해충방제 <small class="opt">옵션</small></h3>
+        <ul><li>실내 공용부·실외 화단 방역</li><li>계절별 해충 집중 관리</li><li>정기 해충방제 월 +<span data-price="pest"></span>원</li></ul>
       </div>
     </div>
     <div class="scope-ex">
       <b>기본에 포함되지 않아 따로 상담하는 것</b>
       <p>대형 폐기물 수거·배출 대행 · 해충방제 단독 서비스(계단청소와 함께만 가능) · 주 2회 방문(방문 상담 후 안내) · 상가·오피스텔 복합 건물(층수·면적·화장실 수 확인 후 별도 견적)</p>
-      <p class="muted">승강기 옵션을 선택하지 않으면 승강기 안은 청소하지 않습니다. 오염이 심한 건물은 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용을 미리 안내합니다.</p>
+      <p class="muted">오염이 심한 건물은 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용을 미리 안내합니다.</p>
     </div>
   </div>
 </section>
@@ -813,7 +830,7 @@ section[id]{scroll-margin-top:190px}
       <div class="ph-top"><span>‹</span><b>장안빌라 계단관리 · 3</b><span>≡</span></div>
       <div class="ph-body" id="kakao">
         <div class="k-date">12월 5일 금요일</div>
-        <div class="k-row bot"><span class="k-av"><img src="assets/images/logo_blinghouse.png" alt="" /></span><div><small>블링하우스</small><div class="k-bub"><b>[장안빌라 12월 1주차 케어 완료]</b><br />✅ 계단·복도 청소 완료 ✨<br />✅ 거미줄 제거 · 현관 낙엽 정리<br />✅ 1층 화단 방역 (하이킬 유제)<br />✅ 승강기 내부·도어레일 청소 (옵션)</div></div><em>오전 11:20</em></div>
+        <div class="k-row bot"><span class="k-av"><img src="assets/images/logo_blinghouse.png" alt="" /></span><div><small>블링하우스</small><div class="k-bub"><b>[장안빌라 12월 1주차 케어 완료]</b><br />✅ 계단·복도 청소 완료 ✨<br />✅ 거미줄 제거 · 현관 낙엽 정리<br />✅ 1층 화단 방역 (하이킬 유제)</div></div><em>오전 11:20</em></div>
         <div class="k-row bot"><span class="k-av"></span><div><div class="k-media"><div class="vid">▶</div><div class="pics"><i></i><i></i><i></i><i></i></div></div><small class="k-cap">🎬 작업 영상 1개 · 📷 사진 6장</small></div><em>오전 11:21</em></div>
         <div class="k-row me"><em>오전 11:25 <span>1</span></em><div class="k-bub y">수고하셨습니다 대표님!<br />3층 계단에 얼룩이 좀 남아있던데<br />다음에 한 번 더 봐주실 수 있을까요?</div></div>
         <div class="k-row bot"><span class="k-av"><img src="assets/images/logo_blinghouse.png" alt="" /></span><div><small>블링하우스</small><div class="k-bub">네, 알겠습니다! 🙂<br />다음 방문 때 3층 계단 얼룩을<br />집중해서 정리하고<br />전·후 사진으로 보내드릴게요 📷</div></div><em>오전 11:27</em></div>
@@ -838,9 +855,8 @@ section[id]{scroll-margin-top:190px}
   <div class="wrap">
     <div class="cmp" role="table">
       <div class="cmp-row head" role="row"><span>구분</span><span>일반 청소 업체</span><span>블링하우스 (장안구 전문)</span></div>
-      <div class="cmp-row" role="row"><span>서비스 범위</span><span>청소만 진행 (방역·시설 별도)</span><span>청소 + 해충방제 + 승강기 도어레일 확인 <em>3 in 1</em></span></div>
+      <div class="cmp-row" role="row"><span>서비스 범위</span><span>청소만 진행 (방역·시설 별도)</span><span>청소 + 해충방제 <em>2 in 1</em></span></div>
       <div class="cmp-row" role="row"><span>소통 방식</span><span>작업 후 문자 통보</span><span>건물별 단톡방 + 매주 영상·사진 보고</span></div>
-      <div class="cmp-row" role="row"><span>시설 이해</span><span>단순 미화 위주</span><span>승강기 14년 경력으로 이상 징후를 먼저 알아봄</span></div>
       <div class="cmp-row" role="row"><span>지역성</span><span>먼 거리 이동으로 방문 지연</span><span>장안구 집중 관리로 정해진 요일 방문</span></div>
     </div>
   </div>
@@ -865,7 +881,6 @@ section[id]{scroll-margin-top:190px}
         <div class="opt-list">
           <div><span>계단 화장실 청소</span><b>월 <span data-price="toilet"></span>원~</b></div>
           <div><span>정기 해충방제</span><b>월 +<span data-price="pest"></span>원</b></div>
-          <div><span>승강기 내부·도어레일 청소</span><b>월 +<span data-price="elev"></span>원</b></div>
         </div>
       </div>
       <div class="calc" id="scalc">
@@ -875,7 +890,6 @@ section[id]{scroll-margin-top:190px}
         </label>
         <label class="chk"><input type="checkbox" id="sTo" /> 계단 화장실 청소 (1곳)</label>
         <label class="chk"><input type="checkbox" id="sPe" /> 정기 해충방제</label>
-        <label class="chk"><input type="checkbox" id="sEl" /> 승강기 내부·도어레일 청소</label>
         <div class="res"><small>예상 월 관리비 (주 1회)</small><b id="sOut">-</b><span id="sNote"></span></div>
         <a class="btn btn-kakao" href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener">💬 이 금액으로 상담하기</a>
         <a class="plink" href="https://jesoon0917-sys.github.io/blinghousestep/" target="_blank" rel="noopener">상세 견적 페이지 보기 →</a>
@@ -890,46 +904,12 @@ section[id]{scroll-margin-top:190px}
   </div>
 </section>
 
-<!-- 7. 승강기·시설관리 (예정) -->
-<section class="soon" id="elevator">
-  <div class="wrap">
-    <div class="soon-box">
-      <div>
-        <span class="soon-tag">서비스 준비 중</span>
-        <h2 class="title">승강기 유지보수·<br />건물 시설관리도 준비하고 있습니다</h2>
-        <p class="lead">블링하우스 대표는 승강기 유지보수 현장에서 14년을 일했습니다. 계단청소로 맺은 건물과의 인연을 승강기와 건물 시설 관리까지 이어가, 청소·방역·시설을 한 사람에게 맡기는 건물관리를 준비하고 있습니다.</p>
-        <ul class="soon-list">
-          <li><div><b>승강기 정기 유지보수</b><small>월 단위 정기 점검과 소모품 관리</small></div><span>준비 중</span></li>
-          <li><div><b>승강기 자체점검 대행</b><small>법정 자체점검 일정 관리와 점검 기록</small></div><span>준비 중</span></li>
-          <li><div><b>공용부 시설 점검</b><small>센서등·공용 전등, 출입문 도어클로저, 배수구 상태 확인</small></div><span>준비 중</span></li>
-          <li><div><b>건물 관리 리포트</b><small>청소·방역·시설 상태를 한 번에 정리한 월간 보고</small></div><span>준비 중</span></li>
-        </ul>
-        <div class="soon-now"><b>지금도 계단청소 고객님께는</b>
-          <ul><li>승강기 도어레일 상태를 눈으로 확인하고, 이상 징후가 보이면 바로 알려드립니다.</li><li>승강기 내부·도어레일 청소는 월 +<span data-price="elev"></span>원 옵션으로 받으실 수 있습니다.</li></ul>
-        </div>
-        <a class="btn btn-blue" href="tel:010-8293-4151">📞 미리 상담 문의 010-8293-4151</a>
-      </div>
-      <div class="cert">
-        <b>대표 보유 자격·이력</b>
-        <ul>
-          <li>승강기 유지보수 경력 14년</li>
-          <li>승강기기능사</li>
-          <li>승강기 유지보수 자체점검 관련 자격</li>
-          <li>소방안전관리자 2급</li>
-          <li>해충퇴치·위생관리 교육 이수</li>
-        </ul>
-        <small>승강기 유지보수 계약 비용은 아직 정해지지 않았습니다. 상담 시 건물 상황을 듣고 안내드립니다.</small>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- AI 상담 -->
 <section style="padding-top:0">
   <div class="wrap">
     <div class="ask">
-      <div class="ask-l"><span class="ask-av">🤖</span><div><b>궁금한 건 AI 블링이에게 바로 물어보세요</b><p>24시간 답변 · 월 요금, 해충방제 약제, 단톡방 보고, 승강기 옵션까지</p></div></div>
-      <div class="ask-q"><button type="button" data-q="5층 건물 월 요금 얼마예요?">5층 월 요금?</button><button type="button" data-q="해충방제 약제는 뭐 쓰세요?">방역 약제?</button><button type="button" data-q="단톡방으로 보고해주나요?">단톡방 보고?</button><button type="button" data-q="승강기 유지보수도 하세요?">승강기 관리?</button><button type="button" class="go" data-q="">AI챗 열기 →</button></div>
+      <div class="ask-l"><span class="ask-av">🤖</span><div><b>궁금한 건 AI 블링이에게 바로 물어보세요</b><p>24시간 답변 · 월 요금, 해충방제 약제, 단톡방 보고까지</p></div></div>
+      <div class="ask-q"><button type="button" data-q="5층 건물 월 요금 얼마예요?">5층 월 요금?</button><button type="button" data-q="해충방제 약제는 뭐 쓰세요?">방역 약제?</button><button type="button" data-q="단톡방으로 보고해주나요?">단톡방 보고?</button><button type="button" class="go" data-q="">AI챗 열기 →</button></div>
     </div>
   </div>
 </section>
@@ -945,12 +925,11 @@ section[id]{scroll-margin-top:190px}
       <details><summary>어느 지역까지 하시나요?</summary><p>수원시 장안구 전용입니다(조원동·영화동·송죽동·정자동·율전동·천천동·파장동·연무동 등). 다른 지역은 전화로 먼저 확인해 주세요.</p></details>
       <details><summary>얼마나 자주 오시나요?</summary><p>주 1회 정기 방문입니다. 주 2회가 필요하시면 방문 상담 후 안내해 드립니다.</p></details>
       <details><summary>청소가 잘 됐는지 어떻게 확인하나요?</summary><p>건물별 전용 카톡방을 만들어, 매주 청소가 끝나면 그 주의 작업 영상을 편집해 보내드립니다.</p></details>
-      <details><summary>승강기 안도 청소해 주시나요?</summary><p>승강기 내부·도어레일 청소는 월 10,000원 옵션입니다. 옵션을 선택하지 않으면 승강기 안은 청소하지 않습니다.</p></details>
       <details><summary>해충방제만 따로 맡길 수 있나요?</summary><p>해충방제는 계단청소와 함께 받는 옵션으로만 진행합니다. 단독 서비스는 하지 않습니다.</p></details>
       <details><summary>대형 폐기물도 치워주시나요?</summary><p>대형 폐기물 수거·배출 대행은 기본에 포함되지 않아 별도로 협의합니다.</p></details>
       <details><summary>오래 방치된 건물도 가능한가요?</summary><p>가능합니다. 다만 오염이 심하면 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용 여부를 먼저 안내합니다.</p></details>
       <details><summary>겨울에도 물걸레를 하나요?</summary><p>한파 때는 계단이 얼지 않도록 물 사용을 줄이고, 건조 상태를 확인하며 작업합니다.</p></details>
-      <details><summary>견적 문의 때 무엇을 알려드리면 되나요?</summary><p>건물 위치(장안구 동 이름), 층수와 엘리베이터 유무, 계단 화장실·해충방제·승강기 옵션 필요 여부를 알려주시면 바로 월 관리비를 안내해 드립니다.</p></details>
+      <details><summary>견적 문의 때 무엇을 알려드리면 되나요?</summary><p>건물 위치(장안구 동 이름), 층수와 엘리베이터 유무, 계단 화장실·해충방제 옵션 필요 여부를 알려주시면 바로 월 관리비를 안내해 드립니다.</p></details>
     </div>
   </div>
 </section>
@@ -1017,14 +996,12 @@ section[id]{scroll-margin-top:190px}
       body.appendChild(d);body.scrollTop=body.scrollHeight;
     }
     var R=[
-      {k:['승강기 유지보수','유지보수','자체점검','시설관리','엘리베이터 관리','승강기 관리','점검'],a:['승강기 유지보수·자체점검 대행·건물 시설관리는 현재 서비스 준비 중이에요. 대표가 승강기 유지보수 14년 경력이 있어 미리 상담은 가능합니다. 금액은 아직 정해지지 않았어요.'],l:'tel'},
-      {k:['승강기','엘리베이터','도어레일'],a:['승강기 내부·도어레일 청소는 월 +'+W('elev')+' 옵션이에요. 옵션을 선택하지 않으면 승강기 안은 청소하지 않습니다. 계단청소 중 도어레일 상태를 눈으로 확인하고 이상이 보이면 알려드려요.']},
       {k:['화장실','변기'],a:['계단 화장실 청소는 월 '+W('toilet')+'~ 옵션이에요. 변기·바닥·세면대를 관리하고, 개수와 상태를 보고 확정합니다.']},
       {k:['약제','약품','살충제','롱다운','하이킬','안전','냄새'],a:['약제는 2종을 번갈아 써요.\n· 실내 공용부: 롱다운 플러스 (바퀴·개미·그리마·거미)\n· 실외·습한 곳: 하이킬 유제 (모기·파리·나방파리)\n표준 희석 배율을 지키고, 물청소가 끝난 뒤 도포하며, 손잡이·버튼처럼 손 닿는 곳에는 뿌리지 않습니다.']},
       {k:['모기','파리','날파리','나방파리'],a:['모기·파리처럼 날아다니는 해충은 1층 화단, 주차장 배수구, 분리수거장, 정화조 주변에 하이킬 유제로 원천 차단해요. 여름철(5~9월)에 집중합니다.']},
       {k:['해충','벌레','바퀴','개미','그리마','거미','방제','방역'],a:['정기 해충방제는 월 +'+W('pest')+' 옵션이에요. 해충퇴치 교육을 이수한 대표가 실내용(롱다운 플러스)·실외용(하이킬 유제) 약제를 계절에 맞춰 번갈아 도포해 내성을 줄입니다. 해충방제만 따로 하는 단독 서비스는 하지 않아요.']},
       {k:['단톡','카톡방','대화방','소통','연락'],a:['건물마다 전용 단톡방을 만들어요. 작업이 끝나면 영상과 사진으로 보고드리고, "박스 치워주세요" 같은 요청도 거기서 바로 받습니다.']},
-      {k:['센서등','전구','누수','고장','시설'],a:['센서등·전구 교체 같은 시설관리는 아직 하지 않아요. 승강기 유지보수 서비스를 시작할 때 함께 시작할 예정입니다.'],l:'tel'},
+      {k:['센서등','전구','누수','고장','시설'],a:['센서등·전구 교체 같은 시설관리는 아직 하지 않아요. '],l:'tel'},
       {k:['거미줄'],a:['네, 천장 모서리와 창틀 주변 거미줄 제거는 기본 관리에 포함돼요.']},
       {k:['영상','사진','보고'],a:['건물별 전용 카톡방을 만들어, 매주 청소가 끝나면 그 주의 작업 영상을 편집해서 보내드려요. 건물에 가지 않으셔도 확인하실 수 있습니다.']},
       {k:['주2회','주 2회','두번','두 번','매일','주기','자주'],a:['현재는 주 1회 정기 방문만 운영해요. 주 2회가 필요하시면 방문 상담 후 안내해 드립니다.'],l:'tel'},
@@ -1033,11 +1010,11 @@ section[id]{scroll-margin-top:190px}
       {k:['겨울','한파','얼어','얼음','결빙'],a:['한파 때는 계단이 얼지 않도록 물 사용을 줄이고 건조 상태를 확인하며 작업합니다.']},
       {k:['계약','세금계산서','결제','카드','부가세'],a:['계약 기간과 결제 방식(월 정기 결제, 세금계산서 등)은 상담 때 안내해 드려요.'],l:'tel'},
       {k:['지역','어디','오시','조원','영화','송죽','정자','율전','천천','파장','연무','장안','팔달','권선','영통'],a:['계단청소는 수원시 장안구 전용이에요(조원동·영화동·송죽동·정자동·율전동·천천동·파장동·연무동 등). 다른 지역은 전화로 먼저 확인해 주세요.'],l:'tel'},
-      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 기준 월 요금이에요.\n· 4층 이하(필로티 포함) '+W('f4')+'\n· 5층 '+W('f5')+'\n· 6층 '+W('f6')+'\n· 7층 이상: 현장 확인 후 협의\n옵션: 화장실 '+W('toilet')+'~, 해충방제 +'+W('pest')+', 승강기 +'+W('elev')],l:'price'},
+      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 기준 월 요금이에요.\n· 4층 이하(필로티 포함) '+W('f4')+'\n· 5층 '+W('f5')+'\n· 6층 '+W('f6')+'\n· 7층 이상: 현장 확인 후 협의\n옵션: 화장실 '+W('toilet')+'~, 해충방제 +'+W('pest')],l:'price'},
       {k:['범위','뭐 해','무엇','어디까지','포함'],a:['기본 관리는 계단·복도 쓸기, 틈새 먼지 흡입, 물걸레, 거미줄 제거, 현관 낙엽·흙먼지, 출입문 유리·손잡이, 우편함·난간·창틀 먼지 정리예요.']},
       {k:['더러','오염','방치','심한'],a:['오래 방치된 건물도 가능해요. 다만 첫 방문 때 집중 정리가 필요하면 현장 확인 후 추가 비용 여부를 먼저 안내드립니다.'],l:'kakao'},
       {k:['대표','직접','하청','알바','누가','경력'],a:['하청·알바 없이 대표가 직접 매주 방문해요. 승강기 유지보수 14년 경력과 해충퇴치 교육 이수 이력이 있습니다.']},
-      {k:['예약','시작','상담','문의','신청'],a:['건물 위치(장안구 동 이름), 층수와 엘리베이터 유무, 화장실·해충방제·승강기 옵션 필요 여부를 알려주시면 월 관리비를 바로 안내드려요.'],l:'kakao,tel'},
+      {k:['예약','시작','상담','문의','신청'],a:['건물 위치(장안구 동 이름), 층수와 엘리베이터 유무, 화장실·해충방제 옵션 필요 여부를 알려주시면 월 관리비를 바로 안내드려요.'],l:'kakao,tel'},
       {k:['입주청소','이사청소'],a:['입주청소는 상단 메뉴의 입주청소에서 안내해 드려요.']},
       {k:['세탁기','에어컨','가전'],a:['가전 분해세척은 상단 메뉴의 가전 분해세척에서 안내해 드려요.']},
       {k:['안녕','하이'],a:['안녕하세요, 블링하우스 블링이입니다. 계단청소 요금, 작업 범위, 옵션을 편하게 물어보세요.']}
@@ -1047,13 +1024,12 @@ section[id]{scroll-margin-top:190px}
       var hits=[];
       R.forEach(function(r,i){if(r.k.some(function(k){return t.indexOf(k.toLowerCase())>-1;}))hits.push(i);});
       var idx=function(w){for(var i=0;i<R.length;i++){if(R[i].k[0]===w)return i;}return -1;};
-      if(hits.indexOf(idx('승강기 유지보수'))>-1)hits=hits.filter(function(i){return i!==idx('승강기');});
       if(hits.length>1)hits=hits.filter(function(i){return i!==idx('층')&&i!==idx('예약');});
       if(hits.indexOf(idx('약제'))>-1||hits.indexOf(idx('모기'))>-1)hits=hits.filter(function(i){return i!==idx('해충');});
       if(hits.length===0){add(pick('fb',['그 부분은 대표가 직접 정확히 안내해 드릴게요. 카톡이나 전화로 편하게 문의해 주세요.','이 질문은 제가 확실하게 답하기 어려워요. 대표에게 바로 물어보시면 빠르게 답드립니다.']),'bot','kakao,tel');return;}
       hits.slice(0,3).forEach(function(i){var r=R[i];add(pick('r'+i,r.a),'bot',r.l);});
     }
-    var quick=['월 요금','해충방제','사용 약제','단톡방 보고','승강기 옵션','방문 지역'];
+    var quick=['월 요금','해충방제','사용 약제','단톡방 보고','방문 지역'];
     quick.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q);};chips.appendChild(b);});
     function send(q){if(!q.trim())return;add(q,'me');setTimeout(function(){answer(q);},350);}
     var greeted=false;
@@ -1097,13 +1073,12 @@ section[id]{scroll-margin-top:190px}
   })();
 
   (function(){
-    var fl=document.getElementById('sFl');if(!fl)return;var to=document.getElementById('sTo'),pe=document.getElementById('sPe'),el=document.getElementById('sEl'),out=document.getElementById('sOut'),note=document.getElementById('sNote');
+    var fl=document.getElementById('sFl');if(!fl)return;var to=document.getElementById('sTo'),pe=document.getElementById('sPe'),out=document.getElementById('sOut'),note=document.getElementById('sNote');
     function calc(){if(fl.value==='f7'){out.textContent='현장 확인 후 협의';note.textContent='7층 이상은 건물 상황을 보고 안내드립니다. 옵션도 함께 상담해요.';return;}var t=PRICE[fl.value],n=[fl.options[fl.selectedIndex].text+' '+W(fl.value)];
       if(to.checked){t+=PRICE.toilet;n.push('화장실 '+W('toilet')+'~');}
       if(pe.checked){t+=PRICE.pest;n.push('해충방제 '+W('pest'));}
-      if(el.checked){t+=PRICE.elev;n.push('승강기 '+W('elev'));}
       out.textContent='월 '+t.toLocaleString('ko-KR')+'원'+(to.checked?'~':'');note.textContent=n.join(' + ');}
-    [fl,to,pe,el].forEach(function(e){e.onchange=calc;});calc();
+    [fl,to,pe].forEach(function(e){e.onchange=calc;});calc();
   })();
   (function(){
     var box=document.getElementById('kakao');if(!box)return;var rows=[].slice.call(box.querySelectorAll('.k-row')),done=false;
