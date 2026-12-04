@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>입주청소 · 이사청소 정찰제 | 블링하우스</title>
+<meta name="description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 분양평수 평당 12,000원 정찰제." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --blue:#2563eb; --blue-d:#1d4ed8; --blue-soft:#eff5ff;
+    --navy:#0b1220; --navy-2:#121b2e;
+    --ink:#0f172a; --sub:#5b6577; --line:#e6eaf0; --bg-soft:#f6f8fb;
+    --red:#ef4444; --amber:#f59e0b; --kakao:#fee500;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.65;word-break:keep-all;padding-bottom:76px}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:84px 0}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--blue);margin-bottom:14px}
+  h2.title{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.28;letter-spacing:-.03em}
+  .lead{font-size:16.5px;color:var(--sub);margin-top:14px;max-width:640px}
+  .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo b{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px}
+  nav.menu{display:flex;gap:4px;overflow-x:auto}
+  nav.menu a{font-size:14px;font-weight:600;color:var(--sub);padding:8px 12px;border-radius:8px;white-space:nowrap}
+  nav.menu a.on{color:var(--blue);background:var(--blue-soft)}
+  .hd-cta{background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;white-space:nowrap}
+  @media(max-width:760px){nav.menu{display:none}}
+
+  /* hero */
+  .hero{padding:64px 0 72px;background:linear-gradient(180deg,#fff 0%,#f3f7ff 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--blue-d);background:#fff;border:1px solid #d6e3ff;padding:7px 13px;border-radius:999px}
+  .hero h1{font-size:clamp(34px,6.4vw,58px);font-weight:800;line-height:1.18;letter-spacing:-.04em;margin:18px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p.sub{font-size:17px;color:var(--sub);max-width:520px}
+  .price-pills{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+  .price-pills span{font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:12px}
+  .price-pills span b{color:var(--blue)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;padding:16px 24px;border-radius:14px}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.25)}
+  .btn-kakao{background:var(--kakao);color:#191919}
+  .btn-line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .hero-photo{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.16)}
+  .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .hero-photo .tag{position:absolute;left:16px;bottom:16px;background:rgba(11,18,32,.78);color:#fff;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px}
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+  @media(max-width:760px){.trust{grid-template-columns:repeat(2,1fr)}}
+  .trust div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .trust b{display:block;font-size:15.5px}
+  .trust span{font-size:13px;color:var(--sub)}
+
+  /* symptoms */
+  .sym-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+  @media(max-width:760px){.sym-grid{grid-template-columns:1fr}}
+  .sym{display:flex;gap:12px;align-items:flex-start;background:var(--bg-soft);border-radius:18px;padding:20px}
+  .sym i{flex:none;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+  .sym b{display:block;font-size:16px}
+  .sym span{font-size:14px;color:var(--sub)}
+
+  /* why (dark) */
+  .why{background:var(--navy);color:#fff}
+  .why .eyebrow{color:#fb923c}
+  .why h2.title em{font-style:normal;color:#f87171}
+  .why .lead{color:#a5b0c3}
+  .why-steps{display:grid;gap:22px;margin-top:48px}
+  .why-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--navy-2);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:22px}
+  .why-row:nth-child(even) .why-text{order:2}
+  @media(max-width:760px){.why-row{grid-template-columns:1fr}.why-row:nth-child(even) .why-text{order:0}}
+  .why-text .n{font-size:13px;font-weight:800;color:#fb923c;letter-spacing:.1em}
+  .why-text h3{font-size:24px;font-weight:800;line-height:1.35;margin:8px 0 10px;letter-spacing:-.02em}
+  .why-text p{font-size:15.5px;color:#b9c3d4}
+  .why-conclude{margin-top:28px;text-align:center;font-size:clamp(20px,3.4vw,28px);font-weight:800;line-height:1.4}
+  .why-conclude em{font-style:normal;color:#60a5fa}
+
+  /* photo slot (placeholder until real photo) */
+  .slot{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#1b2540;position:relative}
+  .slot img{width:100%;height:100%;object-fit:cover}
+  .slot.empty{border:2px dashed rgba(255,255,255,.25);display:grid;place-items:center;text-align:center;padding:20px}
+  .slot.empty span{font-size:14px;color:#94a3b8;line-height:1.5}
+  .slot.empty span b{display:block;color:#fbbf24;font-size:13px;margin-bottom:6px}
+  .light .slot{background:var(--bg-soft)}
+  .light .slot.empty{border-color:#cbd5e1}
+  .light .slot.empty span{color:var(--sub)}
+
+  /* process */
+  .proc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  @media(max-width:860px){.proc{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.proc{grid-template-columns:1fr}}
+  .proc-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+  .proc-card .slot{border-radius:0;aspect-ratio:16/10}
+  .proc-card .body{padding:18px 20px 20px}
+  .proc-card .step{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+  .proc-card h3{font-size:18px;font-weight:800;margin:4px 0 6px}
+  .proc-card p{font-size:14px;color:var(--sub)}
+
+  /* results */
+  .results{background:var(--bg-soft)}
+  .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+  @media(max-width:760px){.res-grid{grid-template-columns:1fr}}
+  .res-card{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#ddd}
+  .res-card img{width:100%;height:100%;object-fit:cover}
+  .res-card .cap{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);color:#fff}
+  .res-card .cap small{font-size:12px;font-weight:700;letter-spacing:.1em;color:#93c5fd}
+  .res-card .cap b{display:block;font-size:20px}
+  .video{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .video iframe{width:100%;height:100%;border:0}
+  .blog-row{margin-top:18px;display:flex;justify-content:center}
+
+  /* price */
+  .ptabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .ptab{font-family:inherit;font-size:15px;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
+  .ptab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pgroup{display:none;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .pgroup.on{display:grid}
+  @media(max-width:860px){.pgroup{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.pgroup{grid-template-columns:1fr}}
+  .pcard{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}
+  .pcard.best{border:2px solid var(--blue)}
+  .pcard .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .pcard h3{font-size:18px;font-weight:800}
+  .pcard .won{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+  .pcard .won small{font-size:15px;font-weight:600;color:var(--sub)}
+  .pcard .time{font-size:13.5px;color:var(--sub)}
+  .pnotes{margin-top:26px;background:var(--bg-soft);border-radius:18px;padding:20px 22px;display:grid;gap:8px}
+  .pnotes p{font-size:14.5px;color:var(--sub);padding-left:16px;position:relative}
+  .pnotes p::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+  .pnotes p b{color:var(--ink)}
+
+  /* promise */
+  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+  @media(max-width:760px){.promise{grid-template-columns:1fr}}
+  .promise div{border-radius:20px;padding:24px;background:var(--blue-soft)}
+  .promise b{display:block;font-size:18px;margin-bottom:6px}
+  .promise span{font-size:14.5px;color:var(--sub)}
+
+  /* faq */
+  .faq{max-width:760px;margin:40px auto 0}
+  details{border-bottom:1px solid var(--line);padding:18px 4px}
+  summary{cursor:pointer;font-size:16.5px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--blue);font-weight:800}
+  details[open] summary::after{content:"–"}
+  details p{font-size:15px;color:var(--sub);margin-top:10px}
+
+  /* cta */
+  .cta{background:linear-gradient(135deg,#1d4ed8,#2563eb 60%,#3b82f6);color:#fff;border-radius:28px;padding:52px 28px;text-align:center}
+  .cta h2{font-size:clamp(26px,4.6vw,38px);font-weight:800;line-height:1.3;letter-spacing:-.03em}
+  .cta p{color:#dbeafe;margin:12px auto 26px;max-width:560px}
+  .cta .btns{justify-content:center}
+  .cta .btn-line{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+  .photo-guide{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .photo-guide span{font-size:13px;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:999px}
+
+  footer{background:var(--navy);color:#8b96aa;font-size:13px;line-height:1.9;padding:40px 0 30px}
+  footer b{color:#e2e8f0}
+
+  /* floating */
+  .float{position:fixed;right:18px;bottom:96px;display:grid;gap:10px;z-index:60;justify-items:end}
+  .float a{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px;padding:7px 16px 7px 7px;border-radius:999px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(15,23,42,.16);transition:transform .15s}
+  .float a:hover{transform:translateX(-3px)}
+  .float .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+  .float .ic svg{width:24px;height:24px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
+  .dock a{text-align:center;font-weight:700;font-size:15px;padding:13px;border-radius:12px}
+  @media(min-width:861px){.dock{display:none}body{padding-bottom:0}.float{bottom:24px}}
+
+  /* LG section */
+  .lg{background:linear-gradient(180deg,#f3f7ff,#fff)}
+  .lg-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  @media(max-width:860px){.lg-grid{grid-template-columns:1fr;gap:28px}}
+  .lg h2.title em{font-style:normal;color:var(--blue)}
+  .lg-points{list-style:none;margin-top:26px;display:grid;gap:14px}
+  .lg-points li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;border-left:4px solid var(--blue)}
+  .lg-points b{display:block;font-size:16.5px}
+  .lg-points span{font-size:14.5px;color:var(--sub)}
+  .lg-card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 24px 50px rgba(15,23,42,.12);transform:rotate(-1.5deg)}
+  .lg-card img{width:100%;border-radius:12px}
+  .lg-card figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:10px}
+  .pwide{grid-column:1/-1;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+  .guide-img{max-width:620px;margin:26px auto 0;border-radius:18px;overflow:hidden;background:#fff}
+
+  /* AI chat */
+  .chat-fab{position:fixed;right:18px;bottom:24px;z-index:70;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-family:inherit;font-weight:700;font-size:15px;padding:14px 18px 14px 14px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 14px 30px rgba(15,23,42,.3)}
+  .chat-fab .dot{width:30px;height:30px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:16px}
+  .chat-fab .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+  @media(max-width:860px){.chat-fab{bottom:84px;right:14px}}
+  .float{bottom:96px}
+  @media(min-width:861px){.float{bottom:92px!important}}
+  @media(max-width:860px){.float{display:none}}
+  .chat{position:fixed;right:18px;bottom:24px;z-index:80;width:380px;max-width:calc(100vw - 28px);height:560px;max-height:calc(100vh - 110px);background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(15,23,42,.32);display:none;flex-direction:column;overflow:hidden}
+  .chat.open{display:flex}
+  @media(max-width:860px){.chat{right:14px;bottom:84px}}
+  .chat-hd{background:var(--ink);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:10px}
+  .chat-hd .av{width:38px;height:38px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-size:19px}
+  .chat-hd b{display:block;font-size:15.5px}
+  .chat-hd small{font-size:12px;color:#a5b0c3}
+  .chat-hd button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+  .chat-body{flex:1;overflow-y:auto;padding:16px;background:var(--bg-soft);display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:86%;font-size:14.5px;line-height:1.6;padding:11px 14px;border-radius:16px;white-space:pre-line}
+  .msg.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+  .msg.me{background:var(--blue);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+  .msg .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .msg .links a{font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 4px;background:#fff;border-top:1px solid var(--line)}
+  .chips button{font-family:inherit;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid #d6e3ff;background:var(--blue-soft);color:var(--blue-d);cursor:pointer}
+  .chat-in{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+  .chat-in input{flex:1;font-family:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none}
+  .chat-in input:focus{border-color:var(--blue)}
+  .chat-in button{font-family:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:0 16px;cursor:pointer}
+  .chat-note{font-size:11.5px;color:var(--sub);text-align:center;padding:0 12px 10px;background:#fff}
+
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .jump a{font-size:14px;font-weight:700;background:#fff;border:1px solid #d6e3ff;color:var(--blue-d);padding:10px 14px;border-radius:12px}
+  .stack{background:var(--bg-soft)}
+  .stack h2.title em,.ac h2.title em{font-style:normal;color:var(--blue)}
+  .stack-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:40px;align-items:start}
+  @media(max-width:860px){.stack-grid{grid-template-columns:1fr}}
+  .stack-price{background:#fff;border:2px solid var(--blue);border-radius:24px;padding:26px}
+  .stack-price .badge{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:5px 11px;border-radius:999px}
+  .stack-price .won{font-size:44px;font-weight:800;letter-spacing:-.03em;margin-top:10px}
+  .stack-price .won small{font-size:18px;color:var(--sub)}
+  .stack-price .per{font-size:14px;color:var(--sub);margin-bottom:16px}
+  .checks{list-style:none;display:grid;gap:9px;margin-bottom:20px}
+  .checks li{font-size:14.5px;color:var(--sub);padding-left:24px;position:relative}
+  .checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-weight:800}
+  .checks b{color:var(--ink)}
+  .stack-price .btn{width:100%}
+  .stack-steps .pwide{background:#fff}
+  .flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media(max-width:560px){.flow{grid-template-columns:1fr}}
+  .flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 52px;position:relative}
+  .flow li::before{content:counter(f);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+  .flow b{display:block;font-size:15.5px}
+  .flow span{font-size:13.5px;color:var(--sub)}
+  .ac-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-top:40px}
+  @media(max-width:860px){.ac-grid{grid-template-columns:1fr}}
+  .ac-fig{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .ac-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .ac-fig.big img{aspect-ratio:auto}
+  .ac-fig figcaption{font-size:14px;color:var(--sub);padding:14px 16px 16px}
+  .ac-fig figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+  .sub-title{font-size:22px;font-weight:800;margin:56px 0 0;letter-spacing:-.02em}
+  .proc5{grid-template-columns:repeat(5,1fr);margin-top:20px}
+  @media(max-width:1000px){.proc5{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:860px){.proc5{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.proc5{grid-template-columns:1fr}}
+  .proc5 .proc-card h3{font-size:16.5px}
+  .proc5 .proc-card p{font-size:13.5px}
+  .ac-prices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+  @media(max-width:760px){.ac-prices{grid-template-columns:1fr 1fr}}
+  .ac-prices div{background:var(--blue-soft);border-radius:16px;padding:16px}
+  .ac-prices span{display:block;font-size:14px;color:var(--sub)}
+  .ac-prices b{display:block;font-size:22px;font-weight:800;margin:2px 0}
+  .ac-prices small{font-size:12.5px;color:var(--sub)}
+  .ac-note{font-size:14px;color:var(--sub);margin-top:14px;text-align:center}
+
+  .logo img{height:54px;width:auto;display:block}
+  @media(max-width:560px){.logo img{height:38px}}
+  .pcard{padding:0;overflow:hidden}
+  .pbody .both{color:var(--blue);font-size:14.5px}
+  .pimg{aspect-ratio:4/3;background:var(--bg-soft);overflow:hidden}
+  .pimg img{width:100%;height:100%;object-fit:cover}
+  .pimg.pend{display:grid;place-items:center;border-bottom:1px dashed #cbd5e1}
+  .pimg.pend span{font-size:13px;color:var(--sub)}
+  .pbody{padding:18px 20px 20px}
+  .pcard .badge{margin:14px 0 0 20px}
+  .ac-prices div{padding:0;overflow:hidden}
+  .ac-prices img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .ac-prices span,.ac-prices b,.ac-prices small{padding:0 16px}
+  .ac-prices span{padding-top:12px}.ac-prices small{display:block;padding-bottom:14px}
+  .slider{position:relative;margin-top:40px;border-radius:26px;overflow:hidden;background:#0b1220}
+  .slider .track{display:flex;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+  .slide{min-width:100%;position:relative;aspect-ratio:16/9}
+  @media(max-width:760px){.slide{aspect-ratio:4/3}}
+  .slide img{width:100%;height:100%;object-fit:contain;background:#0b1220}
+  .slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 44px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff}
+  .slide figcaption small{font-size:12px;font-weight:700;letter-spacing:.1em;color:#93c5fd}
+  .slide figcaption b{display:block;font-size:22px}
+  .sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:26px;font-weight:700;cursor:pointer;color:#0f172a}
+  .sl-btn.prev{left:14px}.sl-btn.next{right:14px}
+  .sl-dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+  .sl-dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
+  .sl-dots button.on{width:24px;border-radius:999px;background:#fff}
+  .res-grid{margin-top:18px}
+  .foot-logo{height:42px;width:auto;background:#fff;border-radius:10px;padding:4px 10px;margin-bottom:12px}
+
+  /* two-tier header */
+  .hd{height:70px}
+  nav.menu a{font-size:15px}
+  .subnav{border-top:1px solid var(--line);background:#fff}
+  .subnav-in{display:flex;align-items:center;gap:6px;height:46px;overflow-x:auto}
+  .sub-label{font-size:13px;font-weight:800;color:#fff;background:var(--blue);padding:6px 12px;border-radius:8px;margin-right:6px;white-space:nowrap}
+  .subnav-in a{font-size:14px;font-weight:600;color:var(--sub);padding:7px 12px;border-radius:8px;white-space:nowrap}
+  .subnav-in a:hover{background:var(--blue-soft);color:var(--blue)}
+  @media(max-width:760px){.hd{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px}nav.menu{display:flex;order:3;width:100%;overflow-x:auto}nav.menu a{padding:6px 10px;font-size:14px}}
+  section[id]{scroll-margin-top:130px}
+  /* coupang-style banner */
+  .banner{padding:22px 0 8px;background:#fff;overflow:hidden}
+  .bn{position:relative;--w:min(1080px,76vw);height:calc(var(--w) * .5)}
+  @media(max-width:760px){.bn{--w:88vw}}
+  .bn-track{position:relative;height:100%}
+  .bn-slide{position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);height:100%;border-radius:22px;overflow:hidden;opacity:.55;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .5s;cursor:pointer}
+  @media(max-width:560px){.bn-arrow{display:none}}
+  .bn-slide.on{opacity:1}
+  .bn-slide img{width:100%;height:100%;object-fit:cover}
+  .bn-slide figcaption{position:absolute;left:6%;top:50%;transform:translateY(-50%);color:#fff;max-width:36%}
+  .bn-slide figcaption small{display:inline-block;font-size:clamp(11px,1.3vw,14px);font-weight:700;background:rgba(37,99,235,.9);padding:5px 10px;border-radius:8px;margin-bottom:12px}
+  .bn-slide figcaption b{display:block;font-size:clamp(20px,3.4vw,44px);font-weight:800;line-height:1.25;letter-spacing:-.03em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .bn-arrow{z-index:5;position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(15,23,42,.35);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+  .bn-arrow.prev{left:calc(50% - var(--w)/2 + 18px)}.bn-arrow.next{right:calc(50% - var(--w)/2 + 18px)}
+  .bn-count{z-index:5;position:absolute;bottom:16px;right:calc(50% - var(--w)/2 + 18px);background:rgba(15,23,42,.65);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
+  .bn-count .cur{color:#fff}
+  .bn-pause{background:none;border:0;color:#fff;font-size:11px;cursor:pointer;padding:0 0 0 4px}
+  @media(max-width:560px){.bn-arrow{width:38px;height:38px;font-size:22px}.bn-slide figcaption{max-width:55%}}
+  /* hero strengths */
+  .hero{padding-top:40px}
+  .strength{background:#fff;border:1px solid #d6e3ff;border-radius:24px;padding:24px 24px 20px;box-shadow:0 20px 44px rgba(37,99,235,.10)}
+  .st-hd span{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+  .st-hd b{display:block;font-size:21px;font-weight:800;margin:2px 0 14px;letter-spacing:-.02em}
+  .strength ol{list-style:none;counter-reset:s;display:grid;gap:10px}
+  .strength li{counter-increment:s;position:relative;padding:12px 12px 12px 46px;background:var(--bg-soft);border-radius:14px}
+  .strength li::before{content:counter(s,decimal-leading-zero);position:absolute;left:12px;top:12px;font-size:13px;font-weight:800;color:var(--blue)}
+  .strength li b{display:block;font-size:15.5px}
+  .strength li span{font-size:13.5px;color:var(--sub)}
+  .hero .btns{margin-top:26px}
+  .stack-lead{font-size:20px;line-height:1.5;margin:14px 0 18px}
+  .checks a,.to-price{color:var(--blue);font-weight:700}
+
+  .pgroup-note{grid-column:1/-1;font-size:14px;color:var(--sub);text-align:center}
+  .plink{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--blue)}
+  .ptabs{row-gap:8px}
+
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  @media(max-width:1000px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:760px){.pgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:420px){.pgrid{grid-template-columns:1fr}}
+  .pgrid .pcard .won{font-size:26px}
+  .pgrid .pcard h3{font-size:16.5px}
+
+  /* ===== 입주청소 전용 ===== */
+  .proc.tall .proc-card .slot{aspect-ratio:3/4}
+  .scope-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  @media(max-width:1000px){.scope-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.scope-grid{grid-template-columns:1fr}}
+  .scope-card{border:1px solid var(--line);border-radius:20px;padding:22px 20px;background:#fff}
+  .scope-card h3{font-size:18px;font-weight:800;margin-bottom:10px}
+  .scope-card ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+  .scope-card li{font-size:14.5px;color:var(--ink);padding-left:22px;position:relative}
+  .scope-card li:before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+  .scope-ex{margin-top:16px;background:var(--bg-soft);border-radius:20px;padding:22px 24px}
+  .scope-ex b{display:block;font-size:15.5px;margin-bottom:6px}
+  .scope-ex p{font-size:14.5px;color:var(--ink)}
+  .scope-ex .muted{color:var(--sub);margin-top:8px;font-size:13.5px}
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  @media(max-width:760px){.case-grid{grid-template-columns:1fr}}
+  .case{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;color:inherit;text-decoration:none;transition:transform .15s}
+  .case:hover{transform:translateY(-2px)}
+  .case img{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+  .case small{display:block;font-size:12.5px;color:var(--sub)}
+  .case b{display:block;font-size:18px;font-weight:800;margin:2px 0 6px}
+  .case span{display:block;font-size:14px;color:var(--sub)}
+  .case em{display:block;font-style:normal;font-weight:700;font-size:14px;color:var(--blue);margin-top:10px}
+  .combo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+  @media(max-width:860px){.combo{grid-template-columns:1fr}}
+  .combo>div{border:1px solid var(--line);border-radius:20px;padding:24px 22px;background:#fff}
+  .combo .tag{display:inline-block;font-size:12.5px;font-weight:800;color:var(--blue);background:#eff5ff;padding:4px 10px;border-radius:8px}
+  .combo b{display:block;font-size:18px;font-weight:800;margin:10px 0 6px}
+  .combo p{font-size:14.5px;color:var(--sub)}
+  .combo a{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--blue)}
+  .price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;align-items:start}
+  @media(max-width:860px){.price-wrap{grid-template-columns:1fr}}
+  .rate{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rate>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+  .rate small{display:block;font-size:13px;color:var(--sub);font-weight:600}
+  .rate b{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:800;margin-top:4px;letter-spacing:-.02em}
+  .rate>div:first-child{background:var(--blue);border-color:var(--blue);color:#fff}
+  .rate>div:first-child small{color:#dbeafe}
+  .calc{background:#fff;border:2px solid var(--blue);border-radius:22px;padding:24px;display:grid;gap:12px}
+  .calc h3{font-size:19px;font-weight:800}
+  .calc label{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+  .calc .in{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--sub)}
+  .calc input{width:96px;font:inherit;font-weight:800;font-size:18px;text-align:right;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+  .calc .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg-soft);padding:4px;border-radius:12px}
+  .calc .seg button{font:inherit;font-weight:700;font-size:14.5px;border:0;background:transparent;padding:10px;border-radius:9px;cursor:pointer;color:var(--sub)}
+  .calc .seg button.on{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+  .calc .res{background:#eff5ff;border-radius:14px;padding:16px 18px}
+  .calc .res small{display:block;font-size:13px;color:var(--sub);font-weight:600}
+  .calc .res b{display:block;font-size:32px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
+  .calc .res span{display:block;font-size:13px;color:var(--sub)}
+  .calc .btn{justify-content:center}
+  .calc .plink{text-align:center;margin-top:0}
+</style>
+<script>
+  /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
+  window.PRICE={
+    perPy:12000,      /* 분양평수 평당 */
+    minFee:180000,    /* 최소 기본 금액 */
+    liftFloor:10000,  /* 승강기 없는 3층 이상, 층당 양중비 */
+    deposit:60000,    /* 예약금 */
+    vat:10            /* 카드·현금영수증 추가 % */
+  };
+  window.W=function(k){return PRICE[k].toLocaleString('ko-KR')+(k==='vat'?'%':'원');};
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('[data-price]').forEach(function(e){var v=PRICE[e.dataset.price];e.textContent=e.dataset.price==='vat'?v:v.toLocaleString('ko-KR');});
+  });
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
+    <nav class="menu" aria-label="서비스">
+      <a href="index.html">메인</a>
+      <a class="on" href="movein.html">입주청소</a>
+      <a href="care.html">가전 분해세척</a>
+      <a href="stairs.html">계단청소</a>
+    </nav>
+    <a class="hd-cta" href="tel:010-8293-4151">전화 상담</a>
+  </div>
+  <div class="subnav">
+    <div class="wrap subnav-in">
+      <span class="sub-label">입주청소</span>
+      <a href="#who">누가 오나요</a>
+      <a href="#scope">작업 범위</a>
+      <a href="#process">작업 과정</a>
+      <a href="#cases">시공 사례</a>
+      <a href="#price">요금·견적</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</header>
+
+<section class="banner" aria-label="실제 입주청소 현장">
+  <div class="bn" id="bn">
+    <div class="bn-track"><figure class="bn-slide"><img src="assets/images/m_b1.jpg" alt="주방 후드 필터 청소 전후 실제 현장" /><figcaption><small>실제 현장 · 조원동 옥탑 복층</small><b>후드 필터까지<br />떼어내 닦습니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b2.jpg" alt="싱크대 수전 물때 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 송죽동 빌라</small><b>싱크대 물때,<br />광택까지 되살립니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b3.jpg" alt="욕실 배수구 트랩 분해 세척 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 욕실 배수구</small><b>배수구 트랩을<br />분해해서 씻습니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b4.jpg" alt="욕실 샤워부스 물때 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 샤워부스</small><b>하얗게 굳은 물때를<br />걷어냅니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b5.jpg" alt="창틀 레일 묵은 먼지 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 창틀 레일</small><b>레일 속 묵은 먼지까지<br />스팀으로</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b6.jpg" alt="현관 신발장 수납장 내부 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 현관 수납장</small><b>수납장 안쪽부터<br />살균합니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b7.jpg" alt="바닥 페인트 자국 오염 제거 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 바닥</small><b>바닥 자국까지<br />확인하고 닦습니다</b></figcaption></figure></div>
+    <button class="bn-arrow prev" aria-label="이전">‹</button>
+    <button class="bn-arrow next" aria-label="다음">›</button>
+    <div class="bn-count"><span class="cur">1</span> / 7 <button class="bn-pause" aria-label="일시정지">❚❚</button></div>
+  </div>
+</section>
+
+<!-- 1. 첫 화면 -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="chip">🏠 하청 없이 대표가 직접 방문·시공</span>
+        <h1>보이는 곳만 닦지 않고<br /><em>분해해서</em> 닦습니다</h1>
+        <p class="sub">서랍과 걸레받이를 떼어내고, 후드 필터와 배수구 트랩을 분해해 고온 스팀으로 씻습니다. 이전 사람이 남긴 흔적을 새 집의 첫날에 남기지 않습니다.</p>
+        <div class="btns">
+          <a class="btn btn-blue" href="#price">📋 예상 견적 바로 계산</a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener">💬 카톡으로 일정 문의</a>
+        </div>
+      </div>
+      <div class="strength">
+        <div class="st-hd"><span>STRENGTH</span><b>블링하우스 입주청소가 다른 점</b></div>
+        <ol>
+          <li><b>하청 없이 대표가 직접</b><span>상담한 사람이 방문하고, 작업한 사람이 끝까지 책임집니다.</span></li>
+          <li><b>떼어내고 분해해서</b><span>주방 서랍·걸레받이 탈거, 후드 필터·배수구 트랩 분해 후 세척합니다.</span></li>
+          <li><b>고온 스팀 살균</b><span>싱크대 배수구, 욕실, 창틀 레일까지 고온 스팀으로 마무리합니다.</span></li>
+          <li><b>LG전자 세척매니저 출신</b><span>입주 전 세탁기·에어컨 분해세척도 같은 날 함께 맡길 수 있습니다.</span></li>
+          <li><b>완료 후 함께 검수</b><span>작업이 끝나면 고객님과 구역별로 함께 확인한 뒤 철수합니다.</span></li>
+          <li><b>7일 이내 보완 A/S</b><span>청소가 부족한 부분은 작업 후 7일 안에 다시 와서 보완합니다.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="trust">
+      <div><b>평당 12,000원 정찰제</b><span>분양평수 기준 · 최소 180,000원</span></div>
+      <div><b>하청 없이 대표 직접</b><span>처음부터 끝까지 한 사람이</span></div>
+      <div><b>완료 후 함께 검수</b><span>구역별로 같이 확인</span></div>
+      <div><b>7일 이내 보완 A/S</b><span>미흡한 부분은 다시 방문</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 누가 방문하나 -->
+<section class="lg" id="who">
+  <div class="wrap lg-grid">
+    <div>
+      <span class="eyebrow">WHO VISITS</span>
+      <h2 class="title">누가 오는지<br /><em>먼저 알려드립니다</em></h2>
+      <p class="lead">입주청소는 집 열쇠를 맡기는 일입니다. 블링하우스는 다른 팀에 넘기지 않습니다. 전화를 받은 대표 장순제가 직접 방문해 청소하고 마무리 검수까지 합니다.</p>
+      <ul class="lg-points">
+        <li><b>상담한 사람이 그대로 방문</b><span>통화한 내용이 현장에서 달라지지 않습니다.</span></li>
+        <li><b>서두르지 않는 마무리</b><span>정해진 시간만 채우고 철수하지 않습니다. 한 곳이라도 더 닦고 확인합니다.</span></li>
+        <li><b>가전까지 아는 사람</b><span>LG전자 세척매니저 출신이라, 입주 전 세탁기·에어컨 분해세척까지 한 번에 맡기실 수 있습니다.</span></li>
+      </ul>
+    </div>
+    <figure class="lg-card">
+      <img src="assets/images/lg_manager_card.jpg" alt="장순제 대표의 LG전자 협력 서비스센터 세척전문매니저 시절 명함" loading="lazy" />
+      <figcaption>대표 장순제 · LG전자 협력 서비스센터 세척전문매니저 출신</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. 작업 범위 -->
+<section id="scope">
+  <div class="wrap center">
+    <span class="eyebrow">SCOPE</span>
+    <h2 class="title">어디까지 청소하는지<br />미리 정확히 알려드립니다</h2>
+    <p class="lead">짐이 없는 빈집(아파트·빌라·오피스텔) 기준입니다. 포함되는 것과 따로 상담이 필요한 것을 나눠 안내합니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="scope-grid">
+      <div class="scope-card">
+        <h3>🍳 주방</h3>
+        <ul><li>상·하부장 안쪽과 선반</li><li>서랍 분리 후 레일·안쪽 공간</li><li>하부장 걸레받이 탈거 후 바닥 틈새</li><li>후드 필터 분리 기름때 세척</li><li>싱크볼·수전 물때, 배수구 스팀 살균</li></ul>
+      </div>
+      <div class="scope-card">
+        <h3>🚿 욕실</h3>
+        <ul><li>변기·세면대·수전 물때</li><li>샤워부스 유리·파티션</li><li>바닥 타일과 줄눈 표면 오염</li><li>배수구 트랩 분해 세척</li><li>천장·환풍기 커버</li></ul>
+      </div>
+      <div class="scope-card">
+        <h3>🪟 창틀·베란다</h3>
+        <ul><li>창틀·샷시 레일 묵은 먼지</li><li>방충망 틀(망 제외)</li><li>내창 유리</li><li>베란다·다용도실 바닥</li><li>문틀·몰딩 위 분진</li></ul>
+      </div>
+      <div class="scope-card">
+        <h3>🛋 방·거실·현관</h3>
+        <ul><li>현관 신발장 안쪽 살균</li><li>붙박이장·수납장 내부</li><li>전등 커버 분리 세척</li><li>콘센트·스위치 주변</li><li>바닥 전체 마감 청소</li></ul>
+      </div>
+    </div>
+    <div class="scope-ex">
+      <b>기본에 포함되지 않아 따로 상담하는 것</b>
+      <p>외창(바깥쪽 유리), 방충망 망 · 심한 찌든 때, 니코틴, 곰팡이, 시멘트·페인트 자국, 본드·실리콘·스티커 자국 같은 특수 오염 · 줄눈·탄성코트·새집증후군 시공 · 짐이 있는 집(현장 확인 후 안내)</p>
+      <p class="muted">노후로 인한 변색·스크래치·녹·자재 손상은 청소로 새것처럼 되돌릴 수 없습니다. 상태가 심한 곳은 사진으로 먼저 확인하고 충분히 상담한 뒤 진행합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 작업 과정 -->
+<section class="light" id="process">
+  <div class="wrap center">
+    <span class="eyebrow">PROCESS</span>
+    <h2 class="title">실제 현장에서 찍은<br />작업 과정 그대로</h2>
+    <p class="lead">아래 사진은 모두 블링하우스가 실제 입주청소 현장에서 직접 촬영한 것입니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="proc tall">
+      <div class="proc-card"><div class="slot"><img src="assets/images/m_s1.jpg" alt="주방 걸레받이와 서랍 탈거, 후드 필터 스팀 세척 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 1 · 주방 탈거</div><h3>떼어낼 수 있는 건 떼어냅니다</h3><p>하부장 걸레받이와 서랍을 분리하고, 후드 필터를 빼서 기름때를 녹인 뒤 스팀으로 세척합니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/m_s2.jpg" alt="주방 후드 내부와 가스레인지 분해 스팀 세척 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 2 · 주방 스팀</div><h3>후드 안쪽과 화구까지</h3><p>후드 내부, 레인지 삼발이, 싱크대 배수통까지 고온 스팀으로 기름막과 물때를 걷어냅니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/m_s3.jpg" alt="주방 수납장 탈거 후 내부 청소 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 3 · 수납장</div><h3>수납장은 안쪽부터</h3><p>서랍 레일과 선반 안쪽의 분진·이물질을 빼내고 살균 세정합니다. 짐을 바로 넣으셔도 됩니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/m_s4.jpg" alt="욕실 벽면 타일, 변기, 바닥 전체 살균 세척 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 4 · 욕실</div><h3>욕실은 위에서 아래로</h3><p>천장·벽 타일에서 수전, 변기, 바닥 순으로 내려오며 물때를 제거하고 배수구 트랩을 분해 세척합니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/m_s5.jpg" alt="창틀 레일 고온 스팀 청소와 베란다 마감 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 5 · 창틀·베란다</div><h3>레일 속 먼지는 스팀으로</h3><p>창틀 레일과 방충망 틀의 묵은 먼지를 스팀으로 불려 빼내고, 베란다 바닥까지 마감합니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/m_s6.jpg" alt="전등 커버 탈거 세척과 실내 바닥 마감 후 모습" loading="lazy" /></div><div class="body"><div class="step">STEP 6 · 마감·검수</div><h3>마지막은 함께 확인</h3><p>전등 커버와 바닥까지 마감한 뒤, 고객님과 구역별로 함께 둘러보며 확인하고 철수합니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 결과 -->
+<section class="results" id="cases">
+  <div class="wrap center">
+    <span class="eyebrow">REAL CASES</span>
+    <h2 class="title">결과로 보여드립니다</h2>
+    <p class="lead">꾸민 후기 대신 실제 현장 기록을 그대로 공개합니다. 전체 과정은 블로그 시공사례에서 확인하실 수 있습니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="slider" id="resSlider"><div class="track"><figure class="slide"><img src="assets/images/m_r1.jpg" alt="주방 전체 청소 전후 비교" loading="lazy" /><figcaption><small>KITCHEN</small><b>주방 전체 청소 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r2.jpg" alt="싱크대 수전과 배수구 청소 전후 비교" loading="lazy" /><figcaption><small>SINK</small><b>싱크대·배수구 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r3.jpg" alt="욕실 변기 하단과 바닥 청소 전후 비교" loading="lazy" /><figcaption><small>BATHROOM</small><b>변기 하단·바닥 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r4.jpg" alt="창틀 샷시 레일 청소 전후 비교" loading="lazy" /><figcaption><small>WINDOW</small><b>창틀 레일 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r5.jpg" alt="욕실 천장과 배수구 세정 과정" loading="lazy" /><figcaption><small>BATHROOM</small><b>욕실 천장·배수구 세정</b></figcaption></figure></div><button class="sl-btn prev" aria-label="이전">‹</button><button class="sl-btn next" aria-label="다음">›</button><div class="sl-dots"></div></div>
+    <div class="case-grid">
+      <a class="case" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><img src="assets/images/m_case1.jpg" alt="수원 장안구 송죽동 빌라 입주청소 현장 기록" loading="lazy" /><div><small>2026.11 · 수원 장안구 송죽동</small><b>빌라 입주청소 현장</b><span>주방 후드·싱크대 분해, 욕실 물때, 배수구 살균, 창틀·바닥 케어</span><em>블로그에서 전체 과정 보기 ↗</em></div></a>
+      <a class="case" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><img src="assets/images/m_case2.jpg" alt="수원 장안구 조원동 옥탑 복층 입주청소 현장 기록" loading="lazy" /><div><small>2026.11 · 수원 장안구 조원동</small><b>옥탑 복층 입주청소 현장</b><span>주방 후드·싱크대, 욕실 고압 살균, 복층 다락 케어</span><em>블로그에서 전체 과정 보기 ↗</em></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 상황별 추천 -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">FOR YOUR MOVE</span>
+    <h2 class="title">우리 집 상황에 맞게<br />한 번에 상담하세요</h2>
+  </div>
+  <div class="wrap">
+    <div class="combo">
+      <div><span class="tag">신축 입주 전</span><b>입주청소</b><p>공사 분진이 수납장 안, 창틀 레일, 걸레받이 틈에 남아 있습니다. 분진 제거 위주로 꼼꼼히 진행합니다.</p></div>
+      <div><span class="tag">구축 이사 전</span><b>입주청소 + 세탁기·에어컨 분해세척</b><p>이전 거주자의 생활 때와 함께, 두고 간 가전 속 오염까지 같은 날 정리할 수 있습니다.</p><a href="care.html#price">가전 분해세척 가격 보기 →</a></div>
+      <div><span class="tag">짐이 있는 집</span><b>현장 확인 후 안내</b><p>거주 중인 집 청소는 진행하지 않으며, 짐이 일부 남아 있다면 사진으로 먼저 확인한 뒤 안내합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 요금·견적 -->
+<section class="light" id="price">
+  <div class="wrap center">
+    <span class="eyebrow">PRICE &amp; ESTIMATE</span>
+    <h2 class="title">분양평수로 바로 계산되는<br />정찰제 요금</h2>
+    <p class="lead">평수만 넣으면 기본 금액이 바로 나옵니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="price-wrap">
+      <div class="rate">
+        <div><small>분양평수 기준</small><b>평당 <span data-price="perPy"></span>원</b></div>
+        <div><small>최소 기본 금액</small><b><span data-price="minFee"></span>원~</b></div>
+        <div><small>승강기 없는 3층 이상</small><b>층당 +<span data-price="liftFloor"></span>원</b></div>
+        <div><small>예약금</small><b><span data-price="deposit"></span>원</b></div>
+      </div>
+      <div class="calc" id="calc">
+        <h3>예상 견적 계산기</h3>
+        <label>분양평수<span class="in"><input type="number" id="cPy" min="1" max="200" value="24" inputmode="numeric" />평</span></label>
+        <label>층수<span class="in"><input type="number" id="cFl" min="1" max="60" value="5" inputmode="numeric" />층</span></label>
+        <div class="seg" role="radiogroup" aria-label="승강기 유무"><button type="button" class="on" data-el="1">승강기 있음</button><button type="button" data-el="0">승강기 없음</button></div>
+        <div class="res"><small>예상 금액 (공급가액)</small><b id="cOut">-</b><span id="cNote"></span></div>
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener">💬 이 금액으로 일정 문의</a>
+        <a class="plink" href="https://jesoon0917-sys.github.io/blinghouse-movein/" target="_blank" rel="noopener">방·화장실·가전까지 넣는 상세 견적 보기 →</a>
+      </div>
+    </div>
+    <div class="pnotes">
+      <p>표시 금액은 공급가액이며, 카드 결제·현금영수증 발행 시 <span data-price="vat"></span>%가 추가됩니다.</p>
+      <p>예약금 <span data-price="deposit"></span>원으로 일정이 확정되며, 당일 취소·변경 시 예약금은 반환되지 않습니다.</p>
+      <p>특수 오염(찌든 때·니코틴·곰팡이·시멘트·페인트·본드·실리콘 등)이 심한 경우 현장 확인 후 추가 요금이 생기거나 작업이 어려울 수 있어, 반드시 먼저 상담합니다.</p>
+      <p>예상 작업 시간: 원룸 약 3시간 · 투룸 약 6시간 · 쓰리룸 약 8시간 내외 (오염도에 따라 달라질 수 있음)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 약속 -->
+<section class="results">
+  <div class="wrap center">
+    <span class="eyebrow">PROMISE</span>
+    <h2 class="title">블링하우스의 약속</h2>
+  </div>
+  <div class="wrap">
+    <div class="promise">
+      <div><b>하청 없이 대표가 직접</b><span>상담부터 청소, 마무리 검수까지 대표가 직접 합니다.</span></div>
+      <div><b>끝나면 함께 확인합니다</b><span>작업이 끝나면 고객님과 구역별로 함께 둘러보고 확인한 뒤 철수합니다.</span></div>
+      <div><b>7일 이내 다시 보완합니다</b><span>청소가 미흡한 부분은 작업 후 7일 안에 말씀해 주시면 다시 와서 보완합니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section id="faq">
+  <div class="wrap center">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="title">자주 묻는 질문</h2>
+  </div>
+  <div class="wrap">
+    <div class="faq">
+      <details><summary>요금은 어떻게 정해지나요?</summary><p>분양평수 기준 평당 12,000원이고 최소 금액은 180,000원입니다. 승강기 없는 3층 이상은 층당 10,000원이 추가됩니다. 특수 오염이 심한 경우에만 현장 확인 후 별도로 안내합니다.</p></details>
+      <details><summary>작업 시간은 얼마나 걸리나요?</summary><p>원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외입니다. 오염 정도에 따라 달라질 수 있습니다.</p></details>
+      <details><summary>언제 청소하는 게 가장 좋나요?</summary><p>짐이 들어오기 전, 빈집 상태일 때가 가장 좋습니다. 이사 당일 오전보다는 이사 전날을 권합니다. 전기와 수도는 연결되어 있어야 합니다.</p></details>
+      <details><summary>외창(바깥 유리)과 방충망도 해주시나요?</summary><p>창은 안쪽 유리(내창)를 청소하고, 방충망은 틀 위주로 닦습니다. 외창과 방충망 망은 기본 범위에 포함되지 않습니다.</p></details>
+      <details><summary>오래된 얼룩도 다 지워지나요?</summary><p>청소로 지울 수 있는 오염은 최대한 제거하지만, 노후로 인한 변색·스크래치·녹·자재 손상은 새것처럼 되돌릴 수 없습니다. 걱정되는 부분은 사진으로 먼저 보내주시면 가능 여부를 미리 말씀드립니다.</p></details>
+      <details><summary>청소 후 마음에 안 드는 곳이 있으면요?</summary><p>작업이 끝나면 함께 확인하고, 작업 후 7일 이내에 청소가 미흡한 부분을 말씀해 주시면 다시 방문해 보완합니다. (작업 범위 밖, 외창·방충망 망, 노후·자재 손상, 검수 후 새로 생긴 오염은 제외)</p></details>
+      <details><summary>세탁기·에어컨 청소도 같이 할 수 있나요?</summary><p>네. LG전자 세척매니저 출신 대표가 입주청소와 같은 날 세탁기·에어컨 분해세척도 진행할 수 있습니다. 일정과 혜택은 상담 때 함께 안내해 드립니다.</p></details>
+      <details><summary>예약은 어떻게 하나요?</summary><p>방문 지역, 주거 형태와 분양평수, 층수·승강기 유무, 희망 날짜, 함께 맡길 가전을 알려주세요. 주방·욕실·창틀 사진을 보내주시면 더 정확하게 안내됩니다. 예약금 60,000원 입금 시 일정이 확정됩니다.</p></details>
+      <details><summary>어느 지역까지 오시나요?</summary><p>수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. 상담 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>깨끗한 새 집의 첫날,<br />대표에게 직접 맡기세요</h2>
+      <p>지역·평수·층수·희망 날짜만 보내주시면 가능한 일정과 금액을 바로 안내해 드립니다.</p>
+      <div class="btns">
+        <a class="btn btn-kakao" href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener">💬 카톡으로 일정 문의</a>
+        <a class="btn btn-line" href="tel:010-8293-4151">📞 010-8293-4151</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="assets/images/logo_blinghouse.png" alt="블링하우스" />
+    <p><b>블링하우스 (Bling House)</b> · 대표 장순제 · 사업자등록번호 460-16-02953</p>
+    <p>경기도 수원시 장안구 경수대로844번길 9-13 · 대표 직통 010-8293-4151</p>
+    <p>네이버 블로그 blog.naver.com/jesoon0917</p>
+    <p style="margin-top:8px">© 2026 Bling House. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="float">
+  <a href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener" aria-label="네이버 블로그"><span class="ic" style="background:#03c75a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 5h4.3l3.6 6.1V5H18v14h-4.3l-3.6-6.1V19H6z"/></svg></span>네이버 블로그</a>
+  <a href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener" aria-label="오픈카톡방"><span class="ic" style="background:#fee500"><svg viewBox="0 0 24 24"><path fill="#3c1e1e" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg></span>오픈카톡방</a>
+  <a href="tel:010-8293-4151" aria-label="블링하우스 전화하기"><span class="ic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>블링하우스 전화하기</a>
+</div>
+<div class="dock">
+  <a href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener" style="background:#fee500;color:#191919">💬 카톡 사진견적</a>
+  <a href="tel:010-8293-4151" style="background:#2563eb;color:#fff">📞 전화 상담</a>
+</div>
+
+
+<button class="chat-fab" id="chatFab" aria-label="AI챗 문의하기"><span class="dot">🤖</span>AI챗 문의하기<span class="live"></span></button>
+<div class="chat" id="chat" role="dialog" aria-label="블링하우스 상담">
+  <div class="chat-hd"><span class="av">🤖</span><div><b>블링이 · 블링하우스 상담</b><small>가격·시간·지역은 바로 답해드려요</small></div><button id="chatClose" aria-label="닫기">×</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chips"></div>
+  <form class="chat-in" id="chatForm"><input id="chatInput" placeholder="궁금한 점을 적어주세요" autocomplete="off" /><button>전송</button></form>
+  <div class="chat-note">정확한 견적·예약은 대표가 직접 확인해 드립니다</div>
+</div>
+
+<script>
+  /* ===== 블링이 상담 (규칙형 1단계) ===== */
+  (function(){
+    var KAKAO='https://open.kakao.com/o/sPXfC7ai', TEL='tel:010-8293-4151';
+    var fab=document.getElementById('chatFab'), box=document.getElementById('chat'), body=document.getElementById('chatBody');
+    var chips=document.getElementById('chips'), form=document.getElementById('chatForm'), input=document.getElementById('chatInput');
+    var used={};
+    function pick(key,arr){var i=(used[key]||0)%arr.length;used[key]=i+1;return arr[i];}
+    function add(text,who,links){
+      var d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=text;
+      if(links){var l=document.createElement('div');l.className='links';
+        if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.target='_blank';a.rel='noopener';a.textContent='💬 카톡 상담';a.style.cssText='background:#fee500;color:#191919';l.appendChild(a);}
+        if(links.indexOf('tel')>-1){var b=document.createElement('a');b.href=TEL;b.textContent='📞 전화';b.style.cssText='background:#2563eb;color:#fff';l.appendChild(b);}
+        if(links.indexOf('price')>-1){var c=document.createElement('a');c.href='#price';c.textContent='💰 견적 계산기';c.style.cssText='background:#eff5ff;color:#1d4ed8';c.onclick=function(){box.classList.remove('open');};l.appendChild(c);}
+        d.appendChild(l);}
+      body.appendChild(d);body.scrollTop=body.scrollHeight;
+    }
+    var R=[
+      {k:['외국인','하청','누가','직접','대표'],a:['하청 없이 대표가 직접 방문해 청소하고, 마무리 검수까지 직접 합니다. 상담한 사람이 그대로 현장에 갑니다.']},
+      {k:['양중','층','엘리베이터','승강기','계단'],a:['승강기가 없는 3층 이상은 층당 '+W('liftFloor')+'의 양중비가 붙어요. 1~2층이거나 승강기가 있으면 추가 금액이 없습니다.']},
+      {k:['예약금','계약금','선금'],a:['예약금 '+W('deposit')+'을 입금하시면 일정이 확정됩니다. 당일 취소나 변경 시에는 예약금이 반환되지 않아요.'],l:'kakao'},
+      {k:['취소','변경','환불','연기'],a:['당일 취소·변경 시 예약금은 반환되지 않습니다. 일정 변경이 필요하시면 최대한 미리 연락 주세요.'],l:'kakao,tel'},
+      {k:['외창','바깥','방충망'],a:['창은 안쪽 유리(내창)를 청소하고, 방충망은 틀 위주로 닦아요. 외창과 방충망 망은 기본 범위에 포함되지 않습니다.']},
+      {k:['곰팡이','니코틴','담배','페인트','시멘트','본드','실리콘','스티커','찌든'],a:['찌든 때·니코틴·곰팡이·시멘트·페인트·본드·실리콘·스티커 자국 같은 특수 오염은 기본에 포함되지 않아요. 사진을 보내주시면 가능 여부와 추가 금액을 먼저 안내드립니다.'],l:'kakao'},
+      {k:['줄눈','탄성','코팅','새집증후군','새집'],a:['줄눈·탄성코트·새집증후군 시공은 기본 입주청소에 포함되지 않아요. 필요하시면 대표에게 직접 문의해 주세요.'],l:'kakao,tel'},
+      {k:['거주','짐','살면서','살고'],a:['입주청소는 짐이 없는 빈집 기준이에요. 거주 중인 집 청소는 진행하지 않고, 짐이 일부 남아 있으면 사진으로 먼저 확인해 드릴게요.'],l:'kakao'},
+      {k:['세탁기','에어컨','가전','건조기','같이','함께'],a:['입주청소와 같은 날 세탁기·에어컨 분해세척도 함께 할 수 있어요. LG전자 세척매니저 출신 대표가 직접 합니다. 가전 가격은 가전 분해세척 페이지에서 확인하실 수 있고, 함께 신청 시 일정과 혜택은 상담 때 안내드려요.'],l:'kakao'},
+      {k:['시간','얼마나 걸','소요','몇시간','몇 시간'],a:['작업 시간은 원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외예요. 오염 정도에 따라 달라질 수 있습니다.']},
+      {k:['카드','현금영수증','부가세','세금계산서','vat'],a:['안내 금액은 공급가액입니다. 카드 결제나 현금영수증 발행 시 '+W('vat')+'가 추가돼요.']},
+      {k:['as','a/s','보완','재방문','미흡','불만'],a:['작업이 끝나면 함께 확인하고, 작업 후 7일 이내 청소가 미흡한 부분을 말씀해 주시면 다시 와서 보완합니다. (작업 범위 밖, 외창·방충망 망, 노후·자재 손상, 검수 후 새로 생긴 오염은 제외)']},
+      {k:['평','가격','얼마','비용','요금','견적'],a:['입주청소는 분양평수 기준 평당 '+W('perPy')+'이고, 최소 금액은 '+W('minFee')+'이에요. 예를 들어 24평이면 288,000원입니다. 승강기 없는 3층 이상은 층당 '+W('liftFloor')+'이 추가돼요.','분양평수 × '+W('perPy')+'으로 계산하고, 15평 이하는 '+W('minFee')+'입니다. 아래 계산기에 평수를 넣어보시면 바로 나와요.'],l:'price'},
+      {k:['신축','분진'],a:['신축은 공사 분진이 수납장 안, 창틀 레일, 걸레받이 틈에 많이 남아요. 분진 제거 위주로 꼼꼼히 진행합니다.']},
+      {k:['언제','전날','당일','전기','수도','준비','미리'],a:['짐이 들어오기 전 빈집 상태가 가장 좋고, 이사 당일 오전보다는 이사 전날을 권해요. 전기와 수도는 연결되어 있어야 합니다.']},
+      {k:['지역','출장','어디','오시','동탄','분당','광교','영통','장안','권선','팔달','광주','용인','화성'],a:['수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 주소를 알려주시면 가능 여부를 바로 확인해 드려요.'],l:'kakao'},
+      {k:['예약','일정','날짜','가능한 날','오늘','내일','주말','요일'],a:['예약 전에 이렇게 알려주세요.\n① 방문 지역 ② 주거 형태·분양평수 ③ 층수·승강기 유무 ④ 희망 날짜 ⑤ 함께 맡길 가전\n주방·욕실·창틀 사진도 보내주시면 더 정확해요.'],l:'kakao,tel'},
+      {k:['사진'],a:['주방, 욕실, 창틀, 오염이 심한 곳, 함께 맡길 가전 사진을 보내주시면 더 정확하게 안내드려요.'],l:'kakao'},
+      {k:['얼룩','변색','스크래치','녹','새것'],a:['청소로 지울 수 있는 오염은 최대한 제거하지만, 노후로 인한 변색·스크래치·녹·자재 손상은 새것처럼 되돌릴 수 없어요. 걱정되는 곳은 사진으로 먼저 보여주세요.'],l:'kakao'},
+      {k:['약품','약제','친환경','아기','아이','스팀'],a:['고온 스팀으로 배수구·욕실·창틀을 살균하고, 가족이 바로 생활할 공간이라 약제는 꼭 필요한 만큼만 사용합니다.']},
+      {k:['계단청소'],a:['계단청소는 수원 장안구 전용 서비스로, 상단 메뉴의 계단청소에서 안내해 드려요.']},
+      {k:['안녕','하이','문의','상담'],a:['안녕하세요, 블링하우스 블링이입니다. 입주청소 요금, 작업 시간, 범위, 예약 방법을 편하게 물어보세요.']}
+    ];
+    function answer(q){
+      var t=q.toLowerCase().replace(/\s+/g,' ');
+      var hits=[];
+      R.forEach(function(r,i){if(r.k.some(function(k){return t.indexOf(k.toLowerCase())>-1;}))hits.push(i);});
+      var idx=function(w){for(var i=0;i<R.length;i++){if(R[i].k[0]===w)return i;}return -1;};
+      var gP=idx('평');if(hits.indexOf(idx('예약금'))>-1)hits=hits.filter(function(i){return i!==idx('예약');});
+     if(hits.length>1&&hits.indexOf(gP)>-1)hits=hits.filter(function(i){return i!==gP;});
+      if(hits.length===0){add(pick('fb',['그 부분은 대표가 직접 정확히 안내해 드릴게요. 카톡이나 전화로 편하게 문의해 주세요.','이 질문은 제가 확실하게 답하기 어려워요. 대표에게 바로 물어보시면 빠르게 답드립니다.']),'bot','kakao,tel');return;}
+      hits.slice(0,3).forEach(function(i){var r=R[i];add(pick('r'+i,r.a),'bot',r.l);});
+    }
+    var quick=['입주청소 가격','작업 시간','외창·방충망','특수 오염','예약 방법','가전 같이 가능?'];
+    quick.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q);};chips.appendChild(b);});
+    function send(q){if(!q.trim())return;add(q,'me');setTimeout(function(){answer(q);},350);}
+    var greeted=false;
+    function open(){box.classList.add('open');fab.style.display='none';
+      if(!greeted){greeted=true;add('안녕하세요, 블링하우스 블링이입니다 🙂\n하청 없이 대표가 직접 방문하는 입주청소예요. 요금·시간·작업 범위를 편하게 물어보세요.');}
+      setTimeout(function(){input.focus();},100);}
+    fab.onclick=open;
+    document.getElementById('chatClose').onclick=function(){box.classList.remove('open');fab.style.display='';};
+    form.onsubmit=function(e){e.preventDefault();var q=input.value;input.value='';send(q);};
+  })();
+
+  (function(){
+    var root=document.getElementById('resSlider');if(!root)return;
+    var track=root.querySelector('.track'),n=track.children.length,i=0,dots=root.querySelector('.sl-dots'),t;
+    for(var k=0;k<n;k++){var d=document.createElement('button');d.setAttribute('aria-label',(k+1)+'번째');(function(k){d.onclick=function(){go(k);reset();};})(k);dots.appendChild(d);}
+    function go(k){i=(k+n)%n;track.style.transform='translateX(-'+(i*100)+'%)';[].forEach.call(dots.children,function(b,j){b.classList.toggle('on',j===i);});}
+    function reset(){clearInterval(t);t=setInterval(function(){go(i+1);},3500);}
+    root.querySelector('.prev').onclick=function(){go(i-1);reset();};
+    root.querySelector('.next').onclick=function(){go(i+1);reset();};
+    var x0=null;root.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    root.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));reset();}x0=null;});
+    root.addEventListener('mouseenter',function(){clearInterval(t);});root.addEventListener('mouseleave',reset);
+    go(0);reset();
+  })();
+
+  (function(){
+    var bn=document.getElementById('bn');if(!bn)return;
+    var tr=bn.querySelector('.bn-track'),sl=[].slice.call(tr.children),n=sl.length,i=0,t=null,paused=false;
+    var cur=bn.querySelector('.cur'),pb=bn.querySelector('.bn-pause');
+    var last=sl.map(function(){return 0;});
+    function place(){var w=sl[0].getBoundingClientRect().width,g=16;sl.forEach(function(e,j){var d=((j-i)%n+n)%n;if(d>n/2)d-=n;e.style.transition=Math.abs(d-last[j])>1?'none':'';e.style.transform='translateX('+(d*(w+g))+'px)';e.style.zIndex=d===0?2:1;last[j]=d;e.classList.toggle('on',d===0);});cur.textContent=i+1;}
+    function go(k){i=(k+n)%n;place();}
+    function play(){clearInterval(t);if(!paused)t=setInterval(function(){go(i+1);},3500);}
+    bn.querySelector('.prev').onclick=function(){go(i-1);play();};
+    bn.querySelector('.next').onclick=function(){go(i+1);play();};
+    sl.forEach(function(e,j){e.onclick=function(){if(j!==i){go(j);play();}};});
+    pb.onclick=function(){paused=!paused;pb.textContent=paused?'▶':'❚❚';play();};
+    var x0=null;bn.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    bn.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play();}x0=null;});
+    window.addEventListener('resize',place);go(0);play();
+  })();
+
+  (function(){
+    var py=document.getElementById('cPy'),fl=document.getElementById('cFl'),out=document.getElementById('cOut'),note=document.getElementById('cNote');if(!py)return;
+    var el=1;[].forEach.call(document.querySelectorAll('#calc .seg button'),function(b){b.onclick=function(){el=+b.dataset.el;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);});calc();};});
+    function calc(){var p=Math.max(0,parseInt(py.value,10)||0),f=Math.max(1,parseInt(fl.value,10)||1);
+      var base=Math.max(PRICE.minFee,p*PRICE.perPy),lift=(!el&&f>=3)?(f-2)*PRICE.liftFloor:0,t=base+lift;
+      out.textContent=t.toLocaleString('ko-KR')+'원';
+      var n=[];n.push(p*PRICE.perPy<PRICE.minFee?'최소 금액 적용':p+'평 × '+PRICE.perPy.toLocaleString('ko-KR')+'원');if(lift)n.push('양중비 '+lift.toLocaleString('ko-KR')+'원 포함');n.push('특수 오염·가전 제외');note.textContent=n.join(' · ');}
+    py.oninput=calc;fl.oninput=calc;calc();
+  })();
+</script>
+</body>
+</html>
