@@ -375,16 +375,31 @@
   });
 </script>
 <style>
-/* v0.3 상단 메뉴: 메인 제거 · 크게 */
-nav.menu{gap:6px}
-nav.menu a{font-size:17px;font-weight:800;color:#334155;padding:10px 18px;border-radius:12px}
-nav.menu a:hover{background:#eff5ff;color:#2563eb}
-nav.menu a.on{color:#fff;background:#2563eb}
+/* v0.4 상단 메뉴: 별도 파란 메뉴줄로 부각 */
+header{box-shadow:0 6px 20px rgba(11,42,107,.12)}
+.hd{height:64px}
+.mainnav{background:linear-gradient(90deg,#0b2a6b,#1546b8);border-bottom:3px solid #ffd84d}
+.mainnav nav.menu{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;max-width:820px;margin:0 auto;overflow:visible}
+.mainnav nav.menu a{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 8px;border-radius:0;background:none;color:#dbe7ff;font-size:19px;font-weight:800;letter-spacing:-.02em;position:relative;border-left:1px solid rgba(255,255,255,.16);transition:background .2s,color .2s}
+.mainnav nav.menu a:last-child{border-right:1px solid rgba(255,255,255,.16)}
+.mainnav nav.menu a i{font-style:normal;font-size:22px}
+.mainnav nav.menu a small{display:block;font-size:12px;font-weight:600;color:#9fb8ee;margin-top:1px}
+.mainnav nav.menu a span{display:flex;flex-direction:column;line-height:1.25}
+.mainnav nav.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+.mainnav nav.menu a.on{background:#fff;color:#0b2a6b}
+.mainnav nav.menu a.on small{color:#2563eb}
+.mainnav nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:#2563eb}
+.subnav{background:#f6f8fb}
+section[id]{scroll-margin-top:190px}
 @media(max-width:760px){
-  .hd{row-gap:8px}
-  nav.menu{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;order:3;width:100%;overflow:visible}
-  nav.menu a{font-size:16px;padding:12px 4px;text-align:center;background:#eff5ff;color:#1d4ed8}
-  nav.menu a.on{background:#2563eb;color:#fff}
+  .hd{height:56px;flex-wrap:nowrap;padding-top:0;padding-bottom:0}
+  .hd .logo img{height:38px;width:auto}
+  .hd-cta{padding:8px 12px;font-size:13px}
+  .mainnav nav.menu a{flex-direction:column;gap:2px;padding:10px 2px 9px;font-size:15.5px}
+  .mainnav nav.menu a i{font-size:20px}
+  .mainnav nav.menu a small{display:none}
+  .mainnav nav.menu a span{align-items:center}
+  section[id]{scroll-margin-top:170px}
 }
 </style>
 </head>
@@ -393,12 +408,16 @@ nav.menu a.on{color:#fff;background:#2563eb}
 <header>
   <div class="wrap hd">
     <a class="logo" href="index.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
-    <nav class="menu" aria-label="서비스">
-      <a href="movein.html">입주청소</a>
-      <a class="on" href="care.html">가전 분해세척</a>
-      <a href="stairs.html">계단청소</a>
-    </nav>
     <a class="hd-cta" href="tel:010-8293-4151">전화 상담</a>
+  </div>
+  <div class="mainnav">
+    <div class="wrap">
+      <nav class="menu" aria-label="서비스">
+        <a href="movein.html"><i>🏠</i><span>입주청소<small>분해 세척 정찰제</small></span></a>
+        <a class="on" href="care.html"><i>🧺</i><span>가전 분해세척<small>LG 세척매니저 출신</small></span></a>
+        <a href="stairs.html"><i>🏢</i><span>계단청소<small>장안구 정기관리</small></span></a>
+      </nav>
+    </div>
   </div>
   <div class="subnav">
     <div class="wrap subnav-in">
