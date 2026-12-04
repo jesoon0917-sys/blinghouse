@@ -471,6 +471,15 @@ document.addEventListener('DOMContentLoaded',function(){
 .est-pc{display:none}
 @media(min-width:861px){.est-pc{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:65;align-items:center;gap:10px;background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;font-size:19px;font-weight:900;padding:16px 30px;border-radius:999px;box-shadow:0 14px 30px rgba(29,78,216,.4)}.est-pc b{color:#ffd84d}}
 </style>
+<style>
+/* v0.7 페이지 내 계산기 제거 → 전용 견적 페이지 버튼 */
+.go-est{display:flex;flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(135deg,#0b2a6b,#1d4ed8);color:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 16px 34px rgba(29,78,216,.28)}
+.go-est small{font-size:13px;font-weight:800;letter-spacing:.12em;color:#ffd84d}
+.go-est h3{font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.go-est p{color:#cfdcff;font-size:15px}
+.go-est .go{display:flex;justify-content:space-between;align-items:center;background:#ffd84d;color:#0b2a6b;font-weight:900;font-size:19px;padding:18px 22px;border-radius:16px;margin-top:6px}
+.go-est .go b{font-size:22px}
+</style>
 </head>
 <body>
 
@@ -495,7 +504,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <a href="#scope">작업 범위</a>
       <a href="#process">작업 과정</a>
       <a href="#cases">시공 사례</a>
-      <a href="#price">요금·견적</a>
+      <a href="#price">요금</a>
       <a href="#faq">FAQ</a>
     </div>
   </div>
@@ -651,9 +660,9 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- 7. 요금·견적 -->
 <section class="light" id="price">
   <div class="wrap center">
-    <span class="eyebrow">PRICE &amp; ESTIMATE</span>
-    <h2 class="title">분양평수로 바로 계산되는<br />정찰제 요금</h2>
-    <p class="lead">평수만 넣으면 기본 금액이 바로 나옵니다.</p>
+    <span class="eyebrow">PRICE</span>
+    <h2 class="title">분양평수 기준<br />정찰제 요금</h2>
+    <p class="lead">평당 요금과 최소 금액이 정해져 있습니다. 정확한 예상 금액은 전용 견적 페이지에서 확인하세요.</p>
   </div>
   <div class="wrap">
     <div class="price-wrap">
@@ -663,15 +672,12 @@ document.addEventListener('DOMContentLoaded',function(){
         <div><small>승강기 없는 3층 이상</small><b>층당 +<span data-price="liftFloor"></span>원</b></div>
         <div><small>예약금</small><b><span data-price="deposit"></span>원</b></div>
       </div>
-      <div class="calc" id="calc">
-        <h3>예상 견적 계산기</h3>
-        <label>분양평수<span class="in"><input type="number" id="cPy" min="1" max="200" value="24" inputmode="numeric" />평</span></label>
-        <label>층수<span class="in"><input type="number" id="cFl" min="1" max="60" value="5" inputmode="numeric" />층</span></label>
-        <div class="seg" role="radiogroup" aria-label="승강기 유무"><button type="button" class="on" data-el="1">승강기 있음</button><button type="button" data-el="0">승강기 없음</button></div>
-        <div class="res"><small>예상 금액 (공급가액)</small><b id="cOut">-</b><span id="cNote"></span></div>
-        <a class="btn btn-kakao" href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener">💬 이 금액으로 일정 문의</a>
-        <a class="plink" href="https://jesoon0917-sys.github.io/blinghouse-movein/" target="_blank" rel="noopener">방·화장실·가전까지 넣는 상세 견적 보기 →</a>
-      </div>
+      <a class="go-est" href="https://jesoon0917-sys.github.io/blinghouse-movein/" target="_blank" rel="noopener">
+        <small>ESTIMATE</small>
+        <h3>방·화장실·가전까지<br />한 번에 견적 내기</h3>
+        <p>전용 견적 페이지에서 평수·층수·추가 항목을 고르면 예상 금액과 예약 문의까지 바로 이어집니다.</p>
+        <span class="go">🧾 입주청소 예상견적 받기 <b>→</b></span>
+      </a>
     </div>
     <div class="pnotes">
       <p>표시 금액은 공급가액이며, 카드 결제·현금영수증 발행 시 <span data-price="vat"></span>%가 추가됩니다.</p>
@@ -777,7 +783,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(links){var l=document.createElement('div');l.className='links';
         if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.target='_blank';a.rel='noopener';a.textContent='💬 카톡 상담';a.style.cssText='background:#fee500;color:#191919';l.appendChild(a);}
         if(links.indexOf('tel')>-1){var b=document.createElement('a');b.href=TEL;b.textContent='📞 전화';b.style.cssText='background:#2563eb;color:#fff';l.appendChild(b);}
-        if(links.indexOf('price')>-1){var c=document.createElement('a');c.href='#price';c.textContent='💰 견적 계산기';c.style.cssText='background:#eff5ff;color:#1d4ed8';c.onclick=function(){box.classList.remove('open');};l.appendChild(c);}
+        if(links.indexOf('price')>-1){var c=document.createElement('a');c.href='#price';c.textContent='💰 요금 안내';c.style.cssText='background:#eff5ff;color:#1d4ed8';c.onclick=function(){box.classList.remove('open');};l.appendChild(c);}
         d.appendChild(l);}
       body.appendChild(d);body.scrollTop=body.scrollHeight;
     }
@@ -794,7 +800,7 @@ document.addEventListener('DOMContentLoaded',function(){
       {k:['시간','얼마나 걸','소요','몇시간','몇 시간'],a:['작업 시간은 원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외예요. 오염 정도에 따라 달라질 수 있습니다.']},
       {k:['카드','현금영수증','부가세','세금계산서','vat'],a:['안내 금액은 공급가액입니다. 카드 결제나 현금영수증 발행 시 '+W('vat')+'가 추가돼요.']},
       {k:['as','a/s','보완','재방문','미흡','불만'],a:['작업이 끝나면 함께 확인하고, 작업 후 7일 이내 청소가 미흡한 부분을 말씀해 주시면 다시 와서 보완합니다. (작업 범위 밖, 외창·방충망 망, 노후·자재 손상, 검수 후 새로 생긴 오염은 제외)']},
-      {k:['평','가격','얼마','비용','요금','견적'],a:['입주청소는 분양평수 기준 평당 '+W('perPy')+'이고, 최소 금액은 '+W('minFee')+'이에요. 예를 들어 24평이면 288,000원입니다. 승강기 없는 3층 이상은 층당 '+W('liftFloor')+'이 추가돼요.','분양평수 × '+W('perPy')+'으로 계산하고, 15평 이하는 '+W('minFee')+'입니다. 아래 계산기에 평수를 넣어보시면 바로 나와요.'],l:'price'},
+      {k:['평','가격','얼마','비용','요금','견적'],a:['입주청소는 분양평수 기준 평당 '+W('perPy')+'이고, 최소 금액은 '+W('minFee')+'이에요. 예를 들어 24평이면 288,000원입니다. 승강기 없는 3층 이상은 층당 '+W('liftFloor')+'이 추가돼요.','분양평수 × '+W('perPy')+'으로 계산하고, 15평 이하는 '+W('minFee')+'입니다. 하단 “입주청소 예상견적 받기” 버튼으로 정확한 금액을 확인해 보세요.'],l:'price'},
       {k:['신축','분진'],a:['신축은 공사 분진이 수납장 안, 창틀 레일, 걸레받이 틈에 많이 남아요. 분진 제거 위주로 꼼꼼히 진행합니다.']},
       {k:['언제','전날','당일','전기','수도','준비','미리'],a:['짐이 들어오기 전 빈집 상태가 가장 좋고, 이사 당일 오전보다는 이사 전날을 권해요. 전기와 수도는 연결되어 있어야 합니다.']},
       {k:['지역','출장','어디','오시','동탄','분당','광교','영통','장안','권선','팔달','광주','용인','화성'],a:['수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 주소를 알려주시면 가능 여부를 바로 확인해 드려요.'],l:'kakao'},
