@@ -619,6 +619,68 @@ document.addEventListener('DOMContentLoaded',function(){
 .go-est .go{display:flex;justify-content:space-between;align-items:center;background:#ffd84d;color:#0b2a6b;font-weight:900;font-size:19px;padding:18px 22px;border-radius:16px;margin-top:6px}
 .go-est .go b{font-size:22px}
 </style>
+<style>
+/* v0.8 계단청소 인포그래픽 */
+.ig-tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+.ig-sec{padding:72px 0}
+.ig-head{text-align:center;margin-bottom:30px}
+.ig-head h2{font-size:clamp(25px,3.8vw,36px);font-weight:900;letter-spacing:-.03em;margin:12px 0 8px;line-height:1.3}
+.ig-head p{color:var(--sub);font-size:15.5px}
+/* A. 환경 개선 */
+.ig-env{background:linear-gradient(180deg,#f0fbf6,#fff)}
+.ig-env .ig-tag{background:#dcfce7;color:#15803d}
+.ig-env h2 em{font-style:normal;color:#16a34a}
+.env-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+@media(max-width:860px){.env-wrap{grid-template-columns:1fr}}
+.env-art{background:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(15,23,42,.10);overflow:hidden}
+.env-art svg{display:block;width:100%;height:auto}
+.env-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.env-card{background:#fff;border:1px solid #e3efe8;border-radius:18px;padding:18px;box-shadow:0 8px 20px rgba(15,23,42,.05)}
+.env-card i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:20px;margin-bottom:10px}
+.env-card b{display:block;font-size:16px}
+.env-card span{font-size:13.5px;color:var(--sub)}
+.ig-note{margin-top:18px;border-radius:18px;padding:18px 20px;display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.ig-note b{display:block;font-size:16px;margin-bottom:2px}
+.ig-env .ig-note{background:#ecfdf3;border:1px solid #bbf7d0}
+/* B. 6가지 */
+.ig-hub{background:#fff}
+.ig-hub .ig-tag{background:linear-gradient(90deg,#2563eb,#0ea5e9);color:#fff}
+.ig-hub h2 em{font-style:normal;color:#2563eb}
+.hub{position:relative;max-width:760px;margin:0 auto;aspect-ratio:1/0.78}
+.hub-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b82f6,#1d4ed8 70%);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 14px rgba(37,99,235,.10),0 20px 40px rgba(29,78,216,.35);z-index:2}
+.hub-core small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#bfdbfe}
+.hub-core b{font-size:20px;line-height:1.3}
+.hub-lines{position:absolute;inset:0;width:100%;height:100%}
+.hub-item{position:absolute;transform:translate(-50%,-50%);width:150px;background:#fff;border:1px solid #dbe6ff;border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 10px 24px rgba(15,23,42,.08);z-index:2}
+.hub-item i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:12px;background:#eff5ff;font-size:21px}
+.hub-item b{display:block;font-size:14.5px;line-height:1.35}
+.hub-item span{font-size:12px;color:var(--sub)}
+.hub-item em{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;background:#0b2a6b;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
+@media(max-width:700px){
+  .hub{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hub-core{position:relative;left:auto;top:auto;transform:none;grid-column:1/-1;margin:0 auto 10px;width:150px;height:150px}
+  .hub-lines{display:none}
+  .hub-item{position:relative;left:auto!important;top:auto!important;transform:none;width:auto}
+}
+/* C. 해충 */
+.ig-bug{background:linear-gradient(180deg,#fff,#fff7ed)}
+.ig-bug .ig-tag{background:#ffedd5;color:#c2410c}
+.ig-bug h2 em{font-style:normal;color:#ea580c}
+.bug-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.bug-grid{grid-template-columns:1fr}}
+.bug{background:#fff;border:1px solid #fde4cc;border-radius:20px;padding:20px;box-shadow:0 10px 24px rgba(194,65,12,.06)}
+.bug .ic{font-size:38px;line-height:1}
+.bug b{display:block;font-size:18px;margin:8px 0 6px}
+.bug ul{list-style:none;padding:0;display:grid;gap:4px}
+.bug li{font-size:14px;color:var(--sub);padding-left:14px;position:relative}
+.bug li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#fb923c}
+.fam{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fam div{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-radius:18px;padding:16px;text-align:center}
+.fam i{font-style:normal;font-size:30px;display:block}
+.fam b{display:block;font-size:16px;margin-top:4px}
+.fam span{font-size:12.5px;opacity:.9}
+.ig-bug .ig-note{background:#fff;border:1px solid #fed7aa}
+</style>
 </head>
 <body>
 
@@ -712,6 +774,42 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </section>
 
+<!-- v0.8 A. 깨끗한 계단이 주는 변화 -->
+<section class="ig-sec ig-env">
+  <div class="wrap">
+    <div class="ig-head"><span class="ig-tag">BETTER LIVING</span><h2>매주 관리한 계단이 주는 <em>변화</em></h2><p>먼지·거미줄·해충이 쌓이던 공용 계단이 깨끗해지면 건물 전체의 인상이 달라집니다.</p></div>
+    <div class="env-wrap">
+      <div class="env-art" aria-hidden="true">
+        <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="evW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf6f0"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+          <linearGradient id="evS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c2a3"/><stop offset="1" stop-color="#c9ad89"/></linearGradient></defs>
+          <rect width="520" height="360" fill="url(#evW)"/>
+          <rect x="330" y="40" width="130" height="110" rx="10" fill="#cfe9ff" stroke="#9cc7ea" stroke-width="4"/>
+          <line x1="395" y1="40" x2="395" y2="150" stroke="#9cc7ea" stroke-width="4"/><line x1="330" y1="95" x2="460" y2="95" stroke="#9cc7ea" stroke-width="4"/>
+          <path d="M330 150 L200 360 L520 360 L520 230 Z" fill="#fff7cc" opacity=".55"/>
+          <g fill="url(#evS)" stroke="#b9976f" stroke-width="2">
+            <rect x="40" y="300" width="420" height="34"/><rect x="80" y="266" width="380" height="34"/><rect x="120" y="232" width="340" height="34"/>
+            <rect x="160" y="198" width="300" height="34"/><rect x="200" y="164" width="260" height="34"/></g>
+          <g stroke="#334155" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60 250 L230 110"/><path d="M70 300 V244 M110 267 V211 M150 234 V178 M190 201 V145 M226 172 V116"/></g>
+          <rect x="70" y="72" width="70" height="92" rx="6" fill="#64748b"/><rect x="80" y="84" width="22" height="16" rx="2" fill="#f1f5f9"/><rect x="108" y="84" width="22" height="16" rx="2" fill="#f1f5f9"/><rect x="80" y="106" width="22" height="16" rx="2" fill="#f1f5f9"/><rect x="108" y="106" width="22" height="16" rx="2" fill="#f1f5f9"/>
+          <g transform="translate(400 250)"><rect x="-6" y="-70" width="10" height="90" rx="4" fill="#2563eb" transform="rotate(18)"/><rect x="-28" y="18" width="50" height="16" rx="6" fill="#1d4ed8" transform="rotate(18)"/></g>
+          <g fill="#ffd84d"><path d="M290 120l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M180 70l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M455 200l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+          <g transform="translate(40 330)"><ellipse cx="18" cy="0" rx="22" ry="8" fill="#16a34a" opacity=".25"/><path d="M18 0 C8 -30 2 -40 18 -60 C34 -40 28 -30 18 0Z" fill="#22c55e"/><path d="M18 0 C0 -20 -6 -30 0 -42 C14 -30 16 -16 18 0Z" fill="#16a34a"/></g>
+        </svg>
+      </div>
+      <div>
+        <div class="env-cards">
+          <div class="env-card"><i style="background:#e0f2fe">🧹</i><b>청결도 향상</b><span>계단·복도 먼지와 거미줄 제거</span></div>
+          <div class="env-card"><i style="background:#dcfce7">🛡</i><b>위생 관리</b><span>해충이 살기 어려운 환경 유지</span></div>
+          <div class="env-card"><i style="background:#fae8ff">🏠</i><b>쾌적한 출입</b><span>현관 유리·손잡이까지 깔끔하게</span></div>
+          <div class="env-card"><i style="background:#ffedd5">⭐</i><b>건물 첫인상</b><span>입주자와 방문객이 먼저 보는 곳</span></div>
+        </div>
+        <div class="ig-note"><span>✅</span><div><b>기억해 둘 포인트</b>먼지와 습기가 쌓인 계단 구석은 해충이 머물기 쉬운 곳입니다. 주 1회 정기 관리로 처음부터 쌓이지 않게 합니다.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 3. 작업 범위 -->
 <section id="scope">
   <div class="wrap center">
@@ -743,6 +841,36 @@ document.addEventListener('DOMContentLoaded',function(){
       <p>대형 폐기물 수거·배출 대행 · 해충방제 단독 서비스(계단청소와 함께만 가능) · 주 2회 방문(방문 상담 후 안내) · 상가·오피스텔 복합 건물(층수·면적·화장실 수 확인 후 별도 견적)</p>
       <p class="muted">오염이 심한 건물은 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용을 미리 안내합니다.</p>
     </div>
+  </div>
+</section>
+
+<!-- v0.8 B. 계단청소 하나로 -->
+<section class="ig-sec ig-hub">
+  <div class="wrap">
+    <div class="ig-head"><span class="ig-tag">ALL-IN-ONE</span><h2>계단청소 하나로<br /><em>공용부 기본 관리</em>를 해결</h2><p>블링하우스가 매주 방문할 때마다 챙기는 6가지</p></div>
+    <div class="hub">
+      <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="#c7d7fe" stroke-width=".35" stroke-dasharray="1.2 1"><line x1="50" y1="50" x2="50" y2="9"/><line x1="50" y1="50" x2="86" y2="30"/><line x1="50" y1="50" x2="86" y2="72"/><line x1="50" y1="50" x2="50" y2="93"/><line x1="50" y1="50" x2="14" y2="72"/><line x1="50" y1="50" x2="14" y2="30"/></g></svg>
+      <div class="hub-core"><div><small>EVERY WEEK</small><b>주 1회<br />정기 관리</b></div></div>
+      <div class="hub-item" style="left:50%;top:9%"><em>1</em><i>🧹</i><b>계단·복도<br />물걸레</b><span>쓸기 후 닦기</span></div><div class="hub-item" style="left:86%;top:30%"><em>2</em><i>🚪</i><b>현관 유리<br />출입문</b><span>손잡이까지</span></div><div class="hub-item" style="left:86%;top:72%"><em>3</em><i>🪜</i><b>난간·창틀<br />먼지 제거</b><span>우편함 포함</span></div><div class="hub-item" style="left:50%;top:93%"><em>4</em><i>🕸</i><b>거미줄<br />제거</b><span>천장 모서리</span></div><div class="hub-item" style="left:14%;top:72%"><em>5</em><i>🍂</i><b>현관 낙엽<br />흙먼지</b><span>입구 정리</span></div><div class="hub-item" style="left:14%;top:30%"><em>6</em><i>🎬</i><b>작업 영상<br />주 1회 보고</b><span>건물별 단톡방</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- v0.8 C. 해충 관리가 중요한 이유 -->
+<section class="ig-sec ig-bug">
+  <div class="wrap">
+    <div class="ig-head"><span class="ig-tag">PEST PREVENTION</span><h2>공용 계단 <em>해충 관리</em>가 중요한 이유</h2><p>계단·화단·배수구는 해충이 건물 안으로 들어오는 길목입니다.</p></div>
+    <div class="bug-grid">
+      <div class="bug"><span class="ic">🦟</span><b>모기·파리</b><ul><li>화단·배수구 고인 물에서 번식</li><li>여름철 현관·계단으로 유입</li><li>실외 화단 중심 방역</li></ul></div>
+      <div class="bug"><span class="ic">🪳</span><b>바퀴벌레</b><ul><li>습한 구석·분리수거장 주변에 서식</li><li>음식물 주변 위생 문제</li><li>실내 공용부 잔류 방역</li></ul></div>
+      <div class="bug"><span class="ic">🐜</span><b>개미·그리마</b><ul><li>벽 틈·계단 모서리로 이동</li><li>세대 안까지 들어오기 쉬움</li><li>틈새 위주 집중 관리</li></ul></div>
+    </div>
+    <div class="fam">
+      <div><i>👶</i><b>아이</b><span>계단 바닥과 가까이 생활</span></div>
+      <div><i>👵</i><b>어르신</b><span>매일 오가는 공용 동선</span></div>
+      <div><i>🐶</i><b>반려동물</b><span>산책길 출입이 잦은 곳</span></div>
+    </div>
+    <div class="ig-note"><span>🛡</span><div><b>가족이 함께 쓰는 공간이라서</b>해충은 위생 문제와 감염병 전파의 원인이 될 수 있습니다. 계단청소와 함께하는 정기 해충방제(월 +20,000원)로 건물 입구부터 관리합니다.</div></div>
   </div>
 </section>
 
