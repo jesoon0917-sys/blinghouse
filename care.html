@@ -281,7 +281,6 @@
   .pslide .pcount{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.6);color:#fff;font-size:12px;font-weight:600}
   .pslide .pnav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#0f172a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:grid;place-items:center;padding:0 0 3px}
   .pslide .prev{left:8px}.pslide .next{right:8px}
-  .pslide .pnav[disabled]{opacity:0;pointer-events:none}
   @media(hover:none){.pslide .pnav{width:30px;height:30px;font-size:21px;opacity:.85}}
   .pimg.pend{display:grid;place-items:center;border-bottom:1px dashed #cbd5e1}
   .pimg.pend span{font-size:13px;color:var(--sub)}
@@ -901,12 +900,23 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
 document.querySelectorAll('.pslide').forEach(function(box){
   var t=box.querySelector('.ptrack'),n=t.children.length,c=box.querySelector('.pcount'),p=box.querySelector('.prev'),x=box.querySelector('.next');
+  if(n<2){p.hidden=x.hidden=c.hidden=true;return}
+  var DELAY=1000,PAUSE=4000,timer=null,held=false,seen=false,r;
   function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
-  function upd(){var i=idx();c.textContent=(i+1)+' / '+n;p.disabled=i<=0;x.disabled=i>=n-1}
-  function go(d){t.scrollTo({left:(idx()+d)*t.clientWidth})}
-  p.addEventListener('click',function(){go(-1)});x.addEventListener('click',function(){go(1)});
-  var r;t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd)},{passive:true});
-  if(n<2){p.hidden=x.hidden=c.hidden=true}
+  function upd(){c.textContent=(idx()+1)+' / '+n}
+  function to(i){var w=i<0||i>=n;i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:w?'instant':'smooth'})}
+  function stop(){clearInterval(timer);timer=null}
+  function start(){stop();if(seen&&!held&&!document.hidden)timer=setInterval(function(){to(idx()+1)},DELAY)}
+  var rt;function rest(){held=true;stop();clearTimeout(rt);rt=setTimeout(function(){held=false;start()},PAUSE)}
+  p.addEventListener('click',function(){rest();to(idx()-1)});
+  x.addEventListener('click',function(){rest();to(idx()+1)});
+  t.addEventListener('touchstart',rest,{passive:true});
+  t.addEventListener('pointerdown',rest);
+  box.addEventListener('mouseenter',function(){held=true;stop()});
+  box.addEventListener('mouseleave',function(){held=false;start()});
+  t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd)},{passive:true});
+  document.addEventListener('visibilitychange',start);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){seen=e[0].isIntersecting;start()},{threshold:.4}).observe(box)}else{seen=true;start()}
   upd();
 });
 </script>
