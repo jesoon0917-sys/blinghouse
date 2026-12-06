@@ -272,6 +272,17 @@
   .pbody .both{color:var(--blue);font-size:14.5px}
   .pimg{aspect-ratio:4/3;background:var(--bg-soft);overflow:hidden}
   .pimg img{width:100%;height:100%;object-fit:cover}
+  .pslide{position:relative}
+  .pslide .ptrack{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .pslide .ptrack::-webkit-scrollbar{display:none}
+  .pslide figure{flex:0 0 100%;height:100%;margin:0;position:relative;scroll-snap-align:start}
+  .pslide figure img{width:100%;height:100%;object-fit:cover;display:block;user-select:none}
+  .pslide figcaption{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+  .pslide .pcount{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.6);color:#fff;font-size:12px;font-weight:600}
+  .pslide .pnav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#0f172a;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:grid;place-items:center;padding:0 0 3px}
+  .pslide .prev{left:8px}.pslide .next{right:8px}
+  .pslide .pnav[disabled]{opacity:0;pointer-events:none}
+  @media(hover:none){.pslide .pnav{width:30px;height:30px;font-size:21px;opacity:.85}}
   .pimg.pend{display:grid;place-items:center;border-bottom:1px dashed #cbd5e1}
   .pimg.pend span{font-size:13px;color:var(--sub)}
   .pbody{padding:18px 20px 20px}
@@ -680,7 +691,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="wrap">
     <div class="pgrid">
-      <div class="pcard"><div class="pimg"><img src="assets/images/p_tong.jpg" alt="통돌이 세탁기 실제 현장" loading="lazy" /></div><div class="pbody"><h3>통돌이 세탁기</h3><div class="won"><span data-price="tong"></span><small>원</small></div><div class="time">작업 약 90분</div></div></div>
+      <div class="pcard"><div class="pimg pslide" aria-roledescription="carousel" aria-label="통돌이 세탁기 실제 작업 사진 15장"><div class="ptrack"><figure><img src="assets/images/tong_lg18.jpg" alt="LG 통돌이 18kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 18kg</figcaption></figure><figure><img src="assets/images/tong_ss16a.jpg" alt="삼성 통돌이 16kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이 16kg</figcaption></figure><figure><img src="assets/images/tong_winia12.jpg" alt="위니아 통돌이 12kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>위니아 통돌이 12kg</figcaption></figure><figure><img src="assets/images/tong_lg20.jpg" alt="LG 통돌이 20kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 20kg</figcaption></figure><figure><img src="assets/images/tong_ss16b.jpg" alt="삼성 통돌이 16kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이 16kg</figcaption></figure><figure><img src="assets/images/tong_lg15a.jpg" alt="LG 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_ss_a.jpg" alt="삼성 통돌이 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이</figcaption></figure><figure><img src="assets/images/tong_winia15.jpg" alt="위니아 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>위니아 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_ss16c.jpg" alt="삼성 통돌이 16kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이 16kg</figcaption></figure><figure><img src="assets/images/tong_lg15b.jpg" alt="LG 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_airbubble15.jpg" alt="에어버블 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>에어버블 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_ss_b.jpg" alt="삼성 통돌이 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이</figcaption></figure><figure><img src="assets/images/tong_ss_c.jpg" alt="삼성 통돌이 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이</figcaption></figure><figure><img src="assets/images/tong_agasarang3.jpg" alt="삼성 아가사랑 3kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 아가사랑 3kg</figcaption></figure><figure><img src="assets/images/tong_7kg.jpg" alt="로퍼 통돌이 7kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>로퍼 통돌이 7kg</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 15</span></div><div class="pbody"><h3>통돌이 세탁기</h3><div class="won"><span data-price="tong"></span><small>원</small></div><div class="time">작업 약 90분</div></div></div>
       <div class="pcard best"><span class="badge">많이 찾는 품목</span><div class="pimg"><img src="assets/images/p_drum.jpg" alt="LG 트롬 드럼세탁기 실제 현장" loading="lazy" /></div><div class="pbody"><h3>드럼세탁기 단독</h3><div class="won"><span data-price="drum"></span><small>원</small></div><div class="time">작업 약 2시간</div></div></div>
       <div class="pcard"><div class="pimg"><img src="assets/images/p_builtin.jpg" alt="LG 빌트인 드럼세탁기 실제 현장" loading="lazy" /></div><div class="pbody"><h3>빌트인 세탁기 (9kg)</h3><div class="won"><span data-price="builtin"></span><small>원</small></div><div class="time">작업 약 2시간</div></div></div>
       <div class="pcard best"><span class="badge">전동 리프터</span><div class="pimg"><img src="assets/images/p_stack_drum.jpg" alt="LG 트롬 드럼세탁기와 건조기 2단 적재 실제 현장" loading="lazy" /></div><div class="pbody"><h3>2단 적재 (드럼·건조기)</h3><div class="won"><span data-price="stack"></span><small>원</small></div><div class="time">드럼·건조기 별도 단가 (1대 기준)<br /><b class="both">둘 다 동시 세척 시 <span data-price="stackBoth"></span>원</b><br />리프트 이용료 <span data-price="liftOff"></span>원 차감</div></div></div>
@@ -886,6 +897,18 @@ document.addEventListener('DOMContentLoaded',function(){
     bn.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play();}x0=null;});
     window.addEventListener('resize',place);go(0);play();
   })();
+</script>
+<script>
+document.querySelectorAll('.pslide').forEach(function(box){
+  var t=box.querySelector('.ptrack'),n=t.children.length,c=box.querySelector('.pcount'),p=box.querySelector('.prev'),x=box.querySelector('.next');
+  function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+  function upd(){var i=idx();c.textContent=(i+1)+' / '+n;p.disabled=i<=0;x.disabled=i>=n-1}
+  function go(d){t.scrollTo({left:(idx()+d)*t.clientWidth})}
+  p.addEventListener('click',function(){go(-1)});x.addEventListener('click',function(){go(1)});
+  var r;t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd)},{passive:true});
+  if(n<2){p.hidden=x.hidden=c.hidden=true}
+  upd();
+});
 </script>
 </body>
 </html>
