@@ -474,6 +474,54 @@ document.addEventListener('DOMContentLoaded',function(){
   cs.forEach(function(c){io.observe(c);});
 });
 </script>
+<style>
+/* v0.9 로고 줄 키움 + 서비스 카드 상단 배치 + 금색 테두리 */
+.wrap.hd{max-width:1320px;padding-left:12px;padding-right:20px}
+.hd{height:92px}
+.hd .logo img{height:74px;width:auto}
+.hd-cta{font-size:17px;padding:14px 24px;border-radius:12px;box-shadow:0 6px 16px rgba(37,99,235,.25)}
+.ix-svc{padding:40px 0 52px}
+.ix-svc .ix-head{margin-bottom:26px}
+.svc-grid{gap:28px}
+.svc,.svc:hover{border:3px solid #d4a72c;box-shadow:0 0 0 5px #eef4ff,0 0 0 7px #e9c46a,0 16px 36px rgba(15,23,42,.12)}
+.svc:hover{box-shadow:0 0 0 5px #eef4ff,0 0 0 7px #e9c46a,0 24px 48px rgba(180,130,20,.25)}
+.svc-sl{border-bottom:3px solid #d4a72c}
+.svc .go{border:2px solid #e9c46a}
+@media(max-width:760px){
+  .hd{height:66px}
+  .hd .logo img{height:50px}
+  .wrap.hd{padding-left:8px;padding-right:14px}
+  .hd-cta{font-size:14px;padding:10px 14px}
+  .ix-svc{padding:26px 0 34px}
+  .svc-grid{gap:24px}
+}
+</style>
+<style>
+/* v0.9 메뉴줄·큰제목 삭제, 강점 3가지를 헤더 띠로 */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.trustbar{background:linear-gradient(90deg,#0b2a6b,#1546b8);border-top:3px solid #d4a72c;border-bottom:3px solid #d4a72c}
+.tb{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr)}
+.tb li{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 10px;color:#fff}
+.tb li+li{border-left:1px solid rgba(240,201,106,.45)}
+.tb i{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#ffd84d;color:#0b2a6b;font-style:normal;font-weight:900;font-size:22px;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,216,77,.3)}
+.tb div{display:flex;flex-direction:column;line-height:1.3}
+.tb b{font-size:22px;font-weight:900;letter-spacing:-.02em;color:#fff}
+.tb span{font-size:15px;font-weight:600;color:#cfe0ff;margin-top:2px}
+section[id]{scroll-margin-top:200px}
+@media(max-width:860px){
+  .tb li{gap:10px;padding:14px 6px}
+  .tb i{width:32px;height:32px;font-size:18px}
+  .tb b{font-size:17px}
+  .tb span{font-size:13px}
+}
+@media(max-width:560px){
+  .tb li{flex-direction:column;gap:6px;padding:12px 2px;text-align:center}
+  .tb i{width:28px;height:28px;font-size:16px}
+  .tb b{font-size:14.5px}
+  .tb span{font-size:11.5px}
+  section[id]{scroll-margin-top:170px}
+}
+</style>
 </head>
 <body>
 
@@ -482,40 +530,18 @@ document.addEventListener('DOMContentLoaded',function(){
     <a class="logo" href="index.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
     <a class="hd-cta" href="tel:010-8293-4151">전화 상담</a>
   </div>
-  <div class="mainnav">
+  <div class="trustbar">
     <div class="wrap">
-      <nav class="menu" aria-label="서비스">
-        <a href="movein.html"><i>🏠</i><span>입주청소<small>분해 세척 정찰제</small></span></a>
-        <a href="care.html"><i>🧺</i><span>가전 분해세척<small>LG 세척매니저 출신</small></span></a>
-        <a href="stairs.html"><i>🏢</i><span>계단청소<small>장안구 정기관리</small></span></a>
-      </nav>
+      <ul class="tb">
+        <li><i>✓</i><div><b>대표 직접 시공</b><span>하청·외주 없음</span></div></li>
+        <li><i>✓</i><div><b>LG전자 세척매니저</b><span>가전 분해세척 경력</span></div></li>
+        <li><i>✓</i><div><b>정찰제 가격</b><span>현장 추가요금 없음</span></div></li>
+      </ul>
     </div>
   </div>
 </header>
 
-<section class="ix-hero">
-  <div class="wrap center">
-    <span class="chip">🏠 수원 · 하청 없이 대표가 직접 방문</span>
-    <h1>입주청소 · 가전 분해세척<br /><em>계단청소</em> 전문</h1>
-    <p class="sub">블링하우스는 <b>입주청소, 가전 분해세척, 계단청소</b>를 전문으로 하는<br class="pc" /> 홈케어 전문업체입니다.</p>
-    <ul class="ix-trust">
-      <li><b>대표 직접 시공</b><span>하청·외주 없음</span></li>
-      <li><b>LG전자 세척매니저</b><span>가전 분해세척 경력</span></li>
-      <li><b>정찰제 가격</b><span>현장 추가요금 없음</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="ix-field">
-  <div class="wrap ix-head">
-    <span class="ix-eye">REAL FIELD</span>
-    <h2>현장에서 직접 찍은 <em>작업 사진</em></h2>
-    <p>사진을 누르면 해당 서비스 안내로 이동합니다.</p>
-  </div>
-  <div class="mq" aria-label="블링하우스 서비스 현장 사진">
-    <div class="mq-track"><a class="mq-card" href="movein.html"><img src="assets/images/m_r1.jpg" alt="입주청소 주방 전체 분해 세척 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>주방 전체 분해 세척</b></a><a class="mq-card" href="care.html"><img src="assets/images/p_tong.jpg" alt="가전 분해세척 통돌이 세탁기 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>통돌이 세탁기 분해세척</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s1.jpg" alt="계단청소 빌라 계단 주 1회 관리 실제 현장" loading="lazy" /><span class="mq-tag">계단청소</span><b>빌라 계단 주 1회 관리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r2.jpg" alt="입주청소 싱크대 물때·광택 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>싱크대 물때·광택</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fan_before_after.jpg" alt="가전 분해세척 에어컨 송풍팬 전·후 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>에어컨 송풍팬 전·후</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s4.jpg" alt="계단청소 층간 계단 물걸레 마무리 실제 현장" loading="lazy" /><span class="mq-tag">계단청소</span><b>층간 계단 물걸레 마무리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r4.jpg" alt="입주청소 창틀 레일 묵은때 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>창틀 레일 묵은때</b></a><a class="mq-card" href="care.html"><img src="assets/images/hero_drum_removed.jpg" alt="가전 분해세척 드럼 세탁조 분리 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>드럼 세탁조 분리</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s2.jpg" alt="계단청소 틈새 먼지 흡입 실제 현장" loading="lazy" /><span class="mq-tag">계단청소</span><b>틈새 먼지 흡입</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r3.jpg" alt="입주청소 욕실 변기 하단 살균 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>욕실 변기 하단 살균</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fin_before_after.jpg" alt="가전 분해세척 에어컨 냉각핀 전·후 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>에어컨 냉각핀 전·후</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r5.jpg" alt="입주청소 욕실 천장·배수구 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>욕실 천장·배수구</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r1.jpg" alt="입주청소 주방 전체 분해 세척 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>주방 전체 분해 세척</b></a><a class="mq-card" href="care.html"><img src="assets/images/p_tong.jpg" alt="가전 분해세척 통돌이 세탁기 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>통돌이 세탁기 분해세척</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s1.jpg" alt="계단청소 빌라 계단 주 1회 관리 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">계단청소</span><b>빌라 계단 주 1회 관리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r2.jpg" alt="입주청소 싱크대 물때·광택 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>싱크대 물때·광택</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fan_before_after.jpg" alt="가전 분해세척 에어컨 송풍팬 전·후 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>에어컨 송풍팬 전·후</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s4.jpg" alt="계단청소 층간 계단 물걸레 마무리 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">계단청소</span><b>층간 계단 물걸레 마무리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r4.jpg" alt="입주청소 창틀 레일 묵은때 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>창틀 레일 묵은때</b></a><a class="mq-card" href="care.html"><img src="assets/images/hero_drum_removed.jpg" alt="가전 분해세척 드럼 세탁조 분리 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>드럼 세탁조 분리</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s2.jpg" alt="계단청소 틈새 먼지 흡입 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">계단청소</span><b>틈새 먼지 흡입</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r3.jpg" alt="입주청소 욕실 변기 하단 살균 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>욕실 변기 하단 살균</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fin_before_after.jpg" alt="가전 분해세척 에어컨 냉각핀 전·후 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>에어컨 냉각핀 전·후</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r5.jpg" alt="입주청소 욕실 천장·배수구 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>욕실 천장·배수구</b></a></div>
-  </div>
-</section>
+<h1 class="sr-only">수원 입주청소 · 가전 분해세척 · 계단청소 전문 블링하우스</h1>
 
 <section class="ix-svc">
   <div class="wrap">
@@ -555,6 +581,18 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </section>
 
+<section class="ix-field">
+  <div class="wrap ix-head">
+    <span class="ix-eye">REAL FIELD</span>
+    <h2>현장에서 직접 찍은 <em>작업 사진</em></h2>
+    <p>사진을 누르면 해당 서비스 안내로 이동합니다.</p>
+  </div>
+  <div class="mq" aria-label="블링하우스 서비스 현장 사진">
+    <div class="mq-track"><a class="mq-card" href="movein.html"><img src="assets/images/m_r1.jpg" alt="입주청소 주방 전체 분해 세척 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>주방 전체 분해 세척</b></a><a class="mq-card" href="care.html"><img src="assets/images/p_tong.jpg" alt="가전 분해세척 통돌이 세탁기 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>통돌이 세탁기 분해세척</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s1.jpg" alt="계단청소 빌라 계단 주 1회 관리 실제 현장" loading="lazy" /><span class="mq-tag">계단청소</span><b>빌라 계단 주 1회 관리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r2.jpg" alt="입주청소 싱크대 물때·광택 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>싱크대 물때·광택</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fan_before_after.jpg" alt="가전 분해세척 에어컨 송풍팬 전·후 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>에어컨 송풍팬 전·후</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s4.jpg" alt="계단청소 층간 계단 물걸레 마무리 실제 현장" loading="lazy" /><span class="mq-tag">계단청소</span><b>층간 계단 물걸레 마무리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r4.jpg" alt="입주청소 창틀 레일 묵은때 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>창틀 레일 묵은때</b></a><a class="mq-card" href="care.html"><img src="assets/images/hero_drum_removed.jpg" alt="가전 분해세척 드럼 세탁조 분리 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>드럼 세탁조 분리</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s2.jpg" alt="계단청소 틈새 먼지 흡입 실제 현장" loading="lazy" /><span class="mq-tag">계단청소</span><b>틈새 먼지 흡입</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r3.jpg" alt="입주청소 욕실 변기 하단 살균 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>욕실 변기 하단 살균</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fin_before_after.jpg" alt="가전 분해세척 에어컨 냉각핀 전·후 실제 현장" loading="lazy" /><span class="mq-tag">가전 분해세척</span><b>에어컨 냉각핀 전·후</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r5.jpg" alt="입주청소 욕실 천장·배수구 실제 현장" loading="lazy" /><span class="mq-tag">입주청소</span><b>욕실 천장·배수구</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r1.jpg" alt="입주청소 주방 전체 분해 세척 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>주방 전체 분해 세척</b></a><a class="mq-card" href="care.html"><img src="assets/images/p_tong.jpg" alt="가전 분해세척 통돌이 세탁기 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>통돌이 세탁기 분해세척</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s1.jpg" alt="계단청소 빌라 계단 주 1회 관리 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">계단청소</span><b>빌라 계단 주 1회 관리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r2.jpg" alt="입주청소 싱크대 물때·광택 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>싱크대 물때·광택</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fan_before_after.jpg" alt="가전 분해세척 에어컨 송풍팬 전·후 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>에어컨 송풍팬 전·후</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s4.jpg" alt="계단청소 층간 계단 물걸레 마무리 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">계단청소</span><b>층간 계단 물걸레 마무리</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r4.jpg" alt="입주청소 창틀 레일 묵은때 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>창틀 레일 묵은때</b></a><a class="mq-card" href="care.html"><img src="assets/images/hero_drum_removed.jpg" alt="가전 분해세척 드럼 세탁조 분리 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>드럼 세탁조 분리</b></a><a class="mq-card" href="stairs.html"><img src="assets/images/s_s2.jpg" alt="계단청소 틈새 먼지 흡입 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">계단청소</span><b>틈새 먼지 흡입</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r3.jpg" alt="입주청소 욕실 변기 하단 살균 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>욕실 변기 하단 살균</b></a><a class="mq-card" href="care.html"><img src="assets/images/ac_fin_before_after.jpg" alt="가전 분해세척 에어컨 냉각핀 전·후 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">가전 분해세척</span><b>에어컨 냉각핀 전·후</b></a><a class="mq-card" href="movein.html"><img src="assets/images/m_r5.jpg" alt="입주청소 욕실 천장·배수구 실제 현장" loading="lazy" aria-hidden="true" /><span class="mq-tag">입주청소</span><b>욕실 천장·배수구</b></a></div>
+  </div>
+</section>
+
+
 <section class="ix-cta">
   <div class="wrap center">
     <span class="ix-eye light">CONTACT</span>
@@ -586,7 +624,6 @@ document.addEventListener('DOMContentLoaded',function(){
   <a href="https://open.kakao.com/o/sPXfC7ai" target="_blank" rel="noopener" style="background:#fee500;color:#191919">💬 카톡 사진견적</a>
   <a href="tel:010-8293-4151" style="background:#2563eb;color:#fff">📞 전화 상담</a>
 </div>
-
 
 <button class="chat-fab" id="chatFab" aria-label="AI챗 문의하기"><span class="dot">🤖</span>AI챗 문의하기<span class="live"></span></button>
 <div class="chat" id="chat" role="dialog" aria-label="블링하우스 상담">
