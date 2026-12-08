@@ -797,6 +797,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="chat-note">정확한 견적·예약은 대표가 직접 확인해 드립니다</div>
 </div>
 
+<script src="assets/blingi-ai.js"></script>
 <script>
   /* ===== 블링이 상담 (규칙형 1단계) ===== */
   (function(){
@@ -866,7 +867,9 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     var quick=['세탁기 가격','에어컨 가격','작업 시간','방문 지역','예약 방법','LG 세척매니저 출신?'];
     quick.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q);};chips.appendChild(b);});
-    function send(q){if(!q.trim())return;add(q,'me');setTimeout(function(){answer(q);},350);}
+    function send(q){if(!q.trim())return;add(q,'me');
+      if(window.BlingiAI){BlingiAI.ask(q,{body:body,add:add,send:send,page:'가전 분해세척',fallback:function(){answer(q);}});return;}
+      setTimeout(function(){answer(q);},350);}
     var greeted=false;
     function open(){box.classList.add('open');fab.style.display='none';
       if(!greeted){greeted=true;add('안녕하세요, 블링하우스 블링이입니다 🙂\nLG전자 세척매니저 출신 대표가 직접 작업하는 곳이에요. 가격·시간·지역을 편하게 물어보세요.');}
