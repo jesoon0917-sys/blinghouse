@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://blinghouse.kr/assets/images/hero_drum_removed.jpg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-/* 가전 분해세척 예상견적 v1 (2026-12-08) */
+/* 가전 분해세척 예상견적 v2 (2026-12-08) — 예약정보 상단, 필수 입력 후 전송 */
 :root{--blue:#2563eb;--blue-d:#1d4ed8;--navy:#0b2a6b;--soft:#eff5ff;--ink:#0f172a;--sub:#5b6577;--line:#e3e9f2;--bg:#f4f7fc;--kakao:#fee500}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;word-break:keep-all;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
@@ -73,7 +73,11 @@ a{color:inherit;text-decoration:none}
 .btns a,.btns button{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:13px 8px;cursor:pointer}
 .b-sms{background:var(--blue);color:#fff}
 .b-kakao{background:var(--kakao);color:#191919}
-.toast{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,23,42,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;white-space:nowrap}
+.req{color:#ef4444;font-weight:800}
+.form input.bad,.form select.bad{border-color:#ef4444;background:#fff5f5}
+.miss{font-size:13px;font-weight:700;color:#ef4444;margin-top:8px;text-align:center}
+.btns .off{opacity:.45}
+.toast{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,23,42,.92);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:16px}
 .toast.show{opacity:1}
 @media(max-width:380px){.item img{width:52px;height:52px}.step button{width:32px;height:32px}}
 </style>
@@ -90,25 +94,27 @@ a{color:inherit;text-decoration:none}
 </div></div>
 
 <div class="wrap">
-  <div class="sec" id="list"></div>
-
-  <div class="tip"><b>2단 적재·워시타워는 왜 비쌀까요?</b><br>위 제품을 전동 리프트로 내려서 작업해야 해서, 1대에 리프트 사용료 40,000원이 더해져요(드럼 130,000원 + 40,000원). 둘 다 맡기시면 340,000원에서 <b>리프트 사용료 80,000원을 할인</b>해 260,000원이에요. 출입문 폭 75cm, 제품 앞 2m 공간이 필요해요.</div>
-
-  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택, 적을수록 빨라요)</small></h2>
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:22px 4px 10px">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2>
   <div class="card form">
-    <label for="f-name">성함</label>
+    <label for="f-name">성함 <span class="req">*</span></label>
     <input id="f-name" placeholder="예) 김OO" autocomplete="name" />
-    <label for="f-area">방문 지역</label>
-    <input id="f-area" placeholder="예) 수원 장안구 정자동 OO아파트" />
+    <label for="f-area">방문 주소 <span class="req">*</span></label>
+    <input id="f-area" placeholder="예) 수원 장안구 정자동 OO아파트 101동" />
     <div class="row">
-      <div><label for="f-date">희망 날짜</label><input id="f-date" type="date" /></div>
-      <div><label for="f-time">희망 시간</label>
-        <select id="f-time"><option value="">상관없음</option><option>오전 (9~12시)</option><option>오후 (12~18시)</option><option>저녁 (18시 이후)</option></select></div>
+      <div><label for="f-date">희망 날짜 <span class="req">*</span></label><input id="f-date" type="date" /></div>
+      <div><label for="f-time">희망 시간 <span class="req">*</span></label>
+        <select id="f-time"><option value="">선택해 주세요</option><option>오전 (9~12시)</option><option>오후 (12~18시)</option><option>저녁 (18시 이후)</option></select></div>
     </div>
-    <label for="f-memo">추가로 알려주실 내용</label>
+    <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
     <textarea id="f-memo" placeholder="예) 아기 옷 세탁이 많아요, 냄새가 심해요"></textarea>
     <label class="chk"><input type="checkbox" id="f-vat" /> 카드 결제·현금영수증 필요 (+10%)</label>
   </div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">② 맡기실 제품 선택 <span class="req">*</span></h2>
+  <p style="font-size:13.5px;color:var(--sub);margin:0 4px">+ 버튼으로 대수를 골라 주세요. 1대 이상 선택해야 보낼 수 있어요.</p>
+  <div class="sec" id="list" style="margin-top:4px"></div>
+
+  <div class="tip"><b>2단 적재·워시타워는 왜 비쌀까요?</b><br>위 제품을 전동 리프트로 내려서 작업해야 해서, 1대에 리프트 사용료 40,000원이 더해져요(드럼 130,000원 + 40,000원). 둘 다 맡기시면 340,000원에서 <b>리프트 사용료 80,000원을 할인</b>해 260,000원이에요. 출입문 폭 75cm, 제품 앞 2m 공간이 필요해요.</div>
 
   <div class="sum"><ul id="sum"></ul></div>
 
@@ -127,6 +133,7 @@ a{color:inherit;text-decoration:none}
     <div><small id="t-label">예상 금액</small><div class="won" id="t-won">0원</div></div>
     <div class="time">예상 작업시간<b id="t-time">-</b></div>
   </div>
+  <div class="miss" id="miss" hidden></div>
   <div class="btns">
     <a class="b-sms" id="b-sms" href="sms:01082934151">✉️ 문자로 견적 보내기</a>
     <button class="b-kakao" id="b-kakao" type="button">💬 카톡으로 보내기</button>
@@ -198,7 +205,7 @@ a{color:inherit;text-decoration:none}
     if(mins)L.push('예상 작업시간: 약 '+fmt(mins)+(unknown?' + 공기청정기':''));
     var n=$('f-name').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,t=$('f-time').value,m=$('f-memo').value.trim();
     if(n)L.push('성함: '+n);
-    if(a)L.push('방문 지역: '+a);
+    if(a)L.push('방문 주소: '+a);
     if(d||t)L.push('희망 일정: '+(d?d.replace(/-/g,'.'):'')+(d&&t?' ':'')+t);
     if(m)L.push('요청 사항: '+m);
     L.push('※ 제품 사진 2~3장 함께 보내드려요');
@@ -222,9 +229,33 @@ a{color:inherit;text-decoration:none}
     var body=cnt?text(grand,mins,unknown):'[블링하우스 가전 분해세척 문의]\n제품 사진과 함께 문의드려요.';
     $('b-sms').href='sms:01082934151'+(isIOS?'&':'?')+'body='+encodeURIComponent(body);
     window.__body=body;
+    var miss=[];
+    if(!$('f-name').value.trim())miss.push('성함');
+    if(!$('f-area').value.trim())miss.push('주소');
+    if(!$('f-date').value)miss.push('희망 날짜');
+    if(!$('f-time').value)miss.push('희망 시간');
+    if(!cnt)miss.push('제품');
+    window.__miss=miss;
+    $('miss').hidden=!miss.length;
+    $('miss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
+    $('b-sms').classList.toggle('off',miss.length>0);$('b-kakao').classList.toggle('off',miss.length>0);
   }
+  function block(e){
+    if(!window.__miss.length)return false;
+    if(e)e.preventDefault();
+    var ids={'성함':'f-name','주소':'f-area','희망 날짜':'f-date','희망 시간':'f-time'};
+    window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
+    var first=window.__miss[0];
+    if(ids[first]){$(ids[first]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[first]).focus();},350);}
+    else document.getElementById('list').scrollIntoView({behavior:'smooth'});
+    var t=$('toast');t.textContent=window.__miss.join(', ')+'을(를) 먼저 입력해 주세요';t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);
+    return true;
+  }
+  ['f-name','f-area','f-date','f-time'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});$(id).addEventListener('change',function(){this.classList.remove('bad');});});
+  $('b-sms').addEventListener('click',function(e){block(e);});
   $('b-kakao').onclick=function(){
-    var done=function(){var t=$('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);setTimeout(function(){location.href='https://pf.kakao.com/_xhSJCX/chat';},900);};
+    if(block())return;
+    var done=function(){var t=$('toast');t.textContent='견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요';t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);setTimeout(function(){location.href='https://pf.kakao.com/_xhSJCX/chat';},900);};
     try{navigator.clipboard.writeText(window.__body).then(done,function(){location.href='https://pf.kakao.com/_xhSJCX/chat';});}
     catch(e){location.href='https://pf.kakao.com/_xhSJCX/chat';}
   };
