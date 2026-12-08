@@ -480,6 +480,7 @@ document.addEventListener('DOMContentLoaded',function(){
 .go-est .go{display:flex;justify-content:space-between;align-items:center;background:#ffd84d;color:#0b2a6b;font-weight:900;font-size:19px;padding:18px 22px;border-radius:16px;margin-top:6px}
 .go-est .go b{font-size:22px}
 </style>
+<link rel="stylesheet" href="assets/hero-video.css" />
 </head>
 <body>
 
@@ -543,6 +544,13 @@ document.addEventListener('DOMContentLoaded',function(){
           <li><b>7일 이내 보완 A/S</b><span>청소가 부족한 부분은 작업 후 7일 안에 다시 와서 보완합니다.</span></li>
         </ol>
       </div>
+    </div>
+    <div class="hv" role="region" aria-label="입주청소 전후 비교 영상">
+      <div class="hv-bar"><i></i><i></i><i></i><span>blinghouse.kr · 입주청소 전 → 후</span><button class="hv-pause" type="button">❚❚ 멈춤</button></div>
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero_movein.jpg" width="1280" height="720" aria-label="입주청소 전후 비교 영상">
+        <source src="assets/video/hero_movein.webm" type="video/webm" />
+        <source src="assets/video/hero_movein.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="trust">
       <div><b>평당 12,000원 정찰제</b><span>분양평수 기준 · 최소 180,000원</span></div>
@@ -886,5 +894,6 @@ document.addEventListener('DOMContentLoaded',function(){
     py.oninput=calc;fl.oninput=calc;calc();
   })();
 </script>
+<script src="assets/hero-video.js"></script>
 </body>
 </html>

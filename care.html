@@ -433,6 +433,7 @@ document.addEventListener('DOMContentLoaded',function(){
   cs.forEach(function(c){io.observe(c);});
 });
 </script>
+<link rel="stylesheet" href="assets/hero-video.css" />
 </head>
 <body>
 
@@ -495,6 +496,13 @@ document.addEventListener('DOMContentLoaded',function(){
           <li><b>하청 없이 대표 한 사람이 끝까지</b><span>상담한 사람이 작업하고, 작업한 사람이 책임집니다.</span></li>
         </ol>
       </div>
+    </div>
+    <div class="hv" role="region" aria-label="세탁기 분해세척 6단계 현장 영상">
+      <div class="hv-bar"><i></i><i></i><i></i><span>blinghouse.kr · 분해세척 6단계</span><button class="hv-pause" type="button">❚❚ 멈춤</button></div>
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero_care.jpg" width="1280" height="720" aria-label="세탁기 분해세척 6단계 현장 영상">
+        <source src="assets/video/hero_care.webm" type="video/webm" />
+        <source src="assets/video/hero_care.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="trust">
       <div><b>LG전자 세척매니저 출신</b><span>제조사 현장에서 익힌 분해·조립</span></div>
@@ -933,5 +941,6 @@ document.querySelectorAll('.pslide').forEach(function(box){
   upd();
 });
 </script>
+<script src="assets/hero-video.js"></script>
 </body>
 </html>

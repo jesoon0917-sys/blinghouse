@@ -631,6 +631,7 @@ header{background:rgba(255,255,255,.9);border-bottom:1px solid #e8eef8}
   .cta2-in{padding:34px 20px}
 }
 </style>
+<link rel="stylesheet" href="assets/hero-video.css" />
 </head>
 <body>
 
@@ -670,6 +671,15 @@ header{background:rgba(255,255,255,.9);border-bottom:1px solid #e8eef8}
         <div class="tagb">OFFICIAL MASCOT <b>Bling</b></div>
       </div>
     </div>
+  <div class="wrap">
+    <div class="hv" role="region" aria-label="블링하우스 서비스 현장 영상">
+      <div class="hv-bar"><i></i><i></i><i></i><span>블링하우스 · 가전 분해세척 · 입주청소 · 계단청소</span><button class="hv-pause" type="button">❚❚ 멈춤</button></div>
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero_main.jpg" width="1280" height="720" aria-label="블링하우스 서비스 현장 영상">
+        <source src="assets/video/hero_main.webm" type="video/webm" />
+        <source src="assets/video/hero_main.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
   </section>
 
   <section class="svc2">
@@ -830,5 +840,6 @@ header{background:rgba(255,255,255,.9);border-bottom:1px solid #e8eef8}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
 els.forEach(function(e){io.observe(e)});})();
 </script>
+<script src="assets/hero-video.js"></script>
 </body>
 </html>

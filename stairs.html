@@ -619,6 +619,7 @@ document.addEventListener('DOMContentLoaded',function(){
 .go-est .go{display:flex;justify-content:space-between;align-items:center;background:#ffd84d;color:#0b2a6b;font-weight:900;font-size:19px;padding:18px 22px;border-radius:16px;margin-top:6px}
 .go-est .go b{font-size:22px}
 </style>
+<link rel="stylesheet" href="assets/hero-video.css" />
 </head>
 <body>
 
@@ -683,6 +684,13 @@ document.addEventListener('DOMContentLoaded',function(){
           <li><b>장안구 집중 관리</b><span>한 지역만 다녀 이동이 짧고, 정해진 요일을 지킵니다.</span></li>
         </ol>
       </div>
+    </div>
+    <div class="hv" role="region" aria-label="계단청소 주간 보고 영상">
+      <div class="hv-bar"><i></i><i></i><i></i><span>blinghouse.kr · 매주 카톡방 작업 보고</span><button class="hv-pause" type="button">❚❚ 멈춤</button></div>
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero_stairs.jpg" width="1280" height="720" aria-label="계단청소 주간 보고 영상">
+        <source src="assets/video/hero_stairs.webm" type="video/webm" />
+        <source src="assets/video/hero_stairs.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="trust">
       <div><b>월 70,000원~</b><span>필로티 포함 4층 기준</span></div>
@@ -1120,5 +1128,6 @@ document.addEventListener('DOMContentLoaded',function(){
     [].forEach.call(document.querySelectorAll('.ask-q button'),function(b){b.onclick=function(){var f=document.getElementById('chatFab');if(f&&f.style.display!=='none')f.click();var q=b.dataset.q;if(q){setTimeout(function(){var i=document.getElementById('chatInput');i.value=q;document.getElementById('chatForm').dispatchEvent(new Event('submit',{cancelable:true}));},250);}};});
   })();
 </script>
+<script src="assets/hero-video.js"></script>
 </body>
 </html>
