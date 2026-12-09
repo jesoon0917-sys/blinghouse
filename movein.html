@@ -554,26 +554,28 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="assets/bh-menu.css?v=1" />
+<link rel="stylesheet" href="assets/bh-menu.css?v=3" />
 </head>
 <body>
 
 <header>
   <div class="wrap hd">
     <a class="logo" href="index.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
+    <a class="bh-hd-est" href="movein-estimate.html"><span class="bh-live" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg>실시간 견적문의</a>
     <button class="bh-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="bhMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <nav class="bh-menu" id="bhMenu" aria-label="전체 메뉴" hidden>
-  <div class="bh-menu-top"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /><button class="bh-close" type="button" aria-label="메뉴 닫기">×</button></div>
-  <div class="bh-links">
-      <a href="index.html"><i>🏡</i><span>홈<small>블링하우스 첫 화면</small></span></a>
-      <a class="on" aria-current="page" href="movein.html"><i>🏠</i><span>입주청소<small>분해 세척 정찰제</small></span></a>
-      <a href="care.html"><i>🧺</i><span>가전 분해세척<small>LG 세척매니저 출신</small></span></a>
-      <a href="stairs.html"><i>🏢</i><span>계단청소<small>장안구 정기관리</small></span></a>
+  <div class="bh-menu-top"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /><button class="bh-close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <a class="bh-home" href="index.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></svg></span>홈 · 블링하우스 첫 화면</a>
+  <p class="bh-label">SERVICE</p>
+  <div class="bh-cards">
+    <a class="bh-card on" href="movein.html" aria-current="page"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M12 11.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span class="bh-tx"><b>입주청소<em class="bh-now">현재 페이지</em></b><small>분해 세척 정찰제 · 대표 직접 방문</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="bh-card" href="care.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 7.5h14"/><circle cx="12" cy="14" r="4"/><path d="M8 5.3h.01M10.5 5.3h.01"/><path d="M10 14.5c.8-.8 1.4.6 2.2-.2.8-.8 1.4.6 2.2-.2"/></svg></span><span class="bh-tx"><b>가전 분해세척</b><small>LG전자 세척매니저 출신</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="bh-card" href="stairs.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4.5v-4h4v-4h4V8H20"/><path d="M4 20V8"/><path d="M4 8h3"/></svg></span><span class="bh-tx"><b>계단청소</b><small>수원 장안구 정기관리</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
   </div>
-  <a class="bh-cta" href="reserve.html">📅 실시간 견적·예약 문의</a>
+  <a class="bh-cta" href="reserve.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg></span><span class="bh-tx"><b>실시간 견적·예약 문의</b><small>예상 금액 · 가능한 날짜 바로 확인</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
   <div class="bh-sec"><p>입주청소 페이지 안에서 바로가기</p><div><a href="#who">누가 오나요</a><a href="#scope">작업 범위</a><a href="#process">작업 과정</a><a href="#cases">시공 사례</a><a href="#price">요금</a><a href="#faq">FAQ</a></div></div>
 </nav>
 
@@ -1004,6 +1006,6 @@ document.addEventListener('DOMContentLoaded',function(){
   })();
 </script>
 <script src="assets/hero-video.js"></script>
-<script src="assets/bh-menu.js?v=1" defer></script>
+<script src="assets/bh-menu.js?v=2" defer></script>
 </body>
 </html>

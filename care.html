@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="assets/bh-menu.css?v=1" />
+<link rel="stylesheet" href="assets/bh-menu.css?v=3" />
 <style>
 .est-go-line{margin:22px auto 0;font-size:21px;font-weight:700;color:#0b1220;letter-spacing:-.02em;line-height:1.5}
 .est-go-line b{color:#1d4ed8;font-weight:900}
@@ -468,20 +468,22 @@ document.addEventListener('DOMContentLoaded',function(){
 <header>
   <div class="wrap hd">
     <a class="logo" href="index.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
+    <a class="bh-hd-est" href="care-estimate.html"><span class="bh-live" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg>실시간 견적문의</a>
     <button class="bh-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="bhMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <nav class="bh-menu" id="bhMenu" aria-label="전체 메뉴" hidden>
-  <div class="bh-menu-top"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /><button class="bh-close" type="button" aria-label="메뉴 닫기">×</button></div>
-  <div class="bh-links">
-      <a href="index.html"><i>🏡</i><span>홈<small>블링하우스 첫 화면</small></span></a>
-      <a href="movein.html"><i>🏠</i><span>입주청소<small>분해 세척 정찰제</small></span></a>
-      <a class="on" aria-current="page" href="care.html"><i>🧺</i><span>가전 분해세척<small>LG 세척매니저 출신</small></span></a>
-      <a href="stairs.html"><i>🏢</i><span>계단청소<small>장안구 정기관리</small></span></a>
+  <div class="bh-menu-top"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /><button class="bh-close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <a class="bh-home" href="index.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></svg></span>홈 · 블링하우스 첫 화면</a>
+  <p class="bh-label">SERVICE</p>
+  <div class="bh-cards">
+    <a class="bh-card" href="movein.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M12 11.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span class="bh-tx"><b>입주청소</b><small>분해 세척 정찰제 · 대표 직접 방문</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="bh-card on" href="care.html" aria-current="page"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 7.5h14"/><circle cx="12" cy="14" r="4"/><path d="M8 5.3h.01M10.5 5.3h.01"/><path d="M10 14.5c.8-.8 1.4.6 2.2-.2.8-.8 1.4.6 2.2-.2"/></svg></span><span class="bh-tx"><b>가전 분해세척<em class="bh-now">현재 페이지</em></b><small>LG전자 세척매니저 출신</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="bh-card" href="stairs.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4.5v-4h4v-4h4V8H20"/><path d="M4 20V8"/><path d="M4 8h3"/></svg></span><span class="bh-tx"><b>계단청소</b><small>수원 장안구 정기관리</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
   </div>
-  <a class="bh-cta" href="reserve.html">📅 실시간 견적·예약 문의</a>
-  <div class="bh-sec"><p>가전 분해세척 페이지 안에서 바로가기</p><div><a href="#why">세탁기</a><a href="#stack">드럼 2단 적재</a><a href="#ac">에어컨</a><a href="#price">예상견적</a></div></div>
+  <a class="bh-cta" href="reserve.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg></span><span class="bh-tx"><b>실시간 견적·예약 문의</b><small>예상 금액 · 가능한 날짜 바로 확인</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+  <div class="bh-sec"><p>가전 분해세척 페이지 안에서 바로가기</p><div><a href="#contact">사진 견적</a><a href="#why">세탁기</a><a href="#stack">드럼 2단 적재</a><a href="#ac">에어컨</a><a href="#price">예상견적</a></div></div>
 </nav>
 
 <section class="banner" aria-label="실제 분해 현장">
@@ -555,6 +557,21 @@ document.addEventListener('DOMContentLoaded',function(){
       <img src="assets/images/lg_manager_card.jpg" alt="장순제 대표의 LG전자 협력 서비스센터 세척전문매니저 시절 명함" loading="lazy" />
       <figcaption>LG전자 협력 서비스센터 세척전문매니저 시절 명함</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- 상담 (v3.0: 중상단으로 이동) -->
+<section id="contact" class="contact-up">
+  <div class="wrap">
+    <div class="cta">
+      <h2>전화는 대표가 직접 받습니다</h2>
+      <p>아래처럼 사진 2~3장만 보내주시면 정확한 금액과 가능한 날짜를 바로 안내해 드립니다.</p>
+      <div class="btns">
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_xhSJCX/chat" target="_blank" rel="noopener">💬 카톡으로 사진 보내기</a>
+        <a class="btn btn-line" href="tel:010-8293-4151">📞 010-8293-4151</a>
+      </div>
+      <figure class="guide-img"><img src="assets/images/photo_guide.jpg" alt="세탁기 예약 전 사진 촬영 안내: 정면, 측면, 주변 공간 사진 2~3장과 모델명 스티커" loading="lazy" /></figure>
+    </div>
   </div>
 </section>
 
@@ -766,20 +783,6 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </section>
 
-<!-- 9. 상담 -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="cta">
-      <h2>전화는 대표가 직접 받습니다</h2>
-      <p>아래처럼 사진 2~3장만 보내주시면 정확한 금액과 가능한 날짜를 바로 안내해 드립니다.</p>
-      <div class="btns">
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_xhSJCX/chat" target="_blank" rel="noopener">💬 카톡으로 사진 보내기</a>
-        <a class="btn btn-line" href="tel:010-8293-4151">📞 010-8293-4151</a>
-      </div>
-      <figure class="guide-img"><img src="assets/images/photo_guide.jpg" alt="세탁기 예약 전 사진 촬영 안내: 정면, 측면, 주변 공간 사진 2~3장과 모델명 스티커" loading="lazy" /></figure>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -948,6 +951,6 @@ document.querySelectorAll('.pslide').forEach(function(box){
 });
 </script>
 <script src="assets/hero-video.js"></script>
-<script src="assets/bh-menu.js?v=1" defer></script>
+<script src="assets/bh-menu.js?v=2" defer></script>
 </body>
 </html>
