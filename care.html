@@ -449,33 +449,40 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="assets/bh-menu.css?v=1" />
+<style>
+.est-go-line{margin:22px auto 0;font-size:21px;font-weight:700;color:#0b1220;letter-spacing:-.02em;line-height:1.5}
+.est-go-line b{color:#1d4ed8;font-weight:900}
+.est-go-line i{font-style:normal;color:#94a3b8;margin:0 6px}
+.est-go-line small{display:block;font-size:14px;font-weight:600;color:#64748b}
+.est-go-btn{display:flex;align-items:center;justify-content:center;gap:10px;max-width:520px;margin:22px auto 0;padding:22px 18px;border-radius:18px;background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff!important;font-size:21px;font-weight:900;letter-spacing:-.02em;box-shadow:0 14px 30px rgba(29,78,216,.32);transition:transform .15s}
+.est-go-btn span{color:#ffd84d;font-size:24px}
+.est-go-btn:hover{transform:translateY(-2px)}
+.est-go-sub{margin:12px 0 0;font-size:14.5px;color:#64748b}
+.est-go-notes{max-width:640px;margin:28px auto 0;text-align:left}
+@media(max-width:560px){.est-go-line{font-size:18.5px}.est-go-btn{font-size:18.5px;padding:20px 14px}}
+</style>
 </head>
 <body>
 
 <header>
   <div class="wrap hd">
     <a class="logo" href="index.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
-    <a class="hd-cta" href="tel:010-8293-4151">전화 상담</a>
-  </div>
-  <div class="mainnav">
-    <div class="wrap">
-      <nav class="menu" aria-label="서비스">
-        <a href="movein.html"><i>🏠</i><span>입주청소<small>분해 세척 정찰제</small></span></a>
-        <a class="on" href="care.html"><i>🧺</i><span>가전 분해세척<small>LG 세척매니저 출신</small></span></a>
-        <a href="stairs.html"><i>🏢</i><span>계단청소<small>장안구 정기관리</small></span></a>
-      </nav>
-    </div>
-  </div>
-  <div class="subnav">
-    <div class="wrap subnav-in">
-      <span class="sub-label">가전 분해세척</span>
-      <a href="#why">세탁기</a>
-      <a href="#stack">드럼 2단 적재</a>
-      <a href="#ac">에어컨</a>
-      <a href="#price">가격표</a>
-    </div>
+    <button class="bh-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="bhMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<nav class="bh-menu" id="bhMenu" aria-label="전체 메뉴" hidden>
+  <div class="bh-menu-top"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /><button class="bh-close" type="button" aria-label="메뉴 닫기">×</button></div>
+  <div class="bh-links">
+      <a href="index.html"><i>🏡</i><span>홈<small>블링하우스 첫 화면</small></span></a>
+      <a href="movein.html"><i>🏠</i><span>입주청소<small>분해 세척 정찰제</small></span></a>
+      <a class="on" aria-current="page" href="care.html"><i>🧺</i><span>가전 분해세척<small>LG 세척매니저 출신</small></span></a>
+      <a href="stairs.html"><i>🏢</i><span>계단청소<small>장안구 정기관리</small></span></a>
+  </div>
+  <a class="bh-cta" href="reserve.html">📅 실시간 견적·예약 문의</a>
+  <div class="bh-sec"><p>가전 분해세척 페이지 안에서 바로가기</p><div><a href="#why">세탁기</a><a href="#stack">드럼 2단 적재</a><a href="#ac">에어컨</a><a href="#price">예상견적</a></div></div>
+</nav>
 
 <section class="banner" aria-label="실제 분해 현장">
   <div class="bn" id="bn">
@@ -686,7 +693,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div><img src="assets/images/p_ac_stand.jpg" alt="LG 스탠드 에어컨 실제 현장" loading="lazy" /><span>스탠드</span><small>약 2시간</small></div>
       <div><img src="assets/images/p_ac_2in1.jpg" alt="LG 2in1 실제 현장" loading="lazy" /><span>2in1 (스탠드+벽걸이)</span><small>약 4시간</small></div>
     </div>
-    <p class="ac-note"><a href="#price" class="to-price">에어컨 가격표 보기 →</a><br />상가·업소용 천장형은 진행하지 않습니다. 삼성 제품은 모델에 따라 사진 확인 후 안내드립니다.</p>
+    <p class="ac-note"><a href="care-estimate.html" class="to-price">에어컨 예상견적 바로 보기 →</a><br />상가·업소용 천장형은 진행하지 않습니다. 삼성 제품은 모델에 따라 사진 확인 후 안내드립니다.</p>
   </div>
 </section>
 
@@ -707,33 +714,15 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </section>
 
-<!-- 6. 가격표 -->
-<section id="price">
+<!-- 6. 예상견적 (v2.9: 전체 가격표 대신 시작가 + 계산기 바로가기) -->
+<section id="price" class="est-go">
   <div class="wrap center">
     <span class="eyebrow">PRICE</span>
     <h2 class="title">용량 관계없이 정찰제</h2>
-    <p class="lead">현장에서 금액이 바뀌지 않습니다.</p>
-    <p style="margin-top:18px"><a href="care-estimate.html" style="display:inline-block;background:#2563eb;color:#fff;font-weight:800;padding:13px 22px;border-radius:12px">🧮 여러 대 합계 바로 계산하기 →</a></p>
-    
-  </div>
-  <div class="wrap">
-    <div class="pgrid">
-      <div class="pcard"><div class="pimg pslide" aria-roledescription="carousel" aria-label="통돌이 세탁기 실제 작업 사진 16장"><div class="ptrack"><figure><img src="assets/images/tong_lg18.jpg" alt="LG 통돌이 18kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 18kg</figcaption></figure><figure><img src="assets/images/tong_ss16a.jpg" alt="삼성 통돌이 16kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이 16kg</figcaption></figure><figure><img src="assets/images/tong_winia12.jpg" alt="위니아 통돌이 12kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>위니아 통돌이 12kg</figcaption></figure><figure><img src="assets/images/tong_winia15w.jpg" alt="위니아 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>위니아 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_lg20.jpg" alt="LG 통돌이 20kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 20kg</figcaption></figure><figure><img src="assets/images/tong_ss16b.jpg" alt="삼성 통돌이 16kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이 16kg</figcaption></figure><figure><img src="assets/images/tong_lg15a.jpg" alt="LG 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_ss_a.jpg" alt="삼성 통돌이 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이</figcaption></figure><figure><img src="assets/images/tong_winia15.jpg" alt="위니아 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>위니아 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_ss16c.jpg" alt="삼성 통돌이 16kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이 16kg</figcaption></figure><figure><img src="assets/images/tong_lg15b.jpg" alt="LG 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_airbubble15.jpg" alt="에어버블 통돌이 15kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>에어버블 통돌이 15kg</figcaption></figure><figure><img src="assets/images/tong_ss_b.jpg" alt="삼성 통돌이 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이</figcaption></figure><figure><img src="assets/images/tong_ss_c.jpg" alt="삼성 통돌이 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 통돌이</figcaption></figure><figure><img src="assets/images/tong_agasarang3.jpg" alt="삼성 아가사랑 3kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 아가사랑 3kg</figcaption></figure><figure><img src="assets/images/tong_7kg.jpg" alt="로퍼 통돌이 7kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>로퍼 통돌이 7kg</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 16</span></div><div class="pbody"><h3>통돌이 세탁기</h3><div class="won"><span data-price="tong"></span><small>원</small></div><div class="time">작업 약 90분<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard best"><span class="badge">많이 찾는 품목</span><div class="pimg pslide" aria-roledescription="carousel" aria-label="드럼세탁기 단독 실제 작업 사진 5장"><div class="ptrack"><figure><img src="assets/images/p_drum.jpg" alt="LG 트롬 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 트롬 드럼</figcaption></figure><figure><img src="assets/images/drum_lg14.jpg" alt="LG 트롬 드럼 14kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 트롬 드럼 14kg</figcaption></figure><figure><img src="assets/images/drum_ss16.jpg" alt="삼성 하우젠 드럼 16kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 하우젠 드럼 16kg</figcaption></figure><figure><img src="assets/images/drum_lg_b.jpg" alt="LG 트롬 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 트롬 드럼</figcaption></figure><figure><img src="assets/images/drum_ss_b.jpg" alt="삼성 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 드럼</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 5</span></div><div class="pbody"><h3>드럼세탁기 단독</h3><div class="won"><span data-price="drum"></span><small>원</small></div><div class="time">작업 약 2시간<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard"><div class="pimg pslide" aria-roledescription="carousel" aria-label="빌트인 세탁기 (9kg) 실제 작업 사진 3장"><div class="ptrack"><figure><img src="assets/images/p_builtin.jpg" alt="LG 트롬 빌트인 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 트롬 빌트인</figcaption></figure><figure><img src="assets/images/builtin_ss.jpg" alt="삼성 빌트인 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 빌트인 드럼</figcaption></figure><figure><img src="assets/images/builtin_lg9.jpg" alt="LG 트롬 빌트인 9kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 트롬 빌트인 9kg</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 3</span></div><div class="pbody"><h3>빌트인 세탁기 (9kg)</h3><div class="won"><span data-price="builtin"></span><small>원</small></div><div class="time">작업 약 2시간<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard best"><span class="badge">전동 리프터</span><div class="pimg pslide" aria-roledescription="carousel" aria-label="2단 적재 (드럼·건조기) 실제 작업 사진 3장"><div class="ptrack"><figure><img src="assets/images/p_stack_drum.jpg" alt="LG 트롬 건조기 + 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 트롬 건조기 + 드럼</figcaption></figure><figure><img src="assets/images/stack_ss_white.jpg" alt="삼성 건조기 + 삼성 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 건조기 + 삼성 드럼</figcaption></figure><figure><img src="assets/images/stack_ss_black.jpg" alt="삼성 건조기 + 삼성 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 건조기 + 삼성 드럼</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 3</span></div><div class="pbody"><h3>2단 적재 (드럼·건조기)</h3><div class="won"><span data-price="stack"></span><small>원</small></div><div class="time">1대 약 3시간 내외 · 동시 약 5시간<br /><b class="both">둘 다 동시 세척 시 <span data-price="stackBoth"></span>원</b><br />리프트 이용료 <span data-price="liftOff"></span>원 차감<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard best"><span class="badge">전동 리프터</span><div class="pimg pslide" aria-roledescription="carousel" aria-label="2단 선반 (드럼·건조기) 실제 작업 사진 3장"><div class="ptrack"><figure><img src="assets/images/p_stack_dryer.jpg" alt="LG 건조기 + LG 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 건조기 + LG 드럼</figcaption></figure><figure><img src="assets/images/shelf_ss_lg.jpg" alt="삼성 건조기 + LG 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 건조기 + LG 드럼</figcaption></figure><figure><img src="assets/images/shelf_lg_lg.jpg" alt="LG 건조기 + LG 드럼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 건조기 + LG 드럼</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 3</span></div><div class="pbody"><h3>2단 선반 (드럼·건조기)</h3><div class="won"><span data-price="stack"></span><small>원</small></div><div class="time">1대 약 3시간 내외 · 동시 약 5시간<br /><b class="both">둘 다 동시 세척 시 <span data-price="stackBoth"></span>원</b><br />리프트 이용료 <span data-price="liftOff"></span>원 차감<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard best"><span class="badge">일체형</span><div class="pimg pslide" aria-roledescription="carousel" aria-label="워시타워 (세탁기·건조기) 실제 작업 사진 2장"><div class="ptrack"><figure><img src="assets/images/p_washtower.jpg" alt="LG 오브제 워시타워 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 오브제 워시타워</figcaption></figure><figure><img src="assets/images/washtower_green.jpg" alt="LG 오브제 워시타워 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 오브제 워시타워</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 2</span></div><div class="pbody"><h3>워시타워 (세탁기·건조기)</h3><div class="won"><span data-price="stack"></span><small>원</small></div><div class="time">1대 약 3시간 내외 · 동시 약 5시간<br /><b class="both">둘 다 동시 세척 시 <span data-price="stackBoth"></span>원</b><br />리프트 이용료 <span data-price="liftOff"></span>원 차감<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard"><div class="pimg pslide" aria-roledescription="carousel" aria-label="건조기 단독·병렬 실제 작업 사진 2장"><div class="ptrack"><figure><img src="assets/images/p_dryer_side.jpg" alt="LG 건조기 (병렬 설치) 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 건조기 (병렬 설치)</figcaption></figure><figure><img src="assets/images/dryer_lg14.jpg" alt="LG 트롬 건조기 14kg 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 트롬 건조기 14kg</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 2</span></div><div class="pbody"><h3>건조기 단독·병렬</h3><div class="won"><span data-price="dryer"></span><small>원</small></div><div class="time">작업 약 2시간<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard"><div class="pimg"><img src="assets/images/p_ac_wall.jpg" alt="LG 휘센 벽걸이 에어컨 세척 후 실제 현장" loading="lazy" /></div><div class="pbody"><h3>벽걸이 에어컨</h3><div class="won"><span data-price="acWall"></span><small>원</small></div><div class="time">작업 약 60분<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard"><div class="pimg"><img src="assets/images/ac_ceiling_1way.jpg" alt="천장형 에어컨 실제 작업 현장" loading="lazy" /></div><div class="pbody"><h3>천장형 1way</h3><div class="won"><span data-price="ac1way"></span><small>원</small></div><div class="time">작업 약 90분 · 가정용만 진행<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span></div></div></div>
-      <div class="pcard"><div class="pimg pslide" aria-roledescription="carousel" aria-label="스탠드 에어컨 실제 작업 사진 6장"><div class="ptrack"><figure><img src="assets/images/p_ac_stand.jpg" alt="LG 타워 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 타워</figcaption></figure><figure><img src="assets/images/stand_lg_kan.jpg" alt="LG 휘센 칸 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 휘센 칸</figcaption></figure><figure><img src="assets/images/stand_ss_mupung.jpg" alt="삼성 무풍 2구 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>삼성 무풍 2구</figcaption></figure><figure><img src="assets/images/stand_lg_dual.jpg" alt="LG 휘센 듀얼 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 휘센 듀얼</figcaption></figure><figure><img src="assets/images/stand_carrier.jpg" alt="캐리어 에어로 18단 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>캐리어 에어로 18단</figcaption></figure><figure><img src="assets/images/stand_lg_view.jpg" alt="LG 뷰 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 뷰</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 6</span></div><div class="pbody"><h3>스탠드 에어컨</h3><div class="won"><span data-price="acStand"></span><small>원</small></div><div class="time">작업 약 2시간<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span><span class="brandex">삼성 스탠드 에어컨은 일부 모델 제외</span></div></div></div>
-      <div class="pcard best"><span class="badge">할인 적용가</span><div class="pimg"><img src="assets/images/p_ac_2in1.jpg" alt="LG 스탠드와 벽걸이 2in1 실제 현장" loading="lazy" /></div><div class="pbody"><h3>2in1 (스탠드+벽걸이)</h3><div class="won"><span data-price="ac2in1"></span><small>원</small></div><div class="time">작업 약 4시간<span class="brandok">LG·삼성·위니아 등<br />기타 브랜드 작업 가능</span><span class="brandex">삼성 스탠드 에어컨은 일부 모델 제외</span></div></div></div>
-      <div class="pcard"><div class="pimg"><img src="assets/images/p_puri1.jpg" alt="LG 퓨리케어 1단 공기청정기 실제 현장" loading="lazy" /></div><div class="pbody"><h3>LG 퓨리케어 1단</h3><div class="won"><span data-price="puri1"></span><small>원</small></div><div class="time">LG 퓨리케어 제품만 진행</div></div></div>
-      <div class="pcard"><div class="pimg pslide" aria-roledescription="carousel" aria-label="LG 퓨리케어 2단 실제 작업 사진 2장"><div class="ptrack"><figure><img src="assets/images/p_puri2.jpg" alt="LG 퓨리케어 2단 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 퓨리케어 2단</figcaption></figure><figure><img src="assets/images/puri2_360.jpg" alt="LG 퓨리케어 360 2단 실제 작업 현장" loading="lazy" draggable="false" /><figcaption>LG 퓨리케어 360 2단</figcaption></figure></div><button type="button" class="pnav prev" aria-label="이전 사진">&#8249;</button><button type="button" class="pnav next" aria-label="다음 사진">&#8250;</button><span class="pcount">1 / 2</span></div><div class="pbody"><h3>LG 퓨리케어 2단</h3><div class="won"><span data-price="puri2"></span><small>원</small></div><div class="time">LG 퓨리케어 제품만 진행</div></div></div>
-      <p class="pgroup-note">2단 적재·2단 선반·워시타워는 전동 리프터로 작업합니다 · 세탁실 문 폭 75cm, 제품 앞 2m 공간 필요</p>
-    </div>
-    <div class="pnotes">
+    <p class="est-go-line">세탁기 <b><span data-price="tong"></span>원~</b> <i>·</i> 에어컨 <b><span data-price="acWall"></span>원~</b><small>(기종별 상이)</small></p>
+    <a class="est-go-btn" href="care-estimate.html">🧮 내 가전 예상견적 바로 확인하기<span>→</span></a>
+    <p class="est-go-sub">기종을 고르면 금액과 작업 시간, 예약 가능한 날짜까지 바로 보여 드려요.</p>
+    <div class="pnotes est-go-notes">
       <p>표시 금액은 공급가액이며, 카드 결제·현금영수증 발행 시 <span data-price="vat"></span>%가 추가됩니다.</p>
       <p>부품 부식·고착으로 분해가 불가능한 경우(약 1% 내외) 원래대로 조립 후 철수하며 출장비 <span data-price="trip"></span>원이 발생합니다.</p>
       <p>삼성 제품은 진행이 어려울 수 있어 사진 확인 후 안내드립니다. 상가·업소용 천장형 에어컨은 진행하지 않습니다.</p>
@@ -765,7 +754,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="wrap">
     <div class="faq">
       <details><summary>작업 시간은 얼마나 걸리나요?</summary><p>통돌이 약 90분, 드럼·빌트인·건조기 약 2시간, 2단 적재·직렬·워시타워 1대 약 3시간 내외(둘 다 약 5시간), 벽걸이 에어컨 약 60분, 천장형 1way 약 90분, 스탠드 약 2시간, 2in1 약 4시간입니다. 오염 정도에 따라 달라질 수 있습니다.</p></details>
-      <details><summary>현장에서 추가 요금이 붙나요?</summary><p>아니요. 용량(kg)과 관계없이 정찰제입니다. 다만 부품 부식·고착으로 분해 자체가 불가능한 경우에만 출장비가 발생합니다(가격표 하단 안내).</p></details>
+      <details><summary>현장에서 추가 요금이 붙나요?</summary><p>아니요. 용량(kg)과 관계없이 정찰제입니다. 다만 부품 부식·고착으로 분해 자체가 불가능한 경우에만 출장비가 발생합니다(예상견적 안내 하단 안내).</p></details>
       <details><summary>세탁조 클리너로 청소하면 안 되나요?</summary><p>클리너는 안쪽 표면에 도움이 되지만, 세탁조 뒷면과 바깥 통 사이에 붙은 오염까지는 닿지 않습니다. 오래 쌓인 오염은 분리해서 씻어야 합니다.</p></details>
       <details><summary>얼마나 자주 하면 좋나요?</summary><p>일반 가정은 1~2년에 한 번을 권합니다. 아기 옷을 자주 빨거나 빨래 냄새가 나기 시작했다면 더 일찍 하시는 게 좋습니다.</p></details>
       <details><summary>어느 지역까지 오시나요?</summary><p>수원시 장안구 기준 편도 약 1시간 이내로, 수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 장거리 출장비는 따로 받지 않습니다.</p></details>
@@ -836,7 +825,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(links){var l=document.createElement('div');l.className='links';
         if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.target='_blank';a.rel='noopener';a.textContent='💬 카톡 상담';a.style.cssText='background:#fee500;color:#191919';l.appendChild(a);}
         if(links.indexOf('tel')>-1){var b=document.createElement('a');b.href=TEL;b.textContent='📞 전화';b.style.cssText='background:#2563eb;color:#fff';l.appendChild(b);}
-        if(links.indexOf('price')>-1){var c=document.createElement('a');c.href='#price';c.textContent='💰 가격표 보기';c.style.cssText='background:#eff5ff;color:#1d4ed8';c.onclick=function(){box.classList.remove('open');};l.appendChild(c);}
+        if(links.indexOf('price')>-1){var c=document.createElement('a');c.href='care-estimate.html';c.textContent='🧮 예상견적 바로 보기';c.style.cssText='background:#eff5ff;color:#1d4ed8';c.onclick=function(){box.classList.remove('open');};l.appendChild(c);}
         d.appendChild(l);}
       body.appendChild(d);body.scrollTop=body.scrollHeight;
     }
@@ -959,5 +948,6 @@ document.querySelectorAll('.pslide').forEach(function(box){
 });
 </script>
 <script src="assets/hero-video.js"></script>
+<script src="assets/bh-menu.js?v=1" defer></script>
 </body>
 </html>
