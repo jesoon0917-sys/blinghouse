@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- v3.3: 연락처 선택 — 적으면 카톡 채널로, 비우면 문자로 -->
 <!-- v3.2: 연락처 필수 입력 추가 -->
 <!-- v3.1: 공용 날짜 선택기(assets/bh-picker.js) — 시작 16~19시, 일요일 휴무, 월 구분 -->
 <title>가전 분해세척 예상견적 | 블링하우스 수원</title>
@@ -75,6 +76,7 @@ a{color:inherit;text-decoration:none}
 .btns a,.btns button{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:13px 8px;cursor:pointer}
 .b-sms{background:var(--blue);color:#fff}
 .b-kakao{background:var(--kakao);color:#191919}
+.btns [hidden]{display:none!important}
 .req{color:#ef4444;font-weight:800}
 .form input.bad,.form select.bad{border-color:#ef4444;background:#fff5f5}
 .miss{font-size:13px;font-weight:700;color:#ef4444;margin-top:8px;text-align:center}
@@ -106,7 +108,7 @@ a{color:inherit;text-decoration:none}
   <div class="card form">
     <label for="f-name">성함 <span class="req">*</span></label>
     <input id="f-name" placeholder="예) 김OO" autocomplete="name" />
-    <label for="f-tel">연락처 <span class="req">*</span></label>
+    <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 적으시면 카톡 상담으로, 비우시면 문자로 보내요)</small></label>
     <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" />
     <label for="f-area">방문 주소 <span class="req">*</span></label>
     <input id="f-area" placeholder="예) 수원 장안구 정자동 OO아파트 101동" />
@@ -146,7 +148,7 @@ a{color:inherit;text-decoration:none}
   <div class="miss" id="miss" hidden></div>
   <div class="btns">
     <a class="b-sms" id="b-sms" href="sms:01082934151">✉️ 문자로 견적 보내기</a>
-    <button class="b-kakao" id="b-kakao" type="button">💬 카톡으로 보내기</button>
+    <button class="b-kakao" id="b-kakao" type="button" hidden>💬 카톡으로 견적 보내기</button>
   </div>
 </div></div>
 <div class="toast" id="toast">견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요</div>
@@ -215,7 +217,7 @@ a{color:inherit;text-decoration:none}
     if(mins)L.push('예상 작업시간: 약 '+fmt(mins)+(unknown?' + 공기청정기':''));
     var n=$('f-name').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,t=$('f-time').value,m=$('f-memo').value.trim();
     if(n)L.push('성함: '+n);
-    var tel=$('f-tel').value.trim();if(tel)L.push('연락처: '+tel);
+    var tel=$('f-tel').value.trim();L.push('연락처: '+(tel||'문자 발신 번호로 회신'));
     if(a)L.push('방문 주소: '+a);
     if(d||t)L.push('희망 일정: '+(d?d.replace(/-/g,'.'):'')+(d&&t?' ':'')+t);
     if(m)L.push('요청 사항: '+m);
@@ -242,7 +244,6 @@ a{color:inherit;text-decoration:none}
     window.__body=body;
     var miss=[];
     if(!$('f-name').value.trim())miss.push('성함');
-    if($('f-tel').value.replace(/[^0-9]/g,'').length<10)miss.push('연락처');
     if(!$('f-area').value.trim())miss.push('주소');
     if(!$('f-date').value)miss.push('희망 날짜');
     if(!$('f-time').value)miss.push('희망 시간');
@@ -251,6 +252,8 @@ a{color:inherit;text-decoration:none}
     $('miss').hidden=!miss.length;
     $('miss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
     $('b-sms').classList.toggle('off',miss.length>0);$('b-kakao').classList.toggle('off',miss.length>0);
+    var k=$('f-tel').value.replace(/[^0-9]/g,'').length>=10;$('b-sms').hidden=k;$('b-kakao').hidden=!k;
+    document.querySelector('.btns').style.gridTemplateColumns='1fr';
     window.__need=mins||60;if(window.__cal)window.__cal.refresh();
   }
   function block(e){
