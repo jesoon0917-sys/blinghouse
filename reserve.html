@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>블링하우스 예상견적·예약 | 서비스 선택</title>
+<!-- v2.6.2: 스크롤하면 카드가 통통 튀며 등장, 이후 살짝씩 흔들림 -->
 <!-- v2.6.1: 상단 블링하우스 로고, 하단 공식 홈페이지 배너, 애니메이션 -->
 <meta name="description" content="블링하우스 공식 예약 페이지. 가전 분해세척, 입주·이사청소, 계단청소 중 원하는 서비스를 고르면 예상 금액 확인과 희망 날짜 예약까지 바로 할 수 있어요." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -79,6 +80,18 @@
   .home b{display:block;font-size:18px;font-weight:900;margin-top:2px}
   .home span{display:inline-block;margin-top:8px;background:#fff;color:#0b2a6b;font-weight:800;font-size:14px;border-radius:999px;padding:7px 14px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* v2.6.2 스크롤 통통 */
+  .js .svc{opacity:0;transform:translateY(46px) scale(.94)}
+  .js .svc.in{opacity:1;transform:none;animation:pop .9s cubic-bezier(.34,1.56,.64,1) both, sway 4.6s ease-in-out 1s infinite}
+  .js .svc.in:nth-child(2){animation-delay:0s,1.5s}
+  .js .svc.in:nth-child(3){animation-delay:0s,2s}
+  @keyframes pop{0%{opacity:0;transform:translateY(46px) scale(.94)}60%{opacity:1;transform:translateY(-8px) scale(1.015)}80%{transform:translateY(3px) scale(.995)}100%{opacity:1;transform:none}}
+  @keyframes sway{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-.35deg)}75%{transform:translateY(-2px) rotate(.35deg)}}
+  .svc:hover,.svc:active{transform:none}
+  .js .home{opacity:0}
+  .js .home.in{animation:pop .9s cubic-bezier(.34,1.56,.64,1) both}
+  @media (prefers-reduced-motion:reduce){.js .svc,.js .home{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -94,7 +107,7 @@
 
 <main class="wrap">
   <div class="list">
-    <a class="svc rise d4" href="https://blinghouse.kr/care-estimate.html">
+    <a class="svc" href="https://blinghouse.kr/care-estimate.html">
       <div class="ph"><img src="assets/images/svc_care.jpg" alt="세탁기 튜브를 통째로 분리한 실제 작업 사진" /><span class="no">1</span></div>
       <div class="bd">
         <h2>가전 분해세척</h2>
@@ -108,7 +121,7 @@
       </div>
     </a>
 
-    <a class="svc rise d5" href="https://jesoon0917-sys.github.io/blinghouse-movein/">
+    <a class="svc" href="https://jesoon0917-sys.github.io/blinghouse-movein/">
       <div class="ph"><img src="assets/images/svc_movein.jpg" alt="주방 상판에 세정제를 뿌리는 실제 입주청소 사진" /><span class="no">2</span></div>
       <div class="bd">
         <h2>입주·이사청소</h2>
@@ -122,7 +135,7 @@
       </div>
     </a>
 
-    <a class="svc rise d6" href="https://jesoon0917-sys.github.io/blinghousestep/">
+    <a class="svc" href="https://jesoon0917-sys.github.io/blinghousestep/">
       <div class="ph"><img src="assets/images/svc_stairs.jpg" alt="청소를 마친 건물 출입구 계단 실제 사진" /><span class="no">3</span></div>
       <div class="bd">
         <h2>계단청소 <small style="font-size:14px;color:#5b6577;font-weight:700">(수원 장안구 전용)</small></h2>
@@ -137,7 +150,7 @@
     </a>
   </div>
 
-  <a class="home rise d7" href="https://blinghouse.kr/">
+  <a class="home" href="https://blinghouse.kr/">
     <img class="char" src="assets/images/bling_char.webp" alt="" />
     <div class="tx"><small>BLINGHOUSE OFFICIAL</small><b>블링하우스 공식 홈페이지</b><span>실제 현장 사진·가격표 보러 가기 →</span></div>
   </a>
@@ -150,5 +163,15 @@
 </main>
 
 <footer>블링하우스 · 하청 없이 대표가 직접 방문·작업합니다 · 상담 매일 09:00~20:00</footer>
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.svc,.home'));
+  function check(){var h=window.innerHeight;els=els.filter(function(e){if(e.getBoundingClientRect().top<h-40){e.classList.add('in');return false;}return true;});if(!els.length){window.removeEventListener('scroll',check);}}
+  window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);
+  requestAnimationFrame(check);
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},8000);
+})();
+</script>
 </body>
 </html>
