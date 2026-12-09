@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>블링하우스 예상견적·예약 | 서비스 선택</title>
+<!-- v2.6.3: 상단 홈페이지 바로가기, 따라다니는 AI 블링이 상담창, 스크롤 따라 카드 기울기·사진 시차 효과 -->
 <!-- v2.6.2: 스크롤하면 카드가 통통 튀며 등장, 이후 살짝씩 흔들림 -->
 <!-- v2.6.1: 상단 블링하우스 로고, 하단 공식 홈페이지 배너, 애니메이션 -->
 <meta name="description" content="블링하우스 공식 예약 페이지. 가전 분해세척, 입주·이사청소, 계단청소 중 원하는 서비스를 고르면 예상 금액 확인과 희망 날짜 예약까지 바로 할 수 있어요." />
@@ -92,13 +93,51 @@
   .js .home{opacity:0}
   .js .home.in{animation:pop .9s cubic-bezier(.34,1.56,.64,1) both}
   @media (prefers-reduced-motion:reduce){.js .svc,.js .home{opacity:1;transform:none}}
+
+  /* v2.6.3 상단 바로가기 */
+  .brand{display:flex;align-items:center}
+  .tohome{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0b2a6b;font-weight:800;font-size:13.5px;border-radius:999px;padding:9px 14px;box-shadow:0 6px 16px rgba(0,0,0,.18);white-space:nowrap}
+  .tohome i{font-style:normal;animation:nudge 1.6s ease-in-out infinite}
+  @media(max-width:380px){.brand .logo{display:none}}
+  /* 스크롤 생동감: transform과 따로 움직이는 translate/rotate/scale 속성 사용 */
+  .svc{will-change:transform;transition:box-shadow .25s}
+  .svc .ph img{will-change:transform}
+  /* AI 상담창 */
+  :root{--line2:#e6eaf0}
+  .chat-fab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:8px;background:#0f172a;color:#fff;font-family:inherit;font-weight:800;font-size:15px;padding:12px 18px 12px 12px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 14px 30px rgba(15,23,42,.35);animation:fabIn .8s cubic-bezier(.34,1.56,.64,1) 1s both, fabBob 3.2s ease-in-out 2s infinite}
+  .chat-fab .dot{width:34px;height:34px;border-radius:50%;background:#1e5ae8;display:grid;place-items:center;font-size:18px}
+  .chat-fab .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+  @keyframes fabIn{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
+  @keyframes fabBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .chat{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;width:380px;max-width:calc(100vw - 28px);height:560px;max-height:calc(100vh - 90px);background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(15,23,42,.32);display:none;flex-direction:column;overflow:hidden}
+  .chat.open{display:flex;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+  .chat-hd{background:#0f172a;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .chat-hd img{width:38px;height:38px;border-radius:11px}
+  .chat-hd b{display:block;font-size:15px}
+  .chat-hd small{font-size:12px;color:#a5b0c3}
+  .chat-hd button{margin-left:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+  .chat-body{flex:1;overflow-y:auto;padding:14px;background:#f6f8fb;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:86%;font-size:14.5px;line-height:1.6;padding:11px 14px;border-radius:16px;white-space:pre-line}
+  .msg.bot{background:#fff;border:1px solid var(--line2);border-top-left-radius:4px;align-self:flex-start}
+  .msg.me{background:#1e5ae8;color:#fff;border-top-right-radius:4px;align-self:flex-end}
+  .msg .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .msg .links a{font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 4px;background:#fff;border-top:1px solid var(--line2)}
+  .chips button{font-family:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid #d6e3ff;background:#eff5ff;color:#1d4ed8;cursor:pointer}
+  .chat-in{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+  .chat-in input{flex:1;min-width:0;font-family:inherit;font-size:16px;border:1px solid var(--line2);border-radius:12px;padding:11px 12px;outline:none}
+  .chat-in input:focus{border-color:#1e5ae8}
+  .chat-in button{font-family:inherit;font-weight:800;background:#1e5ae8;color:#fff;border:0;border-radius:12px;padding:0 16px;cursor:pointer}
+  footer{padding-bottom:96px}
+  html,body{overflow-x:hidden}
+  main{overflow-x:clip}
 </style>
 </head>
 <body>
 <header class="top">
   <span class="spark" style="right:14%;top:22%">✦</span><span class="spark" style="right:30%;top:62%;animation-delay:.9s">✦</span><span class="spark" style="right:8%;top:70%;animation-delay:1.6s;font-size:10px">✦</span>
   <div class="wrap">
-    <div class="brand rise"><img class="bh" src="favicon-192.png" alt="BH" /><span class="logo"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></span></div>
+    <div class="brand rise"><img class="bh" src="favicon-192.png" alt="BH" /><span class="logo"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></span><a class="tohome" href="https://blinghouse.kr/">공식 홈페이지 <i>→</i></a></div>
     <div class="safe rise d1">🔒 블링하우스 공식 홈페이지 blinghouse.kr</div>
     <h1 class="rise d2">어떤 서비스가 필요하세요?</h1>
     <p class="rise d3">아래에서 고르시면 예상 금액을 바로 확인하고, 희망 날짜까지 남기실 수 있어요. 남겨 주시면 대표가 일정 확인 후 직접 연락드려요.</p>
@@ -171,6 +210,60 @@
   window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);
   requestAnimationFrame(check);
   setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},8000);
+})();
+</script>
+
+<button class="chat-fab" id="chatFab" aria-label="AI 상담 열기"><span class="dot">🤖</span>AI 상담<span class="live"></span></button>
+<div class="chat" id="chat" role="dialog" aria-label="블링하우스 AI 상담">
+  <div class="chat-hd"><img src="favicon-192.png" alt="" /><div><b>블링이 · 블링하우스 상담</b><small>가격·시간·지역은 바로 답해드려요</small></div><button id="chatClose" aria-label="닫기">×</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chips"></div>
+  <form class="chat-in" id="chatForm"><input id="chatInput" placeholder="궁금한 점을 적어주세요" autocomplete="off" /><button>전송</button></form>
+</div>
+<script src="assets/blingi-ai.js"></script>
+<script>
+(function(){
+  var KAKAO='https://pf.kakao.com/_xhSJCX/chat', TEL='tel:010-8293-4151';
+  var fab=document.getElementById('chatFab'), box=document.getElementById('chat'), body=document.getElementById('chatBody');
+  var chips=document.getElementById('chips'), form=document.getElementById('chatForm'), input=document.getElementById('chatInput');
+  function add(text,who,links){
+    var d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=text;
+    if(links){var l=document.createElement('div');l.className='links';
+      if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.target='_blank';a.rel='noopener';a.textContent='💬 카톡 상담';a.style.cssText='background:#fee500;color:#191919';l.appendChild(a);}
+      if(links.indexOf('tel')>-1){var b=document.createElement('a');b.href=TEL;b.textContent='📞 010-8293-4151';b.style.cssText='background:#1e5ae8;color:#fff';l.appendChild(b);}
+      d.appendChild(l);}
+    body.appendChild(d);body.scrollTop=body.scrollHeight;
+  }
+  function fallback(){add('지금 답이 늦어지고 있어요. 위 카드에서 서비스를 고르시면 금액을 바로 보실 수 있고, 급하시면 대표에게 바로 연락 주세요.','bot','kakao,tel');}
+  function send(q){if(!q.trim())return;add(q,'me');
+    if(window.BlingiAI){BlingiAI.ask(q,{body:body,add:add,send:send,page:'예약 안내(서비스 선택)',fallback:fallback});}else{fallback();}}
+  ['세탁기 가격','입주청소 가격','계단청소 가격','언제 가능해요?'].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q);};chips.appendChild(b);});
+  var greeted=false;
+  fab.onclick=function(){box.classList.add('open');fab.style.display='none';
+    if(!greeted){greeted=true;add('안녕하세요, 블링하우스 블링이예요 🙂\n어떤 서비스를 고를지 헷갈리시면 편하게 물어보세요. 가격·작업시간·방문 지역은 바로 답해드려요.');}
+    setTimeout(function(){input.focus();},100);};
+  document.getElementById('chatClose').onclick=function(){box.classList.remove('open');fab.style.display='';};
+  form.onsubmit=function(e){e.preventDefault();var q=input.value;input.value='';send(q);};
+})();
+
+/* 스크롤 생동감: 화면 가운데에서 멀수록 카드가 살짝 기울고 작아지며, 사진은 시차로 움직임 */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cards=[].slice.call(document.querySelectorAll('.svc')), top=document.querySelector('.top .wrap'), ticking=false;
+  function frame(){
+    ticking=false; var h=window.innerHeight;
+    cards.forEach(function(c,i){
+      var r=c.getBoundingClientRect(), p=((r.top+r.height/2)-h/2)/h; p=Math.max(-1,Math.min(1,p));
+      var dir=i%2?-1:1;
+      c.style.rotate=(p*1.6*dir).toFixed(2)+'deg';
+      c.style.scale=(1-Math.abs(p)*0.045).toFixed(3);
+      c.style.translate=(p*10*dir).toFixed(1)+'px 0';
+      var im=c.querySelector('.ph img'); if(im) im.style.translate='0 '+(p*-26).toFixed(1)+'px';
+    });
+    if(top){var y=window.scrollY; top.style.translate='0 '+Math.min(y*0.25,60).toFixed(1)+'px'; top.style.opacity=Math.max(0,1-y/420).toFixed(2);}
+  }
+  function on(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);on();
 })();
 </script>
 </body>
