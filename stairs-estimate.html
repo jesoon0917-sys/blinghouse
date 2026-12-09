@@ -15,12 +15,24 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="theme-color" content="#1d4ed8" />
+<link rel="stylesheet" href="assets/bh-menu.css?v=4" />
 </head>
 <body data-top="stairs">
+<nav class="bh-menu" id="bhMenu" aria-label="전체 메뉴" hidden>
+  <div class="bh-menu-top"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /><button class="bh-close" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <a class="bh-home" href="index.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></svg></span>홈 · 블링하우스 첫 화면</a>
+  <p class="bh-label">SERVICE</p>
+  <div class="bh-cards">
+    <a class="bh-card" href="movein.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M12 11.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span class="bh-tx"><b>입주청소</b><small>분해 세척 정찰제 · 대표 직접 방문</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="bh-card" href="care.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M5 7.5h14"/><circle cx="12" cy="14" r="4"/><path d="M8 5.3h.01M10.5 5.3h.01"/><path d="M10 14.5c.8-.8 1.4.6 2.2-.2.8-.8 1.4.6 2.2-.2"/></svg></span><span class="bh-tx"><b>가전 분해세척</b><small>LG전자 세척매니저 출신</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="bh-card" href="stairs.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4.5v-4h4v-4h4V8H20"/><path d="M4 20V8"/><path d="M4 8h3"/></svg></span><span class="bh-tx"><b>계단청소</b><small>수원 장안구 정기관리</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+  </div>
+  <a class="bh-cta" href="reserve.html"><span class="bh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg></span><span class="bh-tx"><b>실시간 견적·예약 문의</b><small>예상 금액 · 가능한 날짜 바로 확인</small></span><span class="bh-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+</nav>
 <div class="top"><div class="top-in">
   <div class="brand">
     <a class="home" href="https://blinghouse.kr/stairs.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
-    <a class="tel" href="tel:010-8293-4151">📞 010-8293-4151</a>
+    <span class="bh-est-r"><a class="tel" href="tel:010-8293-4151">📞 010-8293-4151</a><button class="bh-burger bh-burger-est" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="bhMenu"><span></span><span></span><span></span></button></span>
   </div>
   <h1>장안구 계단청소<br>예상견적 계산기</h1>
   <p>층수만 고르면 월 금액이 바로 나와요. 아래 카톡 버튼으로 바로 상담하세요.</p>
@@ -145,5 +157,6 @@
 })();
 </script>
 <script src="assets/estimate-top.js?v=1"></script>
+<script src="assets/bh-menu.js?v=2" defer></script>
 </body>
 </html>

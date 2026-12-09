@@ -54,3 +54,9 @@
 .bh-sec a:hover{border-color:#2563eb}
 .bh-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.bh-menu,.bh-dim,.bh-burger span,.bh-card{transition:none}.bh-hd-est .bh-live{animation:none}}
+
+/* 견적창 상단(진한 파란 배경)용 */
+.bh-est-r{display:flex;align-items:center;gap:8px}
+.bh-burger-est{margin-left:0;width:42px;height:42px;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.14)}
+.bh-burger-est span{background:#fff}
+.bh-burger-est:hover{border-color:#fff;background:rgba(255,255,255,.22)}
