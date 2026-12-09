@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- v1: 가전 견적창과 같은 레이아웃으로 통일, blinghouse.kr 주소로 이전 -->
+<title>입주·이사청소 예상견적 | 블링하우스 수원</title>
+<meta name="description" content="수원 입주·이사청소 예상 금액을 바로 계산하고 카톡으로 예약 문의하세요. 12평 이하 180,000원, 1평 추가마다 12,000원. 하루 한 집, 대표 직접 작업." />
+<meta property="og:title" content="블링하우스 입주·이사청소 예상견적" />
+<meta property="og:description" content="평수만 넣으면 금액이 바로 나와요. 하루 한 집, 오전 9시 시작, 대표 직접 작업." />
+<meta property="og:image" content="https://blinghouse.kr/assets/images/og_blinghouse.jpg" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="assets/estimate.css?v=1" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#1d4ed8" />
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand">
+    <a class="home" href="https://blinghouse.kr/movein.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
+    <a class="tel" href="tel:010-8293-4151">📞 010-8293-4151</a>
+  </div>
+  <h1>입주·이사청소<br>예상견적 계산기</h1>
+  <p>평수만 넣으면 금액이 바로 나와요. 아래 카톡 버튼으로 바로 예약 문의하세요.</p>
+  <div class="pills"><span>12평 이하 180,000원</span><span>1평 추가마다 +12,000원</span><span>하루 한 집 · 대표 직접</span></div>
+</div></div>
+
+<div class="wrap">
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:22px 4px 10px">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2>
+  <div class="card form">
+    <label for="f-name">성함 <span class="req">*</span></label>
+    <input id="f-name" placeholder="예) 김OO" autocomplete="name" />
+    <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 대표가 연락드릴 번호)</small></label>
+    <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" />
+    <label for="f-area">방문 주소 <span class="req">*</span></label>
+    <input id="f-area" placeholder="예) 수원 장안구 정자동 OO아파트 101동" />
+    <label>희망 날짜 <span class="req">*</span> <small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></label>
+    <input type="hidden" id="f-date" />
+    <div id="days" tabindex="-1"></div>
+    <div id="slots" style="margin-top:6px"></div>
+    <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
+    <textarea id="f-memo" placeholder="예) 신축 아파트예요, 곰팡이가 조금 있어요"></textarea>
+    <label class="chk"><input type="checkbox" id="f-vat" /> 카드 결제·현금영수증 필요 (+10%)</label>
+  </div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">② 집 정보 <span class="req">*</span></h2>
+  <div class="card">
+    <div class="choice" id="house">
+      <button type="button" class="on" data-v="아파트">아파트</button>
+      <button type="button" data-v="오피스텔">오피스텔</button>
+      <button type="button" data-v="빌라·주택">빌라·주택</button>
+    </div>
+    <div class="item">
+      <div class="tx"><b>분양평수</b><div class="note">부동산 계약서의 분양(공급) 면적 · 12평 이하는 기본요금</div><div class="pr" id="py-price">324,000원</div></div>
+      <div class="step"><button type="button" id="py-m" aria-label="평수 빼기">−</button><span id="py">24</span><button type="button" id="py-p" aria-label="평수 더하기">+</button></div>
+    </div>
+    <div class="choice c2" id="elev" style="border-top:1px solid var(--line)">
+      <button type="button" class="on" data-v="1">엘리베이터 있음<small>추가비용 없음</small></button>
+      <button type="button" data-v="0">엘리베이터 없음<small>3층부터 양중비</small></button>
+    </div>
+    <div class="item sub-ctl" id="floor-row" style="border-top:0">
+      <div class="tx"><b>작업 층수</b><div class="note">3층 10,000원부터 층마다 +10,000원</div><div class="pr" id="fl-price">+10,000원</div></div>
+      <div class="step"><button type="button" id="fl-m" aria-label="층 빼기">−</button><span id="fl">3</span><button type="button" id="fl-p" aria-label="층 더하기">+</button></div>
+    </div>
+  </div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">③ 공간 구조</h2>
+  <p style="font-size:13.5px;color:var(--sub);margin:0 4px 10px">현장 파악용이에요. 금액에는 영향이 없어요.</p>
+  <div class="card" id="rooms"></div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">④ 추가 작업 <small style="font-size:13px;color:#ea580c;font-weight:700">추가금 발생 · 현장 확인 후 안내</small></h2>
+  <p style="font-size:13.5px;color:var(--sub);margin:0 4px 10px">필요한 작업만 눌러 주세요. 사진·현장 확인 후 금액을 먼저 안내드리고 진행해요.</p>
+  <div class="card"><div class="chips" id="paid">
+    <button type="button" data-v="복층 구조">+ 복층 구조</button>
+    <button type="button" data-v="추가 붙박이장">+ 추가 붙박이장</button>
+    <button type="button" data-v="통베란다">+ 통베란다</button>
+    <button type="button" data-v="깊은 곰팡이 제거">+ 깊은 곰팡이 제거</button>
+    <button type="button" data-v="프리미엄 컬비">+ 프리미엄 컬비</button>
+  </div></div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">⑤ 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2>
+  <div class="deal">🔥 입주청소와 함께하면 <b>파격할인가</b><small>1대째 1만원 · 2대째 2만원 · 3대째부터 대당 3만원 할인 (3대 6만원, 4대 9만원…)</small></div>
+  <div class="card" id="appl"></div>
+
+  <div class="sum"><ul id="sum"></ul></div>
+
+  <ul class="notes">
+    <li>안내 금액은 공급가액이에요. 카드 결제·현금영수증은 10%가 추가돼요.</li>
+    <li>하루 한 집만 작업해요. 오전 9시에 시작해 끝날 때까지 다른 현장으로 옮기지 않아요.</li>
+    <li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li>
+    <li>작업시간: 원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외 (오염 정도에 따라 달라져요)</li>
+    <li>짐이 있는 집, 심한 오염은 사진 확인 후 안내드려요. 주말·공휴일 추가 요금은 없어요.</li>
+  </ul>
+</div>
+
+<div class="bar"><div class="bar-in">
+  <div class="tot">
+    <div><small id="t-label">예상 금액 (공급가액)</small><div class="won" id="t-won">0원</div></div>
+    <div class="time">작업 시작<b>오전 9시</b></div>
+  </div>
+  <div class="miss" id="miss" hidden></div>
+  <div class="btns">
+    <a class="b-sms" href="tel:01082934151">📞 전화하기</a>
+    <button class="b-kakao" id="b-kakao" type="button">💬 카톡으로 견적 보내기</button>
+  </div>
+</div></div>
+<div class="toast" id="toast">견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요</div>
+
+<script src="assets/bh-picker.js?v=2"></script>
+<script>
+(function(){
+  /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
+  var P={base:180000, basePy:12, perPy:12000, lift:10000};
+  var APPL=[
+    {id:'tong',n:'통돌이 세탁기',p:80000,img:'p_tong.jpg'},
+    {id:'drum',n:'드럼세탁기 단독·병렬',p:130000,img:'p_drum.jpg'},
+    {id:'builtin',n:'빌트인 세탁기 (9kg)',p:120000,img:'p_builtin.jpg'},
+    {id:'dryer',n:'건조기 단독·병렬',p:130000,img:'p_dryer_side.jpg'},
+    {id:'acwall',n:'벽걸이 에어컨',p:80000,img:'p_ac_wall.jpg'},
+    {id:'acstand',n:'스탠드 에어컨',p:120000,img:'p_ac_stand.jpg'},
+    {id:'ac1way',n:'천장형 1way (가정용)',p:90000,img:'ac_ceiling_1way.jpg'},
+    {id:'puri1',n:'LG 퓨리케어 1단',p:60000,img:'p_puri1.jpg'}
+  ];
+  var ROOMS=[{k:'방',v:3,min:0,max:6},{k:'화장실',v:2,min:1,max:4},{k:'베란다',v:1,min:0,max:4},{k:'다용도실',v:1,min:0,max:3}];
+  var st={house:'아파트',py:24,elev:true,fl:3,paid:[],q:{}};
+  var $=function(id){return document.getElementById(id);};
+  var won=function(n){return n.toLocaleString('ko-KR')+'원';};
+
+  function group(id,cb){var bs=$(id).querySelectorAll('button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on');});b.classList.add('on');cb(b.dataset.v);upd();};});}
+  group('house',function(v){st.house=v;});
+  group('elev',function(v){st.elev=v==='1';$('floor-row').classList.toggle('show',!st.elev);});
+  function stepper(m,p,get,set,min,max){$(m).onclick=function(){if(get()>min){set(get()-1);upd();}};$(p).onclick=function(){if(get()<max){set(get()+1);upd();}};}
+  stepper('py-m','py-p',function(){return st.py;},function(v){st.py=v;},8,80);
+  stepper('fl-m','fl-p',function(){return st.fl;},function(v){st.fl=v;},1,15);
+  ROOMS.forEach(function(r){
+    var row=document.createElement('div');row.className='item';
+    row.innerHTML='<div class="tx"><b></b></div><div class="step"><button type="button">−</button><span></span><button type="button">+</button></div>';
+    row.querySelector('b').textContent=r.k;var sp=row.querySelector('span'),bt=row.querySelectorAll('button');
+    var draw=function(){sp.textContent=r.v;bt[0].disabled=r.v<=r.min;bt[1].disabled=r.v>=r.max;};
+    bt[0].onclick=function(){if(r.v>r.min){r.v--;draw();upd();}};bt[1].onclick=function(){if(r.v<r.max){r.v++;draw();upd();}};
+    draw();$('rooms').appendChild(row);
+  });
+  $('paid').querySelectorAll('button').forEach(function(b){b.onclick=function(){var v=b.dataset.v,i=st.paid.indexOf(v);if(i>-1)st.paid.splice(i,1);else st.paid.push(v);b.classList.toggle('on',i<0);upd();};});
+  APPL.forEach(function(it){
+    st.q[it.id]=0;
+    var r=document.createElement('div');r.className='item';
+    var im=document.createElement('img');im.src='assets/images/'+it.img;im.alt=it.n;im.loading='lazy';r.appendChild(im);
+    var tx=document.createElement('div');tx.className='tx';var b=document.createElement('b');b.textContent=it.n;tx.appendChild(b);
+    var pr=document.createElement('div');pr.className='pr';pr.textContent=won(it.p);tx.appendChild(pr);r.appendChild(tx);
+    var s=document.createElement('div');s.className='step';
+    var mi=document.createElement('button');mi.type='button';mi.textContent='−';var q=document.createElement('span');q.textContent='0';
+    var pl=document.createElement('button');pl.type='button';pl.textContent='+';
+    mi.onclick=function(){if(st.q[it.id]>0){st.q[it.id]--;upd();}};pl.onclick=function(){if(st.q[it.id]<9){st.q[it.id]++;upd();}};
+    s.appendChild(mi);s.appendChild(q);s.appendChild(pl);r.appendChild(s);it.el={r:r,q:q,mi:mi};$('appl').appendChild(r);
+  });
+
+  function basePrice(){return P.base+Math.max(0,st.py-P.basePy)*P.perPy;}
+  function liftFee(){return !st.elev&&st.fl>=3?(st.fl-2)*P.lift:0;}
+  function applCount(){var n=0;APPL.forEach(function(it){n+=st.q[it.id];});return n;}
+  function applSum(){var s=0;APPL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
+  function applDisc(){var d=0;for(var i=1;i<=applCount();i++)d+=Math.min(i,3)*10000;return d;}
+  function roomsText(){return ROOMS.map(function(r){return r.k+' '+r.v;}).join(' · ');}
+
+  function text(total){
+    var L=['[블링하우스 입주청소 견적 문의]'];
+    L.push('- 기본: '+st.house+' / 분양 '+st.py+'평 = '+won(basePrice())+(st.py<=P.basePy?' (12평 이하 기본요금)':''));
+    L.push('- 엘리베이터: '+(st.elev?'있음':'없음('+st.fl+'층, 양중비 '+won(liftFee())+')'));
+    L.push('- 공간 구조: '+roomsText());
+    if(st.paid.length)L.push('- 추가 작업: '+st.paid.join(', ')+' (현장 확인 후 추가금)');
+    APPL.forEach(function(it){if(st.q[it.id])L.push('- '+it.n+' × '+st.q[it.id]+' = '+won(it.p*st.q[it.id]));});
+    if(applDisc())L.push('- 입주+가전 파격할인: -'+won(applDisc()));
+    L.push('예상 금액: '+won(total)+($('f-vat').checked?' (카드·현금영수증 10% 포함)':' (공급가액)'));
+    var n=$('f-name').value.trim(),t=$('f-tel').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,m=$('f-memo').value.trim();
+    if(n)L.push('성함: '+n);if(t)L.push('연락처: '+t);if(a)L.push('방문 주소: '+a);
+    if(d)L.push('희망 일정: '+d.replace(/-/g,'.')+' 오전 9시 시작');
+    if(m)L.push('요청 사항: '+m);
+    L.push('※ 주방·욕실·창틀 사진 함께 보내드려요');
+    return L.join('\n');
+  }
+  function upd(){
+    $('py').textContent=st.py;$('py-m').disabled=st.py<=8;$('py-price').textContent=won(basePrice())+(st.py<=P.basePy?' (기본요금)':'');
+    $('fl').textContent=st.fl;$('fl-price').textContent=liftFee()?'+'+won(liftFee()):'1~2층은 양중비 없음';
+    APPL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});
+    var total=basePrice()+liftFee()+applSum()-applDisc();
+    var vat=$('f-vat').checked,grand=vat?Math.round(total*1.1):total;
+    $('t-won').textContent=won(grand);$('t-label').textContent=vat?'예상 금액 (부가세 10% 포함)':'예상 금액 (공급가액)';
+    var ul=$('sum');ul.innerHTML='';
+    function li(a,b,c){var e=document.createElement('li');if(c)e.className=c;var x=document.createElement('span');x.textContent=a;var y=document.createElement('b');y.textContent=b;e.appendChild(x);e.appendChild(y);ul.appendChild(e);}
+    li('입주청소 ('+st.house+' · '+st.py+'평)',won(basePrice()));
+    if(liftFee())li('양중비 ('+st.fl+'층)','+'+won(liftFee()));
+    if(applCount())li('가전 분해세척 '+applCount()+'대','+'+won(applSum()));
+    if(applDisc())li('🔥 입주+가전 파격할인','-'+won(applDisc()),'disc');
+    if(st.paid.length)li('추가 작업: '+st.paid.join(', '),'현장 확인 후');
+    if(vat)li('카드·현금영수증 10%','+'+won(grand-total));
+    li('예상 금액',won(grand),'tot2');
+    window.__body=text(grand);
+    var miss=[];
+    if(!$('f-name').value.trim())miss.push('성함');
+    if(!$('f-area').value.trim())miss.push('주소');
+    if(!$('f-date').value)miss.push('희망 날짜');
+    window.__miss=miss;
+    $('miss').hidden=!miss.length;$('miss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
+    $('b-kakao').classList.toggle('off',miss.length>0);
+  }
+  ['f-name','f-area','f-memo','f-vat','f-tel'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});
+  $('f-tel').addEventListener('input',function(e){var d=e.target.value.replace(/[^0-9]/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);});
+  ['f-name','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
+  $('b-kakao').onclick=function(){
+    if(window.__miss.length){
+      var ids={'성함':'f-name','주소':'f-area'},f=window.__miss[0];
+      window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
+      if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
+      toast(window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
+    }
+    var go=function(){toast('견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요');setTimeout(function(){location.href='https://pf.kakao.com/_xhSJCX/chat';},900);};
+    try{navigator.clipboard.writeText(window.__body).then(go,function(){location.href='https://pf.kakao.com/_xhSJCX/chat';});}catch(e){location.href='https://pf.kakao.com/_xhSJCX/chat';}
+  };
+  window.__cal=BHPicker.mount({mode:'movein',days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;upd();}});
+  upd();
+})();
+</script>
+</body>
+</html>

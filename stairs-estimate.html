@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- v1: 가전 견적창과 같은 레이아웃으로 통일, blinghouse.kr 주소로 이전 -->
+<title>장안구 계단청소 예상견적 | 블링하우스</title>
+<meta name="description" content="수원 장안구 건물 계단청소 월 예상 금액을 바로 계산하고 카톡으로 상담하세요. 4층 이하 월 70,000원, 주 1회 대표 직접 방문." />
+<meta property="og:title" content="블링하우스 장안구 계단청소 예상견적" />
+<meta property="og:description" content="층수만 고르면 월 금액이 바로 나와요. 주 1회 정기 방문, 작업 후 영상 카톡 전송." />
+<meta property="og:image" content="https://blinghouse.kr/assets/images/og_blinghouse.jpg" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="assets/estimate.css?v=1" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#1d4ed8" />
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand">
+    <a class="home" href="https://blinghouse.kr/stairs.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
+    <a class="tel" href="tel:010-8293-4151">📞 010-8293-4151</a>
+  </div>
+  <h1>장안구 계단청소<br>예상견적 계산기</h1>
+  <p>층수만 고르면 월 금액이 바로 나와요. 아래 카톡 버튼으로 바로 상담하세요.</p>
+  <div class="pills"><span>수원 장안구 전용</span><span>주 1회 정기 방문</span><span>작업 후 영상 카톡 전송</span></div>
+</div></div>
+
+<div class="wrap">
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:22px 4px 10px">① 건물 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2>
+  <div class="card form">
+    <label for="f-name">성함 또는 건물명 <span class="req">*</span></label>
+    <input id="f-name" placeholder="예) 김OO / OO빌라 관리인" />
+    <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 대표가 연락드릴 번호)</small></label>
+    <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" />
+    <label for="f-dong">건물 위치 <span class="req">*</span></label>
+    <div class="row">
+      <div><select id="f-dong"><option>조원동</option><option>정자동</option><option>율전동</option><option>천천동</option><option>영화동</option><option>송죽동</option><option>연무동</option><option>파장동</option><option>이목동</option></select></div>
+      <div><input id="f-area" placeholder="도로명·건물명" /></div>
+    </div>
+    <label>현장 확인 방문 희망일 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
+    <input type="hidden" id="f-date" />
+    <div id="days" tabindex="-1"></div>
+    <div id="slots" style="margin-top:6px"></div>
+    <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
+    <textarea id="f-memo" placeholder="예) 필로티 주차장 있어요, 거미줄이 많아요"></textarea>
+  </div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">② 건물 층수 <span class="req">*</span></h2>
+  <p style="font-size:13.5px;color:var(--sub);margin:0 4px 10px">지하층과 필로티 1층을 포함한 층수예요. 예) 지하 1층 + 지상 4층 = 5층</p>
+  <div class="card"><div class="choice c2" id="floor">
+    <button type="button" class="on" data-v="4층 이하" data-p="70000">4층 이하<small>월 70,000원</small></button>
+    <button type="button" data-v="5층" data-p="80000">5층<small>월 80,000원</small></button>
+    <button type="button" data-v="6층" data-p="90000">6층<small>월 90,000원</small></button>
+    <button type="button" data-v="7층 이상" data-p="0">7층 이상<small>현장 확인 후 협의</small></button>
+  </div></div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">③ 방문 주기</h2>
+  <div class="card"><div class="info"><div><b>주 1회 정기 방문 (월 4회)</b><div style="font-size:13px;color:var(--sub)">월요일부터 정해진 구역을 순서대로 대표가 직접 방문</div></div><span>기본 적용</span></div></div>
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">④ 추가 옵션 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택 · 중복 가능)</small></h2>
+  <div class="card" id="opts">
+    <div class="item" data-v="해충방제" data-p="20000"><img src="assets/images/s_b5.jpg" alt="" loading="lazy" /><div class="tx"><b>해충방제 동시 진행</b><div class="note">기어다니는 해충·날벌레 약제를 번갈아 사용</div><div class="pr">월 +20,000원</div></div><div class="step"><button type="button" aria-label="해충방제 선택">+</button></div></div>
+    <div class="item" data-v="계단 화장실 청소" data-p="20000" data-nego="1"><img src="assets/images/s_s3.jpg" alt="" loading="lazy" /><div class="tx"><b>계단 화장실 청소</b><div class="note">화장실 1개 기준 · 크기에 따라 추가금</div><div class="pr">월 +20,000원~</div></div><div class="step"><button type="button" aria-label="화장실 청소 선택">+</button></div></div>
+  </div>
+
+  <div class="sum"><ul id="sum"></ul></div>
+
+  <ul class="notes">
+    <li>안내 금액은 공급가액이에요. 매달 1일~말일 서비스 후 다음 달 1일에 결제해요.</li>
+    <li>기본 작업: 계단·복도 쓸기와 닦기, 거미줄 제거, 출입문 유리·손잡이·우편함·난간·창틀 먼지 관리</li>
+    <li>엘리베이터 내부, 필로티 주차장 바닥, 분리수거장 주변 정리 포함 · 물청소와 적재물 정리는 하지 않아요.</li>
+    <li>현장 확인은 대표가 그날 작업을 마친 뒤 오후 늦게 방문해요. 방문 시간은 연락드려 협의해요.</li>
+    <li>해지는 그달 말일 7일 전까지 알려 주시면 돼요.</li>
+  </ul>
+</div>
+
+<div class="bar"><div class="bar-in">
+  <div class="tot">
+    <div><small>월 예상 금액 (주 1회)</small><div class="won" id="t-won">70,000원</div></div>
+    <div class="time">방문 주기<b>주 1회</b></div>
+  </div>
+  <div class="miss" id="miss" hidden></div>
+  <div class="btns">
+    <a class="b-sms" href="tel:01082934151">📞 전화하기</a>
+    <button class="b-kakao" id="b-kakao" type="button">💬 카톡으로 견적 보내기</button>
+  </div>
+</div></div>
+<div class="toast" id="toast">견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요</div>
+
+<script src="assets/bh-picker.js?v=2"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var won=function(n){return n.toLocaleString('ko-KR')+'원';};
+  var st={floor:'4층 이하',fp:70000,opts:[]};
+  var fbs=$('floor').querySelectorAll('button');
+  fbs.forEach(function(b){b.onclick=function(){fbs.forEach(function(x){x.classList.remove('on');});b.classList.add('on');st.floor=b.dataset.v;st.fp=+b.dataset.p;upd();};});
+  $('opts').querySelectorAll('.item').forEach(function(r){
+    var btn=r.querySelector('button');
+    var tog=function(){var v=r.dataset.v,i=st.opts.indexOf(v);if(i>-1)st.opts.splice(i,1);else st.opts.push(v);r.classList.toggle('on',i<0);btn.textContent=i<0?'✓':'+';upd();};
+    btn.onclick=function(e){e.stopPropagation();tog();};r.onclick=tog;r.style.cursor='pointer';
+  });
+  function optSum(){var s=0;$('opts').querySelectorAll('.item').forEach(function(r){if(st.opts.indexOf(r.dataset.v)>-1)s+=+r.dataset.p;});return s;}
+  function upd(){
+    var nego=!st.fp,total=st.fp+optSum(),hasNego=st.opts.indexOf('계단 화장실 청소')>-1;
+    $('t-won').textContent=nego?'현장 확인 후 협의':won(total)+(hasNego?'~':'');
+    var ul=$('sum');ul.innerHTML='';
+    function li(a,b,c){var e=document.createElement('li');if(c)e.className=c;var x=document.createElement('span');x.textContent=a;var y=document.createElement('b');y.textContent=b;e.appendChild(x);e.appendChild(y);ul.appendChild(e);}
+    li('계단청소 ('+st.floor+')',nego?'현장 확인 후 협의':'월 '+won(st.fp));
+    st.opts.forEach(function(v){li(v,v==='계단 화장실 청소'?'월 +20,000원~':'월 +20,000원');});
+    li('월 예상 금액',nego?'협의':won(total)+(hasNego?'~':''),'tot2');
+    var n=$('f-name').value.trim(),t=$('f-tel').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,m=$('f-memo').value.trim();
+    var L=['[블링하우스 장안구 계단청소 견적 문의]'];
+    if(n)L.push('성함/건물: '+n);if(t)L.push('연락처: '+t);
+    L.push('위치: 수원시 장안구 '+$('f-dong').value+' '+a);
+    L.push('층수: '+st.floor+' (지하·필로티 포함)');
+    L.push('주기: 주 1회 (월 4회)');
+    L.push('추가 옵션: '+(st.opts.length?st.opts.join(', '):'없음'));
+    L.push('월 예상 금액: '+(nego?'현장 확인 후 협의':won(total)+(hasNego?'~ (화장실 크기 협의)':'')));
+    L.push('현장 확인 희망일: '+(d?d.replace(/-/g,'.')+' (방문 시간은 연락 후 협의)':'연락 후 협의'));
+    if(m)L.push('요청 사항: '+m);
+    window.__body=L.join('\n');
+    var miss=[];if(!n)miss.push('성함');if(!a)miss.push('건물 위치');
+    window.__miss=miss;$('miss').hidden=!miss.length;$('miss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
+    $('b-kakao').classList.toggle('off',miss.length>0);
+  }
+  ['f-name','f-area','f-memo','f-tel','f-dong'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});
+  $('f-tel').addEventListener('input',function(e){var d=e.target.value.replace(/[^0-9]/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);});
+  ['f-name','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
+  $('b-kakao').onclick=function(){
+    if(window.__miss.length){
+      var ids={'성함':'f-name','건물 위치':'f-area'},f=window.__miss[0];
+      window.__miss.forEach(function(k){$(ids[k]).classList.add('bad');});
+      $(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);
+      toast(window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
+    }
+    var go=function(){toast('견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요');setTimeout(function(){location.href='https://pf.kakao.com/_xhSJCX/chat';},900);};
+    try{navigator.clipboard.writeText(window.__body).then(go,function(){location.href='https://pf.kakao.com/_xhSJCX/chat';});}catch(e){location.href='https://pf.kakao.com/_xhSJCX/chat';}
+  };
+  BHPicker.mount({mode:'stair',days:$('days'),slots:$('slots'),onChange:function(d){$('f-date').value=d;upd();}});
+  upd();
+})();
+</script>
+</body>
+</html>
