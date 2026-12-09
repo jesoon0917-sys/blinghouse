@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>블링하우스 예상견적·예약 | 서비스 선택</title>
+<!-- v2.6.1: 상단 블링하우스 로고, 하단 공식 홈페이지 배너, 애니메이션 -->
 <meta name="description" content="블링하우스 공식 예약 페이지. 가전 분해세척, 입주·이사청소, 계단청소 중 원하는 서비스를 고르면 예상 금액 확인과 희망 날짜 예약까지 바로 할 수 있어요." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -38,21 +39,62 @@
   .note p{font-size:14px;color:var(--sub);margin-top:6px}
   .note .tel{display:inline-block;margin-top:10px;font-weight:800;color:var(--navy);font-size:16px}
   footer{padding:22px 16px 40px;text-align:center;font-size:12.5px;color:#8792a6}
+
+  /* v2.6.1 로고·배너·애니메이션 */
+  .top{position:relative;overflow:hidden}
+  .top .wrap{position:relative;z-index:2}
+  .top::before,.top::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(124,196,255,.45),transparent 70%);z-index:1}
+  .top::before{width:280px;height:280px;right:-80px;top:-90px;animation:glow 7s ease-in-out infinite}
+  .top::after{width:200px;height:200px;left:-70px;bottom:-110px;animation:glow 9s ease-in-out infinite reverse}
+  @keyframes glow{0%,100%{transform:translate(0,0);opacity:.7}50%{transform:translate(-26px,18px);opacity:1}}
+  .spark{position:absolute;z-index:1;color:#bfe3ff;font-size:14px;animation:twinkle 2.8s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
+  .brand{gap:10px}
+  .brand .bh{width:42px;height:42px;border-radius:12px;display:block;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  .brand .logo{height:42px;background:#fff;border-radius:12px;padding:4px 10px;display:flex;align-items:center;box-shadow:0 6px 16px rgba(0,0,0,.2);animation:bob 4s ease-in-out infinite}
+  .brand .logo img{height:34px;width:auto;display:block}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.42s}.d5{animation-delay:.56s}.d6{animation-delay:.7s}.d7{animation-delay:.84s}
+  .svc{transition:transform .25s,box-shadow .25s}
+  .svc:hover,.svc:active{transform:translateY(-4px);box-shadow:0 16px 34px rgba(30,90,232,.18)}
+  .svc .ph{overflow:hidden}
+  .svc .ph img{animation:kb 14s ease-in-out infinite alternate}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+  .svc .no{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 0 0 rgba(30,90,232,.55)}60%{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 0 12px rgba(30,90,232,0)}}
+  .svc .go{position:relative;overflow:hidden}
+  .svc .go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+  .svc:nth-child(2) .go::after{animation-delay:1s}.svc:nth-child(3) .go::after{animation-delay:2s}
+  @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+  .svc .go i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+  .home{display:flex;align-items:center;gap:14px;margin:18px 16px 0;padding:18px;border-radius:20px;background:linear-gradient(120deg,#0b2a6b,#1e5ae8);color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(11,42,107,.25)}
+  .home::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(124,196,255,.4),transparent 70%);animation:glow 6s ease-in-out infinite}
+  .home .char{flex:none;width:86px;height:auto;position:relative;z-index:1;animation:float 3.4s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+  .home .tx{position:relative;z-index:1;min-width:0}
+  .home small{display:block;font-size:12.5px;color:#bfe3ff;font-weight:700}
+  .home b{display:block;font-size:18px;font-weight:900;margin-top:2px}
+  .home span{display:inline-block;margin-top:8px;background:#fff;color:#0b2a6b;font-weight:800;font-size:14px;border-radius:999px;padding:7px 14px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
+  <span class="spark" style="right:14%;top:22%">✦</span><span class="spark" style="right:30%;top:62%;animation-delay:.9s">✦</span><span class="spark" style="right:8%;top:70%;animation-delay:1.6s;font-size:10px">✦</span>
   <div class="wrap">
-    <div class="brand"><b>BH</b> 블링하우스</div>
-    <div class="safe">🔒 블링하우스 공식 홈페이지 blinghouse.kr</div>
-    <h1>어떤 서비스가 필요하세요?</h1>
-    <p>아래에서 고르시면 예상 금액을 바로 확인하고, 희망 날짜까지 남기실 수 있어요. 남겨 주시면 대표가 일정 확인 후 직접 연락드려요.</p>
+    <div class="brand rise"><img class="bh" src="favicon-192.png" alt="BH" /><span class="logo"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></span></div>
+    <div class="safe rise d1">🔒 블링하우스 공식 홈페이지 blinghouse.kr</div>
+    <h1 class="rise d2">어떤 서비스가 필요하세요?</h1>
+    <p class="rise d3">아래에서 고르시면 예상 금액을 바로 확인하고, 희망 날짜까지 남기실 수 있어요. 남겨 주시면 대표가 일정 확인 후 직접 연락드려요.</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="list">
-    <a class="svc" href="https://blinghouse.kr/care-estimate.html">
+    <a class="svc rise d4" href="https://blinghouse.kr/care-estimate.html">
       <div class="ph"><img src="assets/images/svc_care.jpg" alt="세탁기 튜브를 통째로 분리한 실제 작업 사진" /><span class="no">1</span></div>
       <div class="bd">
         <h2>가전 분해세척</h2>
@@ -62,11 +104,11 @@
           <li>제품을 고르면 합계 금액과 작업시간이 바로 나와요</li>
           <li>희망 날짜·시간을 남기면 예약 접수까지 한 번에</li>
         </ul>
-        <span class="go">가전 예상견적·예약하기 →</span>
+        <span class="go">가전 예상견적·예약하기 <i>→</i></span>
       </div>
     </a>
 
-    <a class="svc" href="https://jesoon0917-sys.github.io/blinghouse-movein/">
+    <a class="svc rise d5" href="https://jesoon0917-sys.github.io/blinghouse-movein/">
       <div class="ph"><img src="assets/images/svc_movein.jpg" alt="주방 상판에 세정제를 뿌리는 실제 입주청소 사진" /><span class="no">2</span></div>
       <div class="bd">
         <h2>입주·이사청소</h2>
@@ -76,11 +118,11 @@
           <li>평수를 넣으면 예상 금액이 바로 나와요</li>
           <li>작업 과정은 카톡으로 사진 공유, 마지막에 함께 검수</li>
         </ul>
-        <span class="go">입주청소 예상견적·예약하기 →</span>
+        <span class="go">입주청소 예상견적·예약하기 <i>→</i></span>
       </div>
     </a>
 
-    <a class="svc" href="https://jesoon0917-sys.github.io/blinghousestep/">
+    <a class="svc rise d6" href="https://jesoon0917-sys.github.io/blinghousestep/">
       <div class="ph"><img src="assets/images/svc_stairs.jpg" alt="청소를 마친 건물 출입구 계단 실제 사진" /><span class="no">3</span></div>
       <div class="bd">
         <h2>계단청소 <small style="font-size:14px;color:#5b6577;font-weight:700">(수원 장안구 전용)</small></h2>
@@ -90,12 +132,17 @@
           <li>층수·옵션을 고르면 월 금액이 바로 나와요</li>
           <li>현장 확인은 대표가 작업을 마친 오후 5시 이후 방문</li>
         </ul>
-        <span class="go">계단청소 예상견적 보기 →</span>
+        <span class="go">계단청소 예상견적 보기 <i>→</i></span>
       </div>
     </a>
   </div>
 
-  <div class="note">
+  <a class="home rise d7" href="https://blinghouse.kr/">
+    <img class="char" src="assets/images/bling_char.webp" alt="" />
+    <div class="tx"><small>BLINGHOUSE OFFICIAL</small><b>블링하우스 공식 홈페이지</b><span>실제 현장 사진·가격표 보러 가기 →</span></div>
+  </a>
+
+  <div class="note rise d7">
     <h3>링크가 걱정되시나요?</h3>
     <p>모든 버튼은 블링하우스가 직접 만든 견적 페이지로만 연결돼요. 결제나 개인정보 입력을 먼저 요구하지 않아요. 직접 통화가 편하시면 전화 주세요.</p>
     <a class="tel" href="tel:01082934151">📞 대표 직통 010-8293-4151</a>
