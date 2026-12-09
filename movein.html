@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>입주청소 · 이사청소 정찰제 | 블링하우스</title>
-<meta name="description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 분양평수 평당 12,000원 정찰제." />
+<meta name="description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 12평 이하 기본 180,000원, 1평 추가마다 12,000원 정찰제." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -462,8 +462,9 @@
 <script>
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
   window.PRICE={
-    perPy:12000,      /* 분양평수 평당 */
-    minFee:180000,    /* 최소 기본 금액 */
+    basePy:12,        /* 기본요금 적용 평수(이하) */
+    minFee:180000,    /* 12평 이하 기본요금 */
+    perPy:12000,      /* 12평 초과 1평당 추가 */
     liftFloor:10000,  /* 승강기 없는 3층 이상, 층당 양중비 */
     deposit:60000,    /* 예약금 */
     vat:10            /* 카드·현금영수증 추가 % */
@@ -546,7 +547,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="블링하우스" />
 <meta property="og:title" content="입주청소 · 이사청소 정찰제 | 블링하우스" />
-<meta property="og:description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 분양평수 평당 12,000원 정찰제." />
+<meta property="og:description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 12평 이하 기본 180,000원, 1평 추가마다 12,000원 정찰제." />
 <meta property="og:url" content="https://blinghouse.kr/movein.html" />
 <meta property="og:image" content="https://blinghouse.kr/assets/images/og_blinghouse.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -633,7 +634,7 @@ document.addEventListener('DOMContentLoaded',function(){
       </video>
     </div>
     <div class="trust">
-      <div><b>평당 12,000원 정찰제</b><span>분양평수 기준 · 최소 180,000원</span></div>
+      <div><b>12평 이하 180,000원</b><span>분양평수 기준 · 1평 추가마다 +12,000원</span></div>
       <div><b>대표 직접 · 하루 한 집</b><span>9시부터 끝날 때까지 한 집만</span></div>
       <div><b>완료 후 함께 검수</b><span>구역별로 같이 확인</span></div>
       <div><b>7일 이내 보완 A/S</b><span>미흡한 부분은 다시 방문</span></div>
@@ -786,13 +787,13 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="wrap center">
     <span class="eyebrow">PRICE</span>
     <h2 class="title">분양평수 기준<br />정찰제 요금</h2>
-    <p class="lead">평당 요금과 최소 금액이 정해져 있습니다. 정확한 예상 금액은 전용 견적 페이지에서 확인하세요.</p>
+    <p class="lead">12평 이하는 기본요금, 그 이상은 1평마다 같은 금액이 더해집니다. 정확한 예상 금액은 전용 견적 페이지에서 확인하세요.</p>
   </div>
   <div class="wrap">
     <div class="price-wrap">
       <div class="rate">
-        <div><small>분양평수 기준</small><b>평당 <span data-price="perPy"></span>원</b></div>
-        <div><small>최소 기본 금액</small><b><span data-price="minFee"></span>원~</b></div>
+        <div><small>12평 이하 기본요금</small><b><span data-price="minFee"></span>원</b></div>
+        <div><small>12평 초과 1평마다</small><b>+<span data-price="perPy"></span>원</b></div>
         <div><small>승강기 없는 3층 이상</small><b>층당 +<span data-price="liftFloor"></span>원</b></div>
         <div><small>예약금</small><b><span data-price="deposit"></span>원</b></div>
       </div>
@@ -837,7 +838,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="wrap">
     <div class="faq">
-      <details><summary>요금은 어떻게 정해지나요?</summary><p>분양평수 기준 평당 12,000원이고 최소 금액은 180,000원입니다. 승강기 없는 건물은 3층 10,000원부터 층마다 10,000원씩 양중비가 추가됩니다(4층 20,000원). 분양평수는 부동산 계약서에서 확인하실 수 있습니다. 특수 오염이 심한 경우에만 현장 확인 후 별도로 안내합니다.</p></details>
+      <details><summary>요금은 어떻게 정해지나요?</summary><p>분양평수 12평 이하는 기본 180,000원이고, 12평을 넘으면 1평마다 12,000원씩 더해집니다(예: 24평 324,000원). 승강기 없는 건물은 3층 10,000원부터 층마다 10,000원씩 양중비가 추가됩니다(4층 20,000원). 분양평수는 부동산 계약서에서 확인하실 수 있습니다. 특수 오염이 심한 경우에만 현장 확인 후 별도로 안내합니다.</p></details>
       <details><summary>작업 시간은 얼마나 걸리나요?</summary><p>원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외입니다. 오염 정도에 따라 달라질 수 있습니다.</p></details>
       <details><summary>언제 청소하는 게 가장 좋나요?</summary><p>짐이 들어오기 전, 빈집 상태일 때가 가장 좋습니다. 이사 당일 오전보다는 이사 전날을 권합니다. 전기와 수도는 연결되어 있어야 합니다.</p></details>
       <details><summary>외창(바깥 유리)과 방충망도 해주시나요?</summary><p>창은 안쪽 유리(내창)를 청소하고, 방충망은 틀 위주로 닦습니다. 외창과 방충망 망은 기본 범위에 포함되지 않습니다.</p></details>
@@ -933,7 +934,7 @@ document.addEventListener('DOMContentLoaded',function(){
       {k:['시간','얼마나 걸','소요','몇시간','몇 시간'],a:['작업 시간은 원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외예요. 오염 정도에 따라 달라질 수 있습니다.']},
       {k:['카드','현금영수증','부가세','세금계산서','vat'],a:['안내 금액은 공급가액입니다. 카드 결제나 현금영수증 발행 시 '+W('vat')+'가 추가돼요. 블링하우스는 간이사업자라 세금계산서는 발행할 수 없고, 현금영수증은 발행해 드려요.']},
       {k:['as','a/s','보완','재방문','미흡','불만'],a:['작업이 끝나면 함께 확인하고, 작업 후 7일 이내 청소가 미흡한 부분을 말씀해 주시면 다시 와서 보완합니다. (작업 범위 밖, 외창·방충망 망, 노후·자재 손상, 검수 후 새로 생긴 오염은 제외)']},
-      {k:['평','가격','얼마','비용','요금','견적'],a:['입주청소는 분양평수 기준 평당 '+W('perPy')+'이고, 최소 금액은 '+W('minFee')+'이에요. 예를 들어 24평이면 288,000원입니다. 승강기 없는 건물은 3층부터 양중비가 추가돼요. 분양평수는 부동산 계약서에서 확인하실 수 있어요.','분양평수 × '+W('perPy')+'으로 계산하고, 15평 이하는 '+W('minFee')+'입니다. 하단 “입주청소 예상견적 받기” 버튼으로 정확한 금액을 확인해 보세요.'],l:'price'},
+      {k:['평','가격','얼마','비용','요금','견적'],a:['입주청소는 분양평수 12평 이하 기본 '+W('minFee')+'이고, 12평을 넘으면 1평마다 '+W('perPy')+'씩 더해져요. 예를 들어 24평이면 324,000원입니다. 승강기 없는 건물은 3층부터 양중비가 추가돼요. 분양평수는 부동산 계약서에서 확인하실 수 있어요.','12평까지는 '+W('minFee')+', 그 이상은 1평마다 '+W('perPy')+'이 더해져요. 하단 “입주청소 예상견적 받기” 버튼으로 정확한 금액을 확인해 보세요.'],l:'price'},
       {k:['신축','분진'],a:['신축은 공사 분진이 수납장 안, 창틀 레일, 걸레받이 틈에 많이 남아요. 분진 제거 위주로 꼼꼼히 진행합니다.']},
       {k:['언제','전날','당일','전기','수도','준비','미리'],a:['짐이 들어오기 전 빈집 상태가 가장 좋고, 이사 당일 오전보다는 이사 전날을 권해요. 전기와 수도는 연결되어 있어야 합니다.']},
       {k:['지역','출장','어디','오시','동탄','분당','광교','영통','장안','권선','팔달','광주','용인','화성'],a:['수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 주소를 알려주시면 가능 여부를 바로 확인해 드려요.'],l:'kakao'},
@@ -1003,9 +1004,9 @@ document.addEventListener('DOMContentLoaded',function(){
     var py=document.getElementById('cPy'),fl=document.getElementById('cFl'),out=document.getElementById('cOut'),note=document.getElementById('cNote');if(!py)return;
     var el=1;[].forEach.call(document.querySelectorAll('#calc .seg button'),function(b){b.onclick=function(){el=+b.dataset.el;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);});calc();};});
     function calc(){var p=Math.max(0,parseInt(py.value,10)||0),f=Math.max(1,parseInt(fl.value,10)||1);
-      var base=Math.max(PRICE.minFee,p*PRICE.perPy),lift=(!el&&f>=3)?(f-2)*PRICE.liftFloor:0,t=base+lift;
+      var base=PRICE.minFee+Math.max(0,p-PRICE.basePy)*PRICE.perPy,lift=(!el&&f>=3)?(f-2)*PRICE.liftFloor:0,t=base+lift;
       out.textContent=t.toLocaleString('ko-KR')+'원';
-      var n=[];n.push(p*PRICE.perPy<PRICE.minFee?'최소 금액 적용':p+'평 × '+PRICE.perPy.toLocaleString('ko-KR')+'원');if(lift)n.push('양중비 '+lift.toLocaleString('ko-KR')+'원 포함');n.push('특수 오염·가전 제외');note.textContent=n.join(' · ');}
+      var n=[];n.push(p<=PRICE.basePy?'12평 이하 기본요금':'기본 '+PRICE.minFee.toLocaleString('ko-KR')+'원 + '+(p-PRICE.basePy)+'평 × '+PRICE.perPy.toLocaleString('ko-KR')+'원');if(lift)n.push('양중비 '+lift.toLocaleString('ko-KR')+'원 포함');n.push('특수 오염·가전 제외');note.textContent=n.join(' · ');}
     py.oninput=calc;fl.oninput=calc;calc();
   })();
 </script>
