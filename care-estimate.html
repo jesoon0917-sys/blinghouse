@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- v3.4: 문자 전송 삭제 — 카톡 채널로 견적 보내기 + 전화하기 -->
 <!-- v3.3: 연락처 선택 — 적으면 카톡 채널로, 비우면 문자로 -->
 <!-- v3.2: 연락처 필수 입력 추가 -->
 <!-- v3.1: 공용 날짜 선택기(assets/bh-picker.js) — 시작 16~19시, 일요일 휴무, 월 구분 -->
 <title>가전 분해세척 예상견적 | 블링하우스 수원</title>
-<meta name="description" content="세탁기·건조기·워시타워·에어컨·공기청정기 분해세척 예상 금액을 바로 계산하고 문자나 카톡으로 예약 문의하세요. 용량 관계없는 정찰제." />
+<meta name="description" content="세탁기·건조기·워시타워·에어컨·공기청정기 분해세척 예상 금액을 바로 계산하고 카톡으로 예약 문의하세요. 용량 관계없는 정찰제." />
 <meta property="og:title" content="블링하우스 가전 분해세척 예상견적" />
 <meta property="og:description" content="제품만 고르면 금액이 바로 나와요. 용량 관계없는 정찰제, 대표 직접 방문." />
 <meta property="og:image" content="https://blinghouse.kr/assets/images/hero_drum_removed.jpg" />
@@ -74,7 +75,7 @@ a{color:inherit;text-decoration:none}
 .tot .time b{display:block;font-size:16px;color:var(--ink)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .btns a,.btns button{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:13px 8px;cursor:pointer}
-.b-sms{background:var(--blue);color:#fff}
+.b-sms{background:#fff;color:var(--ink);border:1.5px solid #cbd5e1!important}
 .b-kakao{background:var(--kakao);color:#191919}
 .btns [hidden]{display:none!important}
 .req{color:#ef4444;font-weight:800}
@@ -99,7 +100,7 @@ a{color:inherit;text-decoration:none}
     <a class="tel" href="tel:010-8293-4151">📞 010-8293-4151</a>
   </div>
   <h1>가전 분해세척<br>예상견적 계산기</h1>
-  <p>제품만 고르면 금액이 바로 나와요. 아래에서 문자나 카톡으로 바로 예약 문의하세요.</p>
+  <p>제품만 고르면 금액이 바로 나와요. 아래 카톡 버튼으로 바로 예약 문의하세요.</p>
   <div class="pills"><span>용량 관계없는 정찰제</span><span>현장 추가요금 없음</span><span>대표 직접 방문</span></div>
 </div></div>
 
@@ -108,7 +109,7 @@ a{color:inherit;text-decoration:none}
   <div class="card form">
     <label for="f-name">성함 <span class="req">*</span></label>
     <input id="f-name" placeholder="예) 김OO" autocomplete="name" />
-    <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 적으시면 카톡 상담으로, 비우시면 문자로 보내요)</small></label>
+    <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 대표가 연락드릴 번호)</small></label>
     <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" />
     <label for="f-area">방문 주소 <span class="req">*</span></label>
     <input id="f-area" placeholder="예) 수원 장안구 정자동 OO아파트 101동" />
@@ -136,7 +137,7 @@ a{color:inherit;text-decoration:none}
     <li>작업 시간은 오염 정도에 따라 달라질 수 있어요.</li>
     <li>부품 부식·고착으로 분해 자체가 불가능한 경우(1% 내외)에만 원래대로 조립하고 출장비 20,000원이 발생해요.</li>
     <li>방문 지역: 수원 전 지역과 동탄·분당·경기 광주 등 인근 (장안구 기준 편도 약 1시간 이내)</li>
-    <li>문자를 보내실 때 <b>제품 사진 2~3장</b>(정면·옆면·주변 공간)을 함께 첨부해 주시면 바로 확정해 드려요.</li>
+    <li>카톡 채팅방에 <b>제품 사진 2~3장</b>(정면·옆면·주변 공간)을 함께 보내 주시면 바로 확정해 드려요.</li>
   </ul>
 </div>
 
@@ -147,13 +148,13 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="miss" id="miss" hidden></div>
   <div class="btns">
-    <a class="b-sms" id="b-sms" href="sms:01082934151">✉️ 문자로 견적 보내기</a>
-    <button class="b-kakao" id="b-kakao" type="button" hidden>💬 카톡으로 견적 보내기</button>
+    <a class="b-sms" id="b-sms" href="tel:01082934151">📞 전화하기</a>
+    <button class="b-kakao" id="b-kakao" type="button">💬 카톡으로 견적 보내기</button>
   </div>
 </div></div>
 <div class="toast" id="toast">견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요</div>
 
-<script src="assets/bh-picker.js"></script>
+<script src="assets/bh-picker.js?v=2"></script>
 <script>
 (function(){
   var IMG='assets/images/';
@@ -217,7 +218,7 @@ a{color:inherit;text-decoration:none}
     if(mins)L.push('예상 작업시간: 약 '+fmt(mins)+(unknown?' + 공기청정기':''));
     var n=$('f-name').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,t=$('f-time').value,m=$('f-memo').value.trim();
     if(n)L.push('성함: '+n);
-    var tel=$('f-tel').value.trim();L.push('연락처: '+(tel||'문자 발신 번호로 회신'));
+    var tel=$('f-tel').value.trim();if(tel)L.push('연락처: '+tel);
     if(a)L.push('방문 주소: '+a);
     if(d||t)L.push('희망 일정: '+(d?d.replace(/-/g,'.'):'')+(d&&t?' ':'')+t);
     if(m)L.push('요청 사항: '+m);
@@ -240,7 +241,6 @@ a{color:inherit;text-decoration:none}
     lines.forEach(function(l){var li=document.createElement('li');var a=document.createElement('span');a.textContent=l[0];var b=document.createElement('b');b.textContent=l[1];li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
     if(cnt&&vat){var li=document.createElement('li');li.innerHTML='<span>카드·현금영수증 10%</span>';var b=document.createElement('b');b.textContent='+'+won(grand-total);li.appendChild(b);ul.appendChild(li);}
     var body=cnt?text(grand,mins,unknown):'[블링하우스 가전 분해세척 문의]\n제품 사진과 함께 문의드려요.';
-    $('b-sms').href='sms:01082934151'+(isIOS?'&':'?')+'body='+encodeURIComponent(body);
     window.__body=body;
     var miss=[];
     if(!$('f-name').value.trim())miss.push('성함');
@@ -251,9 +251,7 @@ a{color:inherit;text-decoration:none}
     window.__miss=miss;
     $('miss').hidden=!miss.length;
     $('miss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
-    $('b-sms').classList.toggle('off',miss.length>0);$('b-kakao').classList.toggle('off',miss.length>0);
-    var k=$('f-tel').value.replace(/[^0-9]/g,'').length>=10;$('b-sms').hidden=k;$('b-kakao').hidden=!k;
-    document.querySelector('.btns').style.gridTemplateColumns='1fr';
+    $('b-kakao').classList.toggle('off',miss.length>0);
     window.__need=mins||60;if(window.__cal)window.__cal.refresh();
   }
   function block(e){
@@ -270,7 +268,6 @@ a{color:inherit;text-decoration:none}
   }
   $('f-tel').addEventListener('input',function(e){var d=e.target.value.replace(/[^0-9]/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);});
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});$(id).addEventListener('change',function(){this.classList.remove('bad');});});
-  $('b-sms').addEventListener('click',function(e){block(e);});
   $('b-kakao').onclick=function(){
     if(block())return;
     var done=function(){var t=$('toast');t.textContent='견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요';t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);setTimeout(function(){location.href='https://pf.kakao.com/_xhSJCX/chat';},900);};
