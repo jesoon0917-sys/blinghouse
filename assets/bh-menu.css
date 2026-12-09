@@ -60,3 +60,11 @@
 .bh-burger-est{margin-left:0;width:42px;height:42px;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.14)}
 .bh-burger-est span{background:#fff}
 .bh-burger-est:hover{border-color:#fff;background:rgba(255,255,255,.22)}
+/* v3.3: 견적창 메뉴 버튼을 화면 오른쪽 끝으로 */
+.top{position:relative}
+.top .bh-burger-est{position:absolute;top:22px;right:max(14px,env(safe-area-inset-right));z-index:5}
+header.top .bh-burger-est{top:28px}
+.bh-est-r{padding-right:52px}
+header.top .brand{padding-right:58px}
+@media(max-width:420px){header.top .brand .bh{display:none}}
+@media(min-width:900px){.bh-est-r,header.top .brand{padding-right:0}.top .bh-burger-est{right:24px}}
