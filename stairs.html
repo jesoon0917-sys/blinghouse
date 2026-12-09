@@ -455,7 +455,7 @@
   @media(max-width:760px){.agent-grid{grid-template-columns:1fr}}
   .agent{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(15,23,42,.08)}
   .ag-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px;color:#fff;flex-wrap:wrap}
-  .agent.in .ag-hd{background:#9f1d2c}.agent.out .ag-hd{background:#3f3f46}
+  .agent.in .ag-hd{background:linear-gradient(135deg,#1e3a8a,#1d4ed8)}.agent.out .ag-hd{background:linear-gradient(135deg,#c2410c,#ea580c)}.agent.in{border-top:0;box-shadow:0 10px 28px rgba(29,78,216,.14)}.agent.out{box-shadow:0 10px 28px rgba(234,88,12,.14)}.ag-cal{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18)}
   .ag-hd span{font-size:14px;font-weight:700;opacity:.9}.ag-hd b{font-size:20px;font-weight:800}
   .agent ul{list-style:none;margin:0;padding:18px 22px 22px;display:grid;gap:12px}
   .agent li{font-size:15px;line-height:1.55}
@@ -469,10 +469,14 @@
   .cal b{display:block;color:#fff;font-size:clamp(20px,2.6vw,28px);font-weight:900;padding:8px 0}
   .cal span{display:block;font-weight:700;font-size:14px;padding:10px 6px 2px;line-height:1.35}
   .cal small{display:block;font-size:12px;color:var(--sub);padding:0 6px 10px}
-  .c-in{border-color:#1e88e5}.c-in b{background:#1e88e5}
-  .c-hot{border-color:#e53935}.c-hot b{background:#e53935}
-  .c-out{border-color:#f4511e}.c-out b{background:#f4511e}
-  .c-in2{border-color:#1e40af}.c-in2 b{background:#1e40af}
+  /* v3.5 약제별 색 통일: 롱다운 플러스=파랑, 하이킬 유제=주황, 2종 교차=파랑+주황 */
+  .cal>.c-in,.cal>.c-in2{border-color:#1d4ed8}.c-in b,.c-in2 b{background:#1d4ed8}.c-in small,.c-in2 small{color:#1d4ed8;font-weight:800}
+  .cal>.c-out{border-color:#ea580c}.c-out b{background:#ea580c}.c-out small{color:#ea580c;font-weight:800}
+  .cal>.c-hot{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1d4ed8,#ea580c) border-box}.c-hot b{background:linear-gradient(90deg,#1d4ed8 50%,#ea580c 50%)}.c-hot small{font-weight:800;background:linear-gradient(90deg,#1d4ed8,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:0 0 16px}
+  .cal-legend span{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink)}
+  .cal-legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
+  .lg-in{background:#1d4ed8}.lg-out{background:#ea580c}.lg-hot{background:linear-gradient(90deg,#1d4ed8 50%,#ea580c 50%)}
   .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
   @media(max-width:860px){.rules{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.rules{grid-template-columns:1fr}}
@@ -775,7 +779,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="wrap">
     <div class="agent-grid">
       <div class="agent in">
-        <div class="ag-hd"><span>실내 공용부 전용</span><b>롱다운 플러스</b></div>
+        <div class="ag-hd"><span>실내 공용부 전용 · <em class="ag-cal">캘린더 파란 달</em></span><b>롱다운 플러스</b></div>
         <ul>
           <li><b>특징</b>냄새·얼룩이 적은 현탁제, 오래 남는 잔류 방어막</li>
           <li><b>대상</b>바퀴벌레·개미·그리마·거미 (기어다니는 해충)</li>
@@ -783,7 +787,7 @@ document.addEventListener('DOMContentLoaded',function(){
         </ul>
       </div>
       <div class="agent out">
-        <div class="ag-hd"><span>실외·습한 곳 전용</span><b>하이킬 유제</b></div>
+        <div class="ag-hd"><span>실외·습한 곳 전용 · <em class="ag-cal">캘린더 주황 달</em></span><b>하이킬 유제</b></div>
         <ul>
           <li><b>특징</b>빠른 살충 효과, 외부에서 들어오는 원천 차단</li>
           <li><b>대상</b>모기·파리·나방파리·날파리 (날아다니는 해충)</li>
@@ -794,6 +798,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
     <h3 class="cal-title">1~12월 연간 방역 캘린더</h3>
     <p class="cal-sub">계절마다 해충이 다르기 때문에, 달마다 약제와 구역을 바꿔 관리합니다.</p>
+    <div class="cal-legend"><span><i class="lg-in"></i>롱다운 플러스 (실내)</span><span><i class="lg-out"></i>하이킬 유제 (실외·습한 곳)</span><span><i class="lg-hot"></i>2종 교차 (해충 많은 달)</span></div>
     <div class="cal">
       <div class="c-in"><b>1월</b><span>실내 잔류 방어</span><small>롱다운 플러스</small></div>
       <div class="c-in"><b>2월</b><span>실내 잔류 방어</span><small>롱다운 플러스</small></div>
