@@ -4,8 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <!-- v1: 가전 견적창과 같은 레이아웃으로 통일, blinghouse.kr 주소로 이전 -->
+<!-- v2 (2026-12-11): 원룸 정찰제 160,000원(방 1개·15평 이하) 추가, 시공청소 포함 체크 시 청소 기본요금 +15% -->
 <title>입주·이사청소 예상견적 | 블링하우스 수원</title>
-<meta name="description" content="수원 입주·이사청소 예상 금액을 바로 계산하고 카톡으로 예약 문의하세요. 12평 이하 180,000원, 1평 추가마다 12,000원. 하루 한 집, 대표 직접 작업." />
+<meta name="description" content="수원 입주·이사청소 예상 금액을 바로 계산하고 카톡으로 예약 문의하세요. 원룸 정찰 160,000원, 12평 이하 180,000원, 1평 추가마다 12,000원. 하루 한 집, 대표 직접 작업." />
 <meta property="og:title" content="블링하우스 입주·이사청소 예상견적" />
 <meta property="og:description" content="평수만 넣으면 금액이 바로 나와요. 하루 한 집, 오전 9시 시작, 대표 직접 작업." />
 <meta property="og:image" content="https://blinghouse.kr/assets/images/og_blinghouse.jpg" />
@@ -36,7 +37,7 @@
   </div>
   <h1>입주·이사청소<br>예상견적 계산기</h1>
   <p>평수만 넣으면 금액이 바로 나와요. 아래 카톡 버튼으로 바로 예약 문의하세요.</p>
-  <div class="pills"><span>12평 이하 180,000원</span><span>1평 추가마다 +12,000원</span><span>하루 한 집 · 대표 직접</span></div>
+  <div class="pills"><span>원룸 정찰 160,000원</span><span>12평 이하 180,000원</span><span>1평 추가마다 +12,000원</span><span>하루 한 집 · 대표 직접</span></div>
 </div></div>
 
 <div class="wrap">
@@ -59,12 +60,17 @@
 
   <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">② 집 정보 <span class="req">*</span></h2>
   <div class="card">
+    <div class="choice c2" id="mode" style="border-bottom:1px solid var(--line)">
+      <button type="button" data-v="oneroom">원룸 정찰제<small>160,000원 고정</small></button>
+      <button type="button" class="on" data-v="py">평수로 계산<small>투룸·쓰리룸·아파트</small></button>
+    </div>
+    <div class="note" id="oneroom-note" style="display:none;margin:0 14px 12px;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:13px;line-height:1.5;color:var(--blue-d);font-weight:600">방 1개 · 15평 이하 원룸은 평수와 관계없이 <b>160,000원</b>이에요. 복층·1.5룸·분리형 원룸은 '평수로 계산'을 눌러 주세요.<br>🔥 세탁기·에어컨 분해세척을 같이 맡기시면 아래 <b>파격할인</b>이 함께 적용돼요.</div>
     <div class="choice" id="house">
       <button type="button" class="on" data-v="아파트">아파트</button>
       <button type="button" data-v="오피스텔">오피스텔</button>
       <button type="button" data-v="빌라·주택">빌라·주택</button>
     </div>
-    <div class="item">
+    <div class="item" id="py-row">
       <div class="tx"><b>분양평수</b><div class="note">부동산 계약서의 분양(공급) 면적 · 12평 이하는 기본요금</div><div class="pr" id="py-price">324,000원</div></div>
       <div class="step"><button type="button" id="py-m" aria-label="평수 빼기">−</button><span id="py">24</span><button type="button" id="py-p" aria-label="평수 더하기">+</button></div>
     </div>
@@ -84,6 +90,10 @@
 
   <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">④ 추가 작업 <small style="font-size:13px;color:#ea580c;font-weight:700">추가금 발생 · 현장 확인 후 안내</small></h2>
   <p style="font-size:13.5px;color:var(--sub);margin:0 4px 10px">필요한 작업만 눌러 주세요. 사진·현장 확인 후 금액을 먼저 안내드리고 진행해요.</p>
+  <div class="card" style="margin-bottom:10px;padding:2px 14px 14px">
+    <label class="chk"><input type="checkbox" id="f-build" /> <span><b>시공청소 포함</b> <span style="color:#ea580c;font-weight:800">(청소 기본요금 +15%)</span><br><small style="color:var(--sub);font-weight:600">인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small></span></label>
+    <div class="pr" id="build-price" style="margin:6px 0 0 28px;font-weight:800;color:var(--blue-d)"></div>
+  </div>
   <div class="card"><div class="chips" id="paid">
     <button type="button" data-v="복층 구조">+ 복층 구조</button>
     <button type="button" data-v="추가 붙박이장">+ 추가 붙박이장</button>
@@ -124,7 +134,7 @@
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
-  var P={base:180000, basePy:12, perPy:12000, lift:10000};
+  var P={base:180000, basePy:12, perPy:12000, lift:10000, oneroom:160000, build:0.15};  // oneroom: 원룸 정찰가, build: 시공청소 가산율(15%)
   var APPL=[
     {id:'tong',n:'통돌이 세탁기',p:80000,img:'p_tong.jpg'},
     {id:'drum',n:'드럼세탁기 단독·병렬',p:130000,img:'p_drum.jpg'},
@@ -136,12 +146,17 @@
     {id:'puri1',n:'LG 퓨리케어 1단',p:60000,img:'p_puri1.jpg'}
   ];
   var ROOMS=[{k:'방',v:3,min:0,max:6},{k:'화장실',v:2,min:1,max:4},{k:'베란다',v:1,min:0,max:4},{k:'다용도실',v:1,min:0,max:3}];
-  var st={house:'아파트',py:24,elev:true,fl:3,paid:[],q:{}};
+  var st={mode:'py',house:'아파트',py:24,elev:true,fl:3,paid:[],q:{}};
   var $=function(id){return document.getElementById(id);};
   var won=function(n){return n.toLocaleString('ko-KR')+'원';};
 
   function group(id,cb){var bs=$(id).querySelectorAll('button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on');});b.classList.add('on');cb(b.dataset.v);upd();};});}
   group('house',function(v){st.house=v;});
+  group('mode',function(v){
+    st.mode=v;var one=v==='oneroom';
+    $('py-row').style.display=one?'none':'';$('oneroom-note').style.display=one?'':'none';
+    if(one){ROOMS[0].v=1;ROOMS[1].v=1;ROOMS[2].v=0;ROOMS[3].v=0;ROOMS.forEach(function(r){r.draw&&r.draw();});}
+  });
   group('elev',function(v){st.elev=v==='1';$('floor-row').classList.toggle('show',!st.elev);});
   function stepper(m,p,get,set,min,max){$(m).onclick=function(){if(get()>min){set(get()-1);upd();}};$(p).onclick=function(){if(get()<max){set(get()+1);upd();}};}
   stepper('py-m','py-p',function(){return st.py;},function(v){st.py=v;},8,80);
@@ -152,7 +167,7 @@
     row.querySelector('b').textContent=r.k;var sp=row.querySelector('span'),bt=row.querySelectorAll('button');
     var draw=function(){sp.textContent=r.v;bt[0].disabled=r.v<=r.min;bt[1].disabled=r.v>=r.max;};
     bt[0].onclick=function(){if(r.v>r.min){r.v--;draw();upd();}};bt[1].onclick=function(){if(r.v<r.max){r.v++;draw();upd();}};
-    draw();$('rooms').appendChild(row);
+    r.draw=draw;draw();$('rooms').appendChild(row);
   });
   $('paid').querySelectorAll('button').forEach(function(b){b.onclick=function(){var v=b.dataset.v,i=st.paid.indexOf(v);if(i>-1)st.paid.splice(i,1);else st.paid.push(v);b.classList.toggle('on',i<0);upd();};});
   APPL.forEach(function(it){
@@ -168,7 +183,9 @@
     s.appendChild(mi);s.appendChild(q);s.appendChild(pl);r.appendChild(s);it.el={r:r,q:q,mi:mi};$('appl').appendChild(r);
   });
 
-  function basePrice(){return P.base+Math.max(0,st.py-P.basePy)*P.perPy;}
+  function basePrice(){return st.mode==='oneroom'?P.oneroom:P.base+Math.max(0,st.py-P.basePy)*P.perPy;}
+  function buildFee(){return $('f-build').checked?Math.round(basePrice()*P.build):0;}
+  function baseLabel(){return st.mode==='oneroom'?'원룸 정찰제':st.house+' · '+st.py+'평';}
   function liftFee(){return !st.elev&&st.fl>=3?(st.fl-2)*P.lift:0;}
   function applCount(){var n=0;APPL.forEach(function(it){n+=st.q[it.id];});return n;}
   function applSum(){var s=0;APPL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
@@ -177,7 +194,9 @@
 
   function text(total){
     var L=['[블링하우스 입주청소 견적 문의]'];
-    L.push('- 기본: '+st.house+' / 분양 '+st.py+'평 = '+won(basePrice())+(st.py<=P.basePy?' (12평 이하 기본요금)':''));
+    if(st.mode==='oneroom')L.push('- 기본: 원룸 정찰제 (방 1개·15평 이하) = '+won(basePrice()));
+    else L.push('- 기본: '+st.house+' / 분양 '+st.py+'평 = '+won(basePrice())+(st.py<=P.basePy?' (12평 이하 기본요금)':''));
+    if(buildFee())L.push('- 시공청소 포함 (+15%): +'+won(buildFee()));
     L.push('- 엘리베이터: '+(st.elev?'있음':'없음('+st.fl+'층, 양중비 '+won(liftFee())+')'));
     L.push('- 공간 구조: '+roomsText());
     if(st.paid.length)L.push('- 추가 작업: '+st.paid.join(', ')+' (현장 확인 후 추가금)');
@@ -195,12 +214,14 @@
     $('py').textContent=st.py;$('py-m').disabled=st.py<=8;$('py-price').textContent=won(basePrice())+(st.py<=P.basePy?' (기본요금)':'');
     $('fl').textContent=st.fl;$('fl-price').textContent=liftFee()?'+'+won(liftFee()):'1~2층은 양중비 없음';
     APPL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});
-    var total=basePrice()+liftFee()+applSum()-applDisc();
+    $('build-price').textContent=$('f-build').checked?'+'+won(buildFee())+' (청소 기본요금 '+won(basePrice())+'의 15%)':'체크하면 청소 기본요금의 15%가 더해져요';
+    var total=basePrice()+buildFee()+liftFee()+applSum()-applDisc();
     var vat=$('f-vat').checked,grand=vat?Math.round(total*1.1):total;
     $('t-won').textContent=won(grand);$('t-label').textContent=vat?'예상 금액 (부가세 10% 포함)':'예상 금액 (공급가액)';
     var ul=$('sum');ul.innerHTML='';
     function li(a,b,c){var e=document.createElement('li');if(c)e.className=c;var x=document.createElement('span');x.textContent=a;var y=document.createElement('b');y.textContent=b;e.appendChild(x);e.appendChild(y);ul.appendChild(e);}
-    li('입주청소 ('+st.house+' · '+st.py+'평)',won(basePrice()));
+    li('입주청소 ('+baseLabel()+')',won(basePrice()));
+    if(buildFee())li('시공청소 포함 (+15%)','+'+won(buildFee()));
     if(liftFee())li('양중비 ('+st.fl+'층)','+'+won(liftFee()));
     if(applCount())li('가전 분해세척 '+applCount()+'대','+'+won(applSum()));
     if(applDisc())li('🔥 입주+가전 파격할인','-'+won(applDisc()),'disc');
@@ -216,7 +237,7 @@
     $('miss').hidden=!miss.length;$('miss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
     $('b-kakao').classList.toggle('off',miss.length>0);
   }
-  ['f-name','f-area','f-memo','f-vat','f-tel'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});
+  ['f-name','f-area','f-memo','f-vat','f-tel','f-build'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});
   $('f-tel').addEventListener('input',function(e){var d=e.target.value.replace(/[^0-9]/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);});
   ['f-name','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
