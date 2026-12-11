@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <!-- v1: 가전 견적창과 같은 레이아웃으로 통일, blinghouse.kr 주소로 이전 -->
-<!-- v2 (2026-12-11): 원룸 정찰제 160,000원(방 1개·15평 이하) 추가, 시공청소 포함 체크 시 청소 기본요금 +15% -->
+<!-- v2 (2026-12-11): 원룸 정찰제 160,000원(방 1개·12평 이하) 추가 (v2.1: 15평→12평), 시공청소 포함 체크 시 청소 기본요금 +15% -->
 <title>입주·이사청소 예상견적 | 블링하우스 수원</title>
 <meta name="description" content="수원 입주·이사청소 예상 금액을 바로 계산하고 카톡으로 예약 문의하세요. 원룸 정찰 160,000원, 12평 이하 180,000원, 1평 추가마다 12,000원. 하루 한 집, 대표 직접 작업." />
 <meta property="og:title" content="블링하우스 입주·이사청소 예상견적" />
@@ -64,7 +64,7 @@
       <button type="button" data-v="oneroom">원룸 정찰제<small>160,000원 고정</small></button>
       <button type="button" class="on" data-v="py">평수로 계산<small>투룸·쓰리룸·아파트</small></button>
     </div>
-    <div class="note" id="oneroom-note" style="display:none;margin:0 14px 12px;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:13px;line-height:1.5;color:var(--blue-d);font-weight:600">방 1개 · 15평 이하 원룸은 평수와 관계없이 <b>160,000원</b>이에요. 복층·1.5룸·분리형 원룸은 '평수로 계산'을 눌러 주세요.<br>🔥 세탁기·에어컨 분해세척을 같이 맡기시면 아래 <b>파격할인</b>이 함께 적용돼요.</div>
+    <div class="note" id="oneroom-note" style="display:none;margin:0 14px 12px;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:13px;line-height:1.5;color:var(--blue-d);font-weight:600">방 1개 · 12평 이하 원룸은 평수와 관계없이 <b>160,000원</b>이에요. 복층·1.5룸·분리형 원룸은 '평수로 계산'을 눌러 주세요.<br>🔥 세탁기·에어컨 분해세척을 같이 맡기시면 아래 <b>파격할인</b>이 함께 적용돼요.</div>
     <div class="choice" id="house">
       <button type="button" class="on" data-v="아파트">아파트</button>
       <button type="button" data-v="오피스텔">오피스텔</button>
@@ -194,7 +194,7 @@
 
   function text(total){
     var L=['[블링하우스 입주청소 견적 문의]'];
-    if(st.mode==='oneroom')L.push('- 기본: 원룸 정찰제 (방 1개·15평 이하) = '+won(basePrice()));
+    if(st.mode==='oneroom')L.push('- 기본: 원룸 정찰제 (방 1개·12평 이하) = '+won(basePrice()));
     else L.push('- 기본: '+st.house+' / 분양 '+st.py+'평 = '+won(basePrice())+(st.py<=P.basePy?' (12평 이하 기본요금)':''));
     if(buildFee())L.push('- 시공청소 포함 (+15%): +'+won(buildFee()));
     L.push('- 엘리베이터: '+(st.elev?'있음':'없음('+st.fl+'층, 양중비 '+won(liftFee())+')'));
