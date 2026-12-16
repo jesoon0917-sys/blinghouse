@@ -116,5 +116,30 @@
     document.head.appendChild(st);
   }
   setInterval(liveTot, 300); document.addEventListener('DOMContentLoaded', liveTot); liveTot();
+  /* 링크로 들어올 때 위치 바로잡기: #calc 면 계산기 제목에 딱 맞추고, 아니면 맨 위 (브라우저가 예전 위치 기억하는 것 막음) */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  function fixLanding() {
+    var c = document.getElementById('calc');
+    if (location.hash === '#calc' && c) {
+      var n = 0; (function go() { c.scrollIntoView({ block: 'start' }); var mg = parseInt(getComputedStyle(c).scrollMarginTop) || 0; if (Math.abs(c.getBoundingClientRect().top - mg) > 12 && n++ < 6) setTimeout(go, 350); })();
+    } else if (!location.hash) { window.scrollTo(0, 0); }
+  }
+  addEventListener('load', function () { setTimeout(fixLanding, 50); });
+  /* 화면 가운데 아래 '아래로' 화살표: 처음 들어왔을 때와 계산기 제목이 보일 때 */
+  var arw = document.createElement('div'); arw.className = 'bh-arrows'; arw.setAttribute('aria-hidden', 'true'); arw.innerHTML = '<i></i><i></i><i></i>';
+  var acss = document.createElement('style');
+  acss.textContent = '.bh-arrows{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:58;width:44px;height:64px;pointer-events:none;opacity:0;transition:opacity .4s}.bh-arrows.show{opacity:1}.bh-arrows i{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-right:4px solid #dc2626;border-bottom:4px solid #dc2626;transform:rotate(45deg);opacity:0;animation:bhArw 1.5s infinite;filter:drop-shadow(0 1px 2px rgba(255,255,255,.9))}.bh-arrows i:nth-child(1){top:0}.bh-arrows i:nth-child(2){top:16px;animation-delay:.2s}.bh-arrows i:nth-child(3){top:32px;animation-delay:.4s}@keyframes bhArw{0%{opacity:0;transform:translateY(-6px) rotate(45deg)}40%{opacity:1}80%,100%{opacity:0;transform:translateY(8px) rotate(45deg)}}@media(max-width:860px){.bh-arrows{bottom:178px}}@media(min-width:861px){.bh-arrows{bottom:92px}}';
+  document.head.appendChild(acss);
+  var t0 = Date.now(), touched = false;
+  function arrows() {
+    if (!arw.parentNode && document.body) document.body.appendChild(arw);
+    var c = document.getElementById('calc'), show = false;
+    if (!touched && Date.now() - t0 < 6000 && scrollY < 200) show = true;
+    if (c) { var r = c.getBoundingClientRect(); if (r.top > -60 && r.top < innerHeight * 0.45) show = true; }
+    if (document.body.classList.contains('bh-typing')) show = false;
+    arw.classList.toggle('show', show);
+  }
+  addEventListener('scroll', function () { if (scrollY > 260) touched = true; arrows(); }, { passive: true });
+  setInterval(arrows, 500);
   window.BHGuide = BHGuide;
 })();
