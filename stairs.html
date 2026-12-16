@@ -641,6 +641,15 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/bh-menu.css?v=6" />
 <style>
+/* 승강기 유지보수 준비 중 */
+.lift-soon{background:linear-gradient(180deg,#f8fafc,#fff)}
+.lift-soon .eyebrow{color:#dc2626}
+.lift-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+.lift-grid figure{margin:0;background:#fff;border:1px solid #e6eaf0;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(15,23,42,.06);position:relative}
+.lift-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;filter:saturate(.9)}
+.lift-grid figcaption{font-size:13.5px;font-weight:700;padding:10px 12px;color:#0f172a}
+.lift-note{text-align:center;font-size:13.5px;color:var(--sub);margin-top:14px}
+@media(max-width:860px){.lift-grid{grid-template-columns:repeat(2,1fr)}.lift-grid figure:first-child{grid-column:1/-1}.lift-grid figure:first-child img{aspect-ratio:16/9}}
 /* ===== 계단청소 페이지 안 계산기 ===== */
 html{scroll-behavior:smooth}
 #calc{scroll-margin-top:84px}
@@ -1052,6 +1061,25 @@ header .hd{flex-wrap:nowrap}
 </section>
 
 <!-- 9. FAQ -->
+<!-- 승강기 유지보수 준비 중 -->
+<section class="lift-soon" id="lift">
+  <div class="wrap center">
+    <span class="eyebrow">COMING SOON</span>
+    <h2 class="title">승강기 유지보수 서비스<br />준비 중입니다</h2>
+    <p class="lead">대표는 승강기 유지보수 분야에서 14년 동안 일했고, 현장팀장으로 현장을 이끌었습니다. 계단청소로 관리하는 건물의 승강기까지 믿고 맡기실 수 있도록 유지보수 서비스를 준비하고 있어요. 지금은 접수하지 않고, 시작하면 이 자리에서 먼저 알려드릴게요.</p>
+  </div>
+  <div class="wrap">
+    <div class="lift-grid">
+      <figure><img src="assets/images/lift_1.jpg" alt="승강기 조작반 배선 작업 현장" loading="lazy" /><figcaption>조작반 배선 작업</figcaption></figure>
+      <figure><img src="assets/images/lift_2.jpg" alt="권상기 점검 현장" loading="lazy" /><figcaption>권상기 점검</figcaption></figure>
+      <figure><img src="assets/images/lift_3.jpg" alt="승강기 도어 장치 점검 현장" loading="lazy" /><figcaption>도어 장치 점검</figcaption></figure>
+      <figure><img src="assets/images/lift_4.jpg" alt="브레이크 정비 현장" loading="lazy" /><figcaption>브레이크 정비</figcaption></figure>
+      <figure><img src="assets/images/lift_5.jpg" alt="도르래 교체 작업 현장" loading="lazy" /><figcaption>도르래(시브) 교체</figcaption></figure>
+    </div>
+    <p class="lift-note">현장팀장으로 근무할 때 직접 작업한 사진입니다. 승강기 유지보수는 아직 서비스하지 않아요.</p>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap center">
     <span class="eyebrow">FAQ</span>
@@ -1120,7 +1148,7 @@ header .hd{flex-wrap:nowrap}
   <div class="chat-note">정확한 견적·예약은 대표가 직접 확인해 드립니다</div>
 </div>
 
-<script src="assets/blingi-ai.js"></script>
+<script src="assets/blingi-ai.js?v=3"></script>
 <script>
   /* ===== 블링이 상담 (규칙형 1단계) ===== */
   (function(){
@@ -1140,27 +1168,31 @@ header .hd{flex-wrap:nowrap}
     }
     var R=[
       {k:['화장실','변기'],a:['계단 화장실 청소는 월 '+W('toilet')+'~ 옵션이에요. 변기·바닥·세면대를 관리하고, 개수와 상태를 보고 확정합니다.']},
-      {k:['약제','약품','살충제','롱다운','하이킬','안전','냄새'],a:['약제는 2종을 번갈아 써요.\n· 실내 공용부: 롱다운 플러스 (바퀴·개미·그리마·거미)\n· 실외·습한 곳: 하이킬 유제 (모기·파리·나방파리)\n표준 희석 배율을 지키고, 청소가 끝난 뒤 도포하며, 손잡이·버튼처럼 손 닿는 곳에는 뿌리지 않습니다.']},
-      {k:['모기','파리','날파리','나방파리'],a:['모기·파리처럼 날아다니는 해충은 1층 화단, 주차장 배수구, 분리수거장, 정화조 주변에 하이킬 유제로 원천 차단해요. 여름철(5~9월)에 집중합니다.']},
+      {k:['약제','약품','살충제','롱다운','하이킬','안전','냄새'],a:['약제는 두 가지를 번갈아 써요. 실내 공용부에는 롱다운 플러스를 쓰는데, 냄새와 얼룩이 적은 현탁제라 오래 남는 잔류 방어막을 만들어 바퀴벌레·개미·그리마·거미 같은 기어다니는 해충을 막아요. 계단 모서리, 현관 틈새, 우편함 뒤, 창틀에 발라요. 실외나 습한 곳에는 하이킬 유제를 쓰는데, 살충 효과가 빨라서 모기·파리·나방파리·날파리처럼 밖에서 들어오는 해충을 1층 화단, 주차장 배수구, 분리수거장, 정화조 주변에서 원천 차단해요. 한 가지 약만 계속 쓰면 내성이 생기기 때문에 계절에 맞춰 번갈아 씁니다.']},
+      {k:['시기','언제','몇월','몇 월','월별','캘린더','계절','봄','여름','가을','겨울에','달마다'],a:['약제는 달마다 바꿔서 써요. 1월부터 4월까지는 실내 잔류 방어로 롱다운 플러스를 쓰고, 5월은 실외를 집중으로 하면서 실내도 함께 두 약제를 번갈아 써요. 6월은 실외와 실내를 교차해 하이킬 유제를 쓰고, 7월은 다시 실외 집중에 실내 교차로 두 약제를 함께 써요. 8월과 9월은 실내 교차로 하이킬 유제를 쓰고, 10월부터 12월까지는 다시 실내 잔류 방어로 롱다운 플러스를 씁니다. 해충이 가장 많은 5월과 7월에 두 약제를 함께 쓰는 셈이에요.']},
+      {k:['원칙','도포','뿌리','희석','손잡이'],a:['약은 네 가지 원칙을 지켜서 발라요. 첫째, 걸레질로 닦여 나가지 않도록 청소가 다 끝난 뒤 마지막에 뿌려요. 둘째, 물 1L당 정해진 희석 배율만큼 계량해서 섞어요. 셋째, 해충이 다니는 길을 따라 20~30cm 폭으로 띠처럼 밀착 분무해요. 넷째, 손잡이나 버튼처럼 입주민 손이 닿는 곳에는 뿌리지 않고 따로 닦아요.']},
+      {k:['모기','파리','날파리','나방파리','화단','정화조','배수구'],a:['모기·파리처럼 날아다니는 해충은 1층 화단, 주차장 배수구, 분리수거장, 정화조 주변에 하이킬 유제를 뿌려 원천 차단해요. 하이킬 유제는 5월부터 9월까지 집중해서 쓰고, 특히 5월과 7월에는 실내용 롱다운 플러스와 함께 번갈아 써요.']},
       {k:['해충','벌레','바퀴','개미','그리마','거미','방제','방역'],a:['정기 해충방제는 월 +'+W('pest')+' 옵션이에요. 해충퇴치 교육을 이수한 대표가 실내용(롱다운 플러스)·실외용(하이킬 유제) 약제를 계절에 맞춰 번갈아 도포해 내성을 줄입니다. 해충방제만 따로 하는 단독 서비스는 하지 않아요.']},
       {k:['단톡','카톡방','대화방','소통','연락'],a:['건물마다 전용 단톡방을 만들어요. 작업이 끝나면 영상과 사진으로 보고드리고, "박스 치워주세요" 같은 요청도 거기서 바로 받습니다.']},
       {k:['센서등','전구','누수','고장','시설'],a:['센서등·전구 교체 같은 시설관리는 아직 하지 않아요. '],l:'tel'},
       {k:['거미줄'],a:['네, 천장 모서리와 창틀 주변 거미줄 제거는 기본 관리에 포함돼요.']},
-      {k:['영상','사진','보고'],a:['건물별 전용 카톡방을 만들어, 매주 청소가 끝나면 그 주의 작업 영상을 편집해서 보내드려요. 건물에 가지 않으셔도 확인하실 수 있습니다.']},
+      {k:['현장 확인','현장확인','견적 방문','보러 오','방문 확인','현장 방문'],a:['현장 확인은 대표가 그날 작업을 마친 뒤 오후 늦게, 보통 오후 5시 이후에 방문해요. 방문 시간은 연락드려 협의하고, 희망 날짜는 이 페이지 계산기에서 고르실 수 있어요.']},
+      {k:['영상','사진','보고','확인','끝나고','끝나면','검수'],a:['건물별 전용 카톡방을 만들어, 매주 청소가 끝나면 그 주의 작업 영상을 편집해서 보내드려요. 건물에 가지 않으셔도 확인하실 수 있습니다.']},
       {k:['주2회','주 2회','두번','두 번','매일','주기','자주'],a:['현재는 주 1회 정기 방문만 운영해요. 주 2회가 필요하시면 방문 상담 후 안내해 드립니다.'],l:'tel'},
       {k:['폐기물','쓰레기','가구'],a:['대형 폐기물 수거·배출 대행은 기본에 포함되지 않아 별도로 협의합니다.']},
       {k:['상가','오피스텔','사무실','복합'],a:['상가·오피스텔 복합 건물은 층수·면적·화장실 수를 확인한 뒤 별도로 견적을 드려요.'],l:'kakao'},
       {k:['겨울','한파','얼어','얼음','결빙'],a:['한파 때는 계단이 얼지 않도록 물 사용을 줄이고 건조 상태를 확인하며 작업합니다.']},
       {k:['계약','세금계산서','결제','카드','부가세','해지','현금영수증'],a:['매월 1일부터 말일까지 관리하고 다음 달 1일에 결제해요. 해지는 그달 말일 7일 전까지 알려 주시면 됩니다. 간이사업자라 세금계산서는 발행할 수 없고, 현금영수증은 발행해 드려요(카드·현금영수증 10% 추가).'],l:'kakao'},
-      {k:['엘리베이터','승강기'],a:['엘리베이터 내부 측면 벽면과 바닥 청소는 기본에 포함돼요. 층수는 엘리베이터 유무와 함께 알려 주세요.']},
+      {k:['유지보수','점검','수리','고장 났','고장났','정기검사','승강기 관리','엘베 관리','승강기 서비스','멈췄','멈춰'],a:['승강기 유지보수 서비스는 지금 준비 중이라 아직 접수하지 않아요. 대표가 승강기 유지보수 14년 경력에 현장팀장까지 지낸 만큼 제대로 준비하고 있고, 시작하면 홈페이지에서 먼저 알려드릴게요. 승강기가 멈췄거나 고장 났다면 지금 관리 중인 승강기 유지보수 업체에 바로 연락해 주세요.']},
+      {k:['엘리베이터','승강기','엘베'],a:['엘리베이터 내부 측면 벽면과 바닥 청소는 계단청소 기본에 포함돼요. 승강기 유지보수 서비스는 지금 준비 중이라 아직 하지 않아요.']},
       {k:['필로티','주차장'],a:['필로티 주차장은 바닥 쓸기와 거미줄 제거까지 기본 포함이에요. 물청소는 하지 않습니다.']},
       {k:['물청소','호스','고압'],a:['계단 물청소는 하지 않아요. 쓸기·흡입 후 물걸레로 닦고, 창틀 오염이 심하면 가끔 휴대용 고압청소기로 정리하기도 해요.']},
       {k:['옥상'],a:['옥상은 계단까지만 청소해요.']},
       {k:['적재','짐','물건','자전거','박스'],a:['계단실에 쌓아 둔 물건은 치워 가며 청소하지 않아요. 물건이 없는 공간을 기준으로 관리합니다.']},
       {k:['요일','무슨 요일','몇 시','몇시','시간 지정'],a:['월요일부터 정해진 구역을 순서대로 돌며 방문해서, 요일·시간 지정은 어려워요. 순회 일정에 따라 요일이 바뀔 수 있어요.']},
       {k:['지역','어디','오시','조원','영화','송죽','정자','율전','천천','파장','연무','장안','팔달','권선','영통'],a:['계단청소는 수원시 장안구 전용이에요(조원동·영화동·송죽동·정자동·율전동·천천동·파장동·연무동 등). 다른 지역은 전화로 먼저 확인해 주세요.'],l:'tel'},
-      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 기준 월 요금이에요(층수는 지하 포함).\n· 4층 이하(필로티 포함) '+W('f4')+'\n· 5층 '+W('f5')+'\n· 6층 '+W('f6')+'\n· 7층 이상: 현장 확인 후 협의\n옵션: 화장실 '+W('toilet')+'~, 해충방제 +'+W('pest')],l:'price'},
-      {k:['범위','뭐 해','무엇','어디까지','포함'],a:['기본 관리는 계단·복도 쓸기와 물걸레, 거미줄 제거, 필로티 주차장 쓸기, 엘리베이터 내부 벽면·바닥, 현관 앞·분리수거장 주변 정리, 출입문 유리·손잡이·우편함·난간·창틀·초인종 먼지 관리예요. 매주 작업 영상도 보내드려요.']},
+      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 방문 기준 월 요금은 지하와 필로티를 포함한 층수로 정해져요. 4층 이하는 '+W('f4')+', 5층은 '+W('f5')+', 6층은 '+W('f6')+'이고, 7층 이상은 현장을 확인한 뒤 협의해요. 옵션으로 계단 화장실 청소는 월 '+W('toilet')+'부터, 해충방제는 월 '+W('pest')+'이 더해져요.'],l:'price'},
+      {k:['범위','뭐 해','무엇','어디까지','포함','우편함','유리','손잡이','난간','창틀','초인종','현관','분리수거','낙엽'],a:['기본 관리는 계단·복도 쓸기와 물걸레, 거미줄 제거, 필로티 주차장 쓸기, 엘리베이터 내부 벽면·바닥, 현관 앞·분리수거장 주변 정리, 출입문 유리·손잡이·우편함·난간·창틀·초인종 먼지 관리예요. 매주 작업 영상도 보내드려요.']},
       {k:['더러','오염','방치','심한'],a:['오래 방치된 건물도 가능해요. 다만 첫 방문 때 집중 정리가 필요하면 현장 확인 후 추가 비용 여부를 먼저 안내드립니다.'],l:'kakao'},
       {k:['대표','직접','하청','알바','누가','경력'],a:['하청·알바 없이 대표가 직접 매주 방문해요. 승강기 유지보수 14년 경력과 해충퇴치 교육 이수 이력이 있습니다.']},
       {k:['예약','시작','상담','문의','신청'],a:['건물 위치(장안구 동 이름), 층수와 엘리베이터 유무, 화장실·해충방제 옵션 필요 여부를 알려주시면 월 관리비를 바로 안내드려요.'],l:'kakao,tel'},
@@ -1174,15 +1206,41 @@ header .hd{flex-wrap:nowrap}
       R.forEach(function(r,i){if(r.k.some(function(k){return t.indexOf(k.toLowerCase())>-1;}))hits.push(i);});
       var idx=function(w){for(var i=0;i<R.length;i++){if(R[i].k[0]===w)return i;}return -1;};
       if(hits.length>1)hits=hits.filter(function(i){return i!==idx('층')&&i!==idx('예약');});
-      if(hits.indexOf(idx('약제'))>-1||hits.indexOf(idx('모기'))>-1)hits=hits.filter(function(i){return i!==idx('해충');});
+      if(hits.indexOf(idx('약제'))>-1||hits.indexOf(idx('모기'))>-1||hits.indexOf(idx('시기'))>-1||hits.indexOf(idx('원칙'))>-1)hits=hits.filter(function(i){return i!==idx('해충');});
+      var pestQ=/약|방제|방역|해충|벌레|롱다운|하이킬/.test(t);
+      if(pestQ&&/\d{1,2}\s*월|몇\s*월|시기|언제|계절|여름|봄|가을|겨울/.test(t))hits=[idx('시기')];
+      if(hits.indexOf(idx('시기'))>-1&&!pestQ)hits=hits.filter(function(i){return i!==idx('시기');});
+      if(hits.indexOf(idx('현장 확인'))>-1)hits=hits.filter(function(i){return i!==idx('영상');});
+      if(hits.indexOf(idx('유지보수'))>-1)hits=hits.filter(function(i){return i!==idx('엘리베이터')&&i!==idx('센서등');});
+      if(hits.length===0){var ps=pageFind(t);if(ps){add(ps,'bot');return true;}}
+      if(hits.length===0)return false;
       if(hits.length===0){add(pick('fb',['그 질문은 문자로 남겨 주시면 대표가 직접 답드려요. 확정이 필요한 부분은 대표가 직접 안내드립니다.','이 질문은 제가 확실하게 답하기 어려워요. 대표에게 바로 물어보시면 빠르게 답드립니다.']),'bot','kakao,tel');return;}
       hits.slice(0,3).forEach(function(i){var r=R[i];add(pick('r'+i,r.a),'bot',r.l);});
+      return true;
     }
-    var quick=['월 요금','해충방제','사용 약제','단톡방 보고','방문 지역'];
+    /* 페이지 본문에서 질문과 가장 많이 겹치는 문장을 찾아 그대로 답 */
+    var SENT=null;
+    function pageFind(t){
+      if(!SENT){SENT=[];var INL=/^(B|I|EM|STRONG|SPAN|BR|A|MARK|SMALL|SUP|SUB)$/;
+        [].forEach.call(document.querySelectorAll('section *'),function(e){
+          if(e.closest('.chat,#calc,nav,header,footer,.dock,.float,summary,script,style,button'))return;
+          if(INL.test(e.tagName)&&e.parentElement&&!/^(SECTION|DIV|ARTICLE|FIGURE)$/.test(e.parentElement.tagName))return;
+          if([].some.call(e.children,function(c){return !INL.test(c.tagName);}))return;
+          [].map.call(e.childNodes,function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim().split(/(?<=[.다요])\s+/).forEach(function(x){x=x.trim();if(x.length>=8&&x.length<=170&&SENT.indexOf(x)<0)SENT.push(x);});});}
+      var w=t.replace(/[?!.,~]/g,' ').split(' ').filter(function(x){return x.length>=2;}).map(function(x){return x.replace(/(은|는|이|가|을|를|에|도|요|나요|까요|인가요|있나요|하나요|해요|어요)$/,'');}).filter(function(x){return x.length>=2;});
+      var STOP=['어떻게','어떤','무엇','뭐','관리','청소','해요','하나요','되나요','있나요','괜찮','가능','혹시','그럼','정도','건가요','해주','주나요','알려'];w=w.filter(function(x){return !STOP.some(function(k){return x.indexOf(k)===0;});});
+      if(!w.length)return '';
+      var sc=SENT.map(function(x,i){var n=0;w.forEach(function(k){if(x.indexOf(k)>-1)n+=k.length;});return [n,i];}).filter(function(a){return a[0]>=2;}).sort(function(a,b){return b[0]-a[0];});
+      if(!sc.length)return '';
+      var out=[];sc.slice(0,3).forEach(function(a){var x=SENT[a[1]];if(out.indexOf(x)<0)out.push(x);});
+      return '홈페이지 안내 내용이에요. '+out.slice(0,2).map(function(x){return /[.다요]$/.test(x)?x:x+'.';}).join(' ');
+    }
+    var quick=['월 요금','해충방제','약제 사용 시기','방문 지역','승강기 유지보수'];
     quick.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){send(q);};chips.appendChild(b);});
     function send(q){if(!q.trim())return;add(q,'me');
-      if(window.BlingiAI){BlingiAI.ask(q,{body:body,add:add,send:send,page:'계단청소',fallback:function(){answer(q);}});return;}
-      setTimeout(function(){answer(q);},350);}
+      setTimeout(function(){if(answer(q))return;
+        if(window.BlingiAI){BlingiAI.ask(q,{body:body,add:add,send:send,page:'계단청소',fallback:function(){add('그 질문은 문자로 남겨 주시면 대표가 직접 답드려요.','bot','kakao,tel');}});return;}
+        add('그 질문은 문자로 남겨 주시면 대표가 직접 답드려요.','bot','kakao,tel');},300);}
     var greeted=false;
     function open(){box.classList.add('open');fab.style.display='none';
       if(!greeted){greeted=true;add('안녕하세요, 블링하우스 블링이입니다 🙂\n장안구 계단청소·해충방제를 대표가 직접 관리해요. 월 요금, 방역 약제, 단톡방 보고까지 편하게 물어보세요.');}

@@ -1,5 +1,6 @@
 /* 블링이 AI 상담 연결 (홈페이지 v2.2)
    - 상담창 질문을 블링이 서버(/web)로 보내 카톡 블링이와 같은 기준서로 답을 받습니다.
+   - v2.3: 답에 나오는 카톡 채널 안내는 문자로 바꿔 보여줍니다.
    - 서버가 응답하지 않으면 각 페이지의 정해진 답(규칙형)으로 대신 답합니다. */
 (function () {
   var API = 'https://blingi.jesoon0917-c48.workers.dev/web';
@@ -75,6 +76,8 @@
     }).then(function (j) {
       clearTimeout(timer); dot.remove();
       if (!j || !j.text) throw new Error('empty');
+      /* 문의 창구는 문자로 통일: 서버 답의 카톡 채널 안내를 문자로 바꿈 (계약 후 카톡방 안내는 유지) */
+      j.text = String(j.text).replace(/카카오톡\s*채널|카톡\s*채널/g, '문자').replace(/카톡으로/g, '문자로').replace(/카톡 상담/g, '문자 상담').replace(/카톡에/g, '문자에');
       history = msgs.concat([{ role: 'assistant', content: j.text }]).slice(-10);
       o.add(j.text, 'bot', j.handoff ? 'kakao,tel' : null);
       if (j.image) image(o.body, j.image);
