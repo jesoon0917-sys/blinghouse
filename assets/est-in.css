@@ -97,6 +97,11 @@ section.bh-calc{padding:64px 0 56px;background:#f4f7fc;scroll-margin-top:14px!im
 .bh-est .form .bh-on:focus{outline:none}
 .bh-est #days.bh-on,.bh-est #slots.bh-on,.bh-est #list.bh-on,.bh-est #paidBox.bh-on{outline:2px solid #dc2626;outline-offset:4px;border-radius:14px}
 .bh-est .b-kakao.bh-on{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(220,38,38,.55)}
+.bh-est .in-card{border-radius:14px;margin-top:2px}
+.bh-est .form .in-card label.chk{margin-top:12px}
+.bh-est #paidNone.on{border-color:#64748b;background:#f1f5f9;color:#334155}
+.bh-est #paidBox.bh-on{outline:2px solid #dc2626;outline-offset:4px;border-radius:14px}
+.bh-est .memo-card{padding:16px;margin-top:14px}
 /* 추가 옵션 선택 유무 */
 .bh-opchk{margin-top:12px;padding:14px;border:1.5px dashed #cbd5e1;border-radius:14px;background:#fff}
 .bh-opchk p{margin:0 0 10px;font-weight:800;font-size:15px;color:#0f172a}

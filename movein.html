@@ -808,17 +808,8 @@ document.addEventListener('DOMContentLoaded',function(){
     <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
     <label for="f-area">방문 주소 <span class="req">*</span></label>
     <input id="f-area" placeholder="정자동 OO아파트 101동 1203호" />
-    <label>희망 날짜 <span class="req">*</span> <small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></label>
-    <input type="hidden" id="f-date" />
-    <div id="days" tabindex="-1"></div>
-    <div id="slots" style="margin-top:6px"></div>
-    <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
-    <textarea id="f-memo" placeholder="신축 아파트예요, 곰팡이가 조금 있어요"></textarea>
-    <label class="chk"><input type="checkbox" id="f-vat" /> 카드 결제·현금영수증 필요 (+10%)</label>
-  </div>
-
-  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">② 집 정보 <span class="req">*</span></h2>
-  <div class="card">
+    <label>집 정보 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(평수·엘리베이터)</small></label>
+    <div class="card in-card" id="houseBox">
     <div class="choice c2" id="mode" style="border-bottom:1px solid var(--line)">
       <button type="button" data-v="oneroom">원룸 정찰제<small>160,000원 고정</small></button>
       <button type="button" class="on" data-v="py">평수로 계산<small>투룸·쓰리룸·아파트</small></button>
@@ -842,27 +833,33 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="step"><button type="button" id="fl-m" aria-label="층 빼기">−</button><span id="fl">3</span><button type="button" id="fl-p" aria-label="층 더하기">+</button></div>
     </div>
   </div>
-
-  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">③ 공간 구조</h2>
-  <p style="font-size:13.5px;color:var(--sub);margin:0 4px 10px">현장 파악용이에요. 금액에는 영향이 없어요.</p>
-  <div class="card" id="rooms"></div>
-
-  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">④ 추가 작업 <small style="font-size:13px;color:#ea580c;font-weight:700">추가금 발생 · 현장 확인 후 안내</small></h2>
-  <p style="font-size:13.5px;color:var(--sub);margin:0 4px 10px">필요한 작업만 눌러 주세요. 사진·현장 확인 후 금액을 먼저 안내드리고 진행해요.</p>
-  <div class="card" style="margin-bottom:10px;padding:2px 14px 14px">
+    <label>희망 날짜 <span class="req">*</span> <small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></label>
+    <input type="hidden" id="f-date" />
+    <div id="days" tabindex="-1"></div>
+    <div id="slots" style="margin-top:6px"></div>
+    <label>추가 작업 <small style="color:#ea580c;font-weight:700">(추가금 발생 · 현장 확인 후 안내 · 없으면 '없음'을 눌러 주세요)</small></label>
+    <div id="paidBox"><div class="card in-card" style="margin-bottom:8px;padding:2px 14px 14px">
     <label class="chk"><input type="checkbox" id="f-build" /> <span><b>시공청소 포함</b> <span style="color:#ea580c;font-weight:800">(청소 기본요금 +15%)</span><br><small style="color:var(--sub);font-weight:600">인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small></span></label>
     <div class="pr" id="build-price" style="margin:6px 0 0 28px;font-weight:800;color:var(--blue-d)"></div>
   </div>
-  <div id="paidBox"><div class="card"><div class="chips" id="paid">
+  <div class="card in-card"><div class="chips" id="paidNoneRow"><button type="button" id="paidNone">✕ 추가 작업 없음</button></div><div class="chips" id="paid" style="padding-top:0">
     <button type="button" data-v="복층 구조">+ 복층 구조</button>
     <button type="button" data-v="추가 붙박이장">+ 추가 붙박이장</button>
     <button type="button" data-v="통베란다">+ 통베란다</button>
     <button type="button" data-v="깊은 곰팡이 제거">+ 깊은 곰팡이 제거</button>
     <button type="button" data-v="프리미엄 컬비">+ 프리미엄 컬비</button>
   </div></div></div>
-  <div id="paidChk"></div>
+    <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
+    <textarea id="f-memo" placeholder="신축 아파트예요, 곰팡이가 조금 있어요"></textarea>
+    <label class="chk"><input type="checkbox" id="f-vat" /> 카드 결제·현금영수증 필요 (+10%)</label>
+  </div>
 
-  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">⑤ 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2>
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 4px">② 공간 구조</h2>
+  <p style="font-size:13.5px;color:var(--sub);margin:0 4px 10px">현장 파악용이에요. 금액에는 영향이 없어요.</p>
+  <div class="card" id="rooms"></div>
+
+
+  <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">③ 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2>
   <div class="deal">🔥 2가지 이상 함께 맡기면 <b>품목당 10,000원 할인</b><small>입주청소 + 가전 1대 = 2만원 할인, 입주청소 + 가전 2대 = 3만원 할인</small></div>
   <div class="card" id="appl"></div>
 
@@ -1215,11 +1212,13 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var chk=BHGuide.check($('paidChk'),{title:'추가 작업 선택 유무',no:'추가 작업 없음',yes:'추가 작업 있음 · 선택 완료',
-    has:function(){return !!document.querySelector('#paid .on')||$('f-build').checked;},
-    clear:function(){document.querySelectorAll('#paid .on').forEach(function(b){b.click();});if($('f-build').checked){$('f-build').checked=false;$('f-build').dispatchEvent(new Event('change'));}}});
-  document.querySelectorAll('#paid button').forEach(function(b){b.addEventListener('click',function(){setTimeout(chk.sync,0);});});
-  $('f-build').addEventListener('change',function(){setTimeout(chk.sync,0);});
+  var none=false;
+  function has(){return !!document.querySelector('#paid .on')||$('f-build').checked;}
+  function syncNone(){if(has())none=false;$('paidNone').classList.toggle('on',none);}
+  $('paidNone').onclick=function(){document.querySelectorAll('#paid .on').forEach(function(b){b.click();});if($('f-build').checked){$('f-build').checked=false;$('f-build').dispatchEvent(new Event('change'));}none=true;syncNone();};
+  document.querySelectorAll('#paid button').forEach(function(b){b.addEventListener('click',function(){setTimeout(syncNone,0);});});
+  $('f-build').addEventListener('change',function(){setTimeout(syncNone,0);});
+  var chk={el:$('paidBox'),done:function(){return none||has();}};
   BHGuide({calc:$('calc'),step:function(){
     if(!BHGuide.filled($('f-name'),2))return $('f-name');
     if(!BHGuide.telOk($('f-tel'))&&!$('f-area').value.trim())return $('f-tel');
