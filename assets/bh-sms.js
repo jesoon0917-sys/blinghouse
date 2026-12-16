@@ -25,12 +25,17 @@
     if(toast)toast(msg);else alert(msg);
   }
   window.BHSMS={tel:TEL,show:SHOW,url:url,send:send,mobile:mobile};
-  /* sms: 링크는 PC에서 번호 안내 */
+  /* 문자 버튼은 어디서 눌러도 지금까지 쓴 견적 내용이 채워진 채로 열림 */
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="sms:"]');
-    if(!a||mobile)return;
+    if(!a)return;
+    var go=document.querySelector('[data-sms-send]');
+    if(a.classList.contains('bh-sms-go')&&go){e.preventDefault();go.click();return;}
+    var body=window.__stText||window.__body||'';
+    if(mobile){ if(body){e.preventDefault();send(body,null);} return; }
     e.preventDefault();
-    var b=document.createElement('div');b.textContent='문자 상담: '+SHOW+' (휴대폰 문자로 보내 주세요)';
+    if(body)copy(body);
+    var b=document.createElement('div');b.textContent=body?'견적 내용을 복사했어요. 휴대폰 문자로 '+SHOW+'에 붙여넣어 보내 주세요.':'문자 상담: '+SHOW+' (휴대폰 문자로 보내 주세요)';
     b.style.cssText='position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#0f172a;color:#fff;font-weight:700;font-size:15px;padding:13px 18px;border-radius:12px;z-index:9999;max-width:90vw;text-align:center';
     document.body.appendChild(b);setTimeout(function(){b.remove();},3200);
   });

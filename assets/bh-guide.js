@@ -21,6 +21,7 @@
         var y = t.tagName === 'TEXTAREA' ? b.top + parseFloat(cs.paddingTop) + parseFloat(cs.fontSize) * 0.9 : b.top + b.height * 0.62;
         return [b.left + parseFloat(cs.paddingLeft) + Math.max(w * 0.55, 18), y];
       }
+      if (t.closest('.dock')) return [b.left + b.width * 0.62, b.top + b.height * 0.22];
       if (t.tagName === 'BUTTON' || t.tagName === 'A') return [b.left + b.width * 0.72, b.top + b.height * 0.6];
       var btn = null, bs = t.querySelectorAll('button:not([disabled])');
       for (var i = 0; i < bs.length; i++) { var r0 = bs[i].getBoundingClientRect(); if (r0.width && r0.bottom > 60 && r0.top < innerHeight) { btn = bs[i]; break; } }
@@ -36,7 +37,8 @@
       var b = t.getBoundingClientRect();
       var bottomGap = innerWidth < 861 && !document.body.classList.contains('bh-typing') ? 170 : 40;
       var hh = document.querySelector('header'); hh = hh ? hh.offsetHeight : 64;
-      if (b.top < hh + 4 || b.top > vh - bottomGap) { f.classList.remove('show'); return; }
+      var fixedT = !!t.closest('.dock');
+      if (!fixedT && (b.top < hh + 4 || b.top > vh - bottomGap)) { f.classList.remove('show'); return; }
       var p = tip(t, b);
       f.style.left = (p[0] + scrollX - 12) + 'px'; f.style.top = (p[1] + scrollY - 2) + 'px'; f.classList.add('show');
     }
@@ -63,6 +65,8 @@
     return { place: place };
   }
 
+  /* 마지막 단계: 휴대폰은 아래 고정 '문자 견적요청 발송' 버튼, PC는 계산기 버튼 */
+  BHGuide.sendBtn = function (btn) { var d = document.querySelector('.dock .bh-sms-go'); return (innerWidth < 861 && d && d.offsetParent) ? d : btn; };
   BHGuide.filled = function (el, n) { return el.value.replace(/\s/g, '').length >= (n || 2) && document.activeElement !== el; };
   BHGuide.telOk = function (el) { var d = el.value.replace(/\D/g, ''); return d.length >= 11 || (d.length >= 10 && document.activeElement !== el); };
 

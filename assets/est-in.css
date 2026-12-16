@@ -113,6 +113,15 @@ section.bh-calc{padding:64px 0 56px;background:#f4f7fc;scroll-margin-top:14px!im
 .bh-est .op2 .seg button[data-a="0"].on{border-color:#64748b;background:#f1f5f9;color:#334155}
 .bh-est .op2.on{border-color:#93c5fd;background:#f5f9ff}
 .bh-est .op2.bh-on{outline:2px solid #dc2626;outline-offset:3px}
+.bh-est .op-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px}
+.bh-est .op-hd label{margin:0!important}
+.bh-est .op-none{font:inherit;font-weight:800;font-size:13.5px;padding:8px 14px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;white-space:nowrap;flex:none}
+.bh-est .op-none.on{background:#334155;border-color:#334155;color:#fff}
+.bh-est .op-none.bh-on{outline:2px solid #dc2626;outline-offset:3px}
+.bh-est .op2{cursor:pointer}
+.bh-est .op2 .ck{width:34px;height:34px;border-radius:10px;border:1.5px solid #93c5fd;display:grid;place-items:center;font-weight:900;color:#2563eb;flex:none;font-size:18px}
+.bh-est .op2.on .ck{background:#2563eb;color:#fff;border-color:#2563eb}
+.bh-sms-go.bh-on{box-shadow:0 0 0 3px #fff,0 0 0 6px #dc2626!important}
 /* 추가 옵션 선택 유무 */
 .bh-opchk{margin-top:12px;padding:14px;border:1.5px dashed #cbd5e1;border-radius:14px;background:#fff}
 .bh-opchk p{margin:0 0 10px;font-weight:800;font-size:15px;color:#0f172a}
@@ -128,7 +137,7 @@ section.bh-calc{padding:64px 0 56px;background:#f4f7fc;scroll-margin-top:14px!im
 .bh-opchk.bh-on{border:2px solid #dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.14)}
 @media(max-width:480px){.bh-opchk .b2{grid-template-columns:1fr}}
 /* 손가락 안내 */
-.bh-finger{position:absolute;z-index:40;width:40px;height:48px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));transition:left .45s ease,top .45s ease,opacity .3s;opacity:0}
+.bh-finger{position:absolute;z-index:75;width:40px;height:48px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));transition:left .45s ease,top .45s ease,opacity .3s;opacity:0}
 .bh-finger.show{opacity:1}
 .bh-finger svg{display:block;width:100%;height:100%;animation:bhTap 1.1s ease-in-out infinite;transform-origin:12px 2px}
 .bh-finger i{position:absolute;left:12px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(220,38,38,.7);animation:bhRip 1.1s ease-out infinite;opacity:0}
