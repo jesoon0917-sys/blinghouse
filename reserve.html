@@ -249,13 +249,13 @@
 <script src="assets/blingi-ai.js"></script>
 <script>
 (function(){
-  var KAKAO='https://pf.kakao.com/_xhSJCX/chat', TEL='tel:010-8293-4151';
+  var KAKAO='sms:010-8293-4151', TEL='tel:010-8293-4151';
   var fab=document.getElementById('chatFab'), box=document.getElementById('chat'), body=document.getElementById('chatBody');
   var chips=document.getElementById('chips'), form=document.getElementById('chatForm'), input=document.getElementById('chatInput');
   function add(text,who,links){
     var d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=text;
     if(links){var l=document.createElement('div');l.className='links';
-      if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.target='_blank';a.rel='noopener';a.textContent='💬 카톡 상담';a.style.cssText='background:#fee500;color:#191919';l.appendChild(a);}
+      if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.textContent='💬 문자 상담';a.style.cssText='background:#16a34a;color:#fff';l.appendChild(a);}
       if(links.indexOf('tel')>-1){var b=document.createElement('a');b.href=TEL;b.textContent='📞 010-8293-4151';b.style.cssText='background:#1e5ae8;color:#fff';l.appendChild(b);}
       d.appendChild(l);}
     body.appendChild(d);body.scrollTop=body.scrollHeight;
@@ -317,5 +317,6 @@
 })();
 </script>
 <script src="assets/bh-menu.js?v=2" defer></script>
+<script src="assets/bh-sms.js?v=1"></script>
 </body>
 </html>

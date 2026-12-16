@@ -50,7 +50,7 @@
   .btns{display:flex;flex-wrap:wrap;gap:10px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;padding:16px 24px;border-radius:14px}
   .btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.25)}
-  .btn-kakao{background:var(--kakao);color:#191919}
+  .btn-kakao{background:#16a34a;color:#fff}
   .btn-line{background:#fff;border:1px solid var(--line);color:var(--ink)}
   .hero-photo{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.16)}
   .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -513,7 +513,7 @@ document.addEventListener('DOMContentLoaded',function(){
         
         <div class="btns">
           <a class="btn btn-blue" href="tel:010-8293-4151">📞 대표 직통 010-8293-4151</a>
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_xhSJCX/chat" target="_blank" rel="noopener">💬 카톡으로 사진 견적</a>
+          <a class="btn btn-kakao" href="sms:010-8293-4151">💬 문자로 사진 견적</a>
           <a class="btn" href="care-estimate.html" style="background:#eff5ff;color:#1d4ed8">🧮 예상견적 계산하기</a>
         </div>
       </div>
@@ -660,7 +660,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <li>세탁실 출입문 폭 <b>75cm 이상</b>, 제품 앞 작업 공간 <b>2m 이상</b> 필요</li>
           <li>모델과 설치 환경에 따라 작업 가능 여부가 달라져, 예약 전 전체 사진을 확인합니다</li>
         </ul>
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_xhSJCX/chat" target="_blank" rel="noopener">💬 설치 사진 보내고 확인받기</a>
+        <a class="btn btn-kakao" href="sms:010-8293-4151">💬 설치 사진 보내고 확인받기</a>
       </div>
       <div class="stack-steps">
         <figure class="pwide"><img src="assets/images/lifter_space.jpg" alt="2단 적재 작업에 쓰는 전동 리프터와 필요한 작업 공간(출입문 75cm 이상, 전면 2m 이상)" loading="lazy" /></figure>
@@ -767,7 +767,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <details><summary>세탁조 클리너로 청소하면 안 되나요?</summary><p>클리너는 안쪽 표면에 도움이 되지만, 세탁조 뒷면과 바깥 통 사이에 붙은 오염까지는 닿지 않습니다. 오래 쌓인 오염은 분리해서 씻어야 합니다.</p></details>
       <details><summary>얼마나 자주 하면 좋나요?</summary><p>일반 가정은 1~2년에 한 번을 권합니다. 아기 옷을 자주 빨거나 빨래 냄새가 나기 시작했다면 더 일찍 하시는 게 좋습니다.</p></details>
       <details><summary>어느 지역까지 오시나요?</summary><p>수원시 장안구 기준 편도 약 1시간 이내로, 수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 장거리 출장비는 따로 받지 않습니다.</p></details>
-      <details><summary>주말이나 저녁에도 되나요?</summary><p>네. 주말도 예약이 비어 있으면 가능하고, 18시 이후 작업도 가능합니다. 상담은 매일 09:00~20:00, 카톡 채널에서는 AI 블링이가 24시간 먼저 답해 드려요.</p></details>
+      <details><summary>주말이나 저녁에도 되나요?</summary><p>네. 주말도 예약이 비어 있으면 가능하고, 18시 이후 작업도 가능합니다. 상담은 매일 09:00~20:00이고, 문자로 남겨 주시면 대표가 현장에서도 바로 확인해요.</p></details>
       <details><summary>여러 대 맡기면 할인되나요?</summary><p>2대 이상 함께 맡기시면 1대당 10,000원 할인됩니다. 또 2단 적재·워시타워의 드럼과 건조기를 함께 맡기시면 리프트 사용료 80,000원을 할인해 260,000원입니다.</p></details>
       <details><summary>세금계산서 발행되나요?</summary><p>블링하우스는 간이사업자라 세금계산서는 발행할 수 없고, 현금영수증은 발행해 드립니다(카드·현금영수증 10% 추가).</p></details>
       <details><summary>미리 준비할 것이 있나요?</summary><p>세탁기 안의 빨래를 꺼내 주시고, 세탁기 앞에 작업할 공간만 비워 주시면 됩니다.</p></details>
@@ -788,13 +788,13 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <div class="float">
   <a href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener" aria-label="네이버 블로그"><span class="ic" style="background:#03c75a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 5h4.3l3.6 6.1V5H18v14h-4.3l-3.6-6.1V19H6z"/></svg></span>네이버 블로그</a>
-  <a href="https://pf.kakao.com/_xhSJCX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 상담"><span class="ic" style="background:#fee500"><svg viewBox="0 0 24 24"><path fill="#3c1e1e" d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg></span>카톡 상담</a>
+  <a href="sms:010-8293-4151" aria-label="문자 상담"><span class="ic" style="background:#16a34a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm3 5.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></span>문자 상담</a>
   <a href="tel:010-8293-4151" aria-label="블링하우스 전화하기"><span class="ic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>블링하우스 전화하기</a>
 </div>
 <a class="est-pc" href="care-estimate.html">🧮 가전세척 예상견적 받기 <b>→</b></a>
 <div class="dock">
   <a class="est" href="care-estimate.html">🧮 가전세척 예상견적 받기 <b>→</b></a>
-  <a href="https://pf.kakao.com/_xhSJCX/chat" target="_blank" rel="noopener" style="background:#fee500;color:#191919">💬 카톡 사진견적</a>
+  <a href="sms:010-8293-4151" style="background:#16a34a;color:#fff">💬 문자 사진견적</a>
   <a href="tel:010-8293-4151" style="background:#2563eb;color:#fff">📞 전화 상담</a>
 </div>
 
@@ -812,7 +812,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
   /* ===== 블링이 상담 (규칙형 1단계) ===== */
   (function(){
-    var KAKAO='https://pf.kakao.com/_xhSJCX/chat', TEL='tel:010-8293-4151';
+    var KAKAO='sms:010-8293-4151', TEL='tel:010-8293-4151';
     var fab=document.getElementById('chatFab'), box=document.getElementById('chat'), body=document.getElementById('chatBody');
     var chips=document.getElementById('chips'), form=document.getElementById('chatForm'), input=document.getElementById('chatInput');
     var used={};
@@ -820,7 +820,7 @@ document.addEventListener('DOMContentLoaded',function(){
     function add(text,who,links){
       var d=document.createElement('div');d.className='msg '+(who||'bot');d.textContent=text;
       if(links){var l=document.createElement('div');l.className='links';
-        if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.target='_blank';a.rel='noopener';a.textContent='💬 카톡 상담';a.style.cssText='background:#fee500;color:#191919';l.appendChild(a);}
+        if(links.indexOf('kakao')>-1){var a=document.createElement('a');a.href=KAKAO;a.textContent='💬 문자 상담';a.style.cssText='background:#16a34a;color:#fff';l.appendChild(a);}
         if(links.indexOf('tel')>-1){var b=document.createElement('a');b.href=TEL;b.textContent='📞 전화';b.style.cssText='background:#2563eb;color:#fff';l.appendChild(b);}
         if(links.indexOf('price')>-1){var c=document.createElement('a');c.href='care-estimate.html';c.textContent='🧮 예상견적 바로 보기';c.style.cssText='background:#eff5ff;color:#1d4ed8';c.onclick=function(){box.classList.remove('open');};l.appendChild(c);}
         d.appendChild(l);}
@@ -829,11 +829,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var R=[
       {k:['매트리스','침대','커비','컬비','진드기'],a:['매트리스·침대 청소는 현재 진행하지 않습니다. 세탁기·건조기·에어컨·공기청정기 분해세척을 하고 있어요.']},
       {k:['실외기','2way','4way','2웨이'],a:['에어컨은 실내기만 청소하고, 실외기 청소는 하지 않아요. 천장형(시스템)은 가정용 1way만 진행합니다('+W('ac1way')+').']},
-      {k:['주말','저녁','야간','퇴근','18시','6시 이후'],a:['주말도 예약이 비어 있으면 가능하고, 18시 이후 작업도 가능해요. 원하시는 날짜를 카톡으로 남겨 주세요.'],l:'kakao'},
+      {k:['주말','저녁','야간','퇴근','18시','6시 이후'],a:['주말도 예약이 비어 있으면 가능하고, 18시 이후 작업도 가능해요. 원하시는 날짜를 문자로 남겨 주세요.'],l:'kakao'},
       {k:['할인','여러 대','여러대','2대','두 대','두대'],a:['2대 이상 함께 맡기시면 1대당 10,000원 할인돼요. 또 2단 적재·워시타워의 드럼과 건조기를 함께 맡기시면 리프트 사용료 '+W('liftOff')+'을 할인해 '+W('stackBoth')+'이에요.']},
       {k:['예약금','계약금','선금'],a:['가전 분해세척은 지금 예약금이 없어요. 날짜만 정하시면 됩니다.']},
       {k:['상가','업소','식당','4way','4웨이'],a:['상가·업소용 천장형 에어컨은 진행하지 않습니다. 가정용 천장형 1way는 '+W('ac1way')+'이에요.']},
-      {k:['워시타워','직렬','2단','적재','리프터'],a:['2단 적재·직렬·워시타워는 위 제품을 전동 리프트로 내려서 작업해야 해요.\n· 1대 '+W('stack')+' = 드럼 단독 '+W('drum')+' + 리프트 사용료 40,000원 (약 3시간 내외)\n· 드럼+건조기 함께 '+W('stackBoth')+' = 따로 하면 340,000원인데 리프트 사용료 '+W('liftOff')+' 할인 (약 5시간)\n세탁실 문 폭 75cm 이상, 제품 앞 공간 2m 이상이 필요해요. 설치 사진(정면 전체, 문 폭, 앞 공간)을 카톡으로 보내주시면 대표가 확인해 드려요.','2단으로 쌓인 제품은 리프트로 내려서 작업하기 때문에 단독 설치보다 리프트 사용료 40,000원이 더해져 1대 '+W('stack')+'이에요. 둘 다 맡기시면 리프트 사용료 '+W('liftOff')+'을 할인해 '+W('stackBoth')+'입니다. 작업은 1대 약 3시간 내외, 오염 정도에 따라 달라질 수 있어요.'],l:'kakao'},
+      {k:['워시타워','직렬','2단','적재','리프터'],a:['2단 적재·직렬·워시타워는 위 제품을 전동 리프트로 내려서 작업해야 해요.\n· 1대 '+W('stack')+' = 드럼 단독 '+W('drum')+' + 리프트 사용료 40,000원 (약 3시간 내외)\n· 드럼+건조기 함께 '+W('stackBoth')+' = 따로 하면 340,000원인데 리프트 사용료 '+W('liftOff')+' 할인 (약 5시간)\n세탁실 문 폭 75cm 이상, 제품 앞 공간 2m 이상이 필요해요. 설치 사진(정면 전체, 문 폭, 앞 공간)을 문자로 보내주시면 대표가 확인해 드려요.','2단으로 쌓인 제품은 리프트로 내려서 작업하기 때문에 단독 설치보다 리프트 사용료 40,000원이 더해져 1대 '+W('stack')+'이에요. 둘 다 맡기시면 리프트 사용료 '+W('liftOff')+'을 할인해 '+W('stackBoth')+'입니다. 작업은 1대 약 3시간 내외, 오염 정도에 따라 달라질 수 있어요.'],l:'kakao'},
       {k:['빌트인'],a:['빌트인 세탁기(9kg)는 '+W('builtin')+'입니다. 작업은 약 2시간 걸려요.','빌트인은 '+W('builtin')+', 2시간 정도 소요됩니다.']},
       {k:['통돌이','일반세탁기','일반 세탁기'],a:['통돌이 세탁기는 '+W('tong')+'입니다. 용량과 관계없이 같은 가격이고, 약 90분 걸려요.','통돌이는 용량 상관없이 '+W('tong')+'이에요. 작업은 1시간 30분 정도입니다.']},
       {k:['드럼'],a:['드럼세탁기 단독은 '+W('drum')+'입니다. 용량 관계없이 정찰제이고 약 2시간 걸려요.','드럼은 '+W('drum')+'(단독·병렬 설치 기준)입니다. 2시간 내외 소요돼요.']},
@@ -849,7 +849,7 @@ document.addEventListener('DOMContentLoaded',function(){
       {k:['추가','출장비','분해 안','분해불가','고착','부식'],a:['현장 추가요금은 없습니다. 다만 부품 부식·고착으로 분해 자체가 불가능한 경우(1% 내외)에만 원래대로 조립하고 출장비 '+W('trip')+'이 발생해요.']},
       {k:['시간','얼마나 걸','소요','몇시간','몇 시간'],a:['작업 시간은 이 정도예요.\n· 통돌이 약 90분\n· 드럼·빌트인·건조기 약 2시간\n· 2단 적재·직렬·워시타워 1대 약 3시간 내외 (둘 다 약 5시간)\n· 벽걸이 약 1시간 · 천장형 1way 약 90분 · 스탠드 약 2시간 · 2in1 약 4시간\n오염 정도에 따라 달라질 수 있어요.']},
       {k:['지역','출장','어디','오시','동탄','분당','광교','영통','장안','권선','팔달','광주','용인','화성'],a:['수원시 장안구 기준 편도 약 1시간 이내로, 수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근까지 방문해요. 장거리 출장비는 따로 없고, 거리가 애매하면 대표가 확인해 드려요.'],l:'kakao'},
-      {k:['예약','일정','날짜','언제','가능한 날','오늘','내일','주말','요일','오전','오후','몇시','몇 시'],a:['예약은 카톡이나 전화로 도와드려요. 제품 사진 2~3장(정면·측면·주변 공간)과 희망 날짜·지역을 보내주시면 가장 빨리 잡을 수 있습니다.','원하시는 날짜와 지역, 제품 사진을 카톡으로 보내주시면 대표가 직접 일정 확인 후 답드립니다.'],l:'kakao,tel'},
+      {k:['예약','일정','날짜','언제','가능한 날','오늘','내일','주말','요일','오전','오후','몇시','몇 시'],a:['예약은 문자나 전화로 도와드려요. 제품 사진 2~3장(정면·측면·주변 공간)과 희망 날짜·지역을 보내주시면 가장 빨리 잡을 수 있습니다.','원하시는 날짜와 지역, 제품 사진을 문자로 보내주시면 대표가 직접 일정 확인 후 답드립니다.'],l:'kakao,tel'},
       {k:['사진','모델명','견적'],a:['정확한 견적을 위해 사진 2~3장을 부탁드려요.\n① 정면 전체 ② 측면 ③ 주변 공간\n모델명 스티커(문 열면 보이는 곳)도 함께 주시면 더 좋아요.'],l:'kakao'},
       {k:['lg','엘지','세척매니저','매니저','기사','출신','경력','전문가'],a:['네, 대표가 LG전자 협력 서비스센터에서 세척전문매니저로 일했습니다. 그때 익힌 제조사 기준 그대로 분해·세척·조립해요.','맞습니다. LG전자 세척매니저 출신 대표가 하청 없이 직접 방문해서 작업합니다.']},
       {k:['삼성'],a:['삼성 제품도 작업합니다. 다만 모델에 따라 진행이 어려울 수 있어 사진을 먼저 보내주시면 확인해 드릴게요.'],l:'kakao'},
@@ -873,7 +873,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(hits.length>1)hits=hits.filter(function(i){return i!==gW;});
       if(hits.some(function(i){return ac.indexOf(i)>-1;}))hits=hits.filter(function(i){return i!==gA;});
       var gS=idx('워시타워');if(hits.indexOf(gS)>-1)hits=hits.filter(function(i){return i!==idx('드럼')&&i!==idx('건조기');});
-      if(hits.length===0){add(pick('fb',['그 질문은 카톡 채널의 AI 블링이가 더 자세히 답해 드려요. 확정이 필요한 부분은 대표가 직접 안내드립니다.','이 질문은 제가 확실하게 답하기 어려워요. 대표에게 바로 물어보시면 빠르게 답드립니다.']),'bot','kakao,tel');return;}
+      if(hits.length===0){add(pick('fb',['그 질문은 문자로 남겨 주시면 대표가 직접 답드려요. 확정이 필요한 부분은 대표가 직접 안내드립니다.','이 질문은 제가 확실하게 답하기 어려워요. 대표에게 바로 물어보시면 빠르게 답드립니다.']),'bot','kakao,tel');return;}
       hits.slice(0,3).forEach(function(i){var r=R[i];add(pick('r'+i,r.a),'bot',r.l);});
     }
     var quick=['세탁기 가격','에어컨 가격','작업 시간','방문 지역','예약 방법','LG 세척매니저 출신?'];
@@ -947,5 +947,6 @@ document.querySelectorAll('.pslide').forEach(function(box){
 <script src="assets/hero-video.js"></script>
 <script src="assets/bh-menu.js?v=2" defer></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
+<script src="assets/bh-sms.js?v=1"></script>
 </body>
 </html>

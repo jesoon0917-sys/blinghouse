@@ -8,7 +8,7 @@
 <!-- v3.2: 연락처 필수 입력 추가 -->
 <!-- v3.1: 공용 날짜 선택기(assets/bh-picker.js) — 시작 16~19시, 일요일 휴무, 월 구분 -->
 <title>가전 분해세척 예상견적 | 블링하우스 수원</title>
-<meta name="description" content="세탁기·건조기·워시타워·에어컨·공기청정기 분해세척 예상 금액을 바로 계산하고 카톡으로 예약 문의하세요. 용량 관계없는 정찰제." />
+<meta name="description" content="세탁기·건조기·워시타워·에어컨·공기청정기 분해세척 예상 금액을 바로 계산하고 문자로 예약 문의하세요. 용량 관계없는 정찰제." />
 <meta property="og:title" content="블링하우스 가전 분해세척 예상견적" />
 <meta property="og:description" content="제품만 고르면 금액이 바로 나와요. 용량 관계없는 정찰제, 대표 직접 방문." />
 <meta property="og:image" content="https://blinghouse.kr/assets/images/hero_drum_removed.jpg" />
@@ -76,7 +76,7 @@ a{color:inherit;text-decoration:none}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .btns a,.btns button{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:13px 8px;cursor:pointer}
 .b-sms{background:#fff;color:var(--ink);border:1.5px solid #cbd5e1!important}
-.b-kakao{background:var(--kakao);color:#191919}
+.b-kakao{background:#16a34a;color:#fff}
 .btns [hidden]{display:none!important}
 .req{color:#ef4444;font-weight:800}
 .form input.bad,.form select.bad{border-color:#ef4444;background:#fff5f5}
@@ -115,7 +115,7 @@ a{color:inherit;text-decoration:none}
     <span class="bh-est-r"><a class="tel" href="tel:010-8293-4151">📞 010-8293-4151</a></span>
   </div>
   <h1>가전 분해세척<br>예상견적 계산기</h1>
-  <p>제품만 고르면 금액이 바로 나와요. 아래 카톡 버튼으로 바로 예약 문의하세요.</p>
+  <p>제품만 고르면 금액이 바로 나와요. 아래 문자 버튼으로 바로 예약 문의하세요.</p>
   <div class="pills"><span>용량 관계없는 정찰제</span><span>현장 추가요금 없음</span><span>대표 직접 방문</span></div>
 </div></div>
 
@@ -152,11 +152,11 @@ a{color:inherit;text-decoration:none}
     <li>작업 시간은 오염 정도에 따라 달라질 수 있어요.</li>
     <li>부품 부식·고착으로 분해 자체가 불가능한 경우(1% 내외)에만 원래대로 조립하고 출장비 20,000원이 발생해요.</li>
     <li>방문 지역: 수원 전 지역과 동탄·분당·경기 광주 등 인근 (장안구 기준 편도 약 1시간 이내)</li>
-    <li>카톡 채팅방에 <b>제품 사진 2~3장</b>(정면·옆면·주변 공간)을 함께 보내 주시면 바로 확정해 드려요.</li>
+    <li>문자에 <b>제품 사진 2~3장</b>(정면·옆면·주변 공간)을 함께 보내 주시면 바로 확정해 드려요.</li>
   </ul>
   <div class="pguide" id="photo">
-    <h2>📸 카톡으로 보낼 사진, 이렇게 찍어 주세요</h2>
-    <p>견적을 보낸 뒤 같은 채팅방에 사진 2~3장을 올려 주시면 금액과 날짜를 바로 확정해 드려요.</p>
+    <h2>📸 문자로 보낼 사진, 이렇게 찍어 주세요</h2>
+    <p>견적 문자를 보낸 뒤 같은 문자로 사진 2~3장을 보내 주시면 금액과 날짜를 바로 확정해 드려요.</p>
     <img src="assets/images/photo_guide.jpg" alt="세탁기 예약 전 사진 촬영 안내: 정면 전체, 측면 또는 사선, 주변 공간 전체 사진 2~3장과 모델명 스티커, 설치 환경 사진" loading="lazy" />
   </div>
 </div>
@@ -169,10 +169,10 @@ a{color:inherit;text-decoration:none}
   <div class="miss" id="miss" hidden></div>
   <div class="btns">
     <a class="b-sms" id="b-sms" href="tel:01082934151">📞 전화하기</a>
-    <button class="b-kakao" id="b-kakao" type="button">💬 카톡으로 견적 보내기</button>
+    <button class="b-kakao" id="b-kakao" type="button">💬 문자로 견적 보내기</button>
   </div>
 </div></div>
-<div class="toast" id="toast">견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요</div>
+<div class="toast" id="toast">견적 내용을 문자로 보내요</div>
 
 <script src="assets/bh-picker.js?v=2"></script>
 <script>
@@ -293,9 +293,7 @@ a{color:inherit;text-decoration:none}
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});$(id).addEventListener('change',function(){this.classList.remove('bad');});});
   $('b-kakao').onclick=function(){
     if(block())return;
-    var done=function(){var t=$('toast');t.textContent='견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요';t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);setTimeout(function(){location.href='https://pf.kakao.com/_xhSJCX/chat';},900);};
-    try{navigator.clipboard.writeText(window.__body).then(done,function(){location.href='https://pf.kakao.com/_xhSJCX/chat';});}
-    catch(e){location.href='https://pf.kakao.com/_xhSJCX/chat';}
+    BHSMS.send(window.__body,function(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3200);});
   };
 
   window.__cal=BHPicker.mount({mode:'care',days:$('days'),slots:$('slots'),status:$('cal-st'),
@@ -306,5 +304,6 @@ a{color:inherit;text-decoration:none}
 </script>
 <script src="assets/estimate-top.js?v=1"></script>
 <script src="assets/bh-menu.js?v=2" defer></script>
+<script src="assets/bh-sms.js?v=1"></script>
 </body>
 </html>

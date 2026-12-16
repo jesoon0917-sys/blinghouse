@@ -6,7 +6,7 @@
 <!-- v1: 가전 견적창과 같은 레이아웃으로 통일, blinghouse.kr 주소로 이전 -->
 <!-- v2 (2026-12-11): 원룸 정찰제 160,000원(방 1개·12평 이하) 추가 (v2.1: 15평→12평), 시공청소 포함 체크 시 청소 기본요금 +15% -->
 <title>입주·이사청소 예상견적 | 블링하우스 수원</title>
-<meta name="description" content="수원 입주·이사청소 예상 금액을 바로 계산하고 카톡으로 예약 문의하세요. 원룸 정찰 160,000원, 12평 이하 180,000원, 1평 추가마다 12,000원. 하루 한 집, 대표 직접 작업." />
+<meta name="description" content="수원 입주·이사청소 예상 금액을 바로 계산하고 문자로 예약 문의하세요. 원룸 정찰 160,000원, 12평 이하 180,000원, 1평 추가마다 12,000원. 하루 한 집, 대표 직접 작업." />
 <meta property="og:title" content="블링하우스 입주·이사청소 예상견적" />
 <meta property="og:description" content="평수만 넣으면 금액이 바로 나와요. 하루 한 집, 오전 9시 시작, 대표 직접 작업." />
 <meta property="og:image" content="https://blinghouse.kr/assets/images/og_blinghouse.jpg" />
@@ -35,7 +35,7 @@
     <span class="bh-est-r"><a class="tel" href="tel:010-8293-4151">📞 010-8293-4151</a></span>
   </div>
   <h1>입주·이사청소<br>예상견적 계산기</h1>
-  <p>평수만 넣으면 금액이 바로 나와요. 아래 카톡 버튼으로 바로 예약 문의하세요.</p>
+  <p>평수만 넣으면 금액이 바로 나와요. 아래 문자 버튼으로 바로 예약 문의하세요.</p>
   <div class="pills"><span>원룸 정찰 160,000원</span><span>12평 이하 180,000원</span><span>1평 추가마다 +12,000원</span><span>하루 한 집 · 대표 직접</span></div>
 </div></div>
 
@@ -124,10 +124,10 @@
   <div class="miss" id="miss" hidden></div>
   <div class="btns">
     <a class="b-sms" href="tel:01082934151">📞 전화하기</a>
-    <button class="b-kakao" id="b-kakao" type="button">💬 카톡으로 견적 보내기</button>
+    <button class="b-kakao" id="b-kakao" type="button">💬 문자로 견적 보내기</button>
   </div>
 </div></div>
-<div class="toast" id="toast">견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요</div>
+<div class="toast" id="toast">견적 내용을 문자로 보내요</div>
 
 <script src="assets/bh-picker.js?v=2"></script>
 <script>
@@ -247,8 +247,7 @@
       if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
       toast(window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
     }
-    var go=function(){toast('견적 내용이 복사됐어요. 카톡 채팅창에 붙여넣어 주세요');setTimeout(function(){location.href='https://pf.kakao.com/_xhSJCX/chat';},900);};
-    try{navigator.clipboard.writeText(window.__body).then(go,function(){location.href='https://pf.kakao.com/_xhSJCX/chat';});}catch(e){location.href='https://pf.kakao.com/_xhSJCX/chat';}
+    BHSMS.send(window.__body,toast);
   };
   window.__cal=BHPicker.mount({mode:'movein',days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;upd();}});
   upd();
@@ -256,5 +255,6 @@
 </script>
 <script src="assets/estimate-top.js?v=1"></script>
 <script src="assets/bh-menu.js?v=2" defer></script>
+<script src="assets/bh-sms.js?v=1"></script>
 </body>
 </html>
