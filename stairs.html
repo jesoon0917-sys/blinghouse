@@ -567,6 +567,7 @@
   .ask-q .go{background:var(--blue);border-color:var(--blue)}
   .area-sec{padding-top:0}
   .rate b.nego{font-size:clamp(18px,2.2vw,22px)}
+.stc input::placeholder,.stc textarea::placeholder{color:#b8bec8;opacity:1}
 </style>
 <script>
   /* ===== 계단청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
@@ -1017,17 +1018,17 @@ header .hd{flex-wrap:nowrap}
           <h4>① 건물 정보 <small><i class="req">*</i> 표시는 꼭 적어 주세요</small></h4>
           <div class="stc-card stc-form">
             <label for="s-name">성함 또는 건물명 <i class="req">*</i></label>
-            <input id="s-name" placeholder="예) 김OO / OO빌라 관리인" />
+            <input id="s-name" placeholder="홍길동" />
             <label for="s-tel">연락처 <small>(선택 · 대표가 연락드릴 번호)</small></label>
-            <input id="s-tel" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" />
+            <input id="s-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
             <label for="s-dong">건물 위치 <i class="req">*</i></label>
-            <div class="stc-2"><select id="s-dong"><option>조원동</option><option>정자동</option><option>율전동</option><option>천천동</option><option>영화동</option><option>송죽동</option><option>연무동</option><option>파장동</option><option>이목동</option></select><input id="s-area" placeholder="도로명·건물명" /></div>
+            <div class="stc-2"><select id="s-dong"><option>조원동</option><option>정자동</option><option>율전동</option><option>천천동</option><option>영화동</option><option>송죽동</option><option>연무동</option><option>파장동</option><option>이목동</option></select><input id="s-area" placeholder="경수대로844번길 9-13" /></div>
             <label>현장 확인 방문 희망일 <small>(선택)</small></label>
             <input type="hidden" id="s-date" />
             <div id="s-days" tabindex="-1"></div>
             <div id="s-slots"></div>
             <label for="s-memo">추가로 알려주실 내용 <small>(선택)</small></label>
-            <textarea id="s-memo" placeholder="예) 필로티 주차장 있어요, 거미줄이 많아요"></textarea>
+            <textarea id="s-memo" placeholder="필로티 주차장 있어요, 거미줄이 많아요"></textarea>
           </div>
           <h4>② 건물 층수 <i class="req">*</i></h4>
           <p class="stc-sub">지하층과 필로티 1층을 포함한 층수예요. 예) 지하 1층 + 지상 4층 = 5층</p>
