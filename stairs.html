@@ -574,7 +574,7 @@
 .bh-finger i{position:absolute;left:12px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(220,38,38,.7);animation:bhRip 1.1s ease-out infinite;opacity:0}
 @keyframes bhTap{0%,100%{transform:translate(0,8px)}45%{transform:translate(0,0)}55%{transform:translate(0,0) scale(.96)}}
 @keyframes bhRip{0%,40%{opacity:0;transform:scale(.3)}55%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
-@media(max-width:480px){.stc-flr{display:grid;gap:8px}
+.stc-flr{display:grid;gap:8px}
 .flr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid #dbe4f3;border-radius:14px;background:#fff}
 .flr-row span{display:flex;flex-direction:column;line-height:1.3}.flr-row b{font-size:15px}.flr-row small{font-size:12px;color:var(--sub);font-weight:600}
 .flr-st{display:flex;align-items:center;gap:4px;background:#f4f6fa;border-radius:12px;padding:4px}
@@ -587,7 +587,7 @@
 .stc-flsum{font-size:12.5px;color:var(--sub);margin:6px 2px 0;font-weight:600}
 .stc-ops{display:grid;gap:8px}
 .stc-op2{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid #e5eaf2;border-radius:14px;background:#fff}
-.stc-op2 img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.stc-op2 img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
 .stc-op2 .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
 .stc-op2 .tx b{font-size:14.5px}.stc-op2 .tx small{font-size:12px;color:var(--sub)}.stc-op2 .tx em{font-style:normal;font-weight:800;color:#dc2626;font-size:13px}
 .stc-op2 .seg{display:flex;flex-direction:column;gap:5px;flex:none}
@@ -1068,8 +1068,8 @@ header .hd{flex-wrap:nowrap}
             <div id="s-slots"></div>
             <label>추가 옵션 <small>(옵션마다 '선택' 또는 '없음'을 눌러 주세요)</small></label>
             <div class="stc-ops" id="stOp">
-              <div class="stc-op2" data-k="pest"><img src="assets/images/s_b5.jpg" alt="" loading="lazy" /><span class="tx"><b>해충방제 동시 진행</b><small>기어다니는 해충·날벌레 약제를 번갈아 사용</small><em>월 +<i data-price="pest"></i>원</em></span><span class="seg"><button type="button" data-a="1">선택</button><button type="button" data-a="0">없음</button></span></div>
-              <div class="stc-op2" data-k="toilet"><img src="assets/images/s_s3.jpg" alt="" loading="lazy" /><span class="tx"><b>계단 화장실 청소</b><small>화장실 1개 기준 · 크기에 따라 추가금</small><em>월 +<i data-price="toilet"></i>원~</em></span><span class="seg"><button type="button" data-a="1">선택</button><button type="button" data-a="0">없음</button></span></div>
+              <div class="stc-op2" data-k="pest"><img src="assets/images/opt_pest.jpg" alt="해충방제" loading="lazy" /><span class="tx"><b>해충방제 동시 진행</b><small>기어다니는 해충·날벌레 약제를 번갈아 사용</small><em>월 +<i data-price="pest"></i>원</em></span><span class="seg"><button type="button" data-a="1">선택</button><button type="button" data-a="0">없음</button></span></div>
+              <div class="stc-op2" data-k="toilet"><img src="assets/images/opt_toilet.jpg" alt="계단 화장실 청소" loading="lazy" /><span class="tx"><b>계단 화장실 청소</b><small>화장실 1개 기준 · 크기에 따라 추가금</small><em>월 +<i data-price="toilet"></i>원~</em></span><span class="seg"><button type="button" data-a="1">선택</button><button type="button" data-a="0">없음</button></span></div>
             </div>
             <label for="s-memo">추가로 알려주실 내용 <small>(선택)</small></label>
             <textarea id="s-memo" placeholder="필로티 주차장 있어요, 거미줄이 많아요"></textarea>
@@ -1448,6 +1448,6 @@ header .hd{flex-wrap:nowrap}
   }});
 })();
 </script>
-<script src="assets/bh-sms.js?v=1"></script>
+<script src="assets/bh-sms.js?v=2"></script>
 </body>
 </html>
