@@ -472,6 +472,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 <link rel="stylesheet" href="assets/est-in.css?v=3" />
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
+<style>.bh-est #list .card{display:grid;grid-template-columns:1fr 1fr}.bh-est #list .item{display:grid;grid-template-columns:44px 1fr;grid-template-rows:1fr auto;column-gap:8px;row-gap:6px;align-items:start;padding:9px 9px;border-top:1px solid var(--line)}.bh-est #list .item:nth-child(-n+2){border-top:0}.bh-est #list .item:nth-child(2n){border-left:1px solid var(--line)}.bh-est #list .item img{width:44px;height:44px;border-radius:10px}.bh-est #list .item b{font-size:13.5px;line-height:1.25;word-break:keep-all}.bh-est #list .item .pr{font-size:13.5px;margin-top:1px}.bh-est #list .item .pr small{display:block;margin-left:0;font-size:11.5px;font-weight:600}.bh-est #list .item .note{font-size:11px;line-height:1.35;margin-top:3px}.bh-est #list .item .step{grid-column:1/-1;justify-content:space-between;padding:2px}.bh-est #list .item .step button{width:30px;height:30px}@media(min-width:861px){.bh-est #list .item{grid-template-columns:64px 1fr;padding:12px}.bh-est #list .item img{width:64px;height:64px}.bh-est #list .item b{font-size:15px}.bh-est #list .item .note{display:block;font-size:12px}}</style>
 </head>
 <body data-theme="care">
 
@@ -650,7 +651,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <li>세탁실 출입문 폭 <b>75cm 이상</b>, 제품 앞 작업 공간 <b>2m 이상</b> 필요</li>
           <li>모델과 설치 환경에 따라 작업 가능 여부가 달라져, 예약 전 전체 사진을 확인합니다</li>
         </ul>
-        <a class="btn btn-kakao" href="sms:010-8293-4151">💬 설치 사진 보내고 확인받기</a>
+        <a class="btn btn-kakao" href="sms:010-8293-4151" data-sms-body="[블링하우스 가전케어] 현장 설치 환경 사진 보내드려요.&#10;(2단 적재·워시타워 작업 가능 여부 확인 부탁드려요)&#10;&#10;※ 세탁실 전체, 제품 앞 공간, 출입문 사진 함께 보내요">💬 설치 사진 보내고 확인받기</a>
       </div>
       <div class="stack-steps">
         <figure class="pwide"><img src="assets/images/lifter_space.jpg" alt="2단 적재 작업에 쓰는 전동 리프터와 필요한 작업 공간(출입문 75cm 이상, 전면 2m 이상)" loading="lazy" /></figure>
@@ -719,8 +720,6 @@ document.addEventListener('DOMContentLoaded',function(){
     <span class="eyebrow">PRICE</span>
     <h2 class="title">용량 관계없이 정찰제</h2>
     <p class="est-go-line">세탁기 <b><span data-price="tong"></span>원~</b> <i>·</i> 에어컨 <b><span data-price="acWall"></span>원~</b><small>(기종별 상이)</small></p>
-    <a class="est-go-btn" href="#calc">🧮 내 가전 예상견적 바로 확인하기<span>→</span></a>
-    <p class="est-go-sub">기종을 고르면 금액과 작업 시간, 예약 가능한 날짜까지 바로 보여 드려요.</p>
     <div class="pnotes est-go-notes">
       <p>표시 금액은 공급가액이며, 카드 결제·현금영수증 발행 시 <span data-price="vat"></span>%가 추가됩니다.</p>
       <p>부품 부식·고착으로 분해가 불가능한 경우(약 1% 내외) 원래대로 조립 후 철수하며 출장비 <span data-price="trip"></span>원이 발생합니다.</p>
@@ -733,8 +732,8 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="bh-est">
   <h2 class="sec" style="font-size:18px;font-weight:800;margin:22px 4px 10px">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2>
   <div class="card form">
-    <label for="f-name">성함 또는 건물명 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(둘 중 하나만 적어도 돼요)</small></label>
-    <input id="f-name" placeholder="홍길동 또는 OO아파트" autocomplete="name" />
+    <label for="f-name">성함 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(입금자, 신청자 동일명으로 넣어주세요)</small></label>
+    <input id="f-name" placeholder="홍길동" autocomplete="name" />
     <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 대표가 연락드릴 번호)</small></label>
     <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
     <label for="f-area">방문 주소 <span class="req">*</span></label>
@@ -1085,7 +1084,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
     var body=cnt?text(grand,mins,unknown):'[블링하우스 가전 분해세척 문의]\n제품 사진과 함께 문의드려요.';
     window.__body=body;
     var miss=[];
-    if(!$('f-name').value.trim())miss.push('성함 또는 건물명');
+    if(!$('f-name').value.trim())miss.push('성함');
     if(!$('f-area').value.trim())miss.push('주소');
     if(!$('f-date').value)miss.push('희망 날짜');
     if(!$('f-time').value)miss.push('희망 시간');
@@ -1099,7 +1098,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
   function block(e){
     if(!window.__miss.length)return false;
     if(e)e.preventDefault();
-    var ids={'성함 또는 건물명':'f-name','연락처':'f-tel','주소':'f-area'};
+    var ids={'성함':'f-name','연락처':'f-tel','주소':'f-area'};
     if(window.__miss.indexOf('희망 날짜')>-1&&window.__miss[0]==='희망 날짜'){window.__cal.flag('days');}else if(window.__miss[0]==='희망 시간'){window.__cal.flag('slots');}
     window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
     var first=window.__miss[0];
@@ -1145,6 +1144,6 @@ document.querySelectorAll('.pslide').forEach(function(box){
   if(location.hash==='#calc')setTimeout(function(){goCalc(0);},400);
 })();
 </script>
-<script src="assets/bh-sms.js?v=3"></script>
+<script src="assets/bh-sms.js?v=4"></script>
 </body>
 </html>

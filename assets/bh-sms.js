@@ -31,11 +31,11 @@
     if(!a)return;
     var go=document.querySelector('[data-sms-send]');
     if(a.classList.contains('bh-sms-go')&&go){e.preventDefault();go.click();return;}
-    var body=window.__stText||window.__body||'';
+    var body=a.getAttribute('data-sms-body')||window.__stText||window.__body||'';
     if(mobile){ if(body){e.preventDefault();send(body,null);} return; }
     e.preventDefault();
     if(body)copy(body);
-    var b=document.createElement('div');b.textContent=body?'견적 내용을 복사했어요. 휴대폰 문자로 '+SHOW+'에 붙여넣어 보내 주세요.':'문자 상담: '+SHOW+' (휴대폰 문자로 보내 주세요)';
+    var b=document.createElement('div');b.textContent=body?(a.getAttribute('data-sms-body')?'문자 내용을 복사했어요.':'견적 내용을 복사했어요.')+' 휴대폰 문자로 '+SHOW+'에 붙여넣어 보내 주세요.':'문자 상담: '+SHOW+' (휴대폰 문자로 보내 주세요)';
     b.style.cssText='position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#0f172a;color:#fff;font-weight:700;font-size:15px;padding:13px 18px;border-radius:12px;z-index:9999;max-width:90vw;text-align:center';
     document.body.appendChild(b);setTimeout(function(){b.remove();},3200);
   });
