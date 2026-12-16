@@ -574,11 +574,16 @@
 .bh-finger i{position:absolute;left:12px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(220,38,38,.7);animation:bhRip 1.1s ease-out infinite;opacity:0}
 @keyframes bhTap{0%,100%{transform:translate(0,8px)}45%{transform:translate(0,0)}55%{transform:translate(0,0) scale(.96)}}
 @keyframes bhRip{0%,40%{opacity:0;transform:scale(.3)}55%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
-@media(max-width:480px){.stc-flr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.stc-flr{display:grid;gap:8px}
+.flr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid #dbe4f3;border-radius:14px;background:#fff}
+.flr-row span{display:flex;flex-direction:column;line-height:1.3}.flr-row b{font-size:15px}.flr-row small{font-size:12px;color:var(--sub);font-weight:600}
+.flr-st{display:flex;align-items:center;gap:4px;background:#f4f6fa;border-radius:12px;padding:4px}
+.flr-st button{width:38px;height:38px;border:0;border-radius:10px;background:#fff;font-size:21px;font-weight:800;color:#dc2626;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.flr-st button:disabled{color:#cbd5e1;box-shadow:none;background:transparent;cursor:default}
+.flr-st em{min-width:52px;text-align:center;font-style:normal;font-weight:900;font-size:16px}
 .stc-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .stc-seg button,.stc-op2 .seg button{font:inherit;font-weight:800;font-size:14px;border:1.5px solid #dbe4f3;background:#fff;border-radius:12px;padding:10px 6px;cursor:pointer;color:var(--ink)}
 .stc-seg button.on{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
-@media(max-width:480px){.stc-flr{grid-template-columns:1fr}}
 .stc-flsum{font-size:12.5px;color:var(--sub);margin:6px 2px 0;font-weight:600}
 .stc-ops{display:grid;gap:8px}
 .stc-op2{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid #e5eaf2;border-radius:14px;background:#fff}
@@ -1051,10 +1056,10 @@ header .hd{flex-wrap:nowrap}
             <input id="s-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
             <label for="s-dong">건물 위치 <i class="req">*</i></label>
             <div class="stc-2"><select id="s-dong"><option>조원동</option><option>정자동</option><option>율전동</option><option>천천동</option><option>영화동</option><option>송죽동</option><option>연무동</option><option>파장동</option><option>이목동</option></select><input id="s-area" placeholder="경수대로844번길 9-13" /></div>
-            <label for="s-floor">건물 층수 <i class="req">*</i> <small>(필로티층 포함)</small></label>
+            <label>건물 층수 <i class="req">*</i> <small>(필로티층 포함)</small></label>
             <div class="stc-flr" id="stFlr">
-              <select id="s-floor"><option value="">지상 층수 선택</option><option value="1">지상 1층</option><option value="2">지상 2층</option><option value="3">지상 3층</option><option value="4">지상 4층</option><option value="5">지상 5층</option><option value="6">지상 6층</option><option value="7">지상 7층 이상</option></select>
-              <div class="stc-seg" id="s-base"><button type="button" data-v="0">지하 없음</button><button type="button" data-v="1">지하 있음</button></div>
+              <div class="flr-row"><span><b>지상 층수</b><small>필로티층 포함</small></span><div class="flr-st"><button type="button" id="fl-up-m" aria-label="지상 층 빼기">−</button><em id="fl-up">4층</em><button type="button" id="fl-up-p" aria-label="지상 층 더하기">+</button></div></div>
+              <div class="flr-row"><span><b>지하 층수</b><small>없으면 0층</small></span><div class="flr-st"><button type="button" id="fl-dn-m" aria-label="지하 층 빼기">−</button><em id="fl-dn">0층</em><button type="button" id="fl-dn-p" aria-label="지하 층 더하기">+</button></div></div>
             </div>
             <p class="stc-flsum" id="s-flsum">필로티 1층도 층수에 넣어 주세요. 지하가 있으면 1층이 더해져요.</p>
             <label>현장 확인 방문 희망일 <small>(선택)</small></label>
@@ -1364,30 +1369,35 @@ header .hd{flex-wrap:nowrap}
   var $=function(id){return document.getElementById(id);};if(!$('calc'))return;
   var won=function(n){return n.toLocaleString('ko-KR')+'원';};
   var NAMES={pest:'해충방제',toilet:'계단 화장실 청소'};
-  var st={k:'f4',v:'',op:[]}, dec={pest:null,toilet:null}, base=null;
+  var st={k:'f4',v:'',op:[]}, dec={pest:null,toilet:null}, up=4, dn=0;
   document.querySelectorAll('[data-price]').forEach(function(e){e.textContent=PRICE[e.dataset.price].toLocaleString('ko-KR');});
   function flr(){
-    var f=+$('s-floor').value||0;
-    if(!f||base===null){st.k='f4';st.v='';}
-    else{var t=f+base;st.k=t<=4?'f4':t===5?'f5':t===6?'f6':'';st.v=(f>=7?'7층 이상':'총 '+t+'층')+' (지상 '+(f>=7?'7층 이상':f+'층')+(base?' + 지하 1층':'')+', 필로티 포함)';}
-    $('s-flsum').textContent=!f||base===null?'필로티 1층도 층수에 넣어 주세요. 지하가 있으면 1층이 더해져요.':(st.k?'→ '+st.v+' · 월 '+PRICE[st.k].toLocaleString('ko-KR')+'원':'→ '+st.v+' · 현장 확인 후 협의');
+    var t=up+dn, big=up>=7||t>=7;
+    st.k=big?'':t<=4?'f4':t===5?'f5':'f6';
+    st.v=(big?'7층 이상':'총 '+t+'층')+' (지상 '+(up>=7?'7층 이상':up+'층')+(dn?' + 지하 '+dn+'층':'')+', 필로티 포함)';
+    $('fl-up').textContent=up>=7?'7층+':up+'층'; $('fl-dn').textContent=dn+'층';
+    $('fl-up-m').disabled=up<=1; $('fl-up-p').disabled=up>=7; $('fl-dn-m').disabled=dn<=0; $('fl-dn-p').disabled=dn>=3;
+    $('s-flsum').textContent='→ '+st.v+' · '+(st.k?'월 '+PRICE[st.k].toLocaleString('ko-KR')+'원':'현장 확인 후 협의');
   }
-  $('s-floor').addEventListener('change',function(){flr();upd();});
-  $('s-base').querySelectorAll('button').forEach(function(b){b.onclick=function(){base=+b.dataset.v;$('s-base').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});flr();upd();};});
+  $('fl-up-m').onclick=function(){if(up>1){up--;flr();upd();}};
+  $('fl-up-p').onclick=function(){if(up<7){up++;flr();upd();}};
+  $('fl-dn-m').onclick=function(){if(dn>0){dn--;flr();upd();}};
+  $('fl-dn-p').onclick=function(){if(dn<3){dn++;flr();upd();}};
+  flr();
   $('stOp').querySelectorAll('.stc-op2').forEach(function(r){
     var k=r.dataset.k;
     r.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){dec[k]=+b.dataset.a;r.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b);});r.classList.toggle('on',dec[k]===1);r.classList.add('done');
       st.op=['pest','toilet'].filter(function(x){return dec[x]===1;});upd();};});
   });
   window.__stOpDone=function(){return dec.pest!==null&&dec.toilet!==null;};
-  window.__stFlDone=function(){return !!$('s-floor').value&&base!==null;};
+  window.__stFlDone=function(){return true;};
   function toast(t){var e=$('stToast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   function upd(){
     var nego=!st.k,base=nego?0:PRICE[st.k],opt=0;st.op.forEach(function(k){opt+=PRICE[k];});
     var tl=st.op.indexOf('toilet')>-1,txt=nego?'현장 확인 후 협의':won(base+opt)+(tl?'~':'');
     var ul=$('stList');ul.innerHTML='';
     function li(a,b){var e=document.createElement('li');var x=document.createElement('span');x.textContent=a;var y=document.createElement('b');y.textContent=b;e.appendChild(x);e.appendChild(y);ul.appendChild(e);}
-    li('계단청소 ('+(st.v?st.v.replace(/ \(.*\)/,''):'층수 선택 전 · 4층 이하 기준')+')',nego?'현장 확인 후 협의':'월 '+won(base));
+    li('계단청소 ('+st.v.replace(/ \(.*\)/,'')+')',nego?'현장 확인 후 협의':'월 '+won(base));
     li('방문 주기','주 1회 (월 4회)');
     st.op.forEach(function(k){li(NAMES[k],'월 +'+won(PRICE[k])+(k==='toilet'?'~':''));});
     $('stTot').textContent=txt;
@@ -1396,14 +1406,14 @@ header .hd{flex-wrap:nowrap}
     var L=['[블링하우스 장안구 계단청소 견적 문의]'];
     if(n)L.push('성함/건물: '+n);if(t)L.push('연락처: '+t);
     L.push('위치: 수원시 장안구 '+$('s-dong').value+' '+a);
-    L.push('층수: '+(st.v||'미선택'));
+    L.push('층수: '+st.v);
     L.push('주기: 주 1회 (월 4회)');
     L.push('추가 옵션: '+(st.op.length?st.op.map(function(k){return NAMES[k];}).join(', '):'없음'));
     L.push('월 예상 금액: '+(nego?'현장 확인 후 협의':won(base+opt)+(tl?'~ (화장실 크기 협의)':'')));
     L.push('현장 확인 희망일: '+(d?d.replace(/-/g,'.')+' (방문 시간은 연락 후 협의)':'연락 후 협의'));
     if(m)L.push('요청 사항: '+m);
     window.__stText=L.join('\n');
-    var miss=[];if(!n)miss.push('성함');if(!a)miss.push('건물 위치');if(!window.__stFlDone())miss.push('건물 층수');window.__stMiss=miss;
+    var miss=[];if(!n)miss.push('성함');if(!a)miss.push('건물 위치');window.__stMiss=miss;
     $('stMiss').hidden=!miss.length;$('stMiss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
     $('stKakao').classList.toggle('off',miss.length>0);
   }
@@ -1412,7 +1422,7 @@ header .hd{flex-wrap:nowrap}
   ['s-name','s-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
   $('stKakao').onclick=function(){
     var miss=window.__stMiss;
-    if(miss.length){var ids={'성함':'s-name','건물 위치':'s-area','건물 층수':'s-floor'};miss.forEach(function(k){$(ids[k]).classList.add('bad');});var f=$(ids[miss[0]]);f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){f.focus();},350);toast(miss.join(', ')+'을(를) 먼저 입력해 주세요');return;}
+    if(miss.length){var ids={'성함':'s-name','건물 위치':'s-area'};miss.forEach(function(k){$(ids[k]).classList.add('bad');});var f=$(ids[miss[0]]);f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){f.focus();},350);toast(miss.join(', ')+'을(를) 먼저 입력해 주세요');return;}
     BHSMS.send(window.__stText,toast);
   };
   if(window.BHPicker)BHPicker.mount({mode:'stair',days:$('s-days'),slots:$('s-slots'),onChange:function(d){$('s-date').value=d;upd();}});
@@ -1421,7 +1431,7 @@ header .hd{flex-wrap:nowrap}
   upd();
 })();
 </script>
-<script src="assets/bh-guide.js?v=1"></script>
+<script src="assets/bh-guide.js?v=2"></script>
 <script>
 /* 계산기 손가락 안내: 성함 → 연락처 → 주소 → 층수 → 지하 → 방문일 → 추가 옵션 → 문자 보내기 */
 (function(){
@@ -1432,8 +1442,6 @@ header .hd{flex-wrap:nowrap}
     if(!BHGuide.filled($('s-name'),2))return $('s-name');
     if(!BHGuide.telOk($('s-tel'))&&!$('s-area').value.trim())return $('s-tel');
     if(!BHGuide.filled($('s-area'),2))return $('s-area');
-    if(!$('s-floor').value)return $('s-floor');
-    if(!$('s-base').querySelector('.on'))return $('s-base');
     if(!$('s-date').value)return $('s-days');
     var r=$('stOp').querySelector('.stc-op2:not(.done)'); if(r)return r;
     return $('stKakao');

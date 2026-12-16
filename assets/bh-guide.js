@@ -35,7 +35,8 @@
       if (r.bottom < 0 || r.top > vh) { f.classList.remove('show'); return; }
       var b = t.getBoundingClientRect();
       var bottomGap = innerWidth < 861 && !document.body.classList.contains('bh-typing') ? 170 : 40;
-      if (b.bottom < 60 || b.top > vh - bottomGap) { f.classList.remove('show'); return; }
+      var hh = document.querySelector('header'); hh = hh ? hh.offsetHeight : 64;
+      if (b.top < hh + 4 || b.top > vh - bottomGap) { f.classList.remove('show'); return; }
       var p = tip(t, b);
       f.style.left = (p[0] + scrollX - 12) + 'px'; f.style.top = (p[1] + scrollY - 2) + 'px'; f.classList.add('show');
     }
