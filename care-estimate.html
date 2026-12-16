@@ -148,7 +148,7 @@ a{color:inherit;text-decoration:none}
 
   <ul class="notes">
     <li>안내 금액은 공급가액이에요. 카드 결제·현금영수증은 10%가 추가돼요.</li>
-    <li>가전 분해세척은 여러 대를 맡겨도 할인이 없는 정찰제예요.</li>
+    <li>2대 이상 함께 맡기시면 1대당 10,000원 할인돼요.</li>
     <li>작업 시간은 오염 정도에 따라 달라질 수 있어요.</li>
     <li>부품 부식·고착으로 분해 자체가 불가능한 경우(1% 내외)에만 원래대로 조립하고 출장비 20,000원이 발생해요.</li>
     <li>방문 지역: 수원 전 지역과 동탄·분당·경기 광주 등 인근 (장안구 기준 편도 약 1시간 이내)</li>
@@ -234,6 +234,7 @@ a{color:inherit;text-decoration:none}
   function text(total,mins,unknown){
     var L=['[블링하우스 가전 분해세척 견적 문의]'];
     all.forEach(function(it){if(qty[it.id])L.push('- '+it.n+' × '+qty[it.id]+' = '+won(it.p*qty[it.id]));});
+    if(window.__disc)L.push('- 함께 맡김 할인 ('+window.__dcnt+'대 × 10,000원): -'+won(window.__disc));
     L.push('예상 금액: '+won(total)+($('f-vat').checked?' (카드·현금영수증 10% 포함)':' (공급가액)'));
     if(mins)L.push('예상 작업시간: 약 '+fmt(mins)+(unknown?' + 공기청정기':''));
     var n=$('f-name').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,t=$('f-time').value,m=$('f-memo').value.trim();
@@ -252,6 +253,8 @@ a{color:inherit;text-decoration:none}
       var k=qty[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.row.classList.toggle('on',k>0);
       if(k){cnt+=k;total+=it.p*k;if(it.m)mins+=it.m*k;else unknown=true;lines.push([it.n+' × '+k,won(it.p*k)]);}
     });
+    var disc=cnt>=2?cnt*10000:0;total-=disc;window.__disc=disc;window.__dcnt=cnt; /* 2대 이상 1대당 10,000원 할인 */
+    if(disc)lines.push(['함께 맡김 할인 ('+cnt+'대 × 10,000원)','-'+won(disc)]);
     var vat=$('f-vat').checked,grand=vat?Math.round(total*1.1):total;
     $('t-won').textContent=won(grand);
     $('t-label').textContent=vat?'예상 금액 (부가세 10% 포함)':'예상 금액 (공급가액)';

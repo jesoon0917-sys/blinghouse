@@ -790,7 +790,7 @@ html{scroll-behavior:smooth}
   <!-- 예상가격 계산기 (입주청소 + 가전 분해세척) -->
   <section class="calc" id="calc" aria-label="예상가격 알아보기">
     <div class="wrap">
-      <div class="sec-hd rv"><span>ESTIMATE</span><h2>예상가격 알아보기</h2><p class="calc-sub">고르는 즉시 이 화면에서 금액이 계산돼요. 입주청소와 가전을 함께 맡기시면 할인이 붙어요.</p></div>
+      <div class="sec-hd rv"><span>ESTIMATE</span><h2>예상가격 알아보기</h2><p class="calc-sub">고르는 즉시 이 화면에서 금액이 계산돼요. 2가지 이상 함께 맡기시면 품목당 10,000원 할인돼요.</p></div>
       <div class="calc-grid">
         <div class="calc-l">
           <div class="cc">
@@ -1026,7 +1026,8 @@ els.forEach(function(e){io.observe(e)});})();
   function lift(){return st.mv&&!st.elev&&st.fl>=3?(st.fl-2)*MV.lift:0;}
   function cnt(){var n=0;ALL.forEach(function(it){n+=st.q[it.id];});return n;}
   function aSum(){var s=0;ALL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
-  function disc(){if(!st.mv)return 0;var d=0;for(var i=1;i<=cnt();i++)d+=Math.min(i,3)*10000;return d;}
+  function items(){return (st.mv?1:0)+cnt();}
+  function disc(){var n=items();return n>=2?n*10000:0;} /* 2가지 이상 함께 맡기면 품목당 10,000원 할인 */
   function pyLabel(){return big()?'40평 이상':st.py+'평';}
 
   function upd(){
@@ -1049,7 +1050,7 @@ els.forEach(function(e){io.observe(e)});})();
       if(lift()){li('양중비 ('+st.fl+'층, 엘리베이터 없음)','+'+won(lift()));L.push('- 양중비 ('+st.fl+'층, 엘리베이터 없음): +'+won(lift()));}
     }
     ALL.forEach(function(it){var k=st.q[it.id];if(k){li(it.n+' × '+k,won(it.p*k));L.push('- '+it.n+' × '+k+' = '+won(it.p*k));}});
-    if(disc()){li('입주청소 + 가전 함께 할인','-'+won(disc()),'disc');L.push('- 입주청소+가전 함께 할인: -'+won(disc()));}
+    if(disc()){li('함께 맡김 할인 ('+items()+'개 × 10,000원)','-'+won(disc()),'disc');L.push('- 함께 맡김 할인 ('+items()+'개 × 10,000원): -'+won(disc()));}
     var total=mvBase()+lift()+aSum()-disc();
     if(!st.mv&&!cnt())li('입주청소나 가전을 골라 주세요','','empty');
     var tt=won(total)+(big()&&st.mv?' + 입주청소 현장 견적':'');

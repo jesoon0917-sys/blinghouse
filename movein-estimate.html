@@ -102,7 +102,7 @@
   </div></div>
 
   <h2 class="sec" style="font-size:18px;font-weight:800;margin:26px 4px 10px">⑤ 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2>
-  <div class="deal">🔥 입주청소와 함께하면 <b>파격할인가</b><small>1대째 1만원 · 2대째 2만원 · 3대째부터 대당 3만원 할인 (3대 6만원, 4대 9만원…)</small></div>
+  <div class="deal">🔥 2가지 이상 함께 맡기면 <b>품목당 10,000원 할인</b><small>입주청소 + 가전 1대 = 2만원 할인, 입주청소 + 가전 2대 = 3만원 할인</small></div>
   <div class="card" id="appl"></div>
 
   <div class="sum"><ul id="sum"></ul></div>
@@ -188,7 +188,7 @@
   function liftFee(){return !st.elev&&st.fl>=3?(st.fl-2)*P.lift:0;}
   function applCount(){var n=0;APPL.forEach(function(it){n+=st.q[it.id];});return n;}
   function applSum(){var s=0;APPL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
-  function applDisc(){var d=0;for(var i=1;i<=applCount();i++)d+=Math.min(i,3)*10000;return d;}
+  function applDisc(){var n=1+applCount();return n>=2?n*10000:0;} /* 2가지 이상 함께 맡기면 품목당 10,000원 할인 */
   function roomsText(){return ROOMS.map(function(r){return r.k+' '+r.v;}).join(' · ');}
 
   function text(total){
@@ -200,7 +200,7 @@
     L.push('- 공간 구조: '+roomsText());
     if(st.paid.length)L.push('- 추가 작업: '+st.paid.join(', ')+' (현장 확인 후 추가금)');
     APPL.forEach(function(it){if(st.q[it.id])L.push('- '+it.n+' × '+st.q[it.id]+' = '+won(it.p*st.q[it.id]));});
-    if(applDisc())L.push('- 입주+가전 파격할인: -'+won(applDisc()));
+    if(applDisc())L.push('- 함께 맡김 할인 (품목당 10,000원): -'+won(applDisc()));
     L.push('예상 금액: '+won(total)+($('f-vat').checked?' (카드·현금영수증 10% 포함)':' (공급가액)'));
     var n=$('f-name').value.trim(),t=$('f-tel').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,m=$('f-memo').value.trim();
     if(n)L.push('성함: '+n);if(t)L.push('연락처: '+t);if(a)L.push('방문 주소: '+a);
@@ -223,7 +223,7 @@
     if(buildFee())li('시공청소 포함 (+15%)','+'+won(buildFee()));
     if(liftFee())li('양중비 ('+st.fl+'층)','+'+won(liftFee()));
     if(applCount())li('가전 분해세척 '+applCount()+'대','+'+won(applSum()));
-    if(applDisc())li('🔥 입주+가전 파격할인','-'+won(applDisc()),'disc');
+    if(applDisc())li('🔥 함께 맡김 할인 ('+(1+applCount())+'개 × 10,000원)','-'+won(applDisc()),'disc');
     if(st.paid.length)li('추가 작업: '+st.paid.join(', '),'현장 확인 후');
     if(vat)li('카드·현금영수증 10%','+'+won(grand-total));
     li('예상 금액',won(grand),'tot2');
