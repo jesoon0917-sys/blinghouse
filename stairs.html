@@ -568,6 +568,10 @@
   .area-sec{padding-top:0}
   .rate b.nego{font-size:clamp(18px,2.2vw,22px)}
 .stc input::placeholder,.stc textarea::placeholder{color:#b8bec8;opacity:1}
+.bh-finger{position:absolute;z-index:40;font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));animation:bhBob 1s ease-in-out infinite;transition:left .45s ease,top .45s ease,opacity .3s;opacity:0}
+.bh-finger.show{opacity:1}
+@keyframes bhBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:600px){.bh-finger{font-size:28px}}
 </style>
 <script>
   /* ===== 계단청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
@@ -1381,6 +1385,38 @@ header .hd{flex-wrap:nowrap}
   function goCalc(n){var t=$('calc');t.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var mg=parseInt(getComputedStyle(t).scrollMarginTop)||0,dd=t.getBoundingClientRect().top-mg;if(Math.abs(dd)>12&&n<4)goCalc(n+1);},850);}
   document.querySelectorAll('a[href="#calc"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setTimeout(function(){goCalc(0);},60);if(history.replaceState)history.replaceState(null,'','#calc');});});
   upd();
+})();
+</script>
+<script>
+/* 계산기 손가락 안내: 이름 → 연락처 → 주소 → 날짜 → 문자 보내기 */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var calc=$('calc'); if(!calc||!$('s-name'))return;
+  var f=document.createElement('div'); f.className='bh-finger'; f.textContent='👆'; f.setAttribute('aria-hidden','true');
+  document.body.appendChild(f);
+  var seen=false;
+  function filled(id,n){var e=$(id);return e.value.replace(/\s/g,'').length>=n && document.activeElement!==e;}
+  function step(){
+    if(!filled('s-name',2))return $('s-name');
+    var tel=$('s-tel').value.replace(/\D/g,'');
+    var telOk=tel.length>=11||(tel.length>=10&&document.activeElement!==$('s-tel'));
+    if(!telOk && !$('s-area').value.trim())return $('s-tel');
+    if(!filled('s-area',2))return $('s-area');
+    if(!$('s-date').value)return $('s-days');
+    return $('stKakao');
+  }
+  function place(){
+    var r=calc.getBoundingClientRect(), vh=innerHeight;
+    if(r.bottom<0||r.top>vh){f.classList.remove('show');return;}
+    var t=step(), b=t.getBoundingClientRect();
+    if(b.bottom<60||b.top>vh-(innerWidth<600?170:40)){f.classList.remove('show');return;}
+    var x=b.left+scrollX+Math.min(b.width*0.78,b.width-30), y=b.top+scrollY+b.height*0.5;
+    if(t.id==='s-days'){x=b.left+scrollX+Math.min(150,b.width*0.4); y=b.top+scrollY+b.height*0.55;}
+    f.style.left=x+'px'; f.style.top=y+'px'; f.classList.add('show');
+  }
+  setInterval(place,400); addEventListener('scroll',place,{passive:true}); addEventListener('resize',place);
+  ['s-name','s-tel','s-area'].forEach(function(id){$(id).addEventListener('input',place);$(id).addEventListener('blur',function(){setTimeout(place,50)});});
+  $('s-tel').addEventListener('input',function(){if(this.value.replace(/\D/g,'').length>=11)this.blur();});
 })();
 </script>
 <script src="assets/bh-sms.js?v=1"></script>
