@@ -97,5 +97,19 @@
     sync();
     return api;
   };
+  /* 휴대폰 아래 고정 칸: '예상가격 알아보기' 대신 지금 금액을 실시간으로 보여줌 (누르면 계산기로 이동) */
+  function liveTot() {
+    document.querySelectorAll('.bh-live-tot').forEach(function (a) {
+      var src = document.getElementById(a.dataset.src); if (!src) return;
+      var v = a.querySelector('.v'), t = src.textContent.trim();
+      if (v.textContent !== t) { v.textContent = t; a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); }
+    });
+  }
+  if (!document.getElementById('bh-live-css')) {
+    var st = document.createElement('style'); st.id = 'bh-live-css';
+    st.textContent = '.dock .bh-live-tot{display:flex!important;align-items:center;justify-content:center;gap:10px}.bh-live-tot small{font-size:14px;font-weight:700;opacity:.9}.bh-live-tot .v{font-size:21px;font-weight:900;letter-spacing:-.02em}.bh-live-tot.pop .v{animation:bhPop .35s ease}@keyframes bhPop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}';
+    document.head.appendChild(st);
+  }
+  setInterval(liveTot, 300); document.addEventListener('DOMContentLoaded', liveTot); liveTot();
   window.BHGuide = BHGuide;
 })();
