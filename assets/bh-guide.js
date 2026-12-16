@@ -64,8 +64,17 @@
       setTimeout(function () { var a = document.activeElement; if (!a || !calc.contains(a) || !a.matches('input:not([type=checkbox]),textarea')) document.body.classList.remove('bh-typing'); }, 120);
     });
     /* 전화번호 11자리 다 쓰면 자동으로 다음 칸 안내 */
+    /* 다 쓰면 키패드를 내리지 않고 바로 다음 칸으로 커서 이동 (천지인 키패드 유지) */
+    function nextField(el) {
+      var all = [].slice.call(calc.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea'));
+      var i = all.indexOf(el); return i > -1 ? all[i + 1] : null;
+    }
+    calc.querySelectorAll('input:not([type=hidden]):not([type=checkbox])').forEach(function (t) {
+      if (!t.getAttribute('enterkeyhint')) t.setAttribute('enterkeyhint', 'next');
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var n = nextField(t); if (n) { e.preventDefault(); n.focus(); } } });
+    });
     calc.querySelectorAll('input[type=tel]').forEach(function (t) {
-      t.addEventListener('input', function () { if (t.value.replace(/\D/g, '').length >= 11) t.blur(); });
+      t.addEventListener('input', function () { if (t.value.replace(/\D/g, '').length >= 11) { var n = nextField(t); if (n && !n.value) n.focus(); } });
     });
     return { place: place };
   }
