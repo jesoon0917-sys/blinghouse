@@ -324,6 +324,30 @@
   .bn-count .cur{color:#fff}
   .bn-pause{background:none;border:0;color:#fff;font-size:11px;cursor:pointer;padding:0 0 0 4px}
   @media(max-width:560px){.bn-arrow{width:38px;height:38px;font-size:22px}.bn-slide figcaption{max-width:55%}}
+  /* 슬라이드 서비스 이름표 (청소 파랑 · 해충 청록 · 승강기 빨강) */
+  .bn-slide[data-svc="lift"] figcaption small{background:rgba(220,38,38,.92)}
+  .bn-slide[data-svc="pest"] figcaption small{background:rgba(8,145,178,.92)}
+  .bn-slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#2563eb}
+  .bn-slide[data-svc="pest"]::after{background:#0891b2}.bn-slide[data-svc="lift"]::after{background:#dc2626}
+  .bn-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px auto 0;padding:0 12px}
+  .bn-tags button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:15px;font-weight:800;color:#64748b;background:#fff;border:1.5px solid #e2e8f0;border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .3s}
+  .bn-tags i{width:9px;height:9px;border-radius:50%;background:#2563eb;opacity:.5}
+  .bn-tags button[data-svc="pest"] i{background:#0891b2}.bn-tags button[data-svc="lift"] i{background:#dc2626}
+  .bn-tags em{font-style:normal;font-size:12.5px;font-weight:700;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s}
+  .bn-tags button.on{color:#fff;background:#2563eb;border-color:#2563eb;transform:scale(1.06);box-shadow:0 8px 18px rgba(37,99,235,.28)}
+  .bn-tags button.on[data-svc="pest"]{background:#0891b2;border-color:#0891b2;box-shadow:0 8px 18px rgba(8,145,178,.28)}
+  .bn-tags button.on[data-svc="lift"]{background:#dc2626;border-color:#dc2626;box-shadow:0 8px 18px rgba(220,38,38,.28)}
+  .bn-tags button.on i{background:#fff;opacity:1}.bn-tags button.on em{max-width:60px;opacity:.9}
+  @media(max-width:560px){.bn-tags button{font-size:13.5px;padding:8px 12px}}
+  .bn-pest{background:radial-gradient(circle at 75% 40%,#155e75,#0b2a3b 70%)}
+  .pest-art{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:54%}
+  .pa-cal{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(4px,.8vw,10px)}
+  .pa-cal i{display:grid;place-items:center;aspect-ratio:1.6/1;border-radius:clamp(6px,1vw,12px);font-style:normal;color:#fff}
+  .pa-cal i b{font-size:clamp(11px,1.6vw,20px);font-weight:800}
+  .pa-cal .in{background:#2563eb}.pa-cal .out{background:#f59e0b}.pa-cal .both{background:linear-gradient(135deg,#2563eb 50%,#f59e0b 50%)}
+  .pa-lg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:clamp(6px,1vw,14px);font-size:clamp(10px,1.2vw,14px);font-weight:700;color:#e0f2fe}
+  .pa-lg span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .pa-lg .in::before{background:#2563eb}.pa-lg .out::before{background:#f59e0b}.pa-lg .both::before{background:linear-gradient(135deg,#2563eb 50%,#f59e0b 50%)}
   /* hero strengths */
   .hero{padding-top:40px}
   .strength{background:#fff;border:1px solid #d6e3ff;border-radius:24px;padding:24px 24px 20px;box-shadow:0 20px 44px rgba(37,99,235,.10)}
@@ -725,11 +749,12 @@ header .hd{flex-wrap:nowrap}
 
 <section class="banner" aria-label="실제 계단청소 현장">
   <div class="bn" id="bn">
-    <div class="bn-track"><figure class="bn-slide"><img src="assets/images/s_b1.jpg" alt="빌라 현관 입구 청소 전후 실제 현장" /><figcaption><small>실제 현장 · 빌라 현관 입구</small><b>건물의 첫인상,<br />현관부터 바꿉니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b_lift.jpg" alt="승강기 도어 장치 점검과 브레이크 정비 현장" loading="lazy" /><figcaption><small>승강기 유지보수 14년 · 현장팀장</small><b>승강기 고장 처리,<br />현장에서 직접 했습니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b2.jpg" alt="계단 바닥 물걸레 청소 후 광택 비교 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 계단 바닥</small><b>쓸고, 흡입하고,<br />물걸레로 마무리</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b3.jpg" alt="계단 모서리 틈새 먼지 흡입 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 틈새 먼지</small><b>빗자루가 못 닿는<br />모서리는 흡입합니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b_lift2.jpg" alt="승강기 조작반 배선 작업과 권상기 점검 현장" loading="lazy" /><figcaption><small>승강기 유지보수 · 조작반·권상기</small><b>고장 원인부터<br />직접 찾아 고쳤습니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b4.jpg" alt="현관 낙엽 쓸기와 물걸레 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 낙엽·흙먼지</small><b>계절마다 쌓이는<br />낙엽까지 정리</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b5.jpg" alt="다세대 건물 출입구 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 다세대 출입구</small><b>매주 같은 날,<br />같은 사람이 갑니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b_lift3.jpg" alt="승강기 도르래 교체 작업 현장" loading="lazy" /><figcaption><small>승강기 유지보수 서비스 준비 중</small><b>승강기 유지보수도<br />준비하고 있습니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b6.jpg" alt="계단 로비 최종 마무리 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 계단 로비</small><b>끝나면 영상으로<br />보내드립니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/s_b7.jpg" alt="계단청소 작업 전과 청소 완료 기록 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 작업 전후 기록</small><b>작업 전과 후,<br />매주 기록으로 남깁니다</b></figcaption></figure></div>
+    <div class="bn-track"><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b1.jpg" alt="빌라 현관 입구 청소 전후 실제 현장" /><figcaption><small>실제 현장 · 빌라 현관 입구</small><b>건물의 첫인상,<br />현관부터 바꿉니다</b></figcaption></figure><figure class="bn-slide" data-svc="lift"><img src="assets/images/s_b_lift.jpg" alt="승강기 도어 장치 점검과 브레이크 정비 현장" loading="lazy" /><figcaption><small>승강기 유지보수 14년 · 현장팀장</small><b>승강기 고장 처리,<br />현장에서 직접 했습니다</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b2.jpg" alt="계단 바닥 물걸레 청소 후 광택 비교 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 계단 바닥</small><b>쓸고, 흡입하고,<br />물걸레로 마무리</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b3.jpg" alt="계단 모서리 틈새 먼지 흡입 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 틈새 먼지</small><b>빗자루가 못 닿는<br />모서리는 흡입합니다</b></figcaption></figure><figure class="bn-slide" data-svc="lift"><img src="assets/images/s_b_lift2.jpg" alt="승강기 조작반 배선 작업과 권상기 점검 현장" loading="lazy" /><figcaption><small>승강기 유지보수 · 조작반·권상기</small><b>고장 원인부터<br />직접 찾아 고쳤습니다</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b4.jpg" alt="현관 낙엽 쓸기와 물걸레 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 낙엽·흙먼지</small><b>계절마다 쌓이는<br />낙엽까지 정리</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b5.jpg" alt="다세대 건물 출입구 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 다세대 출입구</small><b>매주 같은 날,<br />같은 사람이 갑니다</b></figcaption></figure><figure class="bn-slide" data-svc="lift"><img src="assets/images/s_b_lift3.jpg" alt="승강기 도르래 교체 작업 현장" loading="lazy" /><figcaption><small>승강기 유지보수 서비스 준비 중</small><b>승강기 유지보수도<br />준비하고 있습니다</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b6.jpg" alt="계단 로비 최종 마무리 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 계단 로비</small><b>끝나면 영상으로<br />보내드립니다</b></figcaption></figure><figure class="bn-slide bn-pest" data-svc="pest"><div class="pest-art" role="img" aria-label="1~12월 해충방제 약제 캘린더"><div class="pa-cal"><i class="in"><b>1월</b></i><i class="in"><b>2월</b></i><i class="in"><b>3월</b></i><i class="in"><b>4월</b></i><i class="both"><b>5월</b></i><i class="out"><b>6월</b></i><i class="both"><b>7월</b></i><i class="out"><b>8월</b></i><i class="out"><b>9월</b></i><i class="in"><b>10월</b></i><i class="in"><b>11월</b></i><i class="in"><b>12월</b></i></div><div class="pa-lg"><span class="in">롱다운 플러스 · 실내</span><span class="out">하이킬 유제 · 실외</span><span class="both">2종 교차</span></div></div><figcaption><small>해충퇴치 · 계단청소 옵션</small><b>약제 2종을<br />달마다 바꿔 씁니다</b></figcaption></figure></div>
     <button class="bn-arrow prev" aria-label="이전">‹</button>
     <button class="bn-arrow next" aria-label="다음">›</button>
     <div class="bn-count"><span class="cur">1</span> / 10 <button class="bn-pause" aria-label="일시정지">❚❚</button></div>
   </div>
+  <div class="bn-tags" role="tablist" aria-label="사진 속 서비스"><button type="button" data-svc="clean"><i></i>계단청소<em>작업 중</em></button><button type="button" data-svc="pest"><i></i>해충퇴치<em>작업 중</em></button><button type="button" data-svc="lift"><i></i>승강기 유지보수<em>준비 중</em></button></div>
 </section>
 
 <!-- 1. 첫 화면 -->
@@ -1270,7 +1295,9 @@ header .hd{flex-wrap:nowrap}
     var cur=bn.querySelector('.cur'),pb=bn.querySelector('.bn-pause');
     var last=sl.map(function(){return 0;});
     function place(){var w=sl[0].getBoundingClientRect().width,g=16;sl.forEach(function(e,j){var d=((j-i)%n+n)%n;if(d>n/2)d-=n;e.style.transition=Math.abs(d-last[j])>1?'none':'';e.style.transform='translateX('+(d*(w+g))+'px)';e.style.zIndex=d===0?2:1;last[j]=d;e.classList.toggle('on',d===0);});cur.textContent=i+1;}
-    function go(k){i=(k+n)%n;place();}
+    var tags=[].slice.call(document.querySelectorAll('.bn-tags button'));
+    function mark(){var sv=sl[i].dataset.svc;tags.forEach(function(b){var on=b.dataset.svc===sv;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});}
+    function go(k){i=(k+n)%n;place();mark();}
     function play(){clearInterval(t);if(!paused)t=setInterval(function(){go(i+1);},3500);}
     bn.querySelector('.prev').onclick=function(){go(i-1);play();};
     bn.querySelector('.next').onclick=function(){go(i+1);play();};
@@ -1278,6 +1305,7 @@ header .hd{flex-wrap:nowrap}
     pb.onclick=function(){paused=!paused;pb.textContent=paused?'▶':'❚❚';play();};
     var x0=null;bn.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
     bn.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play();}x0=null;});
+    tags.forEach(function(b){b.onclick=function(){for(var j=1;j<=n;j++){var k=(i+j)%n;if(sl[k].dataset.svc===b.dataset.svc){go(k);play();return;}}};});
     window.addEventListener('resize',place);go(0);play();
   })();
 
