@@ -556,6 +556,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/bh-menu.css?v=6" />
 <link rel="stylesheet" href="assets/est-in.css?v=3" />
+<style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
 </head>
 <body data-theme="movein">
 
@@ -747,6 +748,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <a class="case" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><img src="assets/images/m_case1.jpg" alt="수원 장안구 송죽동 빌라 입주청소 현장 기록" loading="lazy" /><div><small>2026.11 · 수원 장안구 송죽동</small><b>빌라 입주청소 현장</b><span>주방 후드·싱크대 분해, 욕실 물때, 배수구 살균, 창틀·바닥 케어</span><em>블로그에서 전체 과정 보기 ↗</em></div></a>
       <a class="case" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><img src="assets/images/m_case2.jpg" alt="수원 장안구 조원동 옥탑 복층 입주청소 현장 기록" loading="lazy" /><div><small>2026.11 · 수원 장안구 조원동</small><b>옥탑 복층 입주청소 현장</b><span>주방 후드·싱크대, 욕실 고압 살균, 복층 다락 케어</span><em>블로그에서 전체 과정 보기 ↗</em></div></a>
     </div>
+    <div class="bh-blog-row"><a class="bh-blog" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><span class="n">N</span><span>블로그 작업완료 현장 둘러보기<small>입주청소를 마친 현장 사진을 네이버 블로그에서 보실 수 있어요</small></span></a></div>
   </div>
 </section>
 
@@ -801,8 +803,8 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="bh-est">
   <h2 class="sec" style="font-size:18px;font-weight:800;margin:22px 4px 10px">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2>
   <div class="card form">
-    <label for="f-name">성함 또는 건물명 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(둘 중 하나만 적어도 돼요)</small></label>
-    <input id="f-name" placeholder="홍길동 또는 OO아파트" autocomplete="name" />
+    <label for="f-name">성함 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(입금자, 신청자 동일명으로 넣어주세요)</small></label>
+    <input id="f-name" placeholder="홍길동" autocomplete="name" />
     <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 대표가 연락드릴 번호)</small></label>
     <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
     <label for="f-area">방문 주소 <span class="req">*</span></label>
@@ -1173,7 +1175,7 @@ document.addEventListener('DOMContentLoaded',function(){
     li('예상 금액',won(grand),'tot2');
     window.__body=text(grand);
     var miss=[];
-    if(!$('f-name').value.trim())miss.push('성함 또는 건물명');
+    if(!$('f-name').value.trim())miss.push('성함');
     if(!$('f-area').value.trim())miss.push('주소');
     if(!$('f-date').value)miss.push('희망 날짜');
     window.__miss=miss;
@@ -1186,7 +1188,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   $('b-kakao').onclick=function(){
     if(window.__miss.length){
-      var ids={'성함 또는 건물명':'f-name','주소':'f-area'},f=window.__miss[0];
+      var ids={'성함':'f-name','주소':'f-area'},f=window.__miss[0];
       window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
       if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
       toast(window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
@@ -1195,9 +1197,11 @@ document.addEventListener('DOMContentLoaded',function(){
   };
   window.__cal=BHPicker.mount({mode:'movein',days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;upd();}});
   upd();
+  /* 처음엔 원룸 정찰제 160,000원을 미리 선택 */
+  $('mode').querySelector('[data-v="oneroom"]').click();
 })();
 </script>
-<script src="assets/bh-guide.js?v=7"></script>
+<script src="assets/bh-guide.js?v=8"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};

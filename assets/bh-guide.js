@@ -139,16 +139,38 @@
   var acss = document.createElement('style');
   acss.textContent = '.bh-arrows{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:58;width:44px;height:64px;pointer-events:none;opacity:0;transition:opacity .4s}.bh-arrows.show{opacity:1}.bh-arrows i{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-right:4px solid #dc2626;border-bottom:4px solid #dc2626;transform:rotate(45deg);opacity:0;animation:bhArw 1.5s infinite;filter:drop-shadow(0 1px 2px rgba(255,255,255,.9))}.bh-arrows i:nth-child(1){top:0}.bh-arrows i:nth-child(2){top:16px;animation-delay:.2s}.bh-arrows i:nth-child(3){top:32px;animation-delay:.4s}@keyframes bhArw{0%{opacity:0;transform:translateY(-6px) rotate(45deg)}40%{opacity:1}80%,100%{opacity:0;transform:translateY(8px) rotate(45deg)}}@media(max-width:860px){.bh-arrows{bottom:178px}}@media(min-width:861px){.bh-arrows{bottom:92px}}';
   document.head.appendChild(acss);
-  var t0 = Date.now(), touched = false;
+  var t0 = Date.now(), touched = false, chase = location.hash === '#calc';
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href$="#calc"]'); if (a) { chase = true; setTimeout(arrows, 60); } }, true);
   function arrows() {
     if (!arw.parentNode && document.body) document.body.appendChild(arw);
     var c = document.getElementById('calc'), show = false;
     if (!touched && Date.now() - t0 < 6000 && scrollY < 200) show = true;
     if (c) { var r = c.getBoundingClientRect(); if (r.top > -60 && r.top < innerHeight * 0.45) show = true; }
+    /* '예상가격' 버튼을 누르면 이름 칸이 화면에 보일 때까지 계속 */
+    if (chase && c) {
+      var nm = c.querySelector('input:not([type=hidden]):not([type=checkbox])');
+      if (nm) { var q = nm.getBoundingClientRect(), hh = (document.querySelector('header') || {}).offsetHeight || 64, gap = innerWidth < 861 ? 190 : 110;
+        if (q.top >= hh && q.bottom <= innerHeight - gap) chase = false; else show = true; }
+    }
     if (document.body.classList.contains('bh-typing')) show = false;
     arw.classList.toggle('show', show);
   }
   addEventListener('scroll', function () { if (scrollY > 260) touched = true; arrows(); }, { passive: true });
   setInterval(arrows, 500);
+  /* 오른쪽에 따라다니는 버튼: 블로그 + 예상견적 바로계산 */
+  (function () {
+    var css = document.createElement('style');
+    css.textContent = '.bh-side{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:62;display:flex;flex-direction:column;gap:8px;transition:opacity .25s}.bh-side a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:62px;padding:9px 4px;border-radius:14px;color:#fff!important;text-decoration:none;font-size:11.5px;font-weight:800;line-height:1.25;text-align:center;box-shadow:0 6px 16px rgba(15,23,42,.25);word-break:keep-all}.bh-side a .i{font-size:19px;line-height:1}.bh-side .bl{background:#03c75a}.bh-side .bl .i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff;color:#03c75a;font-size:14px;font-weight:900}.bh-side .ca{background:#dc2626}body.bh-typing .bh-side{opacity:0;pointer-events:none}@media(min-width:861px){.bh-side{right:16px}.bh-side a{width:76px;font-size:13px;padding:12px 6px}}';
+    document.head.appendChild(css);
+    function mount() {
+      if (document.querySelector('.bh-side') || !document.getElementById('calc')) return;
+      var d = document.createElement('div'); d.className = 'bh-side';
+      d.innerHTML = '<a class="bl" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><span class="i">N</span>블로그<br>현장보기</a><a class="ca" href="#calc"><span class="i">🧾</span>예상견적<br>바로계산</a>';
+      var hb = document.querySelector('.bh-hd-est'); if (hb) { var bg = getComputedStyle(hb).backgroundImage, bc = getComputedStyle(hb).backgroundColor; var ca = d.querySelector('.ca'); if (bg && bg !== 'none') ca.style.backgroundImage = bg; else if (bc) ca.style.background = bc; }
+      document.body.appendChild(d);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+    addEventListener('load', mount);
+  })();
   window.BHGuide = BHGuide;
 })();
