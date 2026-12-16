@@ -30,7 +30,12 @@
     }
     function place() {
       var t = o.step();
-      if (t !== cur) { if (cur) cur.classList.remove('bh-on'); cur = t; if (t) t.classList.add('bh-on'); }
+      if (t !== cur) {
+        if (cur) cur.classList.remove('bh-on', 'bh-blink');
+        cur = t;
+        if (t) { t.classList.add('bh-on'); if (t.dataset.blink) { var rb = t.getBoundingClientRect(); if (rb.bottom > innerHeight - (innerWidth < 861 ? 160 : 20)) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); void t.offsetWidth; t.classList.add('bh-blink'); setTimeout(function () { t.classList.remove('bh-blink'); }, 3000); } }
+      }
+      if (t && t.dataset.nofinger) { f.classList.remove('show'); return; }
       if (!t) { f.classList.remove('show'); return; }
       var r = calc.getBoundingClientRect(), vh = innerHeight;
       if (r.bottom < 0 || r.top > vh) { f.classList.remove('show'); return; }

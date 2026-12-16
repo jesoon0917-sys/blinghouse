@@ -586,6 +586,11 @@
 .flr-base .sw{width:42px;height:24px;border-radius:999px;background:#cbd5e1;position:relative;flex:none;transition:background .2s}
 .flr-base .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
 .flr-base.on{border-color:#fca5a5;background:#fff7f7}.flr-base.on .sw{background:#dc2626}.flr-base.on .sw::after{left:21px}
+.op-wrap{margin-top:14px;padding:4px 12px 12px;border:2px solid #fca5a5;border-radius:16px;background:#fff7f7}
+.op-wrap .op-hd{margin-top:8px}
+.op-wrap.bh-on{border-color:#dc2626}
+.op-wrap.bh-blink{animation:bhBlink .5s ease-in-out 6}
+@keyframes bhBlink{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0);background:#fff7f7}50%{box-shadow:0 0 0 6px rgba(220,38,38,.35);background:#fee2e2}}
 .op-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
 .op-hd label{margin:0!important}
 .op-none{font:inherit;font-weight:800;font-size:13.5px;padding:8px 14px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;white-space:nowrap}
@@ -1080,10 +1085,12 @@ header .hd{flex-wrap:nowrap}
             <input type="hidden" id="s-date" />
             <div id="s-days" tabindex="-1"></div>
             <div id="s-slots"></div>
+            <div class="op-wrap" id="stOpWrap" data-blink="1" data-nofinger="1">
             <div class="op-hd"><label>추가 옵션 <small>(필요한 것만 눌러 주세요)</small></label><button type="button" class="op-none" id="stOpNone">필요없음</button></div>
             <div class="stc-ops" id="stOp">
               <div class="stc-op2" data-k="pest" role="button" tabindex="0"><img src="assets/images/opt_pest.jpg" alt="해충방제" loading="lazy" /><span class="tx"><b>해충방제 동시 진행</b><small>기어다니는 해충·날벌레 약제를 번갈아 사용</small><em>월 +<i data-price="pest"></i>원</em></span><span class="ck">+</span></div>
               <div class="stc-op2" data-k="toilet" role="button" tabindex="0"><img src="assets/images/opt_toilet.jpg" alt="계단 화장실 청소" loading="lazy" /><span class="tx"><b>계단 화장실 청소</b><small>화장실 1개 기준 · 크기에 따라 추가금</small><em>월 +<i data-price="toilet"></i>원~</em></span><span class="ck">+</span></div>
+            </div>
             </div>
             <label for="s-memo">추가로 알려주실 내용 <small>(선택)</small></label>
             <textarea id="s-memo" placeholder="필로티 주차장 있어요, 거미줄이 많아요"></textarea>
@@ -1445,7 +1452,7 @@ header .hd{flex-wrap:nowrap}
   upd();
 })();
 </script>
-<script src="assets/bh-guide.js?v=4"></script>
+<script src="assets/bh-guide.js?v=5"></script>
 <script>
 /* 계산기 손가락 안내: 성함 → 연락처 → 주소 → 층수 → 지하 → 방문일 → 추가 옵션 → 문자 보내기 */
 (function(){
@@ -1456,7 +1463,7 @@ header .hd{flex-wrap:nowrap}
     if(!BHGuide.telOk($('s-tel'))&&!$('s-area').value.trim())return $('s-tel');
     if(!BHGuide.filled($('s-area'),2))return $('s-area');
     if(!$('s-date').value)return $('s-days');
-    if(!window.__stOpDone())return $('stOpNone');
+    if(!window.__stOpDone())return $('stOpWrap');
     return BHGuide.sendBtn($('stKakao'));
   }});
 })();
