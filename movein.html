@@ -588,6 +588,30 @@ document.addEventListener('DOMContentLoaded',function(){
 .bh-est .deal-lg strong u{text-decoration:none;color:#ffe066;font-size:27px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
 .bh-est .deal-lg .dl{display:block;font-size:15.5px;margin-top:6px}
 .bh-est .deal-lg .dl b{font-size:18px}
+/* 12/17 밤: 추가 작업·가전 칸 깜빡임 2배 느리게 */
+.bh-est #fd-paid.bh-lay,.bh-est #fd-appl.bh-lay{animation-duration:1.8s}
+.bh-est .appl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.bh-est .appl-hd .op-none{font-size:13.5px}
+body.bh-sheet-on .bh-finger{display:none!important}
+.bh-sheet{position:fixed;inset:0;z-index:400;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .3s}
+.bh-sheet.on{opacity:1}
+.bh-sheet .pp{background:#fff;width:100%;max-width:460px;max-height:calc(100vh - 28px);overflow:auto;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.35);transform:translateY(18px);transition:transform .35s cubic-bezier(.2,.8,.2,1);font-size:14px;color:#0f172a}
+.bh-sheet.on .pp{transform:none}
+.bh-sheet .ph{background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;padding:18px 20px;border-radius:18px 18px 0 0;position:sticky;top:0}
+.bh-sheet .ph b{display:block;font-size:19px;font-weight:900}.bh-sheet .ph small{font-size:12px;opacity:.85}
+.bh-sheet .pb{padding:14px 20px 6px}
+.bh-sheet h4{font-size:13px;color:#1d4ed8;font-weight:900;margin:12px 0 6px}
+.bh-sheet table{width:100%;border-collapse:collapse}
+.bh-sheet td{padding:6px 0;border-bottom:1px dashed #e2e8f0;vertical-align:top;line-height:1.4}
+.bh-sheet td:first-child{color:#64748b;font-weight:700;width:58%;padding-right:10px}
+.bh-sheet td.v{text-align:right;font-weight:800;width:auto;color:#0f172a;word-break:keep-all}
+.bh-sheet tr.dc td{color:#dc2626!important;font-weight:900}
+.bh-sheet .tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;padding:12px 14px;background:#eff6ff;border-radius:12px;font-weight:900}
+.bh-sheet .tot b{font-size:24px;color:#1d4ed8}
+.bh-sheet .nt{font-size:12px;color:#64748b;line-height:1.55;margin:8px 0 0;padding-left:16px}
+.bh-sheet .pf{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:12px 20px 18px;position:sticky;bottom:0;background:#fff}
+.bh-sheet .pf button{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:14px;cursor:pointer}
+.bh-sheet .pf .ed{background:#eef2ff;color:#1d4ed8}.bh-sheet .pf .go{background:#16a34a;color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.35)}
 @keyframes bhShine{0%,55%{left:-60%}85%,100%{left:120%}}
 .dc-tag{display:inline-block;font-size:13px;font-weight:900;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:3px 10px;line-height:1.3;text-decoration:none}
 .dc-tag b{color:#dc2626}
@@ -903,7 +927,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-  <div id="fd-appl" class="plain-sec"><h2 class="sec" style="font-size:18px;font-weight:800;margin:22px 0 10px">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2>
+  <div id="fd-appl" class="plain-sec"><div class="appl-hd"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><button type="button" class="op-none" id="applNone">필요없음</button></div>
   <div class="deal deal-lg" id="dealLg"><span class="lgb">LG전자 가전세척 매니저 출신 기사가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 함께 맡기면 <b>품목당 최대 2만원 할인</b></span><small>가전 1대 1만원 · 2대 3만원 · 3대 5만원 할인 (2대째부터 대당 2만원)</small></div>
   <div class="card" id="appl"></div>
   </div>
@@ -1260,6 +1284,7 @@ document.addEventListener('DOMContentLoaded',function(){
     window.__body=text(grand);
     if($('fs-rooms'))$('fs-rooms').textContent=roomsText();
     if($('fs-paid')){var pn=[];document.querySelectorAll('#paidBox .op2.on b').forEach(function(b){pn.push(b.firstChild.textContent.trim());});$('fs-paid').innerHTML=pn.length?'선택: '+pn.join(', '):'<em>곰팡이·컬비 등 6가지</em> · 눌러서 보기';}
+    if($('applNone'))$('applNone').textContent=applCount()?'✓ 선택 완료 · 견적서 보기':'필요없음';
     if($('fs-appl'))$('fs-appl').innerHTML=applCount()?'가전 '+applCount()+'대 선택 · -'+won(applDisc())+' 할인':'<em>🔥 품목당 최대 2만원 할인</em>';
     var miss=[];
     if(!$('f-name').value.trim())miss.push('성함');
@@ -1418,6 +1443,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var ph='mode',started=0,acc=0,last=Date.now(),userAt=0,paidAt=0,paidNoneHit=0,applN=0,applAt=0;
   document.querySelectorAll('#paidBox .op2').forEach(function(r){r.addEventListener('click',function(){paidAt=Date.now();});});
   $('paidNone').addEventListener('click',function(){paidNoneHit=1;});
+  var sheetHit=0;window.__sheetHit=function(){sheetHit=1;};
   ['scroll','touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){userAt=Date.now();},{passive:true});});
   function vis(el){if(!el)return false;var b=el.getBoundingClientRect(),hh=(q('header')||{}).offsetHeight||64,bg=innerWidth<861?170:40;return b.width>0&&b.top>hh+4&&b.bottom<innerHeight-bg;}
   function go(p){ph=p;acc=0;}
@@ -1439,13 +1465,16 @@ document.addEventListener('DOMContentLoaded',function(){
       if(paidNoneHit||$('paidNone').classList.contains('on')){paidNoneHit=0;pop(false);go('appl');}
       else if(document.querySelector('#paidBox .op2.on')){el=$('paidNone');show=false;pop(false);if(now-paidAt>=1500)go('appl');}
       else if(acc<2000){el=q('#paidBox .op2[data-k="'+(acc<1000?'깊은 곰팡이 제거':'프리미엄 컬비')+'"] .ck');pop(true);}
-      else{el=$('paidNone');pop(false);}}
-    else if(ph==='appl'){var n=0;for(var k in S.q)n+=S.q[k];if(n!==applN){applN=n;applAt=now;}
-      if(n>0){el=$('appl');show=false;if(now-applAt>=1500)go('send');}
-      else{el=$('dealLg');if(acc>=4000)go('send');}}
+      else{el=$('paidNone');pop(true);}}
+    else if(ph==='appl'){
+      if(sheetHit){sheetHit=0;go('sheet');}
+      else if(acc<2000)el=$('dealLg');
+      else el=$('applNone');}
+    else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=$('b-kakao');}
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
     if(ph!=='paid')pop(false);
     if(ph==='send')return null;
+    if(ph==='sheet'&&el===$('b-kakao'))return BHGuide.sendBtn(el);
     if(!el)return null;
     if(el.id==='dealLg'&&!el.__tip)el.__tip=function(){var r=el.getBoundingClientRect();return [r.left+r.width*0.72,r.top+r.height*0.5];};
     if(el.classList.contains('ck')&&!el.__tip)el.__tip=function(){var r=el.getBoundingClientRect();return [r.left+r.width*0.5,r.top+r.height*0.55];};
@@ -1479,5 +1508,39 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <script src="assets/bh-sms.js?v=4"></script>
+<script>
+/* 12/17 밤 대표: 가전 '필요없음'(또는 선택 완료) 누르면 견적서 창 + 견적요청 발송 */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function row(a,b,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+esc(a)+'</td><td'+(b!==undefined?' class="v"':'')+'>'+(b!==undefined?esc(b):'')+'</td></tr>';}
+  function open(){
+    if(window.__sheetHit)window.__sheetHit();
+    var body=(window.__body||'').split('\n'),items='',cust='';
+    body.forEach(function(l){
+      if(l.indexOf('- ')===0){l=l.slice(2);var m=l.match(/^(.*) = ([^=]+)$/)||l.match(/^(.*): ([+-][\d,]+원)$/);
+        if(m)items+=row(m[1],m[2],/^-/.test(m[2])?'dc':'');else{var k=l.indexOf(': ');items+=k>0?row(l.slice(0,k),l.slice(k+2)):row(l);}}
+    });
+    var n=$('f-name').value.trim(),t=$('f-tel').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,m2=$('f-memo').value.trim();
+    cust+=row('성함',n||'(미입력)')+row('연락처',t||'-')+row('방문 주소',a||'(미입력)')+row('희망 일정',d?d.replace(/-/g,'.')+' 오전 9시':'(미선택)');
+    if(m2)cust+=row('요청 사항',m2);
+    var now=new Date(),ds=now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate();
+    var w=document.createElement('div');w.className='bh-sheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','입주청소 견적서');
+    w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 입주청소 견적서</b><small>'+ds+' · 예상 견적 (현장 확인 후 확정)</small></div><div class="pb">'
+      +'<h4>고객 정보</h4><table>'+cust+'</table><h4>견적 내역</h4><table>'+items+'</table>'
+      +'<div class="tot"><span>예상 금액</span><b>'+esc($('t-won').textContent)+'</b></div>'
+      +'<ul class="nt"><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만, 오전 9시에 시작해요.</li></ul>'
+      +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
+    document.body.appendChild(w);document.body.classList.add('bh-sheet-on');
+    requestAnimationFrame(function(){w.classList.add('on');});
+    function close(){w.classList.remove('on');document.body.classList.remove('bh-sheet-on');setTimeout(function(){w.remove();},300);}
+    w.addEventListener('click',function(e){if(e.target===w)close();});
+    w.querySelector('.ed').onclick=close;
+    w.querySelector('.go').onclick=function(){close();setTimeout(function(){$('b-kakao').click();},60);};
+  }
+  window.bhSheet=open;
+  $('applNone').addEventListener('click',open);
+})();
+</script>
 </body>
 </html>
