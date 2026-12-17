@@ -1060,7 +1060,7 @@ els.forEach(function(e){io.observe(e)});})();
   function aSum(){var s=0;ALL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
   function items(){return (st.mv?1:0)+cnt();}
   function disc(){var n=cnt();if(st.mv)return n<1?0:10000+(n-1)*20000;return n>=2?n*10000:0;} /* 12/17 대표: 입주청소+가전 1대 1만원, 2대 3만원, 이후 대당 2만원 (입주청소 페이지와 동일). 가전만은 가전케어 페이지처럼 2대 이상 대당 1만원 */
-  function discLab(){return st.mv?'입주청소 + 가전 '+cnt()+'대':'가전 '+cnt()+'대 × 10,000원';}
+  function discLab(){var n=cnt();return st.mv?'입주청소 + 가전 '+n+'대 · '+(n<=1?'첫 품목 1만원':'첫 품목 1만원 + 둘째부터 2만원씩 × '+(n-1)+'대'):'가전 '+cnt()+'대 × 10,000원';}
   function pyLabel(){return big()?'40평 이상':st.py+'평';}
 
   function upd(){
@@ -1100,7 +1100,7 @@ els.forEach(function(e){io.observe(e)});})();
     var rows='';[].forEach.call($('cList').children,function(li){var a=li.querySelector('span'),b=li.querySelector('b');rows+='<tr'+(li.className==='disc'?' class="dc"':'')+'><td>'+esc(a?a.textContent:'')+'</td><td class="v">'+esc(b?b.textContent:'')+'</td></tr>';});
     var now=new Date(),ds=now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate();
     var w=document.createElement('div');w.className='bh-sheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','예상 견적서');
-    w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 예상 견적서</b><small>'+ds+' · 사진 확인 후 대표가 확정해 드려요</small></div><div class="pb"><h4>견적 내역</h4><table>'+rows+'</table><div class="tot"><span>예상 금액</span><b>'+esc($('cTot').textContent)+'</b></div><ul class="nt"><li>공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.</li><li>문자에 성함·주소·희망 날짜와 사진을 함께 보내 주시면 바로 안내드려요.</li></ul></div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
+    w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 예상 견적서</b><small>'+ds+' · 사진 확인 후 대표가 확정해 드려요</small></div><div class="pb"><h4>견적 내역</h4><table>'+rows+'</table><div class="tot"><span>예상 금액</span><b>'+esc($('cTot').textContent)+'</b></div><ul class="nt">'+(st.mv?'<li>🔥 함께 맡김 할인: 첫 번째 품목 1만원, 두 번째 품목부터 2만원씩 계속 추가 할인돼요. (예: 가전 2대 = 1만 + 2만 = 3만원)</li>':'')+'<li>공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.</li><li>문자에 성함·주소·희망 날짜와 사진을 함께 보내 주시면 바로 안내드려요.</li></ul></div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
     document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on');});
     function close(){w.classList.remove('on');setTimeout(function(){w.remove();},300);}
     w.addEventListener('click',function(e){if(e.target===w)close();});

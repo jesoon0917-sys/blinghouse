@@ -1231,6 +1231,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   function liftFee(){return st.elev===false&&st.fl>=3?(st.fl-2)*P.lift:0;}
   function applCount(){var n=0;APPL.forEach(function(it){n+=st.q[it.id];});return n;}
   function applSum(){var s=0;APPL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
+  function discExp(n){return n<=1?'첫 품목 1만원':'첫 품목 1만원 + 둘째부터 2만원씩 × '+(n-1)+'대';}
   function applDisc(){var n=applCount();return n<1?0:10000+(n-1)*20000;} /* 12/17 대표: 입주청소+가전 1대 1만원, 2대 3만원, 이후 1대당 2만원 추가 (품목당 최대 2만원) */
   function roomsText(){return ROOMS.map(function(r){return r.k+' '+(r.v||(r.none?'없음':0));}).join(' · ');}
 
@@ -1244,7 +1245,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     if(curvyFee())L.push('- 프리미엄 컬비 벽지청소 ('+curvyPy()+'평 × 5,000원): +'+won(curvyFee()));
     if(paidEtc().length)L.push('- 추가 작업: '+paidEtc().join(', ')+' (현장 확인 후 추가금)');
     APPL.forEach(function(it){if(st.q[it.id])L.push('- '+it.n+' × '+st.q[it.id]+' = '+won(it.p*st.q[it.id]));});
-    if(applDisc())L.push('- 함께 맡김 할인 (가전 '+applCount()+'대): -'+won(applDisc()));
+    if(applDisc())L.push('- 함께 맡김 할인 (가전 '+applCount()+'대 · '+discExp(applCount())+'): -'+won(applDisc()));
     L.push('예상 금액: '+won(total)+($('f-vat').checked?' (카드·현금영수증 10% 포함)':' (공급가액)'));
     var n=$('f-name').value.trim(),t=$('f-tel').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,m=$('f-memo').value.trim();
     if(n)L.push('성함: '+n);if(t)L.push('연락처: '+t);if(a)L.push('방문 주소: '+a);
@@ -1269,7 +1270,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     if(liftFee())li('양중비 ('+st.fl+'층)','+'+won(liftFee()));
     if(applCount())li('가전 분해세척 '+applCount()+'대','+'+won(applSum()));
     if(applDisc())li('할인 전 금액',won(total+applDisc()));
-    if(applDisc())li('🔥 함께 맡김 할인 (가전 '+applCount()+'대)','-'+won(applDisc()),'disc');
+    if(applDisc())li('🔥 함께 맡김 할인 (가전 '+applCount()+'대 · '+discExp(applCount())+')','-'+won(applDisc()),'disc');
     if(curvyFee())li('프리미엄 컬비 ('+curvyPy()+'평 × 5,000원)','+'+won(curvyFee()));
     if(paidEtc().length)li('추가 작업: '+paidEtc().join(', '),'현장 확인 후');
     if(vat)li('카드·현금영수증 10%','+'+won(grand-total));
@@ -1536,7 +1537,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 입주청소 견적서</b><small>'+ds+' · 예상 견적 (현장 확인 후 확정)</small></div><div class="pb">'
       +'<h4>고객 정보</h4><table>'+cust+'</table><h4>견적 내역</h4><table>'+items+'</table>'
       +'<div class="tot"><span>예상 금액</span><b>'+esc($('t-won').textContent)+'</b></div>'
-      +'<ul class="nt"><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만, 오전 9시에 시작해요.</li></ul>'
+      +'<ul class="nt"><li>🔥 함께 맡김 할인: 첫 번째 품목 1만원, 두 번째 품목부터 2만원씩 계속 추가 할인돼요. (예: 가전 2대 = 1만 + 2만 = 3만원)</li><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만, 오전 9시에 시작해요.</li></ul>'
       +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
     document.body.appendChild(w);document.body.classList.add('bh-sheet-on');
     requestAnimationFrame(function(){w.classList.add('on');});
