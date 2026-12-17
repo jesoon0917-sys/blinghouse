@@ -525,9 +525,23 @@ document.addEventListener('DOMContentLoaded',function(){
 /* v0.6 하단 예상견적 큰 버튼 */
 .dock .est{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;font-size:18px;font-weight:900;padding:16px;border-radius:14px;box-shadow:0 8px 18px rgba(29,78,216,.35);letter-spacing:-.02em}
 .dock .est b{font-size:20px;color:#ffd84d}
+.dock .est{flex-direction:column!important;gap:3px!important;padding:10px 12px!important}
+.dock .est .ln{display:flex;align-items:center;gap:10px}
+.dock .est .fx{font-size:12.5px;font-weight:700;color:#dbe6ff;line-height:1.35;letter-spacing:-.01em;text-align:center}
+.fx em{font-style:normal;color:#ffd84d}
 @media(max-width:860px){body{padding-bottom:150px}.chat-fab{bottom:156px}}
 .est-pc{display:none}
-@media(min-width:861px){.est-pc{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:65;align-items:center;gap:10px;background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;font-size:19px;font-weight:900;padding:16px 30px;border-radius:999px;box-shadow:0 14px 30px rgba(29,78,216,.4)}.est-pc b{color:#ffd84d}}
+@media(min-width:861px){.est-pc{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:65;align-items:center;gap:14px;background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;padding:8px 8px 8px 26px;border-radius:999px;box-shadow:0 14px 30px rgba(29,78,216,.4);white-space:nowrap}
+.est-pc .ep-p{display:flex;align-items:baseline;gap:8px;font-weight:900}
+.est-pc .ep-p small{font-size:13px;font-weight:700;opacity:.8}
+.est-pc .ep-v{font-size:21px}
+.est-pc .ep-v s{font-size:14px;font-weight:600;opacity:.65;margin-right:2px}
+.est-pc .ep-v em{font-style:normal;font-size:13px;font-weight:800;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:2px 8px;margin:0 6px;vertical-align:3px}
+.est-pc .ep-p{flex-wrap:wrap;max-width:440px;row-gap:2px}.est-pc .ep-f{flex-basis:100%;font-size:12.5px;font-weight:700;color:#dbe6ff;white-space:normal;line-height:1.35}
+.est-pc .ep-go{display:flex;align-items:center;gap:6px;background:#ffd84d;color:#0b2a6b;font-size:16px;font-weight:900;padding:12px 18px;border-radius:999px}
+.est-pc .ep-go:hover{filter:brightness(1.05)}
+.est-pc .ep-send{display:flex;align-items:center;gap:6px;background:#16a34a;color:#fff;border:0;font:inherit;font-size:17px;font-weight:900;padding:13px 22px;border-radius:999px;cursor:pointer;margin-left:-6px}
+.est-pc .ep-send:hover{filter:brightness(1.08)}}
 </style>
 <style>
 /* v0.7 페이지 내 계산기 제거 → 전용 견적 페이지 버튼 */
@@ -558,6 +572,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <link rel="stylesheet" href="assets/est-in.css?v=3" />
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
 <style>.op2 .tx b .hot{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#ef4444;color:#fff;font-style:normal;font-size:11px;font-weight:800;vertical-align:2px}.op2 img{width:68px;height:68px}.op-info{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#f5f9ff;border:1px solid #dbe7fb;font-size:13px;line-height:1.55;color:#334155}.op-info p{margin:0}.op-info p+p{margin-top:8px}.op-info b{display:block;color:#1e3a8a;font-size:13.5px;margin-bottom:2px}</style>
+<style>.bh-est #appl{display:grid;grid-template-columns:1fr 1fr}.bh-est #appl .item{display:grid;grid-template-columns:44px 1fr;grid-template-rows:1fr auto;column-gap:8px;row-gap:6px;align-items:start;padding:9px 9px;border-top:1px solid var(--line)}.bh-est #appl .item:nth-child(-n+2){border-top:0}.bh-est #appl .item:nth-child(2n){border-left:1px solid var(--line)}.bh-est #appl .item img{width:44px;height:44px;border-radius:10px}.bh-est #appl .item b{font-size:13.5px;line-height:1.25;word-break:keep-all}.bh-est #appl .item .pr{font-size:13.5px;margin-top:1px}.bh-est #appl .item .pr small{display:block;margin-left:0;font-size:11.5px;font-weight:600}.bh-est #appl .item .note{font-size:11px;line-height:1.35;margin-top:3px}.bh-est #appl .item .step{grid-column:1/-1;justify-content:space-between;padding:2px}.bh-est #appl .item .step button{width:30px;height:30px}@media(min-width:861px){.bh-est #appl .item{grid-template-columns:64px 1fr;padding:12px}.bh-est #appl .item img{width:64px;height:64px}.bh-est #appl .item b{font-size:15px}.bh-est #appl .item .note{display:block;font-size:12px}}</style>
 </head>
 <body data-theme="movein">
 
@@ -840,7 +855,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div id="days" tabindex="-1"></div>
     <div id="slots" style="margin-top:6px"></div>
     <div class="op-hd"><label>추가 작업 <small style="color:#ea580c;font-weight:700">(필요한 것만 눌러 주세요 · 현장 확인 후 안내)</small></label><button type="button" class="op-none" id="paidNone">필요없음</button></div>
-    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em>청소 기본요금 +15%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
+    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em>청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
     <div class="op-info">
       <p><b>🦠 곰팡이, 어디까지 기본인가요?</b>표면에 핀 가벼운 곰팡이는 기본 청소에서 닦아드려요. 실리콘·줄눈 속까지 검게 밴 곰팡이는 전용 약품으로 불리고 여러 번 처리해야 해서 '깊은 곰팡이 제거'로 따로 받아요.</p>
       <p><b>🌀 컬비 벽지청소는 뭔가요?</b>새집·인테리어 후에는 눈에 안 보이는 공사 분진이 벽지와 천장에 붙어 있어요. 흡입력이 강한 컬비 장비로 벽지·천장·몰딩을 한 번 더 빨아들여 아이 있는 집, 알레르기 있는 분들이 많이 선택하세요.</p>
@@ -949,9 +964,13 @@ document.addEventListener('DOMContentLoaded',function(){
   <a href="sms:010-8293-4151" aria-label="문자 상담"><span class="ic" style="background:#16a34a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm3 5.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></span>문자 상담</a>
   <a href="tel:010-8293-4151" aria-label="블링하우스 전화하기"><span class="ic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>블링하우스 전화하기</a>
 </div>
-<a class="est-pc" href="#calc">🧾 예상가격 알아보기 <b>→</b></a>
+<div class="est-pc" id="estPc">
+  <div class="ep-p" id="epP"><small>예상 금액</small><span class="ep-v">-</span><span class="ep-f fx" hidden></span></div>
+  <a class="ep-go" href="#calc" id="epGo">일정 및 품목 선택하기 <b>→</b></a>
+  <button type="button" class="ep-send" id="epSend">💬 견적요청 발송</button>
+</div>
 <div class="dock">
-  <a class="est bh-live-tot" href="#calc" data-src="t-won"><small>예상 금액</small><b class="v">-</b></a>
+  <a class="est bh-live-tot" href="#calc" data-src="t-won"><span class="ln"><small>예상 금액</small><b class="v">-</b></span><span class="fx" hidden></span></a>
   <a href="sms:010-8293-4151" class="bh-sms-go" style="background:#16a34a;color:#fff">💬 문자 견적요청 발송</a>
   <a href="tel:010-8293-4151" style="background:#2563eb;color:#fff">📞 전화 상담</a>
 </div>
@@ -1084,7 +1103,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
-  var P={base:180000, basePy:12, perPy:12000, lift:10000, oneroom:160000, build:0.15};  // oneroom: 원룸 정찰가, build: 시공청소 가산율(15%)
+  var P={base:180000, basePy:12, perPy:12000, lift:10000, oneroom:160000, build:0.30};  // oneroom: 원룸 정찰가, build: 시공청소 가산율(30%)
   var APPL=[
     {id:'tong',n:'통돌이 세탁기',p:80000,img:'p_tong.jpg'},
     {id:'drum',n:'드럼세탁기 단독·병렬',p:130000,img:'p_drum.jpg'},
@@ -1123,7 +1142,7 @@ document.addEventListener('DOMContentLoaded',function(){
   APPL.forEach(function(it){
     st.q[it.id]=0;
     var r=document.createElement('div');r.className='item';
-    var im=document.createElement('img');im.src='assets/images/'+it.img;im.alt=it.n;im.loading='lazy';r.appendChild(im);
+    var im=document.createElement('img');im.src='assets/images/'+it.img;im.alt=it.n;im.loading='lazy';im.className='zm';var zw=document.createElement('span');zw.className='zw';zw.title='눌러서 크게 보기';zw.setAttribute('role','button');zw.setAttribute('aria-label',it.n+' 사진 크게 보기');zw.appendChild(im);zw.insertAdjacentHTML('beforeend','<i class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></i>');zw.addEventListener('click',function(){window.bhZoom&&window.bhZoom(im,it.n);});r.appendChild(zw);
     var tx=document.createElement('div');tx.className='tx';var b=document.createElement('b');b.textContent=it.n;tx.appendChild(b);
     var pr=document.createElement('div');pr.className='pr';pr.textContent=won(it.p);tx.appendChild(pr);r.appendChild(tx);
     var s=document.createElement('div');s.className='step';
@@ -1146,7 +1165,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var L=['[블링하우스 입주청소 견적 문의]'];
     if(st.mode==='oneroom')L.push('- 기본: 원룸 정찰제 (방 1개·12평 이하) = '+won(basePrice()));
     else L.push('- 기본: '+st.house+' / 분양 '+st.py+'평 = '+won(basePrice())+(st.py<=P.basePy?' (12평 이하 기본요금)':''));
-    if(buildFee())L.push('- 시공청소 포함 (+15%): +'+won(buildFee()));
+    if(buildFee())L.push('- 시공청소 포함 (+30%): +'+won(buildFee()));
     L.push('- 엘리베이터: '+(st.elev?'있음':'없음('+st.fl+'층, 양중비 '+won(liftFee())+')'));
     L.push('- 공간 구조: '+roomsText());
     if(st.paid.length)L.push('- 추가 작업: '+st.paid.join(', ')+' (현장 확인 후 추가금)');
@@ -1164,20 +1183,32 @@ document.addEventListener('DOMContentLoaded',function(){
     $('py').textContent=st.py;$('py-m').disabled=st.py<=8;$('py-price').textContent=won(basePrice())+(st.py<=P.basePy?' (기본요금)':'');
     $('fl').textContent=st.fl;$('fl-price').textContent=liftFee()?'+'+won(liftFee()):'1~2층은 양중비 없음';
     APPL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});
-    $('build-price').textContent=$('f-build').checked?'+'+won(buildFee())+' (청소 기본요금 '+won(basePrice())+'의 15%)':'체크하면 청소 기본요금의 15%가 더해져요';
+    $('build-price').textContent=$('f-build').checked?'+'+won(buildFee())+' (청소 기본요금 '+won(basePrice())+'의 30%)':'체크하면 청소 기본요금의 30%가 더해져요';
     var total=basePrice()+buildFee()+liftFee()+applSum()-applDisc();
     var vat=$('f-vat').checked,grand=vat?Math.round(total*1.1):total;
     $('t-won').textContent=won(grand);$('t-label').textContent=vat?'예상 금액 (부가세 10% 포함)':'예상 금액 (공급가액)';
     var ul=$('sum');ul.innerHTML='';
     function li(a,b,c){var e=document.createElement('li');if(c)e.className=c;var x=document.createElement('span');x.textContent=a;var y=document.createElement('b');y.textContent=b;e.appendChild(x);e.appendChild(y);ul.appendChild(e);}
     li('입주청소 ('+baseLabel()+')',won(basePrice()));
-    if(buildFee())li('시공청소 포함 (+15%)','+'+won(buildFee()));
+    if(buildFee())li('시공청소 포함 (+30%)','+'+won(buildFee()));
     if(liftFee())li('양중비 ('+st.fl+'층)','+'+won(liftFee()));
     if(applCount())li('가전 분해세척 '+applCount()+'대','+'+won(applSum()));
+    if(applDisc())li('할인 전 금액',won(total+applDisc()));
     if(applDisc())li('🔥 함께 맡김 할인 ('+(1+applCount())+'개 × 10,000원)','-'+won(applDisc()),'disc');
     if(st.paid.length)li('추가 작업: '+st.paid.join(', '),'현장 확인 후');
     if(vat)li('카드·현금영수증 10%','+'+won(grand-total));
     li('예상 금액',won(grand),'tot2');
+    var nm=function(v){return v.toLocaleString('ko-KR');},dc=applDisc(),sub=total+dc;
+    var SN={tong:'통돌이',drum:'드럼',builtin:'빌트인',dryer:'건조기',acwall:'벽걸이',acstand:'스탠드',ac1way:'천장형',puri1:'퓨리케어'};
+    var fx=(st.mode==='oneroom'?'원룸':st.py+'평')+' '+nm(basePrice());
+    if(buildFee())fx+=' + 시공청소 '+nm(buildFee());
+    if(liftFee())fx+=' + 양중비 '+nm(liftFee());
+    APPL.forEach(function(it){var k=st.q[it.id];if(k)fx+=' + '+(SN[it.id]||it.n)+(k>1?' ×'+k:'')+' '+nm(it.p*k);});
+    if(dc)fx+=' − <em>'+(1+applCount())+'개 할인 '+nm(dc)+'</em>';
+    if(vat)fx+=' + 카드·현금영수증 10% '+nm(grand-total);
+    document.querySelectorAll('.fx').forEach(function(x){x.hidden=false;x.innerHTML=fx;});
+    var ev=document.querySelector('#epP .ep-v');
+    if(ev){ev.innerHTML='';if(dc){var s0=document.createElement('s');s0.textContent=won(vat?Math.round(sub*1.1):sub);ev.appendChild(s0);var em=document.createElement('em');em.textContent=won(vat?Math.round(dc*1.1):dc)+' 할인';ev.appendChild(em);}ev.appendChild(document.createTextNode(won(grand)));}
     window.__body=text(grand);
     var miss=[];
     if(!$('f-name').value.trim())miss.push('성함');
@@ -1208,6 +1239,51 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 <script src="assets/bh-book.js?v=2"></script>
+<script>
+(function(){var sd=document.getElementById('epSend');if(sd)sd.addEventListener('click',function(){var k=document.getElementById('b-kakao');if(k)k.click();});var g=document.getElementById('epGo');if(!g)return;g.addEventListener('click',function(e){
+  var h=document.querySelector('.bh-est h2.sec'),n=document.getElementById('f-name');if(!h)return;e.preventDefault();
+  var y=h.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});
+  if(n&&!n.value.trim())setTimeout(function(){try{n.focus({preventScroll:true});}catch(x){n.focus();}},500);
+});})();
+</script>
+<style>
+.bh-est #appl .item img.zm{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.bh-est #appl .item .zw{position:relative;display:block;line-height:0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.bh-est #appl .item .zw .zi{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.3)}
+.bh-est #appl .item .zw .zi svg{width:13px;height:13px}
+@media(min-width:861px){.bh-est #appl .item .zw .zi{width:26px;height:26px}.bh-est #appl .item .zw .zi svg{width:15px;height:15px}}
+.bhz-bg{position:fixed;inset:0;z-index:300;background:rgba(10,20,45,0);transition:background .45s ease;-webkit-tap-highlight-color:transparent}
+.bhz-bg.on{background:rgba(10,20,45,.55)}
+.bhz-im{position:fixed;z-index:301;object-fit:cover;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,opacity .45s;pointer-events:none}
+.bhz-cap{position:fixed;z-index:302;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:16px;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.bhz-cap.on{opacity:1}
+</style>
+<script>
+(function(){
+  var cur=null;
+  function close(){if(!cur)return;var c=cur;cur=null;clearTimeout(c.t);
+    var r=c.src.getBoundingClientRect();
+    c.cap.classList.remove('on');c.bg.classList.remove('on');
+    Object.assign(c.im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'10px',opacity:'0'});
+    setTimeout(function(){c.bg.remove();c.im.remove();c.cap.remove();},560);}
+  window.bhZoom=function(src,name){
+    if(cur)close();
+    var r=src.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+    var w=Math.min(vw*0.9,520),h=w*0.75;if(h>vh*0.7){h=vh*0.7;w=h/0.75;}
+    var bg=document.createElement('div');bg.className='bhz-bg';
+    var im=document.createElement('img');im.className='bhz-im';im.src=src.currentSrc||src.src;im.alt=src.alt;
+    Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    var cap=document.createElement('div');cap.className='bhz-cap';cap.textContent=name;
+    document.body.appendChild(bg);document.body.appendChild(im);document.body.appendChild(cap);
+    var L=(vw-w)/2,T=(vh-h)/2-14;cap.style.top=(T+h+12)+'px';
+    void im.offsetWidth;
+    requestAnimationFrame(function(){bg.classList.add('on');cap.classList.add('on');
+      Object.assign(im.style,{left:L+'px',top:T+'px',width:w+'px',height:h+'px',borderRadius:'16px'});});
+    cur={bg:bg,im:im,cap:cap,src:src,t:setTimeout(close,3600)};
+    bg.addEventListener('click',close);
+  };
+})();
+</script>
 <script src="assets/bh-guide.js?v=11"></script>
 <script>
 (function(){
