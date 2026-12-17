@@ -537,7 +537,7 @@ document.addEventListener('DOMContentLoaded',function(){
 .est-pc .ep-v{font-size:21px}
 .est-pc .ep-v s{font-size:14px;font-weight:600;opacity:.65;margin-right:2px}
 .est-pc .ep-v em{font-style:normal;font-size:13px;font-weight:800;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:2px 8px;margin:0 6px;vertical-align:3px}
-.est-pc .ep-p{flex-wrap:wrap;max-width:440px;row-gap:2px}.est-pc .ep-f{flex-basis:100%;font-size:12.5px;font-weight:700;color:#dbe6ff;white-space:normal;line-height:1.35}
+.est-pc .ep-p{flex-wrap:wrap;max-width:540px;row-gap:2px}.est-pc .ep-f{flex-basis:100%;font-size:12.5px;font-weight:700;color:#dbe6ff;white-space:normal;line-height:1.35}
 .est-pc .ep-go{display:flex;align-items:center;gap:6px;background:#ffd84d;color:#0b2a6b;font-size:16px;font-weight:900;padding:12px 18px;border-radius:999px}
 .est-pc .ep-go:hover{filter:brightness(1.05)}
 .est-pc .ep-send{display:flex;align-items:center;gap:6px;background:#16a34a;color:#fff;border:0;font:inherit;font-size:17px;font-weight:900;padding:13px 22px;border-radius:999px;cursor:pointer;margin-left:-6px}
@@ -635,6 +635,9 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .bh-down.on{display:grid}
 .bh-down i{font-style:normal;animation:bhDown 1.2s ease-in-out infinite;display:block}
 @media(min-width:861px){.bh-down{bottom:110px}}
+.lg-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:rgba(165,0,52,.85);border-radius:999px;padding:2px 9px;line-height:1.35}
+.est-pc .lg-tag{margin-left:4px}
+.dock .est .lg-tag{align-self:center}
 @keyframes bhShine{0%,55%{left:-60%}85%,100%{left:120%}}
 .dc-tag{display:inline-block;font-size:13px;font-weight:900;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:3px 10px;line-height:1.3;text-decoration:none}
 .dc-tag b{color:#dc2626}
@@ -939,7 +942,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
       <p><b>🌀 컬비 벽지청소는 뭔가요?</b>새집·인테리어 후에는 눈에 안 보이는 공사 분진이 벽지와 천장에 붙어 있어요. 흡입력이 강한 컬비 장비로 벽지·천장·몰딩을 한 번 더 빨아들여 아이 있는 집, 알레르기 있는 분들이 많이 선택하세요. 평당 5,000원으로 타업체보다 훨씬 저렴하게 해드려요.</p>
     </div>
     <div class="op-hd"><label><small style="color:#ea580c;font-weight:700">필요한 것만 눌러 주세요</small></label><span class="op-btns"><button type="button" class="op-none" id="paidNone">필요없음</button><button type="button" class="op-none op-done" id="paidDone2">✓ 선택 완료</button></span></div>
-    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em id="curvy-em">평당 5,000원</em><i class="cheap">💸 타업체보다 훨씬 저렴해요</i></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em>청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
+    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em id="curvy-em">평당 5,000원</em><i class="cheap">💸 타업체보다 훨씬 저렴해요</i></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em id="build-em">청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
 
     <button type="button" class="done-btn" id="paidDone" hidden>✓ 선택 완료 · 다음으로</button></div>
     <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
@@ -951,7 +954,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
 
 
   <div id="fd-appl" class="plain-sec"><div class="appl-hd"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><a class="appl-down" href="#applDone">아래에서 견적서 보기 <i>↓</i></a></div>
-  <div class="deal deal-lg" id="dealLg"><span class="lgb">LG전자 가전세척 매니저 출신 기사가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 함께 맡기면 <b>품목당 최대 2만원 할인</b></span><small>가전 1대 1만원 · 2대 3만원 · 3대 5만원 할인 (2대째부터 대당 2만원)</small></div>
+  <div class="deal deal-lg" id="dealLg"><span class="lgb">LG전자 세척매니저 출신 대표가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 함께 맡기면 <b>품목당 최대 2만원 할인</b></span><small>가전 1대 1만원 · 2대 3만원 · 3대 5만원 할인 (2대째부터 대당 2만원)</small></div>
   <div class="card" id="appl"></div>
   <button type="button" class="done-btn" id="applDone">가전 필요없음 · 견적서 보기</button>
   </div>
@@ -1047,12 +1050,12 @@ body.bh-sheet-on .bh-finger{display:none!important}
   <a href="tel:010-8293-4151" aria-label="블링하우스 전화하기"><span class="ic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>블링하우스 전화하기</a>
 </div>
 <div class="est-pc" id="estPc">
-  <div class="ep-p" id="epP"><small>예상 금액</small><span class="ep-v">-</span><a class="dc-tag" href="#dealLg"></a><span class="ep-f fx" hidden></span></div>
+  <div class="ep-p" id="epP"><small>예상 금액</small><span class="ep-v">-</span><a class="dc-tag" href="#dealLg"></a><span class="lg-tag">LG전자 세척매니저 출신 대표가 직접</span><span class="ep-f fx" hidden></span></div>
   <a class="ep-go" href="#calc" id="epGo">일정 및 품목 선택하기 <b>→</b></a>
   <button type="button" class="ep-send" id="epSend">💬 견적요청 발송</button>
 </div>
 <div class="dock">
-  <a class="est bh-live-tot" href="#calc" data-src="t-won"><span class="ln"><small>예상 금액</small><b class="v">-</b></span><span class="dc-tag"></span><span class="fx" hidden></span></a>
+  <a class="est bh-live-tot" href="#calc" data-src="t-won"><span class="ln"><small>예상 금액</small><b class="v">-</b></span><span class="dc-tag"></span><span class="lg-tag">LG전자 세척매니저 출신 대표가 직접</span><span class="fx" hidden></span></a>
   <a href="sms:010-8293-4151" class="bh-sms-go" style="background:#16a34a;color:#fff">💬 문자 견적요청 발송</a>
   <a href="tel:010-8293-4151" style="background:#2563eb;color:#fff">📞 전화 상담</a>
 </div>
@@ -1257,13 +1260,13 @@ body.bh-sheet-on .bh-finger{display:none!important}
     var L=['[블링하우스 입주청소 견적 문의]'];
     if(st.mode==='oneroom')L.push('- 기본: 원룸 정찰제 (방 1개·12평 이하) = '+won(basePrice()));
     else L.push('- 기본: '+st.house+' / 분양 '+st.py+'평 = '+won(basePrice())+(st.py<=P.basePy?' (12평 이하 기본요금)':''));
-    if(buildFee())L.push('- 시공청소 포함 (+30%): +'+won(buildFee()));
+    if(buildFee())L.push('- 시공청소 포함 (기본 '+won(basePrice())+' × 30%): +'+won(buildFee()));
     L.push('- 엘리베이터: '+(st.elev===null?'미선택':st.elev?'있음':'없음('+st.fl+'층, 양중비 '+won(liftFee())+')'));
     L.push('- 공간 구조: '+roomsText());
     if(curvyFee())L.push('- 프리미엄 컬비 벽지청소 ('+curvyPy()+'평 × 5,000원): +'+won(curvyFee()));
     if(paidEtc().length)L.push('- 추가 작업: '+paidEtc().join(', ')+' (현장 확인 후 추가금)');
     APPL.forEach(function(it){if(st.q[it.id])L.push('- '+it.n+' × '+st.q[it.id]+' = '+won(it.p*st.q[it.id]));});
-    if(applDisc())L.push('- 함께 맡김 할인 (가전 '+applCount()+'대 · '+discExp(applCount())+'): -'+won(applDisc()));
+    if(applDisc())L.push('- 가전 분해세척 함께 맡김 할인 ('+applCount()+'대 · '+discExp(applCount())+'): -'+won(applDisc()));
     L.push('예상 금액: '+won(total)+($('f-vat').checked?' (카드·현금영수증 10% 포함)':' (공급가액)'));
     var n=$('f-name').value.trim(),t=$('f-tel').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,m=$('f-memo').value.trim();
     if(n)L.push('성함: '+n);if(t)L.push('연락처: '+t);if(a)L.push('방문 주소: '+a);
@@ -1278,17 +1281,18 @@ body.bh-sheet-on .bh-finger{display:none!important}
     APPL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});
     $('build-price').textContent=$('f-build').checked?'+'+won(buildFee())+' (청소 기본요금 '+won(basePrice())+'의 30%)':'체크하면 청소 기본요금의 30%가 더해져요';
     var total=basePrice()+buildFee()+curvyFee()+liftFee()+applSum()-applDisc();
+    if($('build-em'))$('build-em').textContent='청소 기본요금 +30% · '+won(basePrice())+' × 30% = '+won(Math.round(basePrice()*P.build));
     if($('curvy-em'))$('curvy-em').textContent='평당 5,000원 · '+curvyPy()+'평 '+won(curvyPy()*P.curvy);
     var vat=$('f-vat').checked,grand=vat?Math.round(total*1.1):total;
     $('t-won').textContent=won(grand);$('t-label').textContent=vat?'예상 금액 (부가세 10% 포함)':'예상 금액 (공급가액)';
     var ul=$('sum');ul.innerHTML='';
     function li(a,b,c){var e=document.createElement('li');if(c)e.className=c;var x=document.createElement('span');x.textContent=a;var y=document.createElement('b');y.textContent=b;e.appendChild(x);e.appendChild(y);ul.appendChild(e);}
     li('입주청소 ('+baseLabel()+')',won(basePrice()));
-    if(buildFee())li('시공청소 포함 (+30%)','+'+won(buildFee()));
+    if(buildFee())li('시공청소 포함 (기본 '+won(basePrice())+' × 30%)','+'+won(buildFee()));
     if(liftFee())li('양중비 ('+st.fl+'층)','+'+won(liftFee()));
     if(applCount())li('가전 분해세척 '+applCount()+'대','+'+won(applSum()));
     if(applDisc())li('할인 전 금액',won(total+applDisc()));
-    if(applDisc())li('🔥 함께 맡김 할인 (가전 '+applCount()+'대 · '+discExp(applCount())+')','-'+won(applDisc()),'disc');
+    if(applDisc())li('🔥 가전 분해세척 함께 맡김 할인 ('+applCount()+'대 · '+discExp(applCount())+')','-'+won(applDisc()),'disc');
     if(curvyFee())li('프리미엄 컬비 ('+curvyPy()+'평 × 5,000원)','+'+won(curvyFee()));
     if(paidEtc().length)li('추가 작업: '+paidEtc().join(', '),'현장 확인 후');
     if(vat)li('카드·현금영수증 10%','+'+won(grand-total));
@@ -1296,16 +1300,16 @@ body.bh-sheet-on .bh-finger{display:none!important}
     var nm=function(v){return v.toLocaleString('ko-KR');},dc=applDisc(),sub=total+dc;
     var SN={tong:'통돌이',drum:'드럼',builtin:'빌트인',dryer:'건조기',acwall:'벽걸이',acstand:'스탠드',ac1way:'천장형',puri1:'퓨리케어'};
     var fx=(st.mode==='oneroom'?'원룸':st.py?st.py+'평':'평수 미입력 기본')+' '+nm(basePrice());
-    if(buildFee())fx+=' + 시공청소 '+nm(buildFee());
-    if(curvyFee())fx+=' + 컬비 '+nm(curvyFee());
+    if(buildFee())fx+=' + 시공청소('+nm(basePrice())+'×30%) '+nm(buildFee());
+    if(curvyFee())fx+=' + 컬비('+curvyPy()+'평×5,000) '+nm(curvyFee());
     if(liftFee())fx+=' + 양중비 '+nm(liftFee());
     APPL.forEach(function(it){var k=st.q[it.id];if(k)fx+=' + '+(SN[it.id]||it.n)+(k>1?' ×'+k:'')+' '+nm(it.p*k);});
-    if(dc)fx+=' − <em>가전 '+applCount()+'대 할인 '+nm(dc)+'</em>';
+    if(dc)fx+=' − <em>가전 분해세척 '+applCount()+'대 할인 '+nm(dc)+'</em>';
     if(vat)fx+=' + 카드·현금영수증 10% '+nm(grand-total);
     document.querySelectorAll('.fx').forEach(function(x){x.hidden=false;x.innerHTML=fx;});
     var ev=document.querySelector('#epP .ep-v');
     if(ev){ev.innerHTML='';if(dc){var s0=document.createElement('s');s0.textContent=won(vat?Math.round(sub*1.1):sub);ev.appendChild(s0);var em=document.createElement('em');em.textContent=won(vat?Math.round(dc*1.1):dc)+' 할인';ev.appendChild(em);}ev.appendChild(document.createTextNode(won(grand)));}
-    document.querySelectorAll('.dc-tag').forEach(function(x){x.classList.toggle('on',!!dc);x.innerHTML=dc?'🔥 함께 맡김 할인 <b>-'+won(vat?Math.round(dc*1.1):dc)+'</b> 적용됨':'🔥 가전 함께 맡기면 <b>품목당 최대 2만원 할인</b>';});
+    document.querySelectorAll('.dc-tag').forEach(function(x){x.classList.toggle('on',!!dc);x.innerHTML=dc?'🔥 가전 분해세척 할인 <b>-'+won(vat?Math.round(dc*1.1):dc)+'</b> 적용됨':'🔥 가전 분해세척 함께 맡기면 <b>품목당 최대 2만원 할인</b>';});
     window.__body=text(grand);
     if($('fs-rooms'))$('fs-rooms').textContent=roomsText();
     if($('fs-paid')){var pn=[];document.querySelectorAll('#paidBox .op2.on b').forEach(function(b){pn.push(b.firstChild.textContent.trim());});$('fs-paid').innerHTML=pn.length?'선택: '+pn.join(', '):'<em>곰팡이·컬비 등 6가지</em> · 눌러서 보기';}
@@ -1563,7 +1567,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 입주청소 견적서</b><small>'+ds+' · 예상 견적 (현장 확인 후 확정)</small></div><div class="pb">'
       +'<h4>고객 정보</h4><table>'+cust+'</table><h4>견적 내역</h4><table>'+items+'</table>'
       +'<div class="tot"><span>예상 금액</span><b>'+esc($('t-won').textContent)+'</b></div>'
-      +'<ul class="nt"><li>🔥 함께 맡김 할인: 첫 번째 품목 1만원, 두 번째 품목부터 2만원씩 계속 추가 할인돼요. (예: 가전 2대 = 1만 + 2만 = 3만원)</li><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만, 오전 9시에 시작해요.</li></ul>'
+      +'<ul class="nt"><li>LG전자 세척매니저 출신 대표가 직접 가전 분해세척해요.</li><li>🔥 가전 분해세척 함께 맡김 할인: 첫 번째 품목 1만원, 두 번째 품목부터 2만원씩 계속 추가 할인돼요. (예: 가전 2대 = 1만 + 2만 = 3만원)</li><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만, 오전 9시에 시작해요.</li></ul>'
       +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
     document.body.appendChild(w);document.body.classList.add('bh-sheet-on');
     requestAnimationFrame(function(){w.classList.add('on');});
