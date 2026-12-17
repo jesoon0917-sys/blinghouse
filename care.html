@@ -172,8 +172,8 @@
   .float a:hover{transform:translateX(-3px)}
   .float .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
   .float .ic svg{width:24px;height:24px}
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
-  .dock a{text-align:center;font-weight:700;font-size:15px;padding:13px;border-radius:12px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr 1fr;gap:8px;padding:10px 12px}
+  .dock a{text-align:center;font-weight:700;font-size:15px;padding:13px 6px;border-radius:12px;white-space:nowrap;letter-spacing:-.02em}
   @media(min-width:861px){.dock{display:none}body{padding-bottom:0}.float{bottom:24px}}
 
   /* LG section */
@@ -792,7 +792,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="miss" id="miss" hidden></div>
   <div class="btns">
     <a class="b-sms" id="b-sms" href="tel:01082934151">📞 전화하기</a>
-    <button class="b-kakao" id="b-kakao" data-sms-send type="button">🧾 견적서 보기</button>
+    <button class="b-kakao" id="b-kakao" data-sms-send type="button">🧾 견적서 확인 · 요청서 발송</button>
   </div>
 </div></div>
   <div class="toast" id="toast">견적 내용을 문자로 보내요</div>
@@ -854,11 +854,11 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="est-pc" id="estPc">
   <div class="ep-p" id="epP"><small>예상 금액</small><span class="ep-v">제품을 골라 주세요</span><span class="ep-f fx" hidden></span></div>
   <a class="ep-go" href="#calc" id="epGo">일정 및 품목 선택하기 <b>→</b></a>
-  <button type="button" class="ep-send" id="epSend">🧾 견적서 보기</button>
+  <button type="button" class="ep-send" id="epSend">🧾 견적서 확인 · 요청서 발송</button>
 </div>
 <div class="dock">
   <a class="est bh-live-tot" href="#calc" data-src="t-won"><span class="ln"><small>예상 금액</small><b class="v">-</b></span><span class="fx" hidden></span></a>
-  <a href="sms:010-8293-4151" class="bh-sms-go" style="background:#16a34a;color:#fff">🧾 견적서 보기</a>
+  <a href="sms:010-8293-4151" class="bh-sms-go" style="background:#16a34a;color:#fff">🧾 견적서 확인 · 요청서 발송</a>
   <a href="tel:010-8293-4151" style="background:#2563eb;color:#fff">📞 전화 상담</a>
 </div>
 
@@ -1223,6 +1223,6 @@ document.querySelectorAll('.pslide').forEach(function(box){
 })();
 </script>
 <script src="assets/bh-sms.js?v=4"></script>
-<script src="assets/bh-sheet.js?v=2"></script>
+<script src="assets/bh-sheet.js?v=3"></script>
 </body>
 </html>

@@ -172,8 +172,8 @@
   .float a:hover{transform:translateX(-3px)}
   .float .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
   .float .ic svg{width:24px;height:24px}
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
-  .dock a{text-align:center;font-weight:700;font-size:15px;padding:13px;border-radius:12px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1.7fr 1fr;gap:8px;padding:10px 12px}
+  .dock a{text-align:center;font-weight:700;font-size:15px;padding:13px 6px;border-radius:12px;white-space:nowrap;letter-spacing:-.02em}
   @media(min-width:861px){.dock{display:none}body{padding-bottom:0}.float{bottom:24px}}
 
   /* LG section */
@@ -592,6 +592,8 @@ document.addEventListener('DOMContentLoaded',function(){
 .bh-est .deal-lg .dl b{font-size:18px}
 /* 12/17 밤: 추가 작업·가전 칸 깜빡임 2배 느리게 */
 .bh-est #fd-paid.bh-lay,.bh-est #fd-appl.bh-lay{animation-duration:1.8s}
+.bh-est #fd-paid.bh-lay{animation:bhRedStrong 1.8s ease-in-out infinite}
+@keyframes bhRedStrong{0%,100%{box-shadow:0 0 0 3px #dc2626}50%{box-shadow:0 0 0 4px #b91c1c,0 0 20px rgba(220,38,38,.55)}}
 .bh-est .appl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;padding:4px 2px}
 .bh-est .appl-hd{flex-wrap:wrap}
 .bh-est .appl-hd #applNone{box-shadow:0 4px 12px rgba(15,23,42,.15);font-size:15px!important;font-weight:900;padding:10px 18px;border-width:2px}
@@ -633,12 +635,12 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .bh-est #appl .item.on button.hotp{animation:none}
 .bh-est #applDone{animation:bhRedB 1.3s ease-in-out infinite}
 @keyframes bhRedB{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.75)}}
-.bh-down{position:fixed;left:50%;top:24vh;bottom:200px;transform:translateX(-50%);z-index:66;width:96px;border:0;padding:0;background:none;pointer-events:none;display:none;flex-direction:column;align-items:center;justify-content:flex-end;opacity:0;transition:opacity .4s}
-.bh-down.on{display:flex;opacity:1}
-.bh-down::before{content:"";position:absolute;top:0;bottom:44px;left:50%;width:22px;transform:translateX(-50%);border-radius:11px;background:linear-gradient(180deg,rgba(220,38,38,0),rgba(220,38,38,.28) 40%,rgba(220,38,38,.38))}
-.bh-down i{position:relative;font-style:normal;display:block;width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-top:56px solid rgba(220,38,38,.45);animation:bhDownBig 1.3s ease-in-out infinite;font-size:0}
-@keyframes bhDownBig{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
-@media(min-width:861px){.bh-down{bottom:130px;top:20vh}}
+.bh-down{position:fixed;left:50%;bottom:205px;transform:translateX(-50%);z-index:66;width:58px;height:100px;border:0;padding:0;background:rgba(255,255,255,.82);border-radius:29px;box-shadow:0 6px 18px rgba(15,23,42,.18);pointer-events:none;display:none;opacity:0;transition:opacity .4s}
+.bh-down.on{display:block;opacity:1}
+.bh-down i,.bh-down::before,.bh-down::after{content:"";position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-right:4px solid #dc2626;border-bottom:4px solid #dc2626;border-radius:0 0 5px 0;transform:rotate(45deg);opacity:0;animation:bhChev 1.5s ease-in-out infinite;font-size:0;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
+.bh-down::before{top:12px;animation-delay:0s}.bh-down i{top:36px;animation-delay:.2s}.bh-down::after{top:60px;animation-delay:.4s}
+@keyframes bhChev{0%{opacity:.2}35%{opacity:1}70%,100%{opacity:.2}}
+@media(min-width:861px){.bh-down{bottom:140px}}
 .lg-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:rgba(165,0,52,.85);border-radius:999px;padding:2px 9px;line-height:1.35}
 .est-pc .lg-tag{margin-left:4px}
 .dock .est .lg-tag{align-self:center}
@@ -967,7 +969,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
       <div id="days" tabindex="-1"></div>
       <div id="slots" style="margin-top:6px"></div>
       <div class="dt-sub">🕘 청소 시작 시간 <small>하루 한 집만 작업해요</small></div>
-      <select id="cl-time" hidden aria-label="청소 시작 시간"><option value="8">오전 8시</option><option value="9" selected>오전 9시</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option></select>
+      <select id="cl-time" hidden aria-label="청소 시작 시간"><option value="" selected></option><option value="8">오전 8시</option><option value="9">오전 9시</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option></select>
       <div class="tm-chips" data-for="cl-time" id="clTimes"></div>
     </div>
     <div class="dt-box mv" id="dt-mv">
@@ -975,7 +977,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
       <input type="hidden" id="mv-date" />
       <div id="mv-days" class="bhp-days" tabindex="-1"></div>
       <div class="dt-sub">🕑 이사 시간</div>
-      <select id="mv-time" hidden aria-label="이사 시간"><option value="">미정</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option><option value="14">오후 2시</option><option value="15">오후 3시</option><option value="16">오후 4시</option><option value="17">오후 5시</option><option value="18">오후 6시</option><option value="19">오후 7시</option><option value="20">오후 8시</option><option value="21">오후 9시</option></select>
+      <select id="mv-time" hidden aria-label="이사 시간"><option value="" selected></option><option value="na">미정</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option><option value="14">오후 2시</option><option value="15">오후 3시</option><option value="16">오후 4시</option><option value="17">오후 5시</option><option value="18">오후 6시</option><option value="19">오후 7시</option><option value="20">오후 8시</option><option value="21">오후 9시</option></select>
       <div class="tm-chips" data-for="mv-time" id="mvTimes"></div>
       <div class="mv-warn" id="mv-warn" hidden></div>
     </div>
@@ -1019,7 +1021,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   <div class="miss" id="miss" hidden></div>
   <div class="btns">
     <a class="b-sms" href="tel:01082934151">📞 전화하기</a>
-    <button class="b-kakao" id="b-kakao" data-sms-send type="button">💬 문자 견적요청 발송</button>
+    <button class="b-kakao" id="b-kakao" data-sms-send type="button">🧾 견적서 확인 · 요청서 발송</button>
   </div>
 </div></div>
   <div class="toast" id="toast">견적 내용을 문자로 보내요</div>
@@ -1095,11 +1097,11 @@ body.bh-sheet-on .bh-finger{display:none!important}
 <div class="est-pc" id="estPc">
   <div class="ep-p" id="epP"><small>예상 금액</small><span class="ep-v">-</span><a class="dc-tag" href="#dealLg"></a><span class="lg-tag">LG전자 세척매니저 출신 대표가 직접</span><span class="ep-f fx" hidden></span></div>
   <a class="ep-go" href="#calc" id="epGo">일정 및 품목 선택하기 <b>→</b></a>
-  <button type="button" class="ep-send" id="epSend">💬 견적요청 발송</button>
+  <button type="button" class="ep-send" id="epSend">🧾 견적서 확인 · 요청서 발송</button>
 </div>
 <div class="dock">
   <a class="est bh-live-tot" href="#calc" data-src="t-won"><span class="ln"><small>예상 금액</small><b class="v">-</b></span><span class="dc-tag"></span><span class="lg-tag">LG전자 세척매니저 출신 대표가 직접</span><span class="fx" hidden></span></a>
-  <a href="sms:010-8293-4151" class="bh-sms-go" style="background:#16a34a;color:#fff">💬 문자 견적요청 발송</a>
+  <a href="sms:010-8293-4151" class="bh-sms-go" style="background:#16a34a;color:#fff">🧾 견적서 확인 · 요청서 발송</a>
   <a href="tel:010-8293-4151" style="background:#2563eb;color:#fff">📞 전화 상담</a>
 </div>
 
@@ -1301,14 +1303,14 @@ body.bh-sheet-on .bh-finger{display:none!important}
 
   function hLab(h){h=+h;return h<12?'오전 '+h+'시':h===12?'낮 12시':'오후 '+(h-12)+'시';}
   function clStart(){return +($('cl-time').value||9);}
-  function mvState(){var cd=$('f-date').value,md=$('mv-date').value,mt=$('mv-time').value;
+  function mvState(){var cd=$('f-date').value,md=$('mv-date').value,mt=$('mv-time').value;if(md==='na')md='';if(mt==='na')mt='';
     if(!md)return {t:''};
     if(cd&&md<cd)return {bad:1,t:'⚠ 이사 날짜가 청소 날짜보다 빨라요. 날짜를 다시 확인해 주세요.'};
     if(cd&&md===cd){if(!mt)return {t:'같은 날 이사라면 청소 시작부터 이사까지 최소 6시간이 필요해요. 이사 시간을 골라 주세요.'};
       var gap=+mt-clStart();if(gap<6)return {bad:1,t:'⚠ 작업 불가능: 같은 날 이사는 청소 시작('+hLab(clStart())+')부터 이사('+hLab(mt)+')까지 최소 6시간이 필요해요. 지금은 '+Math.max(0,gap)+'시간이에요. 청소 시작을 앞당기거나 청소 날짜를 바꿔 주세요.'};
       return {ok:1,t:'✓ 같은 날 이사 가능 (청소 시작부터 '+gap+'시간 여유)'};}
     return {t:''};}
-  function mvText(){var md=$('mv-date').value,mt=$('mv-time').value;return md?md.replace(/-/g,'.')+' '+(mt?hLab(mt):'시간 미정'):'';}
+  function mvText(){var md=$('mv-date').value,mt=$('mv-time').value;if(!md&&!mt)return '';var dt=!md||md==='na'?'날짜 미정':md.replace(/-/g,'.');return dt+' '+(mt&&mt!=='na'?hLab(mt):'시간 미정');}
   window.__mvx={hLab:hLab,clStart:clStart,mvText:mvText};
   function text(total){
     var L=['[블링하우스 입주청소 견적 문의]'];
@@ -1377,6 +1379,8 @@ body.bh-sheet-on .bh-finger{display:none!important}
     if(st.elev===null)miss.push('엘리베이터 유무');
     if(st.mode==='py'&&!st.py)miss.push('분양평수');
     if(!$('f-date').value)miss.push('희망 날짜');
+    if(!$('cl-time').value)miss.push('청소 시작 시간');
+    if(!$('mv-date').value||!$('mv-time').value)miss.push('이사 일자·시간');
     var ms=mvState(),wn=$('mv-warn');wn.hidden=!ms.t;wn.textContent=ms.t||'';wn.className='mv-warn'+(ms.bad?' bad':ms.ok?' ok':'');if(ms.bad)miss.push('이사 일정(작업 불가)');
     window.__miss=miss;
     $('miss').hidden=!miss.length;$('miss').textContent=miss.length?'아직 입력하지 않은 항목: '+miss.join(', '):'';
@@ -1388,11 +1392,12 @@ body.bh-sheet-on .bh-finger{display:none!important}
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   $('b-kakao').onclick=function(){
     if(window.__miss.length){if(window.bhFoldOpen)bhFoldOpen($('f-name'));
-      var ids={'성함':'f-name','주소':'f-area','엘리베이터 유무':'elev','분양평수':'py','이사 일정(작업 불가)':'mvTimes'},f=window.__miss[0];
+      var ids={'성함':'f-name','주소':'f-area','엘리베이터 유무':'elev','분양평수':'py','이사 일정(작업 불가)':'mvTimes','청소 시작 시간':'clTimes','이사 일자·시간':'dt-mv'},f=window.__miss[0];
       window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
       if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
       toast(f==='이사 일정(작업 불가)'?'같은 날 이사는 청소 시작부터 최소 6시간이 필요해요':window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
     }
+    if(!window.__sheetGo&&window.bhSheet)return window.bhSheet();window.__sheetGo=0;  /* 12/17 대표: 버튼은 견적서부터 보여주고, 창 안에서 발송 */
     if(window.BHBook)BHBook({svc:'movein',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body});
     BHSMS.send(window.__body,toast);
   };
@@ -1550,8 +1555,9 @@ body.bh-sheet-on .bh-finger{display:none!important}
     else if(ph==='roomWait'){var bad=-1;M.ROOMS.forEach(function(r,k){if(bad<0&&!(r.v>0||(r.none&&r.v===0)))bad=k;});
       if(bad>=0){el=roomPlus(bad);}else{el=$('rooms');show=false;if(now-(S.roomAt||0)>=1000)go('date');}}
     else if(ph==='date'){el=q('#days button.bhp-d:not([disabled])')||$('days');if($('f-date').value)go('ctime');}
-    else if(ph==='ctime'){if(ctHit){ctHit=0;go('paid');}else{el=$('clTimes');show=false;noAuto=true;}}  /* 12/17 대표: 날짜 고르면 청소 시간 칸 깜빡 + 화살표, 손가락 없음 */
-    else if(ph==='paid'){
+    else if(ph==='ctime'){if(ctHit){ctHit=0;go('mv');}else{el=$('clTimes');show=false;noAuto=true;}}  /* 12/17 대표: 날짜 고르면 청소 시간 칸 깜빡 + 화살표, 손가락 없음 */
+    else if(ph==='mv'){if($('mv-date').value&&$('mv-time').value)go('paid');else{el=$('dt-mv');show=false;noAuto=true;}}  /* 12/17 대표: 이사 날짜·시간 고르기 전엔 아래로 안 내림 */
+    else if(ph==='paid'){noAuto=true;
       if(paidNoneHit||$('paidNone').classList.contains('on')){paidNoneHit=0;pop(false);go('appl');}
       else if(document.querySelector('#paidBox .op2.on')){pop(false);if(paidDoneHit){paidDoneHit=0;go('appl');}else{el=$('paidDone');show=false;noAuto=true;}}
       else{el=$('fd-paid');show=false;pop(true);$('paidNone').classList.toggle('bh-soft',now-phAt>=10000);}}  /* 12/17 대표: 손가락은 희망 날짜까지만 */
@@ -1560,7 +1566,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
       else{el=$('appl');show=false;noAuto=true;}}  /* 12/17 대표: 예약 정보 지나서는 손가락 끄고 큰 아래 화살표만 */
     else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=null;}
     var BOT=innerHeight-(innerWidth<861?190:120);
-    downHint((ph==='ctime'&&$('clTimes').getBoundingClientRect().top>innerHeight*0.45)||(ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>BOT)||(ph==='appl'&&$('applDone').getBoundingClientRect().top>BOT)||(ph==='sheet'&&!document.body.classList.contains('bh-sheet-on')&&$('b-kakao').getBoundingClientRect().top>BOT));
+    downHint((ph==='ctime'&&$('clTimes').getBoundingClientRect().top>innerHeight*0.45)||(ph==='paid'&&!document.querySelector('#paidBox .op2.on')&&$('fd-paid').getBoundingClientRect().top>innerHeight*0.5)||(ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>BOT)||(ph==='appl'&&$('applDone').getBoundingClientRect().top>BOT)||(ph==='sheet'&&!document.body.classList.contains('bh-sheet-on')&&$('b-kakao').getBoundingClientRect().top>BOT));
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
     if(ph!=='paid'){pop(false);$('paidNone').classList.remove('bh-soft');}
     if(ph==='send')return null;
@@ -1573,11 +1579,11 @@ body.bh-sheet-on .bh-finger{display:none!important}
     el.dataset.nofinger=show?'':'1';if(show)delete el.dataset.nofinger;
     return el;
   }
-  var dh=document.createElement('button');dh.type='button';dh.className='bh-down';dh.setAttribute('aria-label','아래로 내려 선택 완료');dh.innerHTML='<i>↓</i>';document.body.appendChild(dh);
+  var dh=document.createElement('button');dh.type='button';dh.className='bh-down';dh.setAttribute('aria-label','아래로 내려 선택 완료');dh.innerHTML='<i></i>';document.body.appendChild(dh);
   dh.addEventListener('click',function(){var b=$('paidDone');if(b)scrollTo({top:pageYOffset+b.getBoundingClientRect().top-innerHeight*0.55,behavior:'smooth'});});
   function downHint(on){dh.classList.toggle('on',on);}
   var layNow=null;
-  function lay(el){var L=el?el.closest('#clTimes,#elev,#py-row,#rooms,#dt-cl,#fd-paid,#fd-appl'):null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
+  function lay(el){var L=el?el.closest('#clTimes,#dt-mv,#elev,#py-row,#rooms,#dt-cl,#fd-paid,#fd-appl'):null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
   function hoDone(){return /\d호\s*$/.test($('f-area').value);}
   $('f-area').addEventListener('input',function(){var a=this;setTimeout(function(){if(hoDone()&&document.activeElement===a)a.blur();},700);});
   BHGuide({calc:$('calc'),step:function(){return lay(stepEl());}});
@@ -1624,13 +1630,13 @@ body.bh-sheet-on .bh-finger{display:none!important}
       +'<h4>고객 정보</h4><table>'+cust+'</table><h4>견적 내역</h4><table>'+items+'</table>'
       +'<div class="tot"><span>예상 금액</span><b>'+esc($('t-won').textContent)+'</b></div>'
       +'<ul class="nt"><li>LG전자 세척매니저 출신 대표가 직접 가전 분해세척해요.</li><li>🔥 가전 분해세척 함께 맡김 할인: 첫 번째 품목 1만원, 두 번째 품목부터 2만원씩 계속 추가 할인돼요. (예: 가전 2대 = 1만 + 2만 = 3만원)</li><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만 작업해요.</li></ul>'
-      +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
+      +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 문자로 요청서 발송</button></div></div>';
     document.body.appendChild(w);document.body.classList.add('bh-sheet-on');
     requestAnimationFrame(function(){w.classList.add('on');});
     function close(){w.classList.remove('on');document.body.classList.remove('bh-sheet-on');setTimeout(function(){w.remove();},300);}
     w.addEventListener('click',function(e){if(e.target===w)close();});
     w.querySelector('.ed').onclick=close;
-    w.querySelector('.go').onclick=function(){close();setTimeout(function(){$('b-kakao').click();},60);};
+    w.querySelector('.go').onclick=function(){close();setTimeout(function(){window.__sheetGo=1;$('b-kakao').click();},60);};
   }
   window.bhSheet=open;
 
@@ -1652,7 +1658,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     days.addEventListener('scroll',up,{passive:true});setInterval(up,600);up();}
   /* 이사 날짜: 청소와 같은 모양의 날짜 줄 (오늘부터 90일, 맨 앞 '미정') */
   var mv=document.getElementById('mv-days'),mi=document.getElementById('mv-date');
-  if(mv&&mi){var t0=new Date(Date.now()+9*3600000),html='<div class="bhp-m"><small>&nbsp;</small><div class="bhp-row"><button type="button" class="bhp-d on" data-v=""><small>이사일</small><b>미정</b><i></i></button></div></div>',cm=-1;
+  if(mv&&mi){var t0=new Date(Date.now()+9*3600000),html='<div class="bhp-m"><small>&nbsp;</small><div class="bhp-row"><button type="button" class="bhp-d" data-v="na"><small>이사일</small><b>미정</b><i></i></button></div></div>',cm=-1;
     for(var i=0;i<90;i++){var d=new Date(Date.UTC(t0.getUTCFullYear(),t0.getUTCMonth(),t0.getUTCDate()+i)),y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate(),w=d.getUTCDay(),k=y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;
       if(m!==cm){if(cm!==-1)html+='</div></div>';html+='<div class="bhp-m"><small>'+y+'년 '+m+'월</small><div class="bhp-row">';cm=m;}
       html+='<button type="button" class="bhp-d'+(w===6?' sat':w===0?' sun':'')+'" data-k="'+k+'" data-v="'+k+'"><small>'+(i===0?'오늘':i===1?'내일':DW[w])+'</small><b>'+dd+'</b><i></i></button>';}
@@ -1661,7 +1667,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   mbar(document.getElementById('days'));mbar(mv);
   /* 시간 버튼 (숨긴 select 와 연결) */
   document.querySelectorAll('.tm-chips').forEach(function(box){var sel=document.getElementById(box.dataset.for);if(!sel)return;
-    box.innerHTML=[].map.call(sel.options,function(o){return '<button type="button" class="tm-c'+(o.selected?' on':'')+'" data-v="'+o.value+'">'+o.text+'</button>';}).join('');
+    box.innerHTML=[].filter.call(sel.options,function(o){return o.value;}).map(function(o){return '<button type="button" class="tm-c'+(o.selected?' on':'')+'" data-v="'+o.value+'">'+o.text+'</button>';}).join('');
     box.addEventListener('click',function(e){var b=e.target.closest('.tm-c');if(!b)return;box.querySelectorAll('.tm-c.on').forEach(function(x){x.classList.remove('on');});b.classList.add('on');sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));});});
 })();
 </script>
