@@ -631,6 +631,10 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .bh-est #appl .item.on button.hotp{animation:none}
 .bh-est #applDone{animation:bhRedB 1.3s ease-in-out infinite}
 @keyframes bhRedB{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.75)}}
+.bh-down{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);z-index:66;width:54px;height:54px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-size:26px;font-weight:900;box-shadow:0 10px 24px rgba(220,38,38,.4);cursor:pointer;display:none;place-items:center}
+.bh-down.on{display:grid}
+.bh-down i{font-style:normal;animation:bhDown 1.2s ease-in-out infinite;display:block}
+@media(min-width:861px){.bh-down{bottom:110px}}
 @keyframes bhShine{0%,55%{left:-60%}85%,100%{left:120%}}
 .dc-tag{display:inline-block;font-size:13px;font-weight:900;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:3px 10px;line-height:1.3;text-decoration:none}
 .dc-tag b{color:#dc2626}
@@ -1475,7 +1479,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   function pop(on){document.querySelectorAll('#paidBox .op2[data-k="깊은 곰팡이 제거"],#paidBox .op2[data-k="프리미엄 컬비"]').forEach(function(c){c.classList.toggle('bh-pop',on);});}
   function guideEl(){
     var M=window.__mv,S=M.st,now=Date.now();if(!started){started=1;last=now;}var dt=Math.min(now-last,600);last=now;window.__gph=ph;
-    var el=null,show=true;
+    var el=null,show=true,noAuto=false;
     document.querySelectorAll('.bh-est .fold-bd').forEach(function(x){if(x.scrollTop)x.scrollTop=0;});
     if(ph==='mode'){var A=q('#mode [data-v="oneroom"]'),B=q('#mode [data-v="py"]');el=acc<1000?A:B;flash(el,'bh-b1');if(acc>=2000){el=$('mode');show=false;}if(acc>=3000)go('house');}
     else if(ph==='house'){var hb=document.querySelectorAll('#house button');if(acc<50)hb.forEach(function(x){flash(x,'bh-b3');});el=hb[Math.min(2,Math.floor(acc/650))];if(acc>=2000)go('elev');}
@@ -1487,7 +1491,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     else if(ph==='date'){el=q('#days button.bhp-d:not([disabled])')||$('days');if($('f-date').value)go('paid');}
     else if(ph==='paid'){
       if(paidNoneHit||$('paidNone').classList.contains('on')){paidNoneHit=0;pop(false);go('appl');}
-      else if(document.querySelector('#paidBox .op2.on')){pop(false);if(paidDoneHit){paidDoneHit=0;go('appl');}else el=$('paidDone');}
+      else if(document.querySelector('#paidBox .op2.on')){pop(false);if(paidDoneHit){paidDoneHit=0;go('appl');}else{el=$('paidDone');show=false;noAuto=true;}}
       else if(now-phAt<10000){el=q('#paidBox .op2[data-k="'+(Math.floor((now-phAt)/1500)%2?'프리미엄 컬비':'깊은 곰팡이 제거')+'"] .ck');pop(true);}
       else{el=$('paidNone');pop(true);}}
     else if(ph==='appl'){
@@ -1497,6 +1501,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
         if(nq>0){el=$('appl');show=false;}
         else el=q('#appl button.hotp[data-id="'+(Math.floor((now-phAt)/1500)%2?'builtin':'tong')+'"]');}}
     else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=$('b-kakao');}
+    downHint(ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>innerHeight-(innerWidth<861?190:120));
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
     if(ph!=='paid')pop(false);
     if(ph==='send')return null;
@@ -1505,10 +1510,13 @@ body.bh-sheet-on .bh-finger{display:none!important}
     if(el.id==='dealLg'&&!el.__tip)el.__tip=function(){var r=el.getBoundingClientRect();return [r.left+r.width*0.72,r.top+r.height*0.5];};
     if(el.classList.contains('ck')&&!el.__tip)el.__tip=function(){var r=el.getBoundingClientRect();return [r.left+r.width*0.5,r.top+r.height*0.55];};
     if(vis(el))acc+=dt;
-    else if(now-userAt>1500){var bb=el.getBoundingClientRect();if(bb.top>innerHeight*0.5||bb.bottom<0){scrollTo({top:pageYOffset+bb.top-innerHeight*0.4,behavior:'smooth'});userAt=now;}}
+    else if(now-userAt>1500&&!noAuto){var bb=el.getBoundingClientRect();if(bb.top>innerHeight*0.5||bb.bottom<0){scrollTo({top:pageYOffset+bb.top-innerHeight*0.4,behavior:'smooth'});userAt=now;}}
     el.dataset.nofinger=show?'':'1';if(show)delete el.dataset.nofinger;
     return el;
   }
+  var dh=document.createElement('button');dh.type='button';dh.className='bh-down';dh.setAttribute('aria-label','아래로 내려 선택 완료');dh.innerHTML='<i>↓</i>';document.body.appendChild(dh);
+  dh.addEventListener('click',function(){var b=$('paidDone');if(b)scrollTo({top:pageYOffset+b.getBoundingClientRect().top-innerHeight*0.55,behavior:'smooth'});});
+  function downHint(on){dh.classList.toggle('on',on);}
   var layNow=null;
   function lay(el){var L=el?el.closest('#elev,#py-row,#rooms,#days,#fd-paid,#fd-appl'):null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
   function hoDone(){return /\d호\s*$/.test($('f-area').value);}
