@@ -631,10 +631,12 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .bh-est #appl .item.on button.hotp{animation:none}
 .bh-est #applDone{animation:bhRedB 1.3s ease-in-out infinite}
 @keyframes bhRedB{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.75)}}
-.bh-down{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);z-index:66;width:54px;height:54px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-size:26px;font-weight:900;box-shadow:0 10px 24px rgba(220,38,38,.4);cursor:pointer;display:none;place-items:center}
-.bh-down.on{display:grid}
-.bh-down i{font-style:normal;animation:bhDown 1.2s ease-in-out infinite;display:block}
-@media(min-width:861px){.bh-down{bottom:110px}}
+.bh-down{position:fixed;left:50%;top:24vh;bottom:200px;transform:translateX(-50%);z-index:66;width:96px;border:0;padding:0;background:none;pointer-events:none;display:none;flex-direction:column;align-items:center;justify-content:flex-end;opacity:0;transition:opacity .4s}
+.bh-down.on{display:flex;opacity:1}
+.bh-down::before{content:"";position:absolute;top:0;bottom:44px;left:50%;width:22px;transform:translateX(-50%);border-radius:11px;background:linear-gradient(180deg,rgba(220,38,38,0),rgba(220,38,38,.28) 40%,rgba(220,38,38,.38))}
+.bh-down i{position:relative;font-style:normal;display:block;width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-top:56px solid rgba(220,38,38,.45);animation:bhDownBig 1.3s ease-in-out infinite;font-size:0}
+@keyframes bhDownBig{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+@media(min-width:861px){.bh-down{bottom:130px;top:20vh}}
 .lg-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:rgba(165,0,52,.85);border-radius:999px;padding:2px 9px;line-height:1.35}
 .est-pc .lg-tag{margin-left:4px}
 .dock .est .lg-tag{align-self:center}
@@ -955,10 +957,10 @@ body.bh-sheet-on .bh-finger{display:none!important}
     <div id="fd-paid" class="plain-sec"><label>추가 작업 <small style="color:var(--sub);font-weight:600">(필요한 것만 · 현장 확인 후 안내)</small></label>
     <div class="op-info">
       <p><b>🦠 곰팡이, 어디까지 기본인가요?</b>표면에 핀 가벼운 곰팡이는 기본 청소에서 닦아드려요. 실리콘·줄눈 속까지 검게 밴 곰팡이는 '깊은 곰팡이 제거'로 따로 받아요. 작업 중간중간 곰팡이 제거 약품을 여러 차례 도포해 처리하며, 아주 깊은 곰팡이는 90% 이상 제거할 수 있지만 100% 원래대로 복원되지는 않을 수 있어요.</p>
-      <p><b>🌀 컬비 벽지청소는 뭔가요?</b>새집·인테리어 후에는 눈에 안 보이는 공사 분진이 벽지와 천장에 붙어 있어요. 흡입력이 강한 컬비 장비로 벽지·천장·몰딩을 한 번 더 빨아들여 아이 있는 집, 알레르기 있는 분들이 많이 선택하세요. 평당 5,000원으로 타업체보다 훨씬 저렴하게 해드려요.</p>
+      <p><b>🌀 컬비 벽지청소는 뭔가요?</b>새집·인테리어 후에는 눈에 안 보이는 공사 분진이 벽지와 천장에 붙어 있어요. 흡입력이 강한 컬비 장비로 벽지·천장·몰딩을 한 번 더 빨아들여 아이 있는 집, 알레르기 있는 분들이 많이 선택하세요. 평당 7,000원으로 타업체보다 훨씬 저렴하게 해드려요.</p>
     </div>
     <div class="op-hd"><label><small style="color:#ea580c;font-weight:700">필요한 것만 눌러 주세요</small></label><span class="op-btns"><button type="button" class="op-none" id="paidNone">필요없음</button><button type="button" class="op-none op-done" id="paidDone2">✓ 선택 완료</button></span></div>
-    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em id="curvy-em">평당 5,000원</em><i class="cheap">💸 타업체보다 훨씬 저렴해요</i></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em id="build-em">청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
+    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em id="curvy-em">평당 7,000원</em><i class="cheap">💸 타업체보다 훨씬 저렴해요</i></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em id="build-em">청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
 
     <button type="button" class="done-btn" id="paidDone" hidden>✓ 선택 완료 · 다음으로</button></div>
     <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
@@ -1204,7 +1206,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
-  var P={base:180000, basePy:12, perPy:12000, lift:10000, oneroom:160000, build:0.30, curvy:5000};  // oneroom: 원룸 정찰가, build: 시공청소 가산율(30%), curvy: 프리미엄 컬비 1평당(원룸은 12평 기준)
+  var P={base:180000, basePy:12, perPy:12000, lift:10000, oneroom:160000, build:0.30, curvy:7000};  // oneroom: 원룸 정찰가, build: 시공청소 가산율(30%), curvy: 프리미엄 컬비 1평당(원룸은 12평 기준)
   var APPL=[
     {id:'tong',n:'통돌이 세탁기',p:80000,img:'p_tong.jpg'},
     {id:'drum',n:'드럼세탁기 단독·병렬',p:130000,img:'p_drum.jpg'},
@@ -1290,7 +1292,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     if(buildFee())L.push('- 시공청소 포함 (기본 '+won(basePrice())+' × 30%): +'+won(buildFee()));
     L.push('- 엘리베이터: '+(st.elev===null?'미선택':st.elev?'있음':'없음('+st.fl+'층, 양중비 '+won(liftFee())+')'));
     L.push('- 공간 구조: '+roomsText());
-    if(curvyFee())L.push('- 프리미엄 컬비 벽지청소 ('+curvyPy()+'평 × 5,000원): +'+won(curvyFee()));
+    if(curvyFee())L.push('- 프리미엄 컬비 벽지청소 ('+curvyPy()+'평 × 7,000원): +'+won(curvyFee()));
     if(paidEtc().length)L.push('- 추가 작업: '+paidEtc().join(', ')+' (현장 확인 후 추가금)');
     APPL.forEach(function(it){if(st.q[it.id])L.push('- '+it.n+' × '+st.q[it.id]+' = '+won(it.p*st.q[it.id]));});
     if(applDisc())L.push('- 가전 분해세척 함께 맡김 할인 ('+applCount()+'대 · '+discExp(applCount())+'): -'+won(applDisc()));
@@ -1310,7 +1312,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     $('build-price').textContent=$('f-build').checked?'+'+won(buildFee())+' (청소 기본요금 '+won(basePrice())+'의 30%)':'체크하면 청소 기본요금의 30%가 더해져요';
     var total=basePrice()+buildFee()+curvyFee()+liftFee()+applSum()-applDisc();
     if($('build-em'))$('build-em').textContent='청소 기본요금 +30% · '+won(basePrice())+' × 30% = '+won(Math.round(basePrice()*P.build));
-    if($('curvy-em'))$('curvy-em').textContent='평당 5,000원 · '+curvyPy()+'평 '+won(curvyPy()*P.curvy);
+    if($('curvy-em'))$('curvy-em').textContent='평당 7,000원 · '+curvyPy()+'평 '+won(curvyPy()*P.curvy);
     var vat=$('f-vat').checked,grand=vat?Math.round(total*1.1):total;
     $('t-won').textContent=won(grand);$('t-label').textContent=vat?'예상 금액 (부가세 10% 포함)':'예상 금액 (공급가액)';
     var ul=$('sum');ul.innerHTML='';
@@ -1321,7 +1323,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     if(applCount())li('가전 분해세척 '+applCount()+'대','+'+won(applSum()));
     if(applDisc())li('할인 전 금액',won(total+applDisc()));
     if(applDisc())li('🔥 가전 분해세척 함께 맡김 할인 ('+applCount()+'대 · '+discExp(applCount())+')','-'+won(applDisc()),'disc');
-    if(curvyFee())li('프리미엄 컬비 ('+curvyPy()+'평 × 5,000원)','+'+won(curvyFee()));
+    if(curvyFee())li('프리미엄 컬비 ('+curvyPy()+'평 × 7,000원)','+'+won(curvyFee()));
     if(paidEtc().length)li('추가 작업: '+paidEtc().join(', '),'현장 확인 후');
     if(vat)li('카드·현금영수증 10%','+'+won(grand-total));
     li('예상 금액',won(grand),'tot2');
@@ -1329,7 +1331,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     var SN={tong:'통돌이',drum:'드럼',builtin:'빌트인',dryer:'건조기',acwall:'벽걸이',acstand:'스탠드',ac1way:'천장형',puri1:'퓨리케어'};
     var fx=(st.mode==='oneroom'?'원룸':st.py?st.py+'평':'평수 미입력 기본')+' '+nm(basePrice());
     if(buildFee())fx+=' + 시공청소('+nm(basePrice())+'×30%) '+nm(buildFee());
-    if(curvyFee())fx+=' + 컬비('+curvyPy()+'평×5,000) '+nm(curvyFee());
+    if(curvyFee())fx+=' + 컬비('+curvyPy()+'평×7,000) '+nm(curvyFee());
     if(liftFee())fx+=' + 양중비 '+nm(liftFee());
     APPL.forEach(function(it){var k=st.q[it.id];if(k)fx+=' + '+(SN[it.id]||it.n)+(k>1?' ×'+k:'')+' '+nm(it.p*k);});
     if(dc)fx+=' − <em>가전 분해세척 '+applCount()+'대 할인 '+nm(dc)+'</em>';
@@ -1529,16 +1531,14 @@ body.bh-sheet-on .bh-finger{display:none!important}
       else{el=$('paidNone');pop(true);}}
     else if(ph==='appl'){
       if(sheetHit){sheetHit=0;go('sheet');}
-      else if(acc<2000)el=$('dealLg');
-      else{var nq=0;for(var kq in S.q)nq+=S.q[kq];
-        if(nq>0){el=$('appl');show=false;}
-        else el=q('#appl button.hotp[data-id="'+(Math.floor((now-phAt)/1500)%2?'builtin':'tong')+'"]');}}
-    else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=$('b-kakao');}
-    downHint(ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>innerHeight-(innerWidth<861?190:120));
+      else{el=$('appl');show=false;noAuto=true;}}  /* 12/17 대표: 예약 정보 지나서는 손가락 끄고 큰 아래 화살표만 */
+    else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=null;}
+    var BOT=innerHeight-(innerWidth<861?190:120);
+    downHint((ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>BOT)||(ph==='appl'&&$('applDone').getBoundingClientRect().top>BOT)||(ph==='sheet'&&!document.body.classList.contains('bh-sheet-on')&&$('b-kakao').getBoundingClientRect().top>BOT));
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
     if(ph!=='paid')pop(false);
     if(ph==='send')return null;
-    if(ph==='sheet'&&el===$('b-kakao'))return BHGuide.sendBtn(el);
+    
     if(!el)return null;
     if(el.id==='dealLg'&&!el.__tip)el.__tip=function(){var r=el.getBoundingClientRect();return [r.left+r.width*0.72,r.top+r.height*0.5];};
     if(el.classList.contains('ck')&&!el.__tip)el.__tip=function(){var r=el.getBoundingClientRect();return [r.left+r.width*0.5,r.top+r.height*0.55];};
