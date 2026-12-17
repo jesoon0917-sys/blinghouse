@@ -480,7 +480,9 @@ document.addEventListener('DOMContentLoaded',function(){
 .est-pc .ep-v em{font-style:normal;font-size:13px;font-weight:800;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:2px 8px;margin:0 6px;vertical-align:3px}
 .est-pc .ep-p{flex-wrap:wrap;max-width:620px;row-gap:2px}.est-pc .ep-f{flex-basis:100%;font-size:12.5px;font-weight:700;color:#dbe6ff;white-space:nowrap}
 .est-pc .ep-go{display:flex;align-items:center;gap:6px;background:#ffd84d;color:#0b2a6b;font-size:17px;font-weight:900;padding:13px 22px;border-radius:999px}
-.est-pc .ep-go:hover{filter:brightness(1.05)}}
+.est-pc .ep-go:hover{filter:brightness(1.05)}
+.est-pc .ep-send{display:flex;align-items:center;gap:6px;background:#16a34a;color:#fff;border:0;font:inherit;font-size:17px;font-weight:900;padding:13px 22px;border-radius:999px;cursor:pointer;margin-left:-6px}
+.est-pc .ep-send:hover{filter:brightness(1.08)}}
 </style>
 <link rel="stylesheet" href="assets/est-in.css?v=3" />
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
@@ -852,6 +854,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="est-pc" id="estPc">
   <div class="ep-p" id="epP"><small>예상 금액</small><span class="ep-v">제품을 골라 주세요</span><span class="ep-f fx" hidden></span></div>
   <a class="ep-go" href="#calc" id="epGo">일정 및 품목 선택하기 <b>→</b></a>
+  <button type="button" class="ep-send" id="epSend">💬 견적요청 발송</button>
 </div>
 <div class="dock">
   <a class="est bh-live-tot" href="#calc" data-src="t-won"><span class="ln"><small>예상 금액</small><b class="v">-</b></span><span class="fx" hidden></span></a>
@@ -1147,7 +1150,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
 </script>
 <script src="assets/bh-book.js?v=2"></script>
 <script>
-(function(){var g=document.getElementById('epGo');if(!g)return;g.addEventListener('click',function(e){
+(function(){var sd=document.getElementById('epSend');if(sd)sd.addEventListener('click',function(){var k=document.getElementById('b-kakao');if(k)k.click();});var g=document.getElementById('epGo');if(!g)return;g.addEventListener('click',function(e){
   var h=document.querySelector('.bh-est h2.sec'),n=document.getElementById('f-name');if(!h)return;e.preventDefault();
   var y=h.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});
   if(n&&!n.value.trim())setTimeout(function(){try{n.focus({preventScroll:true});}catch(x){n.focus();}},500);
