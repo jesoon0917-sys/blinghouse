@@ -468,7 +468,14 @@ document.addEventListener('DOMContentLoaded',function(){
 .dock .est b{font-size:20px;color:#ffd84d}
 @media(max-width:860px){body{padding-bottom:150px}.chat-fab{bottom:156px}}
 .est-pc{display:none}
-@media(min-width:861px){.est-pc{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:65;align-items:center;gap:10px;background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;font-size:19px;font-weight:900;padding:16px 30px;border-radius:999px;box-shadow:0 14px 30px rgba(29,78,216,.4)}.est-pc b{color:#ffd84d}}
+@media(min-width:861px){.est-pc{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:65;align-items:center;gap:14px;background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;padding:8px 8px 8px 26px;border-radius:999px;box-shadow:0 14px 30px rgba(29,78,216,.4);white-space:nowrap}
+.est-pc .ep-p{display:flex;align-items:baseline;gap:8px;font-weight:900}
+.est-pc .ep-p small{font-size:13px;font-weight:700;opacity:.8}
+.est-pc .ep-v{font-size:21px}
+.est-pc .ep-v s{font-size:14px;font-weight:600;opacity:.65;margin-right:2px}
+.est-pc .ep-v em{font-style:normal;font-size:13px;font-weight:800;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:2px 8px;margin:0 6px;vertical-align:3px}
+.est-pc .ep-go{display:flex;align-items:center;gap:6px;background:#ffd84d;color:#0b2a6b;font-size:17px;font-weight:900;padding:13px 22px;border-radius:999px}
+.est-pc .ep-go:hover{filter:brightness(1.05)}}
 </style>
 <link rel="stylesheet" href="assets/est-in.css?v=3" />
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
@@ -814,7 +821,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <details><summary>얼마나 자주 하면 좋나요?</summary><p>일반 가정은 1~2년에 한 번을 권합니다. 아기 옷을 자주 빨거나 빨래 냄새가 나기 시작했다면 더 일찍 하시는 게 좋습니다.</p></details>
       <details><summary>어느 지역까지 오시나요?</summary><p>수원시 장안구 기준 편도 약 1시간 이내로, 수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 장거리 출장비는 따로 받지 않습니다.</p></details>
       <details><summary>주말이나 저녁에도 되나요?</summary><p>네. 주말도 예약이 비어 있으면 가능하고, 18시 이후 작업도 가능합니다. 상담은 매일 09:00~20:00이고, 문자로 남겨 주시면 대표가 현장에서도 바로 확인해요.</p></details>
-      <details><summary>여러 대 맡기면 할인되나요?</summary><p>여러 대 할인은 따로 없어요. 다만 2단 적재·워시타워의 드럼과 건조기를 함께 맡기시면 리프트 사용료 80,000원을 할인해 260,000원입니다.</p></details>
+      <details><summary>여러 대 맡기면 할인되나요?</summary><p>네. 2대 이상 함께 맡기시면 1대당 10,000원씩 할인돼요(예: 3대면 30,000원 할인). 2단 적재·워시타워의 드럼과 건조기를 함께 맡기시면 리프트 사용료 80,000원 할인도 따로 적용돼 260,000원입니다.</p></details>
       <details><summary>세금계산서 발행되나요?</summary><p>블링하우스는 간이사업자라 세금계산서는 발행할 수 없고, 현금영수증은 발행해 드립니다(카드·현금영수증 10% 추가).</p></details>
       <details><summary>미리 준비할 것이 있나요?</summary><p>세탁기 안의 빨래를 꺼내 주시고, 세탁기 앞에 작업할 공간만 비워 주시면 됩니다.</p></details>
     </div>
@@ -837,7 +844,10 @@ document.addEventListener('DOMContentLoaded',function(){
   <a href="sms:010-8293-4151" aria-label="문자 상담"><span class="ic" style="background:#16a34a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm3 5.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></span>문자 상담</a>
   <a href="tel:010-8293-4151" aria-label="블링하우스 전화하기"><span class="ic" style="background:#2563eb"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>블링하우스 전화하기</a>
 </div>
-<a class="est-pc" href="#calc">🧮 예상가격 알아보기 <b>→</b></a>
+<div class="est-pc" id="estPc">
+  <div class="ep-p" id="epP"><small>예상 금액</small><span class="ep-v">제품을 골라 주세요</span></div>
+  <a class="ep-go" href="#calc" id="epGo">일정 및 품목 선택하기 <b>→</b></a>
+</div>
 <div class="dock">
   <a class="est bh-live-tot" href="#calc" data-src="t-won"><small>예상 금액</small><b class="v">-</b></a>
   <a href="sms:010-8293-4151" class="bh-sms-go" style="background:#16a34a;color:#fff">💬 문자 견적요청 발송</a>
@@ -876,7 +886,7 @@ document.addEventListener('DOMContentLoaded',function(){
       {k:['매트리스','침대','커비','컬비','진드기'],a:['매트리스·침대 청소는 현재 진행하지 않습니다. 세탁기·건조기·에어컨·공기청정기 분해세척을 하고 있어요.']},
       {k:['실외기','2way','4way','2웨이'],a:['에어컨은 실내기만 청소하고, 실외기 청소는 하지 않아요. 천장형(시스템)은 가정용 1way만 진행합니다('+W('ac1way')+').']},
       {k:['주말','저녁','야간','퇴근','18시','6시 이후'],a:['주말도 예약이 비어 있으면 가능하고, 18시 이후 작업도 가능해요. 원하시는 날짜를 문자로 남겨 주세요.'],l:'kakao'},
-      {k:['할인','여러 대','여러대','2대','두 대','두대'],a:['여러 대 할인은 따로 없어요. 다만 2단 적재·워시타워의 드럼과 건조기를 함께 맡기시면 리프트 사용료 '+W('liftOff')+'을 할인해 '+W('stackBoth')+'이에요.']},
+      {k:['할인','여러 대','여러대','2대','두 대','두대'],a:['2대 이상 함께 맡기시면 1대당 10,000원씩 할인돼요(예: 3대면 30,000원 할인). 2단 적재·워시타워의 드럼과 건조기를 함께 맡기시면 리프트 사용료 '+W('liftOff')+' 할인도 따로 적용돼 '+W('stackBoth')+'이에요.']},
       {k:['예약금','계약금','선금'],a:['가전 분해세척은 지금 예약금이 없어요. 날짜만 정하시면 됩니다.']},
       {k:['상가','업소','식당','4way','4웨이'],a:['상가·업소용 천장형 에어컨은 진행하지 않습니다. 가정용 천장형 1way는 '+W('ac1way')+'이에요.']},
       {k:['워시타워','직렬','2단','적재','리프터'],a:['2단 적재·직렬·워시타워는 위 제품을 전동 리프트로 내려서 작업해야 해요.\n· 1대 '+W('stack')+' = 드럼 단독 '+W('drum')+' + 리프트 사용료 40,000원 (약 3시간 내외)\n· 드럼+건조기 함께 '+W('stackBoth')+' = 따로 하면 340,000원인데 리프트 사용료 '+W('liftOff')+' 할인 (약 5시간)\n세탁실 문 폭 75cm 이상, 제품 앞 공간 2m 이상이 필요해요. 설치 사진(정면 전체, 문 폭, 앞 공간)을 문자로 보내주시면 대표가 확인해 드려요.','2단으로 쌓인 제품은 리프트로 내려서 작업하기 때문에 단독 설치보다 리프트 사용료 40,000원이 더해져 1대 '+W('stack')+'이에요. 둘 다 맡기시면 리프트 사용료 '+W('liftOff')+'을 할인해 '+W('stackBoth')+'입니다. 작업은 1대 약 3시간 내외, 오염 정도에 따라 달라질 수 있어요.'],l:'kakao'},
@@ -1052,7 +1062,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
   function text(total,mins,unknown){
     var L=['[블링하우스 가전 분해세척 견적 문의]'];
     all.forEach(function(it){if(qty[it.id])L.push('- '+it.n+' × '+qty[it.id]+' = '+won(it.p*qty[it.id]));});
-    if(window.__disc)L.push('- 함께 맡김 할인 ('+window.__dcnt+'대 × 10,000원): -'+won(window.__disc));
+    if(window.__disc){L.push('할인 전 금액: '+won(window.__sub));L.push('- 함께 맡김 할인 ('+window.__dcnt+'대 × 10,000원): -'+won(window.__disc));}
     L.push('예상 금액: '+won(total)+($('f-vat').checked?' (카드·현금영수증 10% 포함)':' (공급가액)'));
     if(mins)L.push('예상 작업시간: 약 '+fmt(mins)+(unknown?' + 공기청정기':''));
     var n=$('f-name').value.trim(),a=$('f-area').value.trim(),d=$('f-date').value,t=$('f-time').value,m=$('f-memo').value.trim();
@@ -1071,10 +1081,12 @@ document.querySelectorAll('.pslide').forEach(function(box){
       var k=qty[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.row.classList.toggle('on',k>0);
       if(k){cnt+=k;total+=it.p*k;if(it.m)mins+=it.m*k;else unknown=true;lines.push([it.n+' × '+k,won(it.p*k)]);}
     });
-    var disc=0;total-=disc;window.__disc=disc;window.__dcnt=cnt; /* 2대 이상 1대당 10,000원 할인 */
-    if(disc)lines.push(['함께 맡김 할인 ('+cnt+'대 × 10,000원)','-'+won(disc)]);
+    var sub=total,disc=cnt>=2?cnt*10000:0;total-=disc;window.__sub=sub;window.__disc=disc;window.__dcnt=cnt; /* 2대 이상 1대당 10,000원 할인 */
+    if(disc){lines.push(['할인 전 금액',won(sub)]);lines.push(['함께 맡김 할인 ('+cnt+'대 × 10,000원)','-'+won(disc)]);lines.push(['할인 후 금액',won(total)]);}
     var vat=$('f-vat').checked,grand=vat?Math.round(total*1.1):total;
     $('t-won').textContent=won(grand);
+    var ev=document.querySelector('#epP .ep-v');
+    if(ev){if(!cnt)ev.textContent='제품을 골라 주세요';else{ev.innerHTML='';if(disc){var s0=document.createElement('s');s0.textContent=won(vat?Math.round(sub*1.1):sub);ev.appendChild(s0);var em=document.createElement('em');em.textContent=won(vat?Math.round(disc*1.1):disc)+' 할인';ev.appendChild(em);}ev.appendChild(document.createTextNode(won(grand)));}}
     $('t-label').textContent=vat?'예상 금액 (부가세 10% 포함)':'예상 금액 (공급가액)';
     $('t-time').textContent=cnt?(mins?'약 '+fmt(mins):'')+(unknown?(mins?' + ':'')+'대표 확인':''):'-';
     var ul=$('sum');ul.innerHTML='';
@@ -1122,6 +1134,13 @@ document.querySelectorAll('.pslide').forEach(function(box){
 })();
 </script>
 <script src="assets/bh-book.js?v=2"></script>
+<script>
+(function(){var g=document.getElementById('epGo');if(!g)return;g.addEventListener('click',function(e){
+  var h=document.querySelector('.bh-est h2.sec'),n=document.getElementById('f-name');if(!h)return;e.preventDefault();
+  var y=h.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});
+  if(n&&!n.value.trim())setTimeout(function(){try{n.focus({preventScroll:true});}catch(x){n.focus();}},500);
+});})();
+</script>
 <script src="assets/bh-guide.js?v=9"></script>
 <script>
 (function(){
