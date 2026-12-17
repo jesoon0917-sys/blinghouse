@@ -188,7 +188,7 @@
   /* 12/17 대표: 오른쪽 '예상견적 바로계산' 버튼을 손가락이 계속 깜빡이며 가리키다가, 고객정보 입력칸이 화면에 나오면 사라짐 */
   (function () {
     var css = document.createElement('style');
-    css.textContent = '.bh-fca{position:fixed;z-index:70;width:40px;height:48px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));opacity:0;transition:opacity .3s}.bh-fca.show{animation:bhFcaB 1.2s ease-in-out infinite}.bh-fca svg{display:block;width:100%;height:100%;transform:rotate(-35deg);transform-origin:12px 2px}@keyframes bhFcaB{0%,100%{opacity:1}50%{opacity:.25}}.bh-side2 .ca.bh-fca-on{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(220,38,38,.75)}';
+    css.textContent = '.bh-fca{position:fixed;z-index:70;width:40px;height:48px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));opacity:0;transition:opacity .3s}.bh-fca.show{animation:bhFcaB 1.2s ease-in-out infinite}.bh-fca svg{display:block;width:100%;height:100%;transform-origin:12px 2px}@keyframes bhFcaB{0%,100%{opacity:1}50%{opacity:.25}}.bh-side2 .ca.bh-fca-on{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(220,38,38,.75)}';
     document.head.appendChild(css);
     var fg = null, done = false;
     function tick() {
@@ -199,7 +199,7 @@
       var r = ca.getBoundingClientRect(), vis = !done && r.width > 0 && !ca.classList.contains('off') && getComputedStyle(ca).opacity !== '0' && !document.body.classList.contains('bh-typing');
       ca.classList.toggle('bh-fca-on', vis);
       if (!vis) { fg.classList.remove('show'); return; }
-      fg.style.left = (r.left - 34) + 'px'; fg.style.top = (r.top + r.height * 0.6) + 'px'; fg.classList.add('show');
+      fg.style.left = (r.left + r.width * 0.55 - 12) + 'px'; fg.style.top = (r.top + r.height * 0.84) + 'px'; fg.classList.add('show');
     }
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.bh-side2 .ca, a[href$="#calc"]')) done = true; }, true);
     setInterval(tick, 300); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick);
