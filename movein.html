@@ -590,10 +590,12 @@ document.addEventListener('DOMContentLoaded',function(){
 .bh-est .deal-lg .dl b{font-size:18px}
 /* 12/17 밤: 추가 작업·가전 칸 깜빡임 2배 느리게 */
 .bh-est #fd-paid.bh-lay,.bh-est #fd-appl.bh-lay{animation-duration:1.8s}
-.bh-est .appl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;position:sticky;top:var(--bh-hh,70px);z-index:20;background:rgba(244,247,252,.96);backdrop-filter:blur(4px);padding:8px 2px;border-radius:12px}
+.bh-est .appl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;padding:4px 2px}
 .bh-est .appl-hd{flex-wrap:wrap}
-.bh-est .appl-hd #applNone{box-shadow:0 6px 16px rgba(15,23,42,.18);font-size:19px!important;font-weight:900;padding:15px 26px;border-width:2px}
-@media(max-width:560px){.bh-est .appl-hd #applNone{flex:1 1 100%;font-size:18px!important;padding:14px 16px}}
+.bh-est .appl-hd #applNone{box-shadow:0 4px 12px rgba(15,23,42,.15);font-size:15px!important;font-weight:900;padding:10px 18px;border-width:2px}
+.appl-mini{position:fixed;top:calc(var(--bh-hh,70px) + 6px);right:10px;z-index:45;font:inherit;font-size:12.5px;font-weight:900;padding:7px 12px;border-radius:999px;border:0;background:#334155;color:#fff;box-shadow:0 6px 14px rgba(15,23,42,.28);cursor:pointer;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .25s}
+.appl-mini.on{opacity:1;transform:none;pointer-events:auto}
+.appl-mini.sel{background:#16a34a}
 .bh-est .appl-hd #applNone.sel{background:#16a34a;border-color:#16a34a;color:#fff}
 .bh-est .appl-hd .op-none{font-size:13.5px}
 body.bh-sheet-on .bh-finger{display:none!important}
@@ -1468,7 +1470,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     else if(ph==='date'){el=q('#days button.bhp-d:not([disabled])')||$('days');if($('f-date').value)go('paid');}
     else if(ph==='paid'){
       if(paidNoneHit||$('paidNone').classList.contains('on')){paidNoneHit=0;pop(false);go('appl');}
-      else if(document.querySelector('#paidBox .op2.on')){el=$('paidNone');show=false;pop(false);if(now-paidAt>=1500)go('appl');}
+      else if(document.querySelector('#paidBox .op2.on')){el=$('paidNone');show=false;pop(false);if(now-paidAt>=3000)go('appl');}
       else if(now-phAt<10000){el=q('#paidBox .op2[data-k="'+(Math.floor((now-phAt)/1500)%2?'프리미엄 컬비':'깊은 곰팡이 제거')+'"] .ck');pop(true);}
       else{el=$('paidNone');pop(true);}}
     else if(ph==='appl'){
@@ -1544,6 +1546,12 @@ body.bh-sheet-on .bh-finger{display:none!important}
     w.querySelector('.go').onclick=function(){close();setTimeout(function(){$('b-kakao').click();},60);};
   }
   window.bhSheet=open;
+  var mini=document.createElement('button');mini.type='button';mini.className='appl-mini';document.body.appendChild(mini);
+  mini.addEventListener('click',open);
+  function miniUp(){var f=$('fd-appl'),b=$('applNone');if(!f||!b)return;var hh=(document.querySelector('header')||{}).offsetHeight||64,fr=f.getBoundingClientRect(),br=b.getBoundingClientRect();
+    var on=br.bottom<hh+4&&fr.bottom>hh+90&&!document.body.classList.contains('bh-sheet-on');
+    mini.classList.toggle('on',on);mini.classList.toggle('sel',b.classList.contains('sel'));mini.textContent=b.classList.contains('sel')?'✓ 견적서 보기':'가전 필요없음';}
+  addEventListener('scroll',miniUp,{passive:true});setInterval(miniUp,500);
   function hh(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--bh-hh',(h.offsetHeight+4)+'px');}hh();addEventListener('resize',hh);addEventListener('load',hh);
   $('applNone').addEventListener('click',open);
 })();
