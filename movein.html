@@ -635,12 +635,15 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .bh-est #appl .item.on button.hotp{animation:none}
 .bh-est #applDone{animation:bhRedB 1.3s ease-in-out infinite}
 @keyframes bhRedB{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.75)}}
-.bh-down{position:fixed;left:50%;bottom:205px;transform:translateX(-50%);z-index:66;width:58px;height:100px;border:0;padding:0;background:rgba(255,255,255,.82);border-radius:29px;box-shadow:0 6px 18px rgba(15,23,42,.18);pointer-events:none;display:none;opacity:0;transition:opacity .4s}
+.bh-down{position:fixed;left:50%;bottom:210px;transform:translateX(-50%);z-index:66;width:64px;height:64px;border:1px solid rgba(255,255,255,.9);padding:0;border-radius:50%;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.9);pointer-events:none;display:none;opacity:0;transition:opacity .4s}
 .bh-down.on{display:block;opacity:1}
-.bh-down i,.bh-down::before,.bh-down::after{content:"";position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-right:4px solid #dc2626;border-bottom:4px solid #dc2626;border-radius:0 0 5px 0;transform:rotate(45deg);opacity:0;animation:bhChev 1.5s ease-in-out infinite;font-size:0;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
-.bh-down::before{top:12px;animation-delay:0s}.bh-down i{top:36px;animation-delay:.2s}.bh-down::after{top:60px;animation-delay:.4s}
-@keyframes bhChev{0%{opacity:.2}35%{opacity:1}70%,100%{opacity:.2}}
+body:has(.bh-down.on) .bh-arrows{display:none}
+.bh-down svg{position:absolute;left:0;top:0;width:100%;height:100%;animation:bhFloat 1.6s ease-in-out infinite}
+.bh-down svg path{fill:none;stroke:#dc2626;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.bh-down svg path+path{opacity:.4}
+@keyframes bhFloat{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @media(min-width:861px){.bh-down{bottom:140px}}
+@media (prefers-reduced-motion:reduce){.bh-down svg{animation:none}}
 .lg-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:rgba(165,0,52,.85);border-radius:999px;padding:2px 9px;line-height:1.35}
 .est-pc .lg-tag{margin-left:4px}
 .dock .est .lg-tag{align-self:center}
@@ -1508,7 +1511,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   };
 })();
 </script>
-<script src="assets/bh-guide.js?v=13"></script>
+<script src="assets/bh-guide.js?v=14"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -1579,7 +1582,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     el.dataset.nofinger=show?'':'1';if(show)delete el.dataset.nofinger;
     return el;
   }
-  var dh=document.createElement('button');dh.type='button';dh.className='bh-down';dh.setAttribute('aria-label','아래로 내려 선택 완료');dh.innerHTML='<i></i>';document.body.appendChild(dh);
+  var dh=document.createElement('button');dh.type='button';dh.className='bh-down';dh.setAttribute('aria-label','아래로 내려 선택 완료');dh.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg>';document.body.appendChild(dh);
   dh.addEventListener('click',function(){var b=$('paidDone');if(b)scrollTo({top:pageYOffset+b.getBoundingClientRect().top-innerHeight*0.55,behavior:'smooth'});});
   function downHint(on){dh.classList.toggle('on',on);}
   var layNow=null;
