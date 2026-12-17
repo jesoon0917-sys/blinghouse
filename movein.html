@@ -1519,7 +1519,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   };
 })();
 </script>
-<script src="assets/bh-guide.js?v=15"></script>
+<script src="assets/bh-guide.js?v=16"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -1614,7 +1614,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   var $=function(id){return document.getElementById(id)};
   function goCalc(n){var t=$('calc');if(!t)return;t.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var mg=parseInt(getComputedStyle(t).scrollMarginTop)||0,dd=t.getBoundingClientRect().top-mg;if(Math.abs(dd)>12&&n<4)goCalc(n+1);},850);}
   document.querySelectorAll('a[href="#calc"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setTimeout(function(){goCalc(0);},60);if(history.replaceState)history.replaceState(null,'','#calc');});});
-  if(location.hash==='#calc')setTimeout(function(){goCalc(0);},400);
+  /* 12/17 대표: 주소에 #calc 가 있어도 맨 위 첫 화면부터 */
 })();
 </script>
 <script src="assets/bh-sms.js?v=4"></script>

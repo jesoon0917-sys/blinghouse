@@ -129,22 +129,23 @@
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   function fixLanding() {
     var c = document.getElementById('calc');
-    if (location.hash === '#calc' && c) {
-      var n = 0; (function go() { c.scrollIntoView({ block: 'start' }); var mg = parseInt(getComputedStyle(c).scrollMarginTop) || 0; if (Math.abs(c.getBoundingClientRect().top - mg) > 12 && n++ < 6) setTimeout(go, 350); })();
-    } else if (!location.hash) { window.scrollTo(0, 0); }
+    /* 12/17 대표: 어느 주소로 들어와도 맨 위 첫 화면부터 (계산기는 버튼을 눌러야 이동) */
+    if (location.hash === '#calc') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (location.hash !== '#calc' && location.hash) return;
+    window.scrollTo(0, 0);
   }
-  addEventListener('load', function () { setTimeout(fixLanding, 50); });
+  fixLanding(); addEventListener('DOMContentLoaded', fixLanding); addEventListener('load', function () { setTimeout(fixLanding, 50); });
   /* 화면 가운데 아래 '아래로' 화살표: 처음 들어왔을 때와 계산기 제목이 보일 때 */
   var arw = document.createElement('div'); arw.className = 'bh-arrows'; arw.setAttribute('aria-hidden', 'true'); arw.innerHTML = '<span><svg viewBox="0 0 64 64"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span><span><svg viewBox="0 0 64 64"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span><span><svg viewBox="0 0 64 64"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span>';
   var acss = document.createElement('style');
   acss.textContent = '.bh-arrows{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:58;width:196px;height:56px;display:flex;justify-content:space-between;pointer-events:none;opacity:0;transition:opacity .4s}.bh-arrows span{position:relative;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.9)}.bh-arrows.show{opacity:1}.bh-arrows span:nth-child(2) svg{animation-delay:.18s}.bh-arrows span:nth-child(3) svg{animation-delay:.36s}.bh-arrows svg{position:absolute;left:0;top:0;width:100%;height:100%;animation:bhArwF 1.6s ease-in-out infinite}.bh-arrows path{fill:none;stroke:#dc2626;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.bh-arrows path+path{opacity:.4}@keyframes bhArwF{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){.bh-arrows svg{animation:none}}@media(max-width:860px){.bh-arrows{bottom:186px}}@media(min-width:861px){.bh-arrows{bottom:96px}}';
   document.head.appendChild(acss);
-  var t0 = Date.now(), touched = false, chase = location.hash === '#calc';
+  var t0 = Date.now(), touched = false, chase = false;
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href$="#calc"]'); if (a) { chase = true; setTimeout(arrows, 60); } }, true);
   function arrows() {
     if (!arw.parentNode && document.body) document.body.appendChild(arw);
     var c = document.getElementById('calc'), show = false;
-    if (!touched && Date.now() - t0 < 6000 && scrollY < 200) show = true;
+    if (!touched && scrollY < 200) show = true;
     if (c) { var r = c.getBoundingClientRect(); if (r.top > -60 && r.top < innerHeight * 0.45) show = true; }
     /* '예상가격' 버튼을 누르면 이름 칸이 화면에 보일 때까지 계속 */
     if (chase && c) {
@@ -183,6 +184,25 @@
     addEventListener('scroll', sideTog, { passive: true }); setInterval(sideTog, 600);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
     addEventListener('load', mount);
+  })();
+  /* 12/17 대표: 오른쪽 '예상견적 바로계산' 버튼을 손가락이 계속 깜빡이며 가리키다가, 고객정보 입력칸이 화면에 나오면 사라짐 */
+  (function () {
+    var css = document.createElement('style');
+    css.textContent = '.bh-fca{position:fixed;z-index:70;width:40px;height:48px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));opacity:0;transition:opacity .3s}.bh-fca.show{animation:bhFcaB 1.2s ease-in-out infinite}.bh-fca svg{display:block;width:100%;height:100%;transform:rotate(-35deg);transform-origin:12px 2px}@keyframes bhFcaB{0%,100%{opacity:1}50%{opacity:.25}}.bh-side2 .ca.bh-fca-on{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(220,38,38,.75)}';
+    document.head.appendChild(css);
+    var fg = null, done = false;
+    function tick() {
+      var ca = document.querySelector('.bh-side2 .ca'), c = document.getElementById('calc');
+      if (!ca || !c) return;
+      if (!fg) { fg = document.createElement('div'); fg.className = 'bh-fca'; fg.setAttribute('aria-hidden', 'true'); fg.innerHTML = HAND.replace('<i></i>', ''); document.body.appendChild(fg); }
+      if (!done) { var nm = c.querySelector('input:not([type=hidden]):not([type=checkbox])'); if (nm) { var q = nm.getBoundingClientRect(); if (q.bottom > 0 && q.top < innerHeight) done = true; } }
+      var r = ca.getBoundingClientRect(), vis = !done && r.width > 0 && !ca.classList.contains('off') && getComputedStyle(ca).opacity !== '0' && !document.body.classList.contains('bh-typing');
+      ca.classList.toggle('bh-fca-on', vis);
+      if (!vis) { fg.classList.remove('show'); return; }
+      fg.style.left = (r.left - 34) + 'px'; fg.style.top = (r.top + r.height * 0.6) + 'px'; fg.classList.add('show');
+    }
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.bh-side2 .ca, a[href$="#calc"]')) done = true; }, true);
+    setInterval(tick, 300); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick);
   })();
   window.BHGuide = BHGuide;
 })();
