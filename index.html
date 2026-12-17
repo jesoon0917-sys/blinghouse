@@ -714,6 +714,37 @@ html{scroll-behavior:smooth}
   .svc2-grid.two{grid-template-columns:1fr;max-width:520px}
 }
 </style>
+<style>
+#calc .deal-lg{position:relative;overflow:hidden;margin:4px 0 12px;padding:16px 16px 14px;border-radius:14px;background:linear-gradient(90deg,#ff6b00,#ff3d3d);color:#fff;font-weight:800;border:2px solid rgba(255,224,102,.85);box-shadow:0 10px 24px rgba(255,61,61,.28)}
+#calc .deal-lg::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));transform:skewX(-18deg);animation:bhShine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes bhShine{0%,55%{left:-60%}85%,100%{left:120%}}
+#calc .deal-lg .lgb{display:inline-block;background:#fff;color:#a50034;font-size:13.5px;font-weight:900;padding:4px 12px;border-radius:999px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#calc .deal-lg strong{display:block;font-size:23px;font-weight:900;line-height:1.25;letter-spacing:-.03em}
+#calc .deal-lg strong u{text-decoration:none;color:#ffe066;font-size:27px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+#calc .deal-lg .dl{display:block;font-size:15.5px;margin-top:6px}#calc .deal-lg .dl b{color:#ffe066;font-size:18px}
+#calc .deal-lg small{display:block;font-size:12px;font-weight:700;opacity:.95;margin-top:4px}
+#cList li.disc{font-weight:900}#cList li.disc b{color:#ffe066!important;font-size:1.12em}
+.bh-sheet{position:fixed;inset:0;z-index:400;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .3s}
+.bh-sheet.on{opacity:1}
+.bh-sheet .pp{background:#fff;width:100%;max-width:460px;max-height:calc(100vh - 28px);overflow:auto;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.35);transform:translateY(18px);transition:transform .35s cubic-bezier(.2,.8,.2,1);font-size:14px;color:#0f172a}
+.bh-sheet.on .pp{transform:none}
+.bh-sheet .ph{background:linear-gradient(90deg,#0b2a6b,#1d4ed8);color:#fff;padding:18px 20px;border-radius:18px 18px 0 0;position:sticky;top:0}
+.bh-sheet .ph b{display:block;font-size:19px;font-weight:900}.bh-sheet .ph small{font-size:12px;opacity:.85}
+.bh-sheet .pb{padding:14px 20px 6px}
+.bh-sheet h4{font-size:13px;color:#1d4ed8;font-weight:900;margin:12px 0 6px}
+.bh-sheet table{width:100%;border-collapse:collapse}
+.bh-sheet td{padding:6px 0;border-bottom:1px dashed #e2e8f0;vertical-align:top;line-height:1.4}
+.bh-sheet td:first-child{color:#64748b;font-weight:700;width:58%;padding-right:10px}
+.bh-sheet td.v{text-align:right;font-weight:800;color:#0f172a;word-break:keep-all}
+.bh-sheet tr.dc td{color:#dc2626!important;font-weight:900}
+.bh-sheet .tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;padding:12px 14px;background:#eff6ff;border-radius:12px;font-weight:900}
+.bh-sheet .tot b{font-size:24px;color:#1d4ed8}
+.bh-sheet .nt{font-size:12px;color:#64748b;line-height:1.55;margin:8px 0 0;padding-left:16px}
+.bh-sheet .pf{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:12px 20px 18px;position:sticky;bottom:0;background:#fff}
+.bh-sheet .pf button{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:14px;cursor:pointer}
+.bh-sheet .pf .ed{background:#eef2ff;color:#1d4ed8}.bh-sheet .pf .go{background:#16a34a;color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.35)}
+@media (prefers-reduced-motion:reduce){#calc .deal-lg::after{animation:none}}
+</style>
 </head>
 <body>
 
@@ -790,7 +821,7 @@ html{scroll-behavior:smooth}
   <!-- 예상가격 계산기 (입주청소 + 가전 분해세척) -->
   <section class="calc" id="calc" aria-label="예상가격 알아보기">
     <div class="wrap">
-      <div class="sec-hd rv"><span>ESTIMATE</span><h2>예상가격 알아보기</h2><p class="calc-sub">고르는 즉시 이 화면에서 금액이 계산돼요. 2가지 이상 함께 맡기시면 품목당 10,000원 할인돼요.</p></div>
+      <div class="sec-hd rv"><span>ESTIMATE</span><h2>예상가격 알아보기</h2><p class="calc-sub">고르는 즉시 이 화면에서 금액이 계산돼요. 입주청소와 가전 분해세척을 함께 맡기시면 품목당 최대 2만원 할인돼요.</p></div>
       <div class="calc-grid">
         <div class="calc-l">
           <div class="cc">
@@ -807,6 +838,7 @@ html{scroll-behavior:smooth}
           </div>
           <div class="cc">
             <div class="cc-hd"><div><small>세탁기 · 건조기 · 에어컨 · 공기청정기</small><h3>가전 분해세척</h3></div></div>
+            <div class="deal-lg"><span class="lgb">LG전자 가전세척 매니저 출신 기사가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">입주청소와 함께 맡기면 <b>품목당 최대 2만원 할인</b></span><small>가전 1대 1만원 · 2대 3만원 · 3대 5만원 할인 (2대째부터 대당 2만원)</small></div>
             <div id="cAppl"></div>
             <p class="hint">부품 부식·고착으로 분해가 불가능한 경우(1% 내외)에만 원래대로 조립하고 출장비 20,000원이 발생해요.</p>
           </div>
@@ -1027,7 +1059,8 @@ els.forEach(function(e){io.observe(e)});})();
   function cnt(){var n=0;ALL.forEach(function(it){n+=st.q[it.id];});return n;}
   function aSum(){var s=0;ALL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
   function items(){return (st.mv?1:0)+cnt();}
-  function disc(){var n=items();return n>=2?n*10000:0;} /* 2가지 이상 함께 맡기면 품목당 10,000원 할인 */
+  function disc(){var n=cnt();if(st.mv)return n<1?0:10000+(n-1)*20000;return n>=2?n*10000:0;} /* 12/17 대표: 입주청소+가전 1대 1만원, 2대 3만원, 이후 대당 2만원 (입주청소 페이지와 동일). 가전만은 가전케어 페이지처럼 2대 이상 대당 1만원 */
+  function discLab(){return st.mv?'입주청소 + 가전 '+cnt()+'대':'가전 '+cnt()+'대 × 10,000원';}
   function pyLabel(){return big()?'40평 이상':st.py+'평';}
 
   function upd(){
@@ -1050,7 +1083,7 @@ els.forEach(function(e){io.observe(e)});})();
       if(lift()){li('양중비 ('+st.fl+'층, 엘리베이터 없음)','+'+won(lift()));L.push('- 양중비 ('+st.fl+'층, 엘리베이터 없음): +'+won(lift()));}
     }
     ALL.forEach(function(it){var k=st.q[it.id];if(k){li(it.n+' × '+k,won(it.p*k));L.push('- '+it.n+' × '+k+' = '+won(it.p*k));}});
-    if(disc()){li('함께 맡김 할인 ('+items()+'개 × 10,000원)','-'+won(disc()),'disc');L.push('- 함께 맡김 할인 ('+items()+'개 × 10,000원): -'+won(disc()));}
+    if(disc()){li('🔥 함께 맡김 할인 ('+discLab()+')','-'+won(disc()),'disc');L.push('- 함께 맡김 할인 ('+discLab()+'): -'+won(disc()));}
     var total=mvBase()+lift()+aSum()-disc();
     if(!st.mv&&!cnt())li('입주청소나 가전을 골라 주세요','','empty');
     var tt=won(total)+(big()&&st.mv?' + 입주청소 현장 견적':'');
@@ -1061,8 +1094,18 @@ els.forEach(function(e){io.observe(e)});})();
     window.__calcText=L.join('\n');
   }
   function toast(t){var e=$('cToast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   $('cKakao').onclick=function(){
-    BHSMS.send(window.__calcText,toast);
+    if(!st.mv&&!cnt()){toast('입주청소나 가전을 먼저 골라 주세요');return;}
+    var rows='';[].forEach.call($('cList').children,function(li){var a=li.querySelector('span'),b=li.querySelector('b');rows+='<tr'+(li.className==='disc'?' class="dc"':'')+'><td>'+esc(a?a.textContent:'')+'</td><td class="v">'+esc(b?b.textContent:'')+'</td></tr>';});
+    var now=new Date(),ds=now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate();
+    var w=document.createElement('div');w.className='bh-sheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','예상 견적서');
+    w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 예상 견적서</b><small>'+ds+' · 사진 확인 후 대표가 확정해 드려요</small></div><div class="pb"><h4>견적 내역</h4><table>'+rows+'</table><div class="tot"><span>예상 금액</span><b>'+esc($('cTot').textContent)+'</b></div><ul class="nt"><li>공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.</li><li>문자에 성함·주소·희망 날짜와 사진을 함께 보내 주시면 바로 안내드려요.</li></ul></div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
+    document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on');});
+    function close(){w.classList.remove('on');setTimeout(function(){w.remove();},300);}
+    w.addEventListener('click',function(e){if(e.target===w)close();});
+    w.querySelector('.ed').onclick=close;
+    w.querySelector('.go').onclick=function(){close();BHSMS.send(window.__calcText,toast);};
   };
   $('cMini').onclick=function(){$('cSum').scrollIntoView({behavior:'smooth',block:'center'});};
   /* 상단 '예상가격 알아보기' 버튼·메뉴 → 계산기로 부드럽게 이동 */
@@ -1074,5 +1117,6 @@ els.forEach(function(e){io.observe(e)});})();
 <script src="assets/hero-video.js"></script>
 <script src="assets/bh-menu.js?v=2" defer></script>
 <script src="assets/bh-sms.js?v=4"></script>
+<script src="assets/bh-guide.js?v=13"></script>
 </body>
 </html>
