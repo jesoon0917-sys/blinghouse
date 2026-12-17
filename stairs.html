@@ -596,6 +596,9 @@
 .op-none{font:inherit;font-weight:800;font-size:13.5px;padding:8px 14px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;white-space:nowrap}
 .op-none.on{background:#334155;border-color:#334155;color:#fff}
 .op-none.bh-on{outline:2px solid #dc2626;outline-offset:3px}
+.stc-op2 .tx b .hot{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#ef4444;border-radius:999px;padding:1px 7px;vertical-align:2px}
+.stc-op2[data-k="pest"]:not(.on) .ck{animation:stCk 1.1s ease-in-out infinite}
+@keyframes stCk{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0);background:#fff;color:#dc2626}50%{box-shadow:0 0 0 4px rgba(220,38,38,.35);background:#dc2626;color:#fff}}
 .op-none.bh-soft:not(.on){animation:bhSoft 1.4s ease-in-out infinite}
 @keyframes bhSoft{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
 .stc-op2{cursor:pointer}
@@ -1093,7 +1096,7 @@ header .hd{flex-wrap:nowrap}
             <div class="op-wrap" id="stOpWrap" data-blink="1" data-nofinger="1">
             <div class="op-hd"><label>추가 옵션 <small>(필요한 것만 눌러 주세요)</small></label><button type="button" class="op-none" id="stOpNone">필요없음</button></div>
             <div class="stc-ops" id="stOp">
-              <div class="stc-op2" data-k="pest" role="button" tabindex="0"><img src="assets/images/opt_pest.jpg" alt="해충방제" loading="lazy" /><span class="tx"><b>해충방제 동시 진행</b><small>기어다니는 해충·날벌레 약제를 번갈아 사용</small><em>월 +<i data-price="pest"></i>원</em></span><span class="ck">+</span></div>
+              <div class="stc-op2" data-k="pest" role="button" tabindex="0"><img src="assets/images/opt_pest.jpg" alt="해충방제" loading="lazy" /><span class="tx"><b>해충방제 동시 진행 <i class="hot">많이 선택</i></b><small>기어다니는 해충·날벌레 약제를 번갈아 사용</small><em>월 +<i data-price="pest"></i>원</em></span><span class="ck">+</span></div>
               <div class="stc-op2" data-k="toilet" role="button" tabindex="0"><img src="assets/images/opt_toilet.jpg" alt="계단 화장실 청소" loading="lazy" /><span class="tx"><b>계단 화장실 청소</b><small>화장실 1개 기준 · 크기에 따라 추가금</small><em>월 +<i data-price="toilet"></i>원~</em></span><span class="ck">+</span></div>
             </div>
             </div>
@@ -1477,7 +1480,7 @@ header .hd{flex-wrap:nowrap}
     if(!areaOk){if(document.activeElement!==A||now-areaAt>=2000){areaOk=true;if(document.activeElement===A)A.blur();}else return A;}
     if(!flOk){if(!flStart)flStart=now;var la=Math.max(flStart,window.__flAt||0);if(now-la>=((window.__flAt||0)>flStart?2000:3000))flOk=true;else return $('fl-up-p');}
     if(!$('s-date').value)return $('s-days');
-    if(!window.__stOpDone()){$('stOpNone').classList.add('bh-soft');return $('stOpNone');}
+    if(!window.__stOpDone()){$('stOpNone').classList.add('bh-soft');return $('stOpWrap');}
     $('stOpNone').classList.remove('bh-soft');
     return BHGuide.sendBtn($('stKakao'));
   }});
