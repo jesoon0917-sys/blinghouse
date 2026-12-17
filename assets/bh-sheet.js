@@ -21,7 +21,7 @@
     w.innerHTML='<div class="pp"><div class="ph"><b>🧾 '+esc(o.title||'블링하우스 견적서')+'</b><small>'+ds+' · '+esc(o.sub||'예상 견적 (현장 확인 후 확정)')+'</small></div><div class="pb">'+
       (o.cust&&o.cust.length?'<h4>고객 정보</h4><table>'+rows(o.cust)+'</table>':'')+'<h4>견적 내역</h4><table>'+rows(o.items)+'</table>'+
       '<div class="tot"><span>예상 금액</span><b>'+esc(o.total)+'</b></div>'+(o.notes&&o.notes.length?'<ul class="nt">'+o.notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>':'')+
-      '</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 견적요청 발송</button></div></div>';
+      '</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">'+(o.sendLabel||'💬 문자 견적요청 발송')+'</button></div></div>';
     document.body.appendChild(w);document.body.classList.add('bh-sheet-on');requestAnimationFrame(function(){w.classList.add('on');});
     function close(){w.classList.remove('on');document.body.classList.remove('bh-sheet-on');setTimeout(function(){w.remove();},300);}
     w.addEventListener('click',function(e){if(e.target===w)close();});
