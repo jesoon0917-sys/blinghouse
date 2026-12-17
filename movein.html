@@ -623,6 +623,14 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .bh-est #applDone:not(.sel){background:#fff;color:#334155;border-color:#cbd5e1;box-shadow:0 4px 12px rgba(15,23,42,.1)}
 .bh-est .op-btns{display:flex;gap:6px;flex:none}
 .bh-est .op-done.sel{background:#16a34a;border-color:#16a34a;color:#fff}
+.bh-est .appl-down{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:800;color:#1d4ed8;text-decoration:none}
+.bh-est .appl-down i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1d4ed8;color:#fff;animation:bhDown 1.4s ease-in-out infinite}
+@keyframes bhDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.bh-est #appl .hot{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#ef4444;border-radius:999px;padding:1px 7px;vertical-align:2px}
+.bh-est #appl button.hotp{animation:bhCk 1.1s ease-in-out infinite}
+.bh-est #appl .item.on button.hotp{animation:none}
+.bh-est #applDone{animation:bhRedB 1.3s ease-in-out infinite}
+@keyframes bhRedB{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.75)}}
 @keyframes bhShine{0%,55%{left:-60%}85%,100%{left:120%}}
 .dc-tag{display:inline-block;font-size:13px;font-weight:900;color:#0b2a6b;background:#ffd84d;border-radius:999px;padding:3px 10px;line-height:1.3;text-decoration:none}
 .dc-tag b{color:#dc2626}
@@ -938,7 +946,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
 
 
 
-  <div id="fd-appl" class="plain-sec"><div class="appl-hd"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><button type="button" class="op-none" id="applNone">필요없음</button></div>
+  <div id="fd-appl" class="plain-sec"><div class="appl-hd"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><a class="appl-down" href="#applDone">아래에서 견적서 보기 <i>↓</i></a></div>
   <div class="deal deal-lg" id="dealLg"><span class="lgb">LG전자 가전세척 매니저 출신 기사가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 함께 맡기면 <b>품목당 최대 2만원 할인</b></span><small>가전 1대 1만원 · 2대 3만원 · 3대 5만원 할인 (2대째부터 대당 2만원)</small></div>
   <div class="card" id="appl"></div>
   <button type="button" class="done-btn" id="applDone">가전 필요없음 · 견적서 보기</button>
@@ -1219,11 +1227,11 @@ body.bh-sheet-on .bh-finger{display:none!important}
     st.q[it.id]=0;
     var r=document.createElement('div');r.className='item';
     var im=document.createElement('img');im.src='assets/images/'+it.img;im.alt=it.n;im.loading='lazy';im.className='zm';var zw=document.createElement('span');zw.className='zw';zw.title='눌러서 크게 보기';zw.setAttribute('role','button');zw.setAttribute('aria-label',it.n+' 사진 크게 보기');zw.appendChild(im);zw.insertAdjacentHTML('beforeend','<i class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></i>');zw.addEventListener('click',function(){window.bhZoom&&window.bhZoom(im,it.n);});r.appendChild(zw);
-    var tx=document.createElement('div');tx.className='tx';var b=document.createElement('b');b.textContent=it.n;tx.appendChild(b);
+    var tx=document.createElement('div');tx.className='tx';var b=document.createElement('b');b.textContent=it.n;tx.appendChild(b);var HOT=it.id==='tong'||it.id==='builtin'||it.id==='acwall';if(HOT){var hb=document.createElement('i');hb.className='hot';hb.textContent='많이 선택';b.appendChild(document.createTextNode(' '));b.appendChild(hb);}
     var pr=document.createElement('div');pr.className='pr';pr.textContent=won(it.p);tx.appendChild(pr);r.appendChild(tx);
     var s=document.createElement('div');s.className='step';
     var mi=document.createElement('button');mi.type='button';mi.textContent='−';var q=document.createElement('span');q.textContent='0';
-    var pl=document.createElement('button');pl.type='button';pl.textContent='+';
+    var pl=document.createElement('button');pl.type='button';pl.textContent='+';if(HOT)pl.className='hotp';pl.dataset.id=it.id;
     mi.onclick=function(){if(st.q[it.id]>0){st.q[it.id]--;upd();}};pl.onclick=function(){if(st.q[it.id]<9){st.q[it.id]++;upd();}};
     s.appendChild(mi);s.appendChild(q);s.appendChild(pl);r.appendChild(s);it.el={r:r,q:q,mi:mi};$('appl').appendChild(r);
   });
@@ -1485,7 +1493,9 @@ body.bh-sheet-on .bh-finger{display:none!important}
     else if(ph==='appl'){
       if(sheetHit){sheetHit=0;go('sheet');}
       else if(acc<2000)el=$('dealLg');
-      else el=$('applNone');}
+      else{var nq=0;for(var kq in S.q)nq+=S.q[kq];
+        if(nq>0){el=$('appl');show=false;}
+        else el=q('#appl button.hotp[data-id="'+(Math.floor((now-phAt)/1500)%2?'builtin':'tong')+'"]');}}
     else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=$('b-kakao');}
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
     if(ph!=='paid')pop(false);
@@ -1555,14 +1565,9 @@ body.bh-sheet-on .bh-finger{display:none!important}
     w.querySelector('.go').onclick=function(){close();setTimeout(function(){$('b-kakao').click();},60);};
   }
   window.bhSheet=open;
-  var mini=document.createElement('button');mini.type='button';mini.className='appl-mini';document.body.appendChild(mini);
-  mini.addEventListener('click',open);
-  function miniUp(){var f=$('fd-appl'),b=$('applNone');if(!f||!b)return;var hh=(document.querySelector('header')||{}).offsetHeight||64,fr=f.getBoundingClientRect(),br=b.getBoundingClientRect();
-    var on=br.bottom<hh+4&&fr.bottom>hh+90&&!document.body.classList.contains('bh-sheet-on');
-    mini.classList.toggle('on',on);mini.classList.toggle('sel',b.classList.contains('sel'));mini.textContent=b.classList.contains('sel')?'✓ 견적서 보기':'가전 필요없음';}
-  addEventListener('scroll',miniUp,{passive:true});setInterval(miniUp,500);
+
   function hh(){var h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--bh-hh',(h.offsetHeight+4)+'px');}hh();addEventListener('resize',hh);addEventListener('load',hh);
-  $('applNone').addEventListener('click',open);$('applDone').addEventListener('click',open);
+  $('applDone').addEventListener('click',open);
 })();
 </script>
 </body>
