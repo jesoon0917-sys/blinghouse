@@ -157,17 +157,25 @@
   }
   addEventListener('scroll', function () { if (scrollY > 260) touched = true; arrows(); }, { passive: true });
   setInterval(arrows, 500);
-  /* 오른쪽에 따라다니는 버튼: 블로그 + 예상견적 바로계산 */
+  /* 오른쪽에 따라다니는 버튼: 블로그 + 예상견적 바로계산 + 주요 안내사항(가격 안내 .pnotes) */
   (function () {
     var css = document.createElement('style');
-    css.textContent = '.bh-side{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:62;display:flex;flex-direction:column;gap:8px;transition:opacity .25s}.bh-side a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:62px;padding:9px 4px;border-radius:14px;color:#fff!important;text-decoration:none;font-size:11.5px;font-weight:800;line-height:1.25;text-align:center;box-shadow:0 6px 16px rgba(15,23,42,.25);word-break:keep-all}.bh-side a .i{font-size:19px;line-height:1}.bh-side .bl{background:#03c75a}.bh-side .bl .i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff;color:#03c75a;font-size:14px;font-weight:900}.bh-side .ca{background:#dc2626}body.bh-typing .bh-side,.bh-side.off{opacity:0;pointer-events:none}@media(min-width:861px){.bh-side{right:16px}.bh-side a{width:76px;font-size:13px;padding:12px 6px}}';
+    css.textContent = '.bh-side{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:62;display:flex;flex-direction:column;gap:8px;transition:opacity .25s}.bh-side a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:62px;padding:9px 4px;border-radius:14px;color:#fff!important;text-decoration:none;font-size:11.5px;font-weight:800;line-height:1.25;text-align:center;box-shadow:0 6px 16px rgba(15,23,42,.25);word-break:keep-all}.bh-side a .i{font-size:19px;line-height:1}.bh-side .bl{background:#03c75a}.bh-side .bl .i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff;color:#03c75a;font-size:14px;font-weight:900}.bh-side .ca{background:#dc2626}.bh-side .nt{background:#f59e0b}.pnotes.bh-flash{animation:bhFlash 2.4s ease}@keyframes bhFlash{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}15%,60%{box-shadow:0 0 0 4px rgba(245,158,11,.75)}}body.bh-typing .bh-side,.bh-side.off{opacity:0;pointer-events:none}@media(min-width:861px){.bh-side{right:16px}.bh-side a{width:76px;font-size:13px;padding:12px 6px}}';
     document.head.appendChild(css);
     function mount() {
       if (document.querySelector('.bh-side') || !document.getElementById('calc')) return;
       var d = document.createElement('div'); d.className = 'bh-side';
-      d.innerHTML = '<a class="bl" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><span class="i">N</span>블로그<br>현장보기</a><a class="ca" href="#calc"><span class="i">🧾</span>예상견적<br>바로계산</a>';
+      d.innerHTML = '<a class="bl" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><span class="i">N</span>블로그<br>현장보기</a><a class="ca" href="#calc"><span class="i">🧾</span>예상견적<br>바로계산</a>' + (document.querySelector('.pnotes') ? '<a class="nt" href="#price"><span class="i">📌</span>주요<br>안내사항</a>' : '');
       var hb = document.querySelector('.bh-hd-est'); if (hb) { var bg = getComputedStyle(hb).backgroundImage, bc = getComputedStyle(hb).backgroundColor; var ca = d.querySelector('.ca'); if (bg && bg !== 'none') ca.style.backgroundImage = bg; else if (bc) ca.style.background = bc; }
       document.body.appendChild(d);
+      var nt = d.querySelector('.nt');
+      if (nt) nt.addEventListener('click', function (e) {
+        var n = document.querySelector('.pnotes'); if (!n) return; e.preventDefault();
+        var hd = document.querySelector('header,.bh-hd'); var off = (hd ? hd.getBoundingClientRect().height : 70) + 16;
+        var go = function (bh) { var y = n.getBoundingClientRect().top - off; if (Math.abs(y) > 6) scrollTo({ top: y + pageYOffset, behavior: bh }); };
+        go('smooth'); setTimeout(function () { go('smooth'); }, 750); setTimeout(function () { go('auto'); }, 1500);
+        n.classList.remove('bh-flash'); void n.offsetWidth; n.classList.add('bh-flash');
+      });
     }
     /* 계산기 안에서는 숨김 (카드 + 버튼을 가리지 않게) */
     function sideTog() { var d = document.querySelector('.bh-side'), c = document.getElementById('calc'); if (!d || !c) return; var r = c.getBoundingClientRect(); d.classList.toggle('off', r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4); }
