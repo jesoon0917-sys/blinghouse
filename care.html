@@ -1041,7 +1041,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
     g.items.forEach(function(it){
       all.push(it);qty[it.id]=0;
       var r=document.createElement('div');r.className='item';r.id='i-'+it.id;
-      var im=document.createElement('img');im.src=IMG+it.img;im.alt=it.n;im.loading='lazy';r.appendChild(im);
+      var im=document.createElement('img');im.src=IMG+it.img;im.alt=it.n;im.loading='lazy';im.className='zm';im.title='눌러서 크게 보기';im.addEventListener('click',function(){window.bhZoom&&window.bhZoom(im,it.n);});r.appendChild(im);
       var tx=document.createElement('div');tx.className='tx';
       var b=document.createElement('b');b.textContent=it.n;tx.appendChild(b);
       var pr=document.createElement('div');pr.className='pr';pr.textContent=won(it.p);
@@ -1152,6 +1152,40 @@ document.querySelectorAll('.pslide').forEach(function(box){
   var y=h.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});
   if(n&&!n.value.trim())setTimeout(function(){try{n.focus({preventScroll:true});}catch(x){n.focus();}},500);
 });})();
+</script>
+<style>
+.bh-est #list .item img.zm{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.bhz-bg{position:fixed;inset:0;z-index:300;background:rgba(10,20,45,0);transition:background .45s ease;-webkit-tap-highlight-color:transparent}
+.bhz-bg.on{background:rgba(10,20,45,.55)}
+.bhz-im{position:fixed;z-index:301;object-fit:cover;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s,opacity .45s;pointer-events:none}
+.bhz-cap{position:fixed;z-index:302;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:16px;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.bhz-cap.on{opacity:1}
+</style>
+<script>
+(function(){
+  var cur=null;
+  function close(){if(!cur)return;var c=cur;cur=null;clearTimeout(c.t);
+    var r=c.src.getBoundingClientRect();
+    c.cap.classList.remove('on');c.bg.classList.remove('on');
+    Object.assign(c.im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'10px',opacity:'0'});
+    setTimeout(function(){c.bg.remove();c.im.remove();c.cap.remove();},560);}
+  window.bhZoom=function(src,name){
+    if(cur)close();
+    var r=src.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+    var w=Math.min(vw*0.9,520),h=w*0.75;if(h>vh*0.7){h=vh*0.7;w=h/0.75;}
+    var bg=document.createElement('div');bg.className='bhz-bg';
+    var im=document.createElement('img');im.className='bhz-im';im.src=src.currentSrc||src.src;im.alt=src.alt;
+    Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    var cap=document.createElement('div');cap.className='bhz-cap';cap.textContent=name;
+    document.body.appendChild(bg);document.body.appendChild(im);document.body.appendChild(cap);
+    var L=(vw-w)/2,T=(vh-h)/2-14;cap.style.top=(T+h+12)+'px';
+    void im.offsetWidth;
+    requestAnimationFrame(function(){bg.classList.add('on');cap.classList.add('on');
+      Object.assign(im.style,{left:L+'px',top:T+'px',width:w+'px',height:h+'px',borderRadius:'16px'});});
+    cur={bg:bg,im:im,cap:cap,src:src,t:setTimeout(close,3600)};
+    bg.addEventListener('click',close);
+  };
+})();
 </script>
 <script src="assets/bh-guide.js?v=9"></script>
 <script>
