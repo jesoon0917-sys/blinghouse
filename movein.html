@@ -652,6 +652,19 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .mv-warn{margin-top:6px;font-size:13px;font-weight:700;line-height:1.45;color:#1d4ed8;background:#eff6ff;border-radius:10px;padding:8px 10px}
 .mv-warn.bad{color:#b91c1c;background:#fee2e2;border:1.5px solid #fca5a5}
 .mv-warn.ok{color:#15803d;background:#dcfce7}
+.dt-box{border-radius:16px;padding:12px 12px 14px;margin:14px 0 6px;border:2px solid}
+.dt-box .dt-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.dt-box .dt-hd b{font-size:16.5px;font-weight:900}
+.dt-box .dt-hd small{font-size:12px;font-weight:600;color:#475569}
+.dt-box .dt-sub{font-weight:800;font-size:14.5px;margin:10px 0 6px}.dt-box .dt-sub small{font-size:12px;font-weight:600;color:#475569;margin-left:6px}
+.dt-box.cl{background:#f0f9ff;border-color:#7dd3fc}.dt-box.cl .dt-hd b,.dt-box.cl .dt-sub{color:#0369a1}
+.dt-box.cl .bhp-d.on,.dt-box.cl .tm-c.on{background:#0ea5e9;border-color:#0ea5e9;color:#fff}
+.dt-box.mv{background:#eef2ff;border-color:#2563eb}.dt-box.mv .dt-hd b,.dt-box.mv .dt-sub{color:#1d4ed8}
+.dt-box.mv .bhp-d.on,.dt-box.mv .tm-c.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.dt-box .bhp-d.on small,.dt-box .bhp-d.on i{color:#e0f2fe}
+.tm-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.tm-c{font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid #dbe4f3;background:#fff;border-radius:10px;padding:8px 0;cursor:pointer;color:#0f172a}
+.dt-box .m-bar{margin-top:0}
 .m-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;padding:6px 12px;border-radius:10px;color:#fff;font-size:13.5px;font-weight:900;transition:background .35s}
 .m-bar small{font-size:11.5px;font-weight:700;opacity:.9}
 @keyframes bhShine{0%,55%{left:-60%}85%,100%{left:120%}}
@@ -948,20 +961,30 @@ body.bh-sheet-on .bh-finger{display:none!important}
   </div>
     <label>공간 구조 <small style="color:var(--sub);font-weight:600">(현장 파악용 · 금액 영향 없음)</small></label>
     <div class="card in-card" id="rooms"></div>
-    <label>입주청소 희망 날짜 <span class="req">*</span> <small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></label>
-    <input type="hidden" id="f-date" />
-    <div id="days" tabindex="-1"></div>
-    <div id="slots" style="margin-top:6px"></div>
-    <div class="tm-row"><span class="tm-l">🕘 청소 시작 시간</span><select id="cl-time" aria-label="청소 시작 시간"><option value="8">오전 8시</option><option value="9" selected>오전 9시</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option></select><small>하루 한 집만 작업해요</small></div>
-    <label>이사(입주) 날짜·시간 <small style="color:var(--sub);font-weight:600">(같은 날 이사면 청소 시작부터 최소 6시간 필요)</small></label>
-    <div class="tm-row mv"><input type="date" id="mv-date" aria-label="이사 날짜" /><select id="mv-time" aria-label="이사 시간"><option value="">이사 시간 미정</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option><option value="14">오후 2시</option><option value="15">오후 3시</option><option value="16">오후 4시</option><option value="17">오후 5시</option><option value="18">오후 6시</option><option value="19">오후 7시</option><option value="20">오후 8시</option><option value="21">오후 9시</option></select></div>
-    <div class="mv-warn" id="mv-warn" hidden></div>
+    <div class="dt-box cl" id="dt-cl">
+      <div class="dt-hd"><b>🧹 청소 일자 및 시간 설정 <span class="req">*</span></b><small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></div>
+      <input type="hidden" id="f-date" />
+      <div id="days" tabindex="-1"></div>
+      <div id="slots" style="margin-top:6px"></div>
+      <div class="dt-sub">🕘 청소 시작 시간 <small>하루 한 집만 작업해요</small></div>
+      <select id="cl-time" hidden aria-label="청소 시작 시간"><option value="8">오전 8시</option><option value="9" selected>오전 9시</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option></select>
+      <div class="tm-chips" data-for="cl-time" id="clTimes"></div>
+    </div>
+    <div class="dt-box mv" id="dt-mv">
+      <div class="dt-hd"><b>🚚 이사 일자 및 시간 설정</b><small>같은 날 이사면 청소 시작부터 최소 6시간 필요</small></div>
+      <input type="hidden" id="mv-date" />
+      <div id="mv-days" class="bhp-days" tabindex="-1"></div>
+      <div class="dt-sub">🕑 이사 시간</div>
+      <select id="mv-time" hidden aria-label="이사 시간"><option value="">미정</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option><option value="14">오후 2시</option><option value="15">오후 3시</option><option value="16">오후 4시</option><option value="17">오후 5시</option><option value="18">오후 6시</option><option value="19">오후 7시</option><option value="20">오후 8시</option><option value="21">오후 9시</option></select>
+      <div class="tm-chips" data-for="mv-time" id="mvTimes"></div>
+      <div class="mv-warn" id="mv-warn" hidden></div>
+    </div>
     <div id="fd-paid" class="plain-sec"><label>추가 작업 <small style="color:var(--sub);font-weight:600">(필요한 것만 · 현장 확인 후 안내)</small></label>
     <div class="op-info">
       <p><b>🦠 곰팡이, 어디까지 기본인가요?</b>표면에 핀 가벼운 곰팡이는 기본 청소에서 닦아드려요. 실리콘·줄눈 속까지 검게 밴 곰팡이는 '깊은 곰팡이 제거'로 따로 받아요. 작업 중간중간 곰팡이 제거 약품을 여러 차례 도포해 처리하며, 아주 깊은 곰팡이는 90% 이상 제거할 수 있지만 100% 원래대로 복원되지는 않을 수 있어요.</p>
       <p><b>🌀 컬비 벽지청소는 뭔가요?</b>새집·인테리어 후에는 눈에 안 보이는 공사 분진이 벽지와 천장에 붙어 있어요. 흡입력이 강한 컬비 장비로 벽지·천장·몰딩을 한 번 더 빨아들여 아이 있는 집, 알레르기 있는 분들이 많이 선택하세요. 평당 7,000원으로 타업체보다 훨씬 저렴하게 해드려요.</p>
     </div>
-    <div class="op-hd"><label><small style="color:#ea580c;font-weight:700">필요한 것만 눌러 주세요</small></label><span class="op-btns"><button type="button" class="op-none" id="paidNone">필요없음</button><button type="button" class="op-none op-done" id="paidDone2">✓ 선택 완료</button></span></div>
+    <div class="op-hd"><span class="op-btns" style="margin-left:auto"><button type="button" class="op-none" id="paidNone">필요없음</button><button type="button" class="op-none op-done" id="paidDone2">✓ 선택 완료</button></span></div>
     <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em id="curvy-em">평당 7,000원</em><i class="cheap">💸 타업체보다 훨씬 저렴해요</i></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em id="build-em">청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
 
     <button type="button" class="done-btn" id="paidDone" hidden>✓ 선택 완료 · 다음으로</button></div>
@@ -1365,7 +1388,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   $('b-kakao').onclick=function(){
     if(window.__miss.length){if(window.bhFoldOpen)bhFoldOpen($('f-name'));
-      var ids={'성함':'f-name','주소':'f-area','엘리베이터 유무':'elev','분양평수':'py','이사 일정(작업 불가)':'mv-time'},f=window.__miss[0];
+      var ids={'성함':'f-name','주소':'f-area','엘리베이터 유무':'elev','분양평수':'py','이사 일정(작업 불가)':'mvTimes'},f=window.__miss[0];
       window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
       if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
       toast(f==='이사 일정(작업 불가)'?'같은 날 이사는 청소 시작부터 최소 6시간이 필요해요':window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
@@ -1507,6 +1530,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   var ph='mode',started=0,acc=0,last=Date.now(),userAt=0,paidAt=0,paidNoneHit=0,applN=0,applAt=0;
   document.querySelectorAll('#paidBox .op2').forEach(function(r){r.addEventListener('click',function(){paidAt=Date.now();});});
   $('paidNone').addEventListener('click',function(){paidNoneHit=1;});
+  var ctHit=0;$('clTimes').addEventListener('click',function(e){if(e.target.closest('.tm-c'))ctHit=1;});
   var sheetHit=0,paidDoneHit=0;$('paidDone2').addEventListener('click',function(){if(document.querySelector('#paidBox .op2.on'))$('paidDone').click();else $('paidNone').click();});
   $('paidDone').addEventListener('click',function(){paidDoneHit=1;if(ph!=='paid'){var f=$('fd-appl'),hh=(q('header')||{}).offsetHeight||64;scrollTo({top:pageYOffset+f.getBoundingClientRect().top-hh-6,behavior:'smooth'});}});window.__sheetHit=function(){sheetHit=1;};
   ['scroll','touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){userAt=Date.now();},{passive:true});});
@@ -1525,17 +1549,18 @@ body.bh-sheet-on .bh-finger{display:none!important}
     else if(/^room\d$/.test(ph)){var i=+ph.slice(4);el=roomPlus(i);if(acc>=1000){if(i<3)go('room'+(i+1));else go('roomWait');}}
     else if(ph==='roomWait'){var bad=-1;M.ROOMS.forEach(function(r,k){if(bad<0&&!(r.v>0||(r.none&&r.v===0)))bad=k;});
       if(bad>=0){el=roomPlus(bad);}else{el=$('rooms');show=false;if(now-(S.roomAt||0)>=1000)go('date');}}
-    else if(ph==='date'){el=q('#days button.bhp-d:not([disabled])')||$('days');if($('f-date').value)go('paid');}
+    else if(ph==='date'){el=q('#days button.bhp-d:not([disabled])')||$('days');if($('f-date').value)go('ctime');}
+    else if(ph==='ctime'){if(ctHit){ctHit=0;go('paid');}else{el=$('clTimes');show=false;noAuto=true;}}  /* 12/17 대표: 날짜 고르면 청소 시간 칸 깜빡 + 화살표, 손가락 없음 */
     else if(ph==='paid'){
       if(paidNoneHit||$('paidNone').classList.contains('on')){paidNoneHit=0;pop(false);go('appl');}
       else if(document.querySelector('#paidBox .op2.on')){pop(false);if(paidDoneHit){paidDoneHit=0;go('appl');}else{el=$('paidDone');show=false;noAuto=true;}}
-      else{el=$('paidBox');show=false;pop(true);$('paidNone').classList.toggle('bh-soft',now-phAt>=10000);}}  /* 12/17 대표: 손가락은 희망 날짜까지만 */
+      else{el=$('fd-paid');show=false;pop(true);$('paidNone').classList.toggle('bh-soft',now-phAt>=10000);}}  /* 12/17 대표: 손가락은 희망 날짜까지만 */
     else if(ph==='appl'){
       if(sheetHit){sheetHit=0;go('sheet');}
       else{el=$('appl');show=false;noAuto=true;}}  /* 12/17 대표: 예약 정보 지나서는 손가락 끄고 큰 아래 화살표만 */
     else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=null;}
     var BOT=innerHeight-(innerWidth<861?190:120);
-    downHint((ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>BOT)||(ph==='appl'&&$('applDone').getBoundingClientRect().top>BOT)||(ph==='sheet'&&!document.body.classList.contains('bh-sheet-on')&&$('b-kakao').getBoundingClientRect().top>BOT));
+    downHint((ph==='ctime'&&$('clTimes').getBoundingClientRect().top>innerHeight*0.45)||(ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>BOT)||(ph==='appl'&&$('applDone').getBoundingClientRect().top>BOT)||(ph==='sheet'&&!document.body.classList.contains('bh-sheet-on')&&$('b-kakao').getBoundingClientRect().top>BOT));
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
     if(ph!=='paid'){pop(false);$('paidNone').classList.remove('bh-soft');}
     if(ph==='send')return null;
@@ -1552,7 +1577,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   dh.addEventListener('click',function(){var b=$('paidDone');if(b)scrollTo({top:pageYOffset+b.getBoundingClientRect().top-innerHeight*0.55,behavior:'smooth'});});
   function downHint(on){dh.classList.toggle('on',on);}
   var layNow=null;
-  function lay(el){var L=el?el.closest('#elev,#py-row,#rooms,#days,#fd-paid,#fd-appl'):null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
+  function lay(el){var L=el?el.closest('#clTimes,#elev,#py-row,#rooms,#dt-cl,#fd-paid,#fd-appl'):null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
   function hoDone(){return /\d호\s*$/.test($('f-area').value);}
   $('f-area').addEventListener('input',function(){var a=this;setTimeout(function(){if(hoDone()&&document.activeElement===a)a.blur();},700);});
   BHGuide({calc:$('calc'),step:function(){return lay(stepEl());}});
@@ -1614,18 +1639,30 @@ body.bh-sheet-on .bh-finger{display:none!important}
 })();
 </script>
 <script>
-/* 12/17 밤 대표: 희망 날짜 위 '년·월' 가로 바, 옆으로 넘겨 다음 달이면 바 색 바뀜 */
+/* 12/17 밤 대표: 날짜 위 '년·월' 가로 바(달 바뀌면 색 바뀜) · 청소(하늘색)/이사(파란색) 묶음 · 시간 버튼 */
 (function(){
-  var days=document.getElementById('days');if(!days)return;
-  var bar=document.createElement('div');bar.className='m-bar';bar.innerHTML='<span></span><small>옆으로 밀면 다음 달 →</small>';days.parentNode.insertBefore(bar,days);
-  var COL=['#1d4ed8','#ea580c','#16a34a','#7c3aed'];
-  function up(){var bs=days.querySelectorAll('button.bhp-d');if(!bs.length)return;var L=days.getBoundingClientRect().left,pick=bs[0];
-    for(var i=0;i<bs.length;i++){var r=bs[i].getBoundingClientRect();if(r.right>L+20){pick=bs[i];break;}}
-    var k=pick.dataset.k||'',y=+k.slice(0,4),m=+k.slice(5,7);if(!m)return;
-    bar.firstChild.textContent='📅 '+y+'년 '+m+'월';bar.style.background=COL[m%COL.length];
-    days.querySelectorAll('.bhp-m').forEach(function(g){var b=g.querySelector('button.bhp-d');if(!b)return;var mm=+(b.dataset.k||'').slice(5,7);var lb=g.querySelector(':scope>small');if(lb){lb.style.color=COL[mm%COL.length];}g.style.borderLeftColor=COL[mm%COL.length];});}
-  days.addEventListener('scroll',up,{passive:true});setInterval(up,600);up();
-  var md=document.getElementById('mv-date');if(md){var t=new Date(Date.now()+9*3600000).toISOString().slice(0,10);md.min=t;}
+  var COL=['#1d4ed8','#ea580c','#16a34a','#7c3aed'],DW=['일','월','화','수','목','금','토'];
+  function mbar(days){if(!days)return;
+    var bar=document.createElement('div');bar.className='m-bar';bar.innerHTML='<span></span><small>옆으로 밀면 다음 달 →</small>';days.parentNode.insertBefore(bar,days);
+    function up(){var bs=days.querySelectorAll('button.bhp-d');if(!bs.length)return;var L=days.getBoundingClientRect().left,pick=bs[0];
+      for(var i=0;i<bs.length;i++){if(!bs[i].dataset.k)continue;var r=bs[i].getBoundingClientRect();pick=bs[i];if(r.right>L+20)break;}
+      var k=pick.dataset.k||'',y=+k.slice(0,4),m=+k.slice(5,7);if(!m)return;
+      bar.firstChild.textContent='📅 '+y+'년 '+m+'월';bar.style.background=COL[m%COL.length];
+      days.querySelectorAll('.bhp-m').forEach(function(g){var b=g.querySelector('button.bhp-d[data-k]');if(!b)return;var mm=+(b.dataset.k||'').slice(5,7);var lb=g.querySelector(':scope>small');if(lb){lb.style.color=COL[mm%COL.length];}g.style.borderLeftColor=COL[mm%COL.length];});}
+    days.addEventListener('scroll',up,{passive:true});setInterval(up,600);up();}
+  /* 이사 날짜: 청소와 같은 모양의 날짜 줄 (오늘부터 90일, 맨 앞 '미정') */
+  var mv=document.getElementById('mv-days'),mi=document.getElementById('mv-date');
+  if(mv&&mi){var t0=new Date(Date.now()+9*3600000),html='<div class="bhp-m"><small>&nbsp;</small><div class="bhp-row"><button type="button" class="bhp-d on" data-v=""><small>이사일</small><b>미정</b><i></i></button></div></div>',cm=-1;
+    for(var i=0;i<90;i++){var d=new Date(Date.UTC(t0.getUTCFullYear(),t0.getUTCMonth(),t0.getUTCDate()+i)),y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate(),w=d.getUTCDay(),k=y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;
+      if(m!==cm){if(cm!==-1)html+='</div></div>';html+='<div class="bhp-m"><small>'+y+'년 '+m+'월</small><div class="bhp-row">';cm=m;}
+      html+='<button type="button" class="bhp-d'+(w===6?' sat':w===0?' sun':'')+'" data-k="'+k+'" data-v="'+k+'"><small>'+(i===0?'오늘':i===1?'내일':DW[w])+'</small><b>'+dd+'</b><i></i></button>';}
+    mv.innerHTML=html+'</div></div>';
+    mv.addEventListener('click',function(e){var b=e.target.closest('button.bhp-d');if(!b)return;mv.querySelectorAll('.bhp-d.on').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mi.value=b.dataset.v;mi.dispatchEvent(new Event('change'));});}
+  mbar(document.getElementById('days'));mbar(mv);
+  /* 시간 버튼 (숨긴 select 와 연결) */
+  document.querySelectorAll('.tm-chips').forEach(function(box){var sel=document.getElementById(box.dataset.for);if(!sel)return;
+    box.innerHTML=[].map.call(sel.options,function(o){return '<button type="button" class="tm-c'+(o.selected?' on':'')+'" data-v="'+o.value+'">'+o.text+'</button>';}).join('');
+    box.addEventListener('click',function(e){var b=e.target.closest('.tm-c');if(!b)return;box.querySelectorAll('.tm-c.on').forEach(function(x){x.classList.remove('on');});b.classList.add('on');sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));});});
 })();
 </script>
 </body>
