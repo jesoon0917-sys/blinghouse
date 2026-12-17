@@ -28,7 +28,10 @@
       if (btn) { var r = btn.getBoundingClientRect(); return [r.left + r.width * 0.55, r.top + r.height * 0.62]; }
       return [b.left + Math.min(150, b.width * 0.4), b.top + b.height * 0.5];
     }
+    var begun = false;
     function place() {
+      /* 12/17 대표: 고객정보(첫 입력칸)가 화면에 나오고 나서부터 손가락 안내 시작 */
+      if (!begun) { var n0 = calc.querySelector('input:not([type=hidden]):not([type=checkbox])'), q0 = n0 ? n0.getBoundingClientRect() : calc.getBoundingClientRect(); if (q0.top < innerHeight - 80 && q0.bottom > 0) begun = true; else { f.classList.remove('show'); return; } }
       var t = o.step();
       if (t !== cur) {
         if (cur) cur.classList.remove('bh-on', 'bh-blink');
@@ -142,21 +145,19 @@
   document.head.appendChild(acss);
   var t0 = Date.now(), touched = false, chase = false;
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href$="#calc"]'); if (a) { chase = true; setTimeout(arrows, 60); } }, true);
+  /* 12/17 대표: 스크롤하는 동안엔 숨기고, 2초 이상 멈춰 있으면 다시 아래 화살표 (고객정보 칸이 나올 때까지) */
+  var lastScroll = 0;
   function arrows() {
     if (!arw.parentNode && document.body) document.body.appendChild(arw);
     var c = document.getElementById('calc'), show = false;
-    if (!touched && scrollY < 200) show = true;
-    if (c) { var r = c.getBoundingClientRect(); if (r.top > -60 && r.top < innerHeight * 0.45) show = true; }
-    /* '예상가격' 버튼을 누르면 이름 칸이 화면에 보일 때까지 계속 */
-    if (chase && c) {
-      var nm = c.querySelector('input:not([type=hidden]):not([type=checkbox])');
-      if (nm) { var q = nm.getBoundingClientRect(), hh = (document.querySelector('header') || {}).offsetHeight || 64, gap = innerWidth < 861 ? 190 : 110;
-        if (q.top >= hh && q.bottom <= innerHeight - gap) chase = false; else show = true; }
+    if (c) {
+      var nm = c.querySelector('input:not([type=hidden]):not([type=checkbox])'), q = (nm || c).getBoundingClientRect();
+      if (q.top > innerHeight - (innerWidth < 861 ? 190 : 110) && Date.now() - lastScroll >= 2000) show = true;
     }
-    if (document.body.classList.contains('bh-typing')) show = false;
+    if (document.body.classList.contains('bh-typing') || document.body.classList.contains('bh-sheet-on')) show = false;
     arw.classList.toggle('show', show);
   }
-  addEventListener('scroll', function () { if (scrollY > 260) touched = true; arrows(); }, { passive: true });
+  addEventListener('scroll', function () { lastScroll = Date.now(); arw.classList.remove('show'); }, { passive: true });
   setInterval(arrows, 500);
   /* 오른쪽에 따라다니는 버튼: 블로그 + 예상견적 바로계산, 오른쪽 끝에 전체 페이지 현재 위치 게이지 */
   (function () {
