@@ -1138,8 +1138,12 @@ document.querySelectorAll('.pslide').forEach(function(box){
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});$(id).addEventListener('change',function(){this.classList.remove('bad');});});
   $('b-kakao').onclick=function(){
     if(block())return;
-    if(window.BHBook)BHBook({svc:'care',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:$('f-time').value,body:window.__body});
-    BHSMS.send(window.__body,function(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3200);});
+    function send(){if(window.BHBook)BHBook({svc:'care',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:$('f-time').value,body:window.__body});
+    BHSMS.send(window.__body,function(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3200);});}
+    if(!window.BHSheet)return send();
+    var d=$('f-date').value,tm=$('f-time').value,m=$('f-memo').value.trim(),cu=[['성함',$('f-name').value.trim()],['연락처',$('f-tel').value.trim()||'-'],['방문 주소',$('f-area').value.trim()],['희망 일정',d?d.replace(/-/g,'.')+(tm?' '+tm:''):'(미선택)']];
+    if(m)cu.push(['요청 사항',m]);
+    BHSheet({title:'블링하우스 가전케어 견적서',cust:cu,items:BHSheet.list($('sum')),total:$('t-won').textContent,notes:['LG전자 세척매니저 출신 대표가 직접 분해세척해요.','2대 이상 맡기시면 대당 10,000원 할인돼요.','공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.'],onSend:send});
   };
 
   window.__cal=BHPicker.mount({mode:'care',days:$('days'),slots:$('slots'),status:$('cal-st'),
@@ -1219,5 +1223,6 @@ document.querySelectorAll('.pslide').forEach(function(box){
 })();
 </script>
 <script src="assets/bh-sms.js?v=4"></script>
+<script src="assets/bh-sheet.js?v=1"></script>
 </body>
 </html>
