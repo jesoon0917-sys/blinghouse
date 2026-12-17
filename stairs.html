@@ -1460,7 +1460,7 @@ header .hd{flex-wrap:nowrap}
     var d=$('s-date').value,m=$('s-memo').value.trim(),cu=[['성함/건물',$('s-name').value.trim()],['연락처',$('s-tel').value.trim()||'-'],['건물 위치','수원시 장안구 '+$('s-dong').value+' '+$('s-area').value.trim()],['층수',st.v],['지하주차장',park?'있음':'없음'],['현장 확인 희망일',d?d.replace(/-/g,'.')+' (시간은 연락 후 협의)':'연락 후 협의']];
     if(m)cu.push(['요청 사항',m]);
     var it=BHSheet.list($('stList'));it.push(['추가 옵션',st.op.length?st.op.map(function(k){return NAMES[k];}).join(', '):'없음']);
-    BHSheet({title:'블링하우스 계단청소 견적서',sub:'월 예상 견적 (현장 확인 후 확정)',cust:cu,items:it,total:$('stTot').textContent+(st.k?' / 월':''),notes:['공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.','주 1회(월 4회) 정기 방문 기준이에요.'],onSend:send});
+    BHSheet({theme:'red',title:'블링하우스 계단청소 견적서',sub:'월 예상 견적 (현장 확인 후 확정)',cust:cu,items:it,total:$('stTot').textContent+(st.k?' / 월':''),notes:['공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.','주 1회(월 4회) 정기 방문 기준이에요.'],onSend:send});
   };
   if(window.BHPicker)BHPicker.mount({mode:'stair',days:$('s-days'),slots:$('s-slots'),onChange:function(d){$('s-date').value=d;upd();}});
   function goCalc(n){var t=$('calc');t.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var mg=parseInt(getComputedStyle(t).scrollMarginTop)||0,dd=t.getBoundingClientRect().top-mg;if(Math.abs(dd)>12&&n<4)goCalc(n+1);},850);}
@@ -1492,6 +1492,6 @@ header .hd{flex-wrap:nowrap}
 })();
 </script>
 <script src="assets/bh-sms.js?v=4"></script>
-<script src="assets/bh-sheet.js?v=3"></script>
+<script src="assets/bh-sheet.js?v=4"></script>
 </body>
 </html>

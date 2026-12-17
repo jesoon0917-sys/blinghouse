@@ -11,13 +11,14 @@
   '.bh-sheet .tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 4px;padding:12px 14px;background:#eff6ff;border-radius:12px;font-weight:900}.bh-sheet .tot b{font-size:24px;color:#1d4ed8}'+
   '.bh-sheet .nt{font-size:12px;color:#64748b;line-height:1.55;margin:8px 0 0;padding-left:16px}'+
   '.bh-sheet .pf{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:12px 20px 18px;position:sticky;bottom:0;background:#fff}.bh-sheet .pf button{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:14px;cursor:pointer}.bh-sheet .pf .ed{background:#eef2ff;color:#1d4ed8}.bh-sheet .pf .go{background:#16a34a;color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.35)}'+
-  'body.bh-sheet-on .bh-finger{display:none!important}';
+  'body.bh-sheet-on .bh-finger{display:none!important}'+
+  '.bh-sheet.red .ph{background:linear-gradient(90deg,#7f1d1d,#dc2626)}.bh-sheet.red h4{color:#b91c1c}.bh-sheet.red .tot{background:#fef2f2}.bh-sheet.red .tot b{color:#b91c1c}.bh-sheet.red .pf .ed{background:#fee2e2;color:#b91c1c}';
   document.head.appendChild(css);
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function rows(a){return (a||[]).map(function(r){return '<tr'+(r[2]?' class="'+esc(r[2])+'"':'')+'><td>'+esc(r[0])+'</td><td class="v">'+esc(r[1])+'</td></tr>';}).join('');}
   window.BHSheet=function(o){
     var now=new Date(),ds=now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate();
-    var w=document.createElement('div');w.className='bh-sheet';w.setAttribute('role','dialog');w.setAttribute('aria-label',o.title||'견적서');
+    var w=document.createElement('div');w.className='bh-sheet'+(o.theme?' '+o.theme:'');w.setAttribute('role','dialog');w.setAttribute('aria-label',o.title||'견적서');
     w.innerHTML='<div class="pp"><div class="ph"><b>🧾 '+esc(o.title||'블링하우스 견적서')+'</b><small>'+ds+' · '+esc(o.sub||'예상 견적 (현장 확인 후 확정)')+'</small></div><div class="pb">'+
       (o.cust&&o.cust.length?'<h4>고객 정보</h4><table>'+rows(o.cust)+'</table>':'')+'<h4>견적 내역</h4><table>'+rows(o.items)+'</table>'+
       '<div class="tot"><span>예상 금액</span><b>'+esc(o.total)+'</b></div>'+(o.notes&&o.notes.length?'<ul class="nt">'+o.notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>':'')+
