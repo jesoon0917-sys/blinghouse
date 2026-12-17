@@ -857,14 +857,15 @@ document.addEventListener('DOMContentLoaded',function(){
     <input type="hidden" id="f-date" />
     <div id="days" tabindex="-1"></div>
     <div id="slots" style="margin-top:6px"></div>
-    <div class="fold shut" id="fd-paid" data-peek="350" data-more="추가 작업 4가지 더 보기"><button type="button" class="fold-hd" aria-expanded="false"><span class="ft">추가 작업 <small>(필요한 것만 · 현장 확인 후 안내)</small></span><span class="fs" id="fs-paid"></span><span class="fa" aria-hidden="true"></span></button>
+    <div class="fold shut" id="fd-paid" data-peek="560" data-peek-to='.op2[data-k="build"]' data-more="추가 작업 4가지 더 보기"><button type="button" class="fold-hd" aria-expanded="false"><span class="ft">추가 작업 <small>(필요한 것만 · 현장 확인 후 안내)</small></span><span class="fs" id="fs-paid"></span><span class="fa" aria-hidden="true"></span></button>
       <div class="fold-bd"><div class="fold-in">
-    <div class="op-hd"><label><small style="color:#ea580c;font-weight:700">필요한 것만 눌러 주세요</small></label><button type="button" class="op-none" id="paidNone">필요없음</button></div>
-    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em>청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
     <div class="op-info">
       <p><b>🦠 곰팡이, 어디까지 기본인가요?</b>표면에 핀 가벼운 곰팡이는 기본 청소에서 닦아드려요. 실리콘·줄눈 속까지 검게 밴 곰팡이는 전용 약품으로 불리고 여러 번 처리해야 해서 '깊은 곰팡이 제거'로 따로 받아요.</p>
       <p><b>🌀 컬비 벽지청소는 뭔가요?</b>새집·인테리어 후에는 눈에 안 보이는 공사 분진이 벽지와 천장에 붙어 있어요. 흡입력이 강한 컬비 장비로 벽지·천장·몰딩을 한 번 더 빨아들여 아이 있는 집, 알레르기 있는 분들이 많이 선택하세요.</p>
     </div>
+    <div class="op-hd"><label><small style="color:#ea580c;font-weight:700">필요한 것만 눌러 주세요</small></label><button type="button" class="op-none" id="paidNone">필요없음</button></div>
+    <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em>청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
+
     <button type="button" class="fold-up">▲ 접기</button></div></div></div>
     <label for="f-memo">추가로 알려주실 내용 <small style="color:var(--sub);font-weight:600">(선택)</small></label>
     <textarea id="f-memo" placeholder="신축 아파트예요, 곰팡이가 조금 있어요"></textarea>
@@ -1267,15 +1268,18 @@ document.addEventListener('DOMContentLoaded',function(){
 .bh-est .fold-more span{display:inline-flex;align-items:center;gap:6px;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;padding:9px 20px;border-radius:999px;box-shadow:0 6px 14px rgba(29,78,216,.3)}
 .bh-est .fold.shut>.fold-bd>.fold-more{display:flex}
 .bh-est .fold.shut>.fold-bd>.fold-in>.fold-up{visibility:hidden}
-.bh-est .fold.bh-redblink{border-radius:16px;animation:bhRed 1s ease-in-out infinite}
+.bh-est .fold.bh-redblink,.bh-est .bh-lay{border-radius:14px;animation:bhRed .9s ease-in-out infinite}
+.bh-finger{transition:left .22s ease,top .22s ease,opacity .2s!important}
+.bh-finger svg,.bh-finger i{animation-duration:.55s!important}
 @keyframes bhRed{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.85),0 0 18px rgba(220,38,38,.35)}}
 .bh-est .fold-up{display:block;margin:10px auto 2px;background:#eef2ff;color:#1d4ed8;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .bh-est .fold:not(.big) .fold-in>.card{margin-top:8px}
 </style>
 <script>
 (function(){
+  function pkOf(f){var sel=f.dataset.peekTo,bd=f.querySelector(':scope>.fold-bd');if(sel){var t=f.querySelector(sel);if(t){var v=t.getBoundingClientRect().top-bd.getBoundingClientRect().top+bd.scrollTop+56;if(v>80)return v;}}return +f.dataset.peek||150;}
   function set(f,open){
-    var bd=f.querySelector(':scope>.fold-bd'),pk=(+f.dataset.peek||150),was=!f.classList.contains('shut');
+    var bd=f.querySelector(':scope>.fold-bd'),pk=pkOf(f),was=!f.classList.contains('shut');
     var h=f.querySelector(':scope>.fold-hd');if(h)h.setAttribute('aria-expanded',open?'true':'false');
     if(open===was&&bd.style.maxHeight)return;
     bd.classList.remove('done');
@@ -1286,8 +1290,9 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.bh-est .fold').forEach(function(f){
     var bd=f.querySelector(':scope>.fold-bd'),mb=document.createElement('button');mb.type='button';mb.className='fold-more';mb.innerHTML='<span>▼ '+(f.dataset.more||'더보기')+'</span>';bd.appendChild(mb);
     mb.addEventListener('click',function(){set(f,true);});
-    if(f.classList.contains('shut'))bd.style.maxHeight=(+f.dataset.peek||150)+'px';else{bd.style.maxHeight='none';bd.classList.add('done');}
+    if(f.classList.contains('shut'))bd.style.maxHeight=pkOf(f)+'px';else{bd.style.maxHeight='none';bd.classList.add('done');}
     f.querySelector(':scope>.fold-hd').addEventListener('click',function(){set(f,f.classList.contains('shut'));});
+    addEventListener('resize',function(){if(f.classList.contains('shut'))bd.style.maxHeight=pkOf(f)+'px';});addEventListener('load',function(){if(f.classList.contains('shut'))bd.style.maxHeight=pkOf(f)+'px';});
     var up=f.querySelector(':scope>.fold-bd>.fold-in>.fold-up');
     if(up)up.addEventListener('click',function(){set(f,false);var h=f.querySelector(':scope>.fold-hd'),y=h.getBoundingClientRect().top;if(y<80)scrollTo({top:pageYOffset+y-100,behavior:'smooth'});});
   });
@@ -1359,7 +1364,7 @@ document.addEventListener('DOMContentLoaded',function(){
   /* 손가락 순서 안내(대표 지정 12/17): 주소 다음 → 아파트·오피스텔·빌라 각 2번 → 분양평수 + 3번 → 엘리베이터 있음·없음 각 2번
      → 방·화장실·베란다·다용도실 각 2번 → 가장 빠른 날짜 3번(날짜 고를 때까지) → 추가 작업 더보기 2번(추가 작업 칸 빨간 깜빡임)
      → 곰팡이·컬비 각 2번 → 5초 유지 → 견적요청 발송. 손가락 한 번 까딱 = 1.1초, 화면에 보일 때만 시간이 흘러감 */
-  var TAP=1100,MOVE=450;
+  var TAP=550,MOVE=220;
   function q(sel){return document.querySelector(sel);}
   function roomPlus(i){var rs=document.querySelectorAll('#rooms .item');return rs[i]?rs[i].querySelectorAll('.step button')[1]:null;}
   var TOUR=[
@@ -1397,14 +1402,19 @@ document.addEventListener('DOMContentLoaded',function(){
     if(acc>=dur&&(!st.need||st.need())){ti++;acc=0;}
     return el;
   }
-  BHGuide({calc:$('calc'),step:function(){
+  var layNow=null;
+  function lay(el){var L=el?(el.closest('#houseBox,#rooms,#days,#fd-paid')||el):null;if(L&&L.id==='fd-paid')L=null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
+  function hoDone(){return /\d호\s*$/.test($('f-area').value);}
+  $('f-area').addEventListener('input',function(){var a=this;setTimeout(function(){if(hoDone()&&document.activeElement===a)a.blur();},700);});
+  BHGuide({calc:$('calc'),step:function(){return lay(stepEl());}});
+  function stepEl(){
     if(!BHGuide.filled($('f-name'),2))return $('f-name');
     if(!BHGuide.telOk($('f-tel'))&&!$('f-area').value.trim())return $('f-tel');
-    if(!BHGuide.filled($('f-area'),2))return $('f-area');
+    if(!hoDone()&&!BHGuide.filled($('f-area'),2))return $('f-area');
     var t=tourEl();if(t)return t;
     if(!$('f-date').value){bhFoldOpen($('days'));return $('days');}
     return BHGuide.sendBtn($('b-kakao'));
-  }});
+  }
 })();
 </script>
 <script>
