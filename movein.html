@@ -817,7 +817,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="bh-calc" id="calc">
   <div class="bh-calc-h"><small>ESTIMATE</small><h2>입주청소 예상가격 알아보기</h2><p>평수와 추가 작업을 고르면 금액이 바로 나와요. 예약 정보를 적고 문자 버튼을 누르면 견적 내용이 그대로 전달돼요.</p></div>
   <div class="bh-est">
-  <div class="fold big" id="fd-info"><button type="button" class="fold-hd" aria-expanded="true"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2><span class="fs"></span><span class="fa" aria-hidden="true"></span></button>
+  <div class="fold big" id="fd-info" data-peek="260" data-more="예약 정보 펼치기"><button type="button" class="fold-hd" aria-expanded="true"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2><span class="fs"></span><span class="fa" aria-hidden="true"></span></button>
   <div class="fold-bd"><div class="fold-in">
   <div class="card form">
     <label for="f-name">성함 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(입금자, 신청자 동일명으로 넣어주세요)</small></label>
@@ -851,13 +851,13 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="step"><button type="button" id="fl-m" aria-label="층 빼기">−</button><span id="fl">3</span><button type="button" id="fl-p" aria-label="층 더하기">+</button></div>
     </div>
   </div>
-    <div class="fold shut" id="fd-rooms"><button type="button" class="fold-hd" aria-expanded="false"><span class="ft">공간 구조 <small>(현장 파악용 · 금액 영향 없음)</small></span><span class="fs" id="fs-rooms"></span><span class="fa" aria-hidden="true"></span></button>
+    <div class="fold shut" id="fd-rooms" data-peek="200" data-more="공간 구조 모두 보기"><button type="button" class="fold-hd" aria-expanded="false"><span class="ft">공간 구조 <small>(현장 파악용 · 금액 영향 없음)</small></span><span class="fs" id="fs-rooms"></span><span class="fa" aria-hidden="true"></span></button>
       <div class="fold-bd"><div class="fold-in"><div class="card in-card" id="rooms"></div><button type="button" class="fold-up">▲ 접기</button></div></div></div>
     <label>희망 날짜 <span class="req">*</span> <small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></label>
     <input type="hidden" id="f-date" />
     <div id="days" tabindex="-1"></div>
     <div id="slots" style="margin-top:6px"></div>
-    <div class="fold shut" id="fd-paid"><button type="button" class="fold-hd" aria-expanded="false"><span class="ft">추가 작업 <small>(필요한 것만 · 현장 확인 후 안내)</small></span><span class="fs" id="fs-paid"></span><span class="fa" aria-hidden="true"></span></button>
+    <div class="fold shut" id="fd-paid" data-peek="350" data-more="추가 작업 4가지 더 보기"><button type="button" class="fold-hd" aria-expanded="false"><span class="ft">추가 작업 <small>(필요한 것만 · 현장 확인 후 안내)</small></span><span class="fs" id="fs-paid"></span><span class="fa" aria-hidden="true"></span></button>
       <div class="fold-bd"><div class="fold-in">
     <div class="op-hd"><label><small style="color:#ea580c;font-weight:700">필요한 것만 눌러 주세요</small></label><button type="button" class="op-none" id="paidNone">필요없음</button></div>
     <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>컬비 장비로 벽지·천장·몰딩의 미세먼지·공사 분진 흡입</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em>청소 기본요금 +30%</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
@@ -874,7 +874,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-  <div class="fold big shut" id="fd-appl"><button type="button" class="fold-hd" aria-expanded="false"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><span class="fs" id="fs-appl"></span><span class="fa" aria-hidden="true"></span></button>
+  <div class="fold big shut" id="fd-appl" data-peek="330" data-more="가전 품목 모두 보기"><button type="button" class="fold-hd" aria-expanded="false"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><span class="fs" id="fs-appl"></span><span class="fa" aria-hidden="true"></span></button>
   <div class="fold-bd"><div class="fold-in">
   <div class="deal">🔥 2가지 이상 함께 맡기면 <b>품목당 10,000원 할인</b><small>입주청소 + 가전 1대 = 2만원 할인, 입주청소 + 가전 2대 = 3만원 할인</small></div>
   <div class="card" id="appl"></div>
@@ -1260,19 +1260,31 @@ document.addEventListener('DOMContentLoaded',function(){
 .bh-est .fold.shut>.fold-hd{animation:bhNudge 2.6s ease-in-out infinite}
 .bh-est .fold.big.shut>.fold-hd{animation:none}
 @keyframes bhNudge{0%,80%,100%{box-shadow:0 0 0 0 rgba(29,78,216,0)}90%{box-shadow:0 0 0 4px rgba(29,78,216,.18)}}
-.bh-est .fold-bd{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;transition:grid-template-rows .35s ease}
-.bh-est .fold.shut>.fold-bd{grid-template-rows:0fr}
-.bh-est .fold-in{overflow:hidden;min-height:0;min-width:0}
-.bh-est .fold:not(.shut)>.fold-bd>.fold-in{overflow:visible;animation:bhOv .36s}
-@keyframes bhOv{0%,99%{overflow:hidden}}
+.bh-est .fold-bd{position:relative;overflow:hidden;transition:max-height .45s ease}
+.bh-est .fold:not(.shut)>.fold-bd.done{overflow:visible}
+.bh-est .fold-more{display:none;position:absolute;left:0;right:0;bottom:0;height:96px;align-items:flex-end;justify-content:center;padding-bottom:10px;border:0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 62%);cursor:pointer;font:inherit}
+.bh-est .fold.big .fold-more{background:linear-gradient(180deg,rgba(244,247,252,0),#f4f7fc 62%)}
+.bh-est .fold-more span{display:inline-flex;align-items:center;gap:6px;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;padding:9px 20px;border-radius:999px;box-shadow:0 6px 14px rgba(29,78,216,.3)}
+.bh-est .fold.shut>.fold-bd>.fold-more{display:flex}
+.bh-est .fold.shut>.fold-bd>.fold-in>.fold-up{visibility:hidden}
 .bh-est .fold-up{display:block;margin:10px auto 2px;background:#eef2ff;color:#1d4ed8;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .bh-est .fold:not(.big) .fold-in>.card{margin-top:8px}
 </style>
 <script>
 (function(){
-  function set(f,open){f.classList.toggle('shut',!open);var h=f.querySelector(':scope>.fold-hd');if(h)h.setAttribute('aria-expanded',open?'true':'false');}
+  function set(f,open){
+    var bd=f.querySelector(':scope>.fold-bd'),pk=(+f.dataset.peek||150),was=!f.classList.contains('shut');
+    var h=f.querySelector(':scope>.fold-hd');if(h)h.setAttribute('aria-expanded',open?'true':'false');
+    if(open===was&&bd.style.maxHeight)return;
+    bd.classList.remove('done');
+    if(open){f.classList.remove('shut');bd.style.maxHeight=bd.scrollHeight+'px';clearTimeout(bd._t);bd._t=setTimeout(function(){bd.style.maxHeight='none';bd.classList.add('done');},470);}
+    else{bd.style.maxHeight=bd.scrollHeight+'px';void bd.offsetHeight;f.classList.add('shut');bd.style.maxHeight=pk+'px';}
+  }
   window.bhFoldOpen=function(el){while(el&&el!==document.body){if(el.classList&&el.classList.contains('fold')&&el.classList.contains('shut'))set(el,true);el=el.parentNode;}};
   document.querySelectorAll('.bh-est .fold').forEach(function(f){
+    var bd=f.querySelector(':scope>.fold-bd'),mb=document.createElement('button');mb.type='button';mb.className='fold-more';mb.innerHTML='<span>▼ '+(f.dataset.more||'더보기')+'</span>';bd.appendChild(mb);
+    mb.addEventListener('click',function(){set(f,true);});
+    if(f.classList.contains('shut'))bd.style.maxHeight=(+f.dataset.peek||150)+'px';else{bd.style.maxHeight='none';bd.classList.add('done');}
     f.querySelector(':scope>.fold-hd').addEventListener('click',function(){set(f,f.classList.contains('shut'));});
     var up=f.querySelector(':scope>.fold-bd>.fold-in>.fold-up');
     if(up)up.addEventListener('click',function(){set(f,false);var h=f.querySelector(':scope>.fold-hd'),y=h.getBoundingClientRect().top;if(y<80)scrollTo({top:pageYOffset+y-100,behavior:'smooth'});});
