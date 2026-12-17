@@ -1446,6 +1446,7 @@ header .hd{flex-wrap:nowrap}
   $('stKakao').onclick=function(){
     var miss=window.__stMiss;
     if(miss.length){var ids={'성함 또는 건물명':'s-name','건물 위치':'s-area'};miss.forEach(function(k){$(ids[k]).classList.add('bad');});var f=$(ids[miss[0]]);f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){f.focus();},350);toast(miss.join(', ')+'을(를) 먼저 입력해 주세요');return;}
+    if(window.BHBook)BHBook({svc:'stairs',name:$('s-name').value.trim(),tel:$('s-tel').value.trim(),area:(($('s-dong')||{}).value||'')+' '+$('s-area').value.trim(),date:$('s-date').value,time:'',body:window.__stText});
     BHSMS.send(window.__stText,toast);
   };
   if(window.BHPicker)BHPicker.mount({mode:'stair',days:$('s-days'),slots:$('s-slots'),onChange:function(d){$('s-date').value=d;upd();}});
@@ -1454,6 +1455,7 @@ header .hd{flex-wrap:nowrap}
   upd();
 })();
 </script>
+<script src="assets/bh-book.js?v=1"></script>
 <script src="assets/bh-guide.js?v=9"></script>
 <script>
 /* 계산기 손가락 안내: 성함 → 연락처 → 주소 → 층수 → 지하 → 방문일 → 추가 옵션 → 문자 보내기 */

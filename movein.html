@@ -1198,6 +1198,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
       toast(window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
     }
+    if(window.BHBook)BHBook({svc:'movein',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:'',body:window.__body});
     BHSMS.send(window.__body,toast);
   };
   window.__cal=BHPicker.mount({mode:'movein',days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;upd();}});
@@ -1206,6 +1207,7 @@ document.addEventListener('DOMContentLoaded',function(){
   $('mode').querySelector('[data-v="oneroom"]').click();
 })();
 </script>
+<script src="assets/bh-book.js?v=1"></script>
 <script src="assets/bh-guide.js?v=9"></script>
 <script>
 (function(){

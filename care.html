@@ -1111,6 +1111,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});$(id).addEventListener('change',function(){this.classList.remove('bad');});});
   $('b-kakao').onclick=function(){
     if(block())return;
+    if(window.BHBook)BHBook({svc:'care',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:$('f-time').value,body:window.__body});
     BHSMS.send(window.__body,function(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3200);});
   };
 
@@ -1120,6 +1121,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
   upd();
 })();
 </script>
+<script src="assets/bh-book.js?v=1"></script>
 <script src="assets/bh-guide.js?v=9"></script>
 <script>
 (function(){
