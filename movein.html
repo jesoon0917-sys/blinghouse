@@ -458,6 +458,8 @@
   .sh-strip span{display:block;font-size:11.5px;color:var(--sub);text-align:center;margin-top:5px;line-height:1.35}
   .sh-real p{font-size:12px;color:var(--sub);margin-top:8px}
   @media (max-width:860px){.share{grid-template-columns:1fr;gap:28px}.sh-phone{margin-left:auto;margin-right:auto}}
+#paidNone.bh-soft:not(.on){animation:bhSoftM 1.4s ease-in-out infinite}
+@keyframes bhSoftM{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
 </style>
 <script>
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
@@ -1527,8 +1529,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     else if(ph==='paid'){
       if(paidNoneHit||$('paidNone').classList.contains('on')){paidNoneHit=0;pop(false);go('appl');}
       else if(document.querySelector('#paidBox .op2.on')){pop(false);if(paidDoneHit){paidDoneHit=0;go('appl');}else{el=$('paidDone');show=false;noAuto=true;}}
-      else if(now-phAt<10000){el=q('#paidBox .op2[data-k="'+(Math.floor((now-phAt)/1500)%2?'프리미엄 컬비':'깊은 곰팡이 제거')+'"] .ck');pop(true);}
-      else{el=$('paidNone');pop(true);}}
+      else{el=$('paidBox');show=false;pop(true);$('paidNone').classList.toggle('bh-soft',now-phAt>=10000);}}  /* 12/17 대표: 손가락은 희망 날짜까지만 */
     else if(ph==='appl'){
       if(sheetHit){sheetHit=0;go('sheet');}
       else{el=$('appl');show=false;noAuto=true;}}  /* 12/17 대표: 예약 정보 지나서는 손가락 끄고 큰 아래 화살표만 */
@@ -1536,7 +1537,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     var BOT=innerHeight-(innerWidth<861?190:120);
     downHint((ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>BOT)||(ph==='appl'&&$('applDone').getBoundingClientRect().top>BOT)||(ph==='sheet'&&!document.body.classList.contains('bh-sheet-on')&&$('b-kakao').getBoundingClientRect().top>BOT));
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
-    if(ph!=='paid')pop(false);
+    if(ph!=='paid'){pop(false);$('paidNone').classList.remove('bh-soft');}
     if(ph==='send')return null;
     
     if(!el)return null;
