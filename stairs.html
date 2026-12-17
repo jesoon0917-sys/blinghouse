@@ -596,6 +596,8 @@
 .op-none{font:inherit;font-weight:800;font-size:13.5px;padding:8px 14px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;white-space:nowrap}
 .op-none.on{background:#334155;border-color:#334155;color:#fff}
 .op-none.bh-on{outline:2px solid #dc2626;outline-offset:3px}
+.op-none.bh-soft:not(.on){animation:bhSoft 1.4s ease-in-out infinite}
+@keyframes bhSoft{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
 .stc-op2{cursor:pointer}
 .stc-op2 .ck{width:34px;height:34px;border-radius:10px;border:1.5px solid #fca5a5;display:grid;place-items:center;font-weight:900;color:#dc2626;flex:none;font-size:18px}
 .stc-op2.on .ck{background:#dc2626;color:#fff;border-color:#dc2626}
@@ -1081,6 +1083,7 @@ header .hd{flex-wrap:nowrap}
             <div class="stc-flr" id="stFlr">
               <div class="flr-row"><span><b>층수</b><small>필로티층 포함</small></span><div class="flr-st"><button type="button" id="fl-up-m" aria-label="층 빼기">−</button><em id="fl-up">4층</em><button type="button" id="fl-up-p" aria-label="층 더하기">+</button></div></div>
               <button type="button" class="flr-base" id="fl-base" aria-pressed="false"><span class="sw"></span>지하층 있음 <small>(있으면 1층 더해져요)</small></button>
+              <button type="button" class="flr-base" id="fl-park" aria-pressed="false" style="margin-top:8px"><span class="sw"></span>지하주차장 있음 <small>(현장 확인용)</small></button>
             </div>
             <p class="stc-flsum" id="s-flsum">필로티 1층도 층수에 넣어 주세요. 지하가 있으면 1층이 더해져요.</p>
             <label>현장 확인 방문 희망일 <small>(선택)</small></label>
@@ -1402,9 +1405,10 @@ header .hd{flex-wrap:nowrap}
     $('fl-up-m').disabled=up<=1; $('fl-up-p').disabled=up>=7;
     $('s-flsum').textContent='→ '+st.v+' · '+(st.k?'월 '+PRICE[st.k].toLocaleString('ko-KR')+'원':'현장 확인 후 협의');
   }
-  $('fl-up-m').onclick=function(){if(up>1){up--;flr();upd();}};
-  $('fl-up-p').onclick=function(){if(up<7){up++;flr();upd();}};
-  $('fl-base').onclick=function(){dn=dn?0:1;this.classList.toggle('on',!!dn);this.setAttribute('aria-pressed',dn?'true':'false');flr();upd();};
+  $('fl-up-m').onclick=function(){window.__flAt=Date.now();if(up>1){up--;flr();upd();}};
+  $('fl-up-p').onclick=function(){window.__flAt=Date.now();if(up<7){up++;flr();upd();}};
+  $('fl-base').onclick=function(){dn=dn?0:1;this.classList.toggle('on',!!dn);this.setAttribute('aria-pressed',dn?'true':'false');window.__flAt=Date.now();flr();upd();};
+  var park=0;$('fl-park').onclick=function(){park=park?0:1;this.classList.toggle('on',!!park);this.setAttribute('aria-pressed',park?'true':'false');window.__flAt=Date.now();upd();};
   flr();
   function opSync(){st.op=[];$('stOp').querySelectorAll('.stc-op2').forEach(function(r){if(r.classList.contains('on'))st.op.push(r.dataset.k);});if(st.op.length)opNone=false;$('stOpNone').classList.toggle('on',opNone);upd();}
   $('stOp').querySelectorAll('.stc-op2').forEach(function(r){
@@ -1430,6 +1434,7 @@ header .hd{flex-wrap:nowrap}
     if(n)L.push('성함/건물: '+n);if(t)L.push('연락처: '+t);
     L.push('위치: 수원시 장안구 '+$('s-dong').value+' '+a);
     L.push('층수: '+st.v);
+    L.push('지하주차장: '+(park?'있음':'없음'));
     L.push('주기: 주 1회 (월 4회)');
     L.push('추가 옵션: '+(st.op.length?st.op.map(function(k){return NAMES[k];}).join(', '):'없음'));
     L.push('월 예상 금액: '+(nego?'현장 확인 후 협의':won(base+opt)+(tl?'~ (화장실 크기 협의)':'')));
@@ -1458,16 +1463,22 @@ header .hd{flex-wrap:nowrap}
 <script src="assets/bh-book.js?v=2"></script>
 <script src="assets/bh-guide.js?v=12"></script>
 <script>
-/* 계산기 손가락 안내: 성함 → 연락처 → 주소 → 층수 → 지하 → 방문일 → 추가 옵션 → 문자 보내기 */
+/* 계산기 손가락 안내: 성함 → 연락처 → 건물 위치(입력 멈추고 2초) → 층수(만지면 2초 뒤, 안 만지면 3초) → 방문일 → '필요없음' 살짝 깜빡 대기 → 문자 보내기 */
 (function(){
   var $=function(id){return document.getElementById(id)};
   if(!$('calc')||!window.BHGuide)return;
+  var areaAt=0,areaOk=false,flStart=0,flOk=false;
+  $('s-area').addEventListener('input',function(){areaAt=Date.now();areaOk=false;flOk=false;flStart=0;});
   BHGuide({calc:$('calc'),step:function(){
+    var now=Date.now();
     if(!BHGuide.filled($('s-name'),2))return $('s-name');
     if(!BHGuide.telOk($('s-tel'))&&!$('s-area').value.trim())return $('s-tel');
-    if(!BHGuide.filled($('s-area'),2))return $('s-area');
+    var A=$('s-area');if(A.value.replace(/\s/g,'').length<2)return A;
+    if(!areaOk){if(document.activeElement!==A||now-areaAt>=2000){areaOk=true;if(document.activeElement===A)A.blur();}else return A;}
+    if(!flOk){if(!flStart)flStart=now;var la=Math.max(flStart,window.__flAt||0);if(now-la>=((window.__flAt||0)>flStart?2000:3000))flOk=true;else return $('fl-up-p');}
     if(!$('s-date').value)return $('s-days');
-    if(!window.__stOpDone())return $('stOpWrap');
+    if(!window.__stOpDone()){$('stOpNone').classList.add('bh-soft');return $('stOpNone');}
+    $('stOpNone').classList.remove('bh-soft');
     return BHGuide.sendBtn($('stKakao'));
   }});
 })();
