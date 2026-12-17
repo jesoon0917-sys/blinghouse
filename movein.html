@@ -656,6 +656,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 .tm-row.mv input[type=date]{flex:1 1 150px}.tm-row.mv select{flex:1 1 130px}
 .mv-warn{margin-top:6px;font-size:13px;font-weight:700;line-height:1.45;color:#1d4ed8;background:#eff6ff;border-radius:10px;padding:8px 10px}
 .mv-warn.bad{color:#b91c1c;background:#fee2e2;border:1.5px solid #fca5a5}
+.mv-note{margin:8px 2px 0;font-size:12.5px;font-weight:600;line-height:1.5;color:#475569}
 .mv-warn.ok{color:#15803d;background:#dcfce7}
 .dt-box{border-radius:16px;padding:12px 12px 14px;margin:14px 0 6px;border:2px solid}
 .dt-box .dt-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
@@ -983,6 +984,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <select id="mv-time" hidden aria-label="이사 시간"><option value="" selected></option><option value="na">미정</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option><option value="14">오후 2시</option><option value="15">오후 3시</option><option value="16">오후 4시</option><option value="17">오후 5시</option><option value="18">오후 6시</option><option value="19">오후 7시</option><option value="20">오후 8시</option><option value="21">오후 9시</option></select>
       <div class="tm-chips" data-for="mv-time" id="mvTimes"></div>
       <div class="mv-warn" id="mv-warn" hidden></div>
+      <p class="mv-note">⏱ 청소 중 현장 상황에 따라 예정보다 늦어질 수 있어요. 요청하신 시간에 최대한 맞춰 드리지만, 완료 시간은 조금 달라질 수 있어요.</p>
     </div>
     <div id="fd-paid" class="plain-sec"><label>추가 작업 <small style="color:var(--sub);font-weight:600">(필요한 것만 · 현장 확인 후 안내)</small></label>
     <div class="op-info">
@@ -1011,7 +1013,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 
   <ul class="notes">
     <li>안내 금액은 공급가액이에요. 카드 결제·현금영수증은 10%가 추가돼요.</li>
-    <li>하루 한 집만 작업해요. 오전 9시에 시작해 끝날 때까지 다른 현장으로 옮기지 않아요.</li>
+    <li>하루 한 집만 작업해요. 정해진 시작 시간부터 끝날 때까지 다른 현장으로 옮기지 않아요.</li>
+    <li>청소 중 현장 상황에 따라 예정보다 늦어질 수 있어요. 요청하신 시간에 최대한 맞춰 드리지만, 완료 시간은 조금 달라질 수 있어요.</li>
     <li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li>
     <li>작업시간: 원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외 (오염 정도에 따라 달라져요)</li>
     <li>짐이 있는 집, 심한 오염은 사진 확인 후 안내드려요. 주말·공휴일 추가 요금은 없어요.</li>
@@ -1632,7 +1635,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 입주청소 견적서</b><small>'+ds+' · 예상 견적 (현장 확인 후 확정)</small></div><div class="pb">'
       +'<h4>고객 정보</h4><table>'+cust+'</table><h4>견적 내역</h4><table>'+items+'</table>'
       +'<div class="tot"><span>예상 금액</span><b>'+esc($('t-won').textContent)+'</b></div>'
-      +'<ul class="nt"><li>LG전자 세척매니저 출신 대표가 직접 가전 분해세척해요.</li><li>🔥 가전 분해세척 함께 맡김 할인: 첫 번째 품목 1만원, 두 번째 품목부터 2만원씩 계속 추가 할인돼요. (예: 가전 2대 = 1만 + 2만 = 3만원)</li><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만 작업해요.</li></ul>'
+      +'<ul class="nt"><li>LG전자 세척매니저 출신 대표가 직접 가전 분해세척해요.</li><li>청소 중 현장 상황에 따라 예정보다 늦어질 수 있어요. 요청하신 시간에 최대한 맞춰 드리지만, 완료 시간은 조금 달라질 수 있어요.</li><li>🔥 가전 분해세척 함께 맡김 할인: 첫 번째 품목 1만원, 두 번째 품목부터 2만원씩 계속 추가 할인돼요. (예: 가전 2대 = 1만 + 2만 = 3만원)</li><li>'+esc($('t-label').textContent)+' 기준이에요.</li><li>예약금 60,000원을 받고 일정을 확정해요. 잔금은 작업 후 함께 검수한 뒤 받아요.</li><li>하루 한 집만 작업해요.</li></ul>'
       +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 문자로 요청서 발송</button></div></div>';
     document.body.appendChild(w);document.body.classList.add('bh-sheet-on');
     requestAnimationFrame(function(){w.classList.add('on');});
