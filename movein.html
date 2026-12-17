@@ -1267,6 +1267,8 @@ document.addEventListener('DOMContentLoaded',function(){
 .bh-est .fold-more span{display:inline-flex;align-items:center;gap:6px;background:#1d4ed8;color:#fff;font-size:14px;font-weight:800;padding:9px 20px;border-radius:999px;box-shadow:0 6px 14px rgba(29,78,216,.3)}
 .bh-est .fold.shut>.fold-bd>.fold-more{display:flex}
 .bh-est .fold.shut>.fold-bd>.fold-in>.fold-up{visibility:hidden}
+.bh-est .fold.bh-redblink{border-radius:16px;animation:bhRed 1s ease-in-out infinite}
+@keyframes bhRed{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.85),0 0 18px rgba(220,38,38,.35)}}
 .bh-est .fold-up{display:block;margin:10px auto 2px;background:#eef2ff;color:#1d4ed8;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .bh-est .fold:not(.big) .fold-in>.card{margin-top:8px}
 </style>
@@ -1354,14 +1356,55 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   $('paidNone').onclick=function(){document.querySelectorAll('#paidBox .op2.on').forEach(function(r){r.click();});none=true;opSync();};
   var chk={done:function(){return none||!!document.querySelector('#paidBox .op2.on');}};
-  BHGuide({calc:$('calc'),step:function(){var el=(function(){
+  /* 손가락 순서 안내(대표 지정 12/17): 주소 다음 → 아파트·오피스텔·빌라 각 2번 → 분양평수 + 3번 → 엘리베이터 있음·없음 각 2번
+     → 방·화장실·베란다·다용도실 각 2번 → 가장 빠른 날짜 3번(날짜 고를 때까지) → 추가 작업 더보기 2번(추가 작업 칸 빨간 깜빡임)
+     → 곰팡이·컬비 각 2번 → 5초 유지 → 견적요청 발송. 손가락 한 번 까딱 = 1.1초, 화면에 보일 때만 시간이 흘러감 */
+  var TAP=1100,MOVE=450;
+  function q(sel){return document.querySelector(sel);}
+  function roomPlus(i){var rs=document.querySelectorAll('#rooms .item');return rs[i]?rs[i].querySelectorAll('.step button')[1]:null;}
+  var TOUR=[
+    {el:function(){return q('#house [data-v="아파트"]');},n:2},
+    {el:function(){return q('#house [data-v="오피스텔"]');},n:2},
+    {el:function(){return q('#house [data-v="빌라·주택"]');},n:2},
+    {el:function(){return $('py-p');},n:3},
+    {el:function(){return q('#elev [data-v="1"]');},n:2},
+    {el:function(){return q('#elev [data-v="0"]');},n:2},
+    {el:function(){return roomPlus(0);},n:2},
+    {el:function(){return roomPlus(1);},n:2},
+    {el:function(){return roomPlus(2);},n:2},
+    {el:function(){return roomPlus(3);},n:2},
+    {el:function(){return q('#days button.bhp-d:not([disabled])')||$('days');},n:3,need:function(){return !!$('f-date').value;},skip:function(){return !!$('f-date').value;}},
+    {el:function(){return q('#fd-paid .fold-more');},n:2,paid:1,skip:function(){return !$('fd-paid').classList.contains('shut');}},
+    {el:function(){return q('#paidBox .op2[data-k="깊은 곰팡이 제거"] .ck');},n:2,paid:1},
+    {el:function(){return q('#paidBox .op2[data-k="프리미엄 컬비"] .ck');},n:2,paid:1},
+    {el:function(){return q('#paidBox .op2[data-k="프리미엄 컬비"] .ck');},n:0,hold:5000,paid:1}
+  ];
+  var ti=0,acc=0,last=Date.now(),userAt=0;
+  ['scroll','touchstart','wheel'].forEach(function(ev){addEventListener(ev,function(){userAt=Date.now();},{passive:true});});
+  function vis(el){if(!el)return false;var b=el.getBoundingClientRect(),hh=(q('header')||{}).offsetHeight||64,bg=innerWidth<861?170:40;return b.width>0&&b.top>hh+4&&b.bottom<innerHeight-bg;}
+  function tourEl(){
+    var now=Date.now(),dt=Math.min(now-last,600);last=now;
+    while(ti<TOUR.length&&TOUR[ti].skip&&TOUR[ti].skip()){ti++;acc=0;}
+    if(ti>=TOUR.length){$('fd-paid').classList.remove('bh-redblink');return null;}
+    var st=TOUR[ti],el=st.el();
+    document.querySelectorAll('.bh-est .fold-bd').forEach(function(x){if(x.scrollTop)x.scrollTop=0;});
+    $('fd-paid').classList.toggle('bh-redblink',!!st.paid);
+    if(!el){ti++;acc=0;return tourEl();}
+    if(!el.__tip&&(el.classList.contains('ck')||el.classList.contains('fold-more')))el.__tip=function(){var r=(el.querySelector('span')||el).getBoundingClientRect();return [r.left+r.width*0.5,r.top+r.height*0.55];};
+    if(vis(el))acc+=dt;
+    else if(now-userAt>1500){var b=el.getBoundingClientRect();if(b.top>innerHeight*0.5||b.bottom<0){scrollTo({top:pageYOffset+b.top-innerHeight*0.4,behavior:'smooth'});userAt=now;}}
+    var dur=st.hold||(MOVE+st.n*TAP);
+    if(acc>=dur&&(!st.need||st.need())){ti++;acc=0;}
+    return el;
+  }
+  BHGuide({calc:$('calc'),step:function(){
     if(!BHGuide.filled($('f-name'),2))return $('f-name');
     if(!BHGuide.telOk($('f-tel'))&&!$('f-area').value.trim())return $('f-tel');
     if(!BHGuide.filled($('f-area'),2))return $('f-area');
-    if(!$('f-date').value)return $('days');
-    if(!chk.done())return $('paidNone');
+    var t=tourEl();if(t)return t;
+    if(!$('f-date').value){bhFoldOpen($('days'));return $('days');}
     return BHGuide.sendBtn($('b-kakao'));
-  })();if(window.bhFoldOpen&&el&&el.nodeType===1)bhFoldOpen(el);return el;}});
+  }});
 })();
 </script>
 <script>
