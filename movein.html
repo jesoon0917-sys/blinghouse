@@ -696,6 +696,19 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 .fx em{color:#ff8a8a!important;font-weight:900}
 @media (prefers-reduced-motion:reduce){.bh-est .deal-lg::after,.dc-tag.on{animation:none}}
 </style>
+<style>
+/* 12/20 대표: 추가작업 안내사항 눈에 띄게 + 빙글빙글 도는 테두리 */
+@property --opA{syntax:'<angle>';inherits:false;initial-value:0deg}
+.op-ring{position:relative;margin:4px 0 6px;padding:3px;border-radius:16px;background:conic-gradient(from var(--opA),#ef4444,#f59e0b,#facc15,#3b82f6,#8b5cf6,#ef4444);animation:opSpin 3s linear infinite;box-shadow:0 6px 18px rgba(239,68,68,.18)}
+.op-ring>.op-ttl,.op-ring>.op-info{background:#fff}
+.op-ring>.op-ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 14px 6px;border-radius:13px 13px 0 0}
+.op-ttl b{font-size:19px;font-weight:900;color:#dc2626;letter-spacing:-.3px}
+.op-ttl b::before{content:"";display:inline-block;width:8px;height:8px;margin:0 7px 3px 0;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.18)}
+.op-ttl small{font-size:12.5px;color:var(--sub);font-weight:600}
+.op-ring>.op-info{margin:0;border:0;border-radius:0 0 13px 13px;padding-top:6px}
+@keyframes opSpin{to{--opA:360deg}}
+@media (prefers-reduced-motion:reduce){.op-ring{animation-duration:12s}}
+</style>
 </head>
 <body data-theme="movein">
 
@@ -995,11 +1008,11 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div class="mv-warn" id="mv-warn" hidden></div>
       <p class="mv-note">⏱ 청소 중 현장 상황에 따라 예정보다 늦어질 수 있어요. 요청하신 시간에 최대한 맞춰 드리지만, 완료 시간은 조금 달라질 수 있어요.</p>
     </div>
-    <div id="fd-paid" class="plain-sec"><label>추가 작업 <small style="color:var(--sub);font-weight:600">(필요한 것만 · 현장 확인 후 안내)</small></label>
+    <div id="fd-paid" class="plain-sec"><div class="op-ring"><div class="op-ttl"><b>추가작업 안내사항</b><small>필요한 것만 골라 주세요 · 현장 확인 후 안내</small></div>
     <div class="op-info">
       <p><b>🦠 곰팡이, 어디까지 기본인가요?</b>표면에 핀 가벼운 곰팡이는 기본 청소에서 닦아드려요. 실리콘·줄눈 속까지 검게 밴 곰팡이는 '깊은 곰팡이 제거'로 따로 받아요. 작업 중간중간 곰팡이 제거 약품을 여러 차례 도포해 처리하며, 아주 깊은 곰팡이는 90% 이상 제거할 수 있지만 100% 원래대로 복원되지는 않을 수 있어요.</p>
       <p><b>🌀 컬비 벽지청소는 뭔가요?</b>컬비는 원래 카페트, 패브릭 소파, 매트리스 케어에 주로 쓰이는 고가의 프리미엄 청소 장비예요. 강한 흡입력에 고성능 회전 노즐이 표면을 두드려 주어, 깊숙이 박힌 미세먼지 입자까지 물리적인 힘으로 끌어내요. 새집·인테리어 후 벽지·천장·몰딩에 붙은 공사 분진도 한 번 더 말끔하게 빨아들여요. 무엇보다 작업이 끝나면 필터에 모인 먼지를 눈으로 직접 확인하실 수 있어서 많은 고객님이 선택하시는 옵션이에요. 평당 7,000원으로 타업체보다 훨씬 저렴하게 해드려요.</p>
-    </div>
+    </div></div>
     <div class="op-hd"><span class="op-btns" style="margin-left:auto"><button type="button" class="op-none" id="paidNone">필요없음</button><button type="button" class="op-none op-done" id="paidDone2">✓ 선택 완료</button></span></div>
     <div id="paidBox" class="op-list"><div hidden><input type="checkbox" id="f-build" /><div class="pr" id="build-price"></div><div class="chips" id="paid"><button type="button" data-v="복층 구조"></button><button type="button" data-v="추가 붙박이장"></button><button type="button" data-v="통베란다"></button><button type="button" data-v="깊은 곰팡이 제거"></button><button type="button" data-v="프리미엄 컬비"></button></div></div><div class="op2" data-k="깊은 곰팡이 제거"><img src="assets/images/mvi_mold.jpg" alt="욕실 곰팡이 오염 제거 전후" loading="lazy" /><span class="tx"><b>깊은 곰팡이 제거 <i class="hot">많이 선택</i></b><small>욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="프리미엄 컬비"><img src="assets/images/mvi_curvy.jpg" alt="벽지·천장 먼지까지 정리한 방" loading="lazy" /><span class="tx"><b>프리미엄 컬비 벽지청소 <i class="hot">가장 많이 선택</i></b><small>고가 프리미엄 장비 · 회전 노즐로 두드려 벽지·천장·몰딩 속 미세먼지까지 흡입 · 필터로 눈으로 확인</small><em id="curvy-em">평당 7,000원</em><i class="cheap">💸 타업체보다 훨씬 저렴해요</i></span><span class="ck">+</span></div><div class="op2" data-k="build"><img src="assets/images/mvi_build.jpg" alt="" loading="lazy" /><span class="tx"><b>시공청소 포함</b><small>인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거</small><em id="build-em">1평당 +5,000원</em></span><span class="ck">+</span></div><div class="op2" data-k="복층 구조"><img src="assets/images/mvi_duplex.jpg" alt="옥탑 복층 다락 공간 청소 후" loading="lazy" /><span class="tx"><b>복층 구조</b><small>복층·다락 공간 추가 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="추가 붙박이장"><img src="assets/images/mvi_closet.jpg" alt="붙박이장 내부 수납칸 세척 후" loading="lazy" /><span class="tx"><b>추가 붙박이장</b><small>기본 외 붙박이장 내부 청소</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div><div class="op2" data-k="통베란다"><img src="assets/images/mvi_veranda.jpg" alt="베란다 바닥 거품 세척" loading="lazy" /><span class="tx"><b>통베란다</b><small>확장 안 된 넓은 통베란다</small><em>현장 확인 후 추가금</em></span><span class="ck">+</span></div></div>
 
