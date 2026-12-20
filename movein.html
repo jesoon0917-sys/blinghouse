@@ -989,7 +989,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div class="tm-chips" data-for="cl-time" id="clTimes"></div>
     </div>
     <div class="dt-box mv" id="dt-mv">
-      <div class="dt-hd"><b>🚚 이사 일자 및 시간 설정</b><small>같은 날 이사면 청소 시작부터 최소 6시간 필요</small></div>
+      <div class="dt-hd"><b>🚚 이사 일자 및 시간 설정</b><small>(같은 날 이사면 청소 시작부터 최소 6시간 필요 · 평수에 따라 달라집니다)</small></div>
       <input type="hidden" id="mv-date" />
       <div id="mv-days" class="bhp-days" tabindex="-1"></div>
       <div class="dt-sub">🕑 이사 시간</div>
@@ -1330,8 +1330,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   function mvState(){var cd=$('f-date').value,md=$('mv-date').value,mt=$('mv-time').value;if(md==='na')md='';if(mt==='na')mt='';
     if(!md)return {t:''};
     if(cd&&md<cd)return {bad:1,t:'⚠ 이사 날짜가 청소 날짜보다 빨라요. 날짜를 다시 확인해 주세요.'};
-    if(cd&&md===cd){if(!mt)return {t:'같은 날 이사라면 청소 시작부터 이사까지 최소 6시간이 필요해요. 이사 시간을 골라 주세요.'};
-      var gap=+mt-clStart();if(gap<6)return {bad:1,t:'⚠ 작업 불가능: 같은 날 이사는 청소 시작('+hLab(clStart())+')부터 이사('+hLab(mt)+')까지 최소 6시간이 필요해요. 지금은 '+Math.max(0,gap)+'시간이에요. 청소 시작을 앞당기거나 청소 날짜를 바꿔 주세요.'};
+    if(cd&&md===cd){if(!mt)return {t:'같은 날 이사라면 청소 시작부터 이사까지 최소 6시간이 필요해요(평수에 따라 달라집니다). 이사 시간을 골라 주세요.'};
+      var gap=+mt-clStart();if(gap<6)return {bad:1,t:'⚠ 작업 불가능: 같은 날 이사는 청소 시작('+hLab(clStart())+')부터 이사('+hLab(mt)+')까지 최소 6시간이 필요해요(평수에 따라 달라집니다). 지금은 '+Math.max(0,gap)+'시간이에요. 청소 시작을 앞당기거나 청소 날짜를 바꿔 주세요.'};
       return {ok:1,t:'✓ 같은 날 이사 가능 (청소 시작부터 '+gap+'시간 여유)'};}
     return {t:''};}
   function mvText(){var md=$('mv-date').value,mt=$('mv-time').value;if(!md&&!mt)return '';var dt=!md||md==='na'?'날짜 미정':md.replace(/-/g,'.');return dt+' '+(mt&&mt!=='na'?hLab(mt):'시간 미정');}
@@ -1419,7 +1419,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       var ids={'성함':'f-name','주소':'f-area','엘리베이터 유무':'elev','분양평수':'py','이사 일정(작업 불가)':'mvTimes','청소 시작 시간':'clTimes','이사 일자·시간':'dt-mv'},f=window.__miss[0];
       window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
       if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
-      toast(f==='이사 일정(작업 불가)'?'같은 날 이사는 청소 시작부터 최소 6시간이 필요해요':window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
+      toast(f==='이사 일정(작업 불가)'?'같은 날 이사는 청소 시작부터 최소 6시간이 필요해요 (평수에 따라 달라집니다)':window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
     }
     if(!window.__sheetGo&&window.bhSheet)return window.bhSheet();window.__sheetGo=0;  /* 12/17 대표: 버튼은 견적서부터 보여주고, 창 안에서 발송 */
     if(window.BHBook)BHBook({svc:'movein',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body});
