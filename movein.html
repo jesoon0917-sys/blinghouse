@@ -1291,7 +1291,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     var draw=function(){sp.textContent=r.v;bt[0].disabled=r.v<=r.min;bt[1].disabled=r.v>=r.max;if(nb)nb.classList.toggle('on',!!r.none&&r.v===0);row.querySelectorAll('.vx button').forEach(function(x){x.classList.toggle('on',r.x===x.dataset.x);});row.classList.toggle('ok',r.v>0||(!!r.none&&r.v===0));};
     bt[0].onclick=function(){st.roomAt=Date.now();if(r.v>r.min){r.v--;draw();upd();}};bt[1].onclick=function(){st.roomAt=Date.now();r.none=false;if(r.v<r.max){r.v++;draw();upd();}};
     if(nb)nb.onclick=function(){st.roomAt=Date.now();r.none=true;r.v=0;r.x='';draw();upd();};
-    row.querySelectorAll('.vx button').forEach(function(x){x.onclick=function(){st.roomAt=Date.now();r.x=r.x===x.dataset.x?'':x.dataset.x;if(r.x){r.none=false;if(r.v===0)r.v=1;}draw();upd();};}); /* 12/20 대표: 베란다 확장·비확장 선택 */
+    row.querySelectorAll('.vx button').forEach(function(x){x.onclick=function(){st.roomAt=Date.now();r.x=r.x===x.dataset.x?'':x.dataset.x;if(r.x){r.none=false;if(r.v===0)r.v=1;}draw();upd();tbAuto(r.x==='비확장');};}); /* 12/20 대표: 베란다 확장·비확장 선택 */
     row.dataset.k=r.k;
     r.draw=draw;draw();$('rooms').appendChild(row);
   });
@@ -1309,6 +1309,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     s.appendChild(mi);s.appendChild(q);s.appendChild(pl);r.appendChild(s);it.el={r:r,q:q,mi:mi};$('appl').appendChild(r);
   });
 
+  /* 12/20 대표: 베란다 '비확장' 고르면 추가 작업 '통베란다' 자동 + 체크 (확장으로 바꾸면 자동으로 켠 것만 끔) */
+  function tbAuto(on){var c=document.querySelector('#paidBox .op2[data-k="통베란다"]');if(!c)return;var is=c.classList.contains('on');if(on&&!is){c.click();c.dataset.auto='1';}else if(!on&&is&&c.dataset.auto){c.click();delete c.dataset.auto;}}
   function basePrice(){return st.mode==='oneroom'?P.oneroom:P.base+Math.max(0,st.py-P.basePy)*P.perPy;}
   function curvyPy(){return st.mode==='oneroom'?P.basePy:st.py;}
   function curvyFee(){return st.paid.indexOf('프리미엄 컬비')>-1?curvyPy()*P.curvy:0;}
