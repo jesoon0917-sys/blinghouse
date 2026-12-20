@@ -583,6 +583,9 @@ document.addEventListener('DOMContentLoaded',function(){
 .bh-est #fd-appl,.bh-est #fd-paid{border-radius:14px}
 .bh-est .rm-no{flex:none;font:inherit;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}
 .bh-est .rm-no.on{background:#334155;border-color:#334155;color:#fff}
+.bh-est .vx{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.bh-est .vx button{font:inherit;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}
+.bh-est .vx button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .bh-est #rooms .item.ok .step span{color:#1d4ed8}
 .bh-est .deal-lg{position:relative;overflow:hidden;padding:16px 16px 14px;border:2px solid rgba(255,224,102,.85);box-shadow:0 10px 24px rgba(255,61,61,.28)}
 .bh-est .deal-lg::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));transform:skewX(-18deg);animation:bhShine 4.5s ease-in-out infinite;pointer-events:none}
@@ -1258,7 +1261,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     {id:'ac1way',n:'천장형 1way (가정용)',p:90000,img:'ac_ceiling_1way.jpg'},
     {id:'puri1',n:'LG 퓨리케어 1단',p:60000,img:'p_puri1.jpg'}
   ];
-  var ROOMS=[{k:'방',v:0,min:0,max:6},{k:'화장실',v:0,min:0,max:4},{k:'베란다',v:0,min:0,max:4,no:1},{k:'다용도실',v:0,min:0,max:3,no:1}];
+  var ROOMS=[{k:'방',v:0,min:0,max:6},{k:'화장실',v:0,min:0,max:4},{k:'베란다',v:0,min:0,max:4,no:1,ext:1},{k:'다용도실',v:0,min:0,max:3,no:1}];
   var st={mode:'py',house:'아파트',py:0,elev:null,fl:3,paid:[],q:{}};
   var $=function(id){return document.getElementById(id);};
   var won=function(n){return n.toLocaleString('ko-KR')+'원';};
@@ -1268,7 +1271,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   group('mode',function(v){
     st.mode=v;var one=v==='oneroom';
     $('py-row').style.display=one?'none':'';$('oneroom-note').style.display=one?'':'none';
-    if(one){ROOMS[0].v=1;ROOMS[1].v=1;ROOMS[2].v=0;ROOMS[3].v=0;ROOMS[2].none=ROOMS[3].none=true;ROOMS.forEach(function(r){r.draw&&r.draw();});}
+    if(one){ROOMS[0].v=1;ROOMS[1].v=1;ROOMS[2].v=0;ROOMS[3].v=0;ROOMS[2].none=ROOMS[3].none=true;ROOMS[2].x='';ROOMS.forEach(function(r){r.draw&&r.draw();});}
   });
   group('elev',function(v){st.elev=v==='1';$('floor-row').classList.toggle('show',st.elev===false);});
   function stepper(m,p,get,set,min,max){$(m).onclick=function(){if(get()>min){set(get()-1);upd();}};$(p).onclick=function(){if(get()<max){set(get()+1);upd();}};}
@@ -1280,11 +1283,12 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   stepper('fl-m','fl-p',function(){return st.fl;},function(v){st.fl=v;},1,15);
   ROOMS.forEach(function(r){
     var row=document.createElement('div');row.className='item';
-    row.innerHTML='<div class="tx"><b></b></div>'+(r.no?'<button type="button" class="rm-no">없음</button>':'')+'<div class="step"><button type="button">−</button><span></span><button type="button">+</button></div>';
+    row.innerHTML='<div class="tx"><b></b>'+(r.ext?'<div class="vx"><button type="button" data-x="확장">확장</button><button type="button" data-x="비확장">비확장</button></div>':'')+'</div>'+(r.no?'<button type="button" class="rm-no">없음</button>':'')+'<div class="step"><button type="button">−</button><span></span><button type="button">+</button></div>';
     row.querySelector('b').textContent=r.k;var sp=row.querySelector('.step span'),bt=row.querySelectorAll('.step button'),nb=row.querySelector('.rm-no');
-    var draw=function(){sp.textContent=r.v;bt[0].disabled=r.v<=r.min;bt[1].disabled=r.v>=r.max;if(nb)nb.classList.toggle('on',!!r.none&&r.v===0);row.classList.toggle('ok',r.v>0||(!!r.none&&r.v===0));};
+    var draw=function(){sp.textContent=r.v;bt[0].disabled=r.v<=r.min;bt[1].disabled=r.v>=r.max;if(nb)nb.classList.toggle('on',!!r.none&&r.v===0);row.querySelectorAll('.vx button').forEach(function(x){x.classList.toggle('on',r.x===x.dataset.x);});row.classList.toggle('ok',r.v>0||(!!r.none&&r.v===0));};
     bt[0].onclick=function(){st.roomAt=Date.now();if(r.v>r.min){r.v--;draw();upd();}};bt[1].onclick=function(){st.roomAt=Date.now();r.none=false;if(r.v<r.max){r.v++;draw();upd();}};
-    if(nb)nb.onclick=function(){st.roomAt=Date.now();r.none=true;r.v=0;draw();upd();};
+    if(nb)nb.onclick=function(){st.roomAt=Date.now();r.none=true;r.v=0;r.x='';draw();upd();};
+    row.querySelectorAll('.vx button').forEach(function(x){x.onclick=function(){st.roomAt=Date.now();r.x=r.x===x.dataset.x?'':x.dataset.x;if(r.x){r.none=false;if(r.v===0)r.v=1;}draw();upd();};}); /* 12/20 대표: 베란다 확장·비확장 선택 */
     row.dataset.k=r.k;
     r.draw=draw;draw();$('rooms').appendChild(row);
   });
@@ -1313,7 +1317,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   function applSum(){var s=0;APPL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
   function discExp(n){return n+'대 × 10,000원';}
   function applDisc(){var n=applCount();return n>=2?n*10000:0;} /* 12/20 대표: 가전케어 페이지와 동일, 2대 이상 1대당 10,000원 할인 */
-  function roomsText(){return ROOMS.map(function(r){return r.k+' '+(r.v||(r.none?'없음':0));}).join(' · ');}
+  function roomsText(){return ROOMS.map(function(r){return r.k+' '+(r.v||(r.none?'없음':0))+(r.x&&r.v?'('+r.x+')':'');}).join(' · ');}
 
   function hLab(h){h=+h;return h<12?'오전 '+h+'시':h===12?'낮 12시':'오후 '+(h-12)+'시';}
   function clStart(){return +($('cl-time').value||9);}
