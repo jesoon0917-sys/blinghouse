@@ -493,6 +493,11 @@
     }
     var m=$('f-memo').value.trim();if(m)items.push(['요청사항',m]);
     BHSheet({title:'블링하우스 일정 요청서',sub:'예상 견적 (대표 확인 후 확정)',cust:cu,items:items,total:total,notes:notes,onSend:send});
+    /* 12/20 대표: 추가 작업·가전이 견적서에 들어간 게 바로 보이게, 예상 금액을 맨 위로 */
+    var sh=document.querySelector('.bh-sheet:last-of-type'),tt=sh&&sh.querySelector('.tot'),pb=sh&&sh.querySelector('.pb');
+    if(tt&&pb){var cnt=(st.svc==='movein'?H.paid.length:0),an=applRows().n;var tag=document.createElement('p');tag.style.cssText='margin:-2px 0 4px;font-size:12.5px;font-weight:800;color:#1d4ed8';
+      tag.textContent=[st.svc==='movein'?'입주청소':'', cnt?'추가 작업 '+cnt+'개':'', an?'가전 '+an+'대':''].filter(Boolean).join(' + ')+' 포함';
+      pb.insertBefore(tag,pb.firstChild);pb.insertBefore(tt,pb.firstChild);}
   });
 
   /* ?s=movein / ?s=care 로 들어오면 미리 골라 둠 */
