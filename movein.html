@@ -717,6 +717,9 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 .op-ring>.op-info{padding:12px 28px 26px;border-radius:0 0 19px 19px;font-size:22px;line-height:1.6}
 .op-ring>.op-info b{font-size:25px;margin-bottom:6px}
 .op-ring>.op-info p+p{margin-top:18px}
+/* 12/20 대표: 추가옵션 3개(곰팡이·컬비·시공청소)에만 도는 테두리, 위 안내 박스보다 얇게 */
+#paidBox .op2:is([data-k="깊은 곰팡이 제거"],[data-k="프리미엄 컬비"],[data-k="build"]){border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--opA),#ef4444,#f59e0b,#facc15,#3b82f6,#8b5cf6,#ef4444) border-box;animation:opSpin 3s linear infinite}
+#paidBox .op2.on:is([data-k="깊은 곰팡이 제거"],[data-k="프리미엄 컬비"],[data-k="build"]){background:linear-gradient(#f5f9ff,#f5f9ff) padding-box,conic-gradient(from var(--opA),#ef4444,#f59e0b,#facc15,#3b82f6,#8b5cf6,#ef4444) border-box}
 @media (max-width:600px){.op-ring>.op-ttl{padding:18px 18px 8px}.op-ttl b{font-size:30px}.op-ttl small{font-size:16px}.op-ring>.op-info{padding:8px 18px 20px;font-size:17px}.op-ring>.op-info b{font-size:19.5px}}
 </style>
 </head>
