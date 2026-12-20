@@ -708,6 +708,16 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 .op-ring>.op-info{margin:0;border:0;border-radius:0 0 13px 13px;padding-top:6px}
 @keyframes opSpin{to{--opA:360deg}}
 @media (prefers-reduced-motion:reduce){.op-ring{animation-duration:12s}}
+/* 12/20 대표: 추가작업 안내사항 두 배 크기 */
+.op-ring{padding:6px;border-radius:24px;margin:8px 0 12px}
+.op-ring>.op-ttl{padding:24px 28px 12px;border-radius:19px 19px 0 0;gap:6px 16px}
+.op-ttl b{font-size:38px;letter-spacing:-.8px}
+.op-ttl b::before{width:16px;height:16px;margin:0 12px 6px 0;box-shadow:0 0 0 7px rgba(239,68,68,.18)}
+.op-ttl small{font-size:20px}
+.op-ring>.op-info{padding:12px 28px 26px;border-radius:0 0 19px 19px;font-size:22px;line-height:1.6}
+.op-ring>.op-info b{font-size:25px;margin-bottom:6px}
+.op-ring>.op-info p+p{margin-top:18px}
+@media (max-width:600px){.op-ring>.op-ttl{padding:18px 18px 8px}.op-ttl b{font-size:30px}.op-ttl small{font-size:16px}.op-ring>.op-info{padding:8px 18px 20px;font-size:17px}.op-ring>.op-info b{font-size:19.5px}}
 </style>
 </head>
 <body data-theme="movein">
