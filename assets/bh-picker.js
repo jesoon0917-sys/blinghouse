@@ -1,4 +1,4 @@
-/* 블링하우스 예약 날짜·시간 선택기 v2 (2026-12-09)
+/* 블링하우스 예약 날짜·시간 선택기 v4 (2026-12-20: 가장 빠른 예약 가능일로 자동 이동)
    v2: 가전 방문 시간대 09~12 / 13~16 / 16~19, 입주청소 일정이 있는 날은 09~16 막음
    - 구글 캘린더 '바쁨' 시간(/busy)을 읽어 이미 예약된 날짜·시간을 막습니다.
    - 모든 서비스: 일요일 선택 불가, 월이 바뀌면 'YYYY년 M월' 작은 제목.
@@ -132,12 +132,23 @@
       });
       if (selT !== null && !slotFree(selD, WIN[selT])) { selT = null; drawSlots(); emit(); }
     }
+    /* 12/20 대표: 날짜 줄이 예약 가능한 가장 빠른 날부터 보이게 (마감·휴무만 보이는 첫 화면 방지) */
+    var jumped = false;
+    function jump(force) {
+      if (selD || (jumped && !force) || !daysEl.clientWidth) return;
+      var b = daysEl.querySelector('button.bhp-d:not(:disabled)'); if (!b) return;
+      var g = b.closest('.bhp-m'), first = g && g.querySelector('button.bhp-d') === b ? g : b;
+      var x = daysEl.scrollLeft + first.getBoundingClientRect().left - daysEl.getBoundingClientRect().left - 2;
+      daysEl.scrollLeft = Math.max(0, x); jumped = true;
+    }
     drawDays(); drawSlots();
     loadBusy().then(function (b) {
       busy = b; loaded = true; if (o.status) o.status.textContent = '· 실시간 예약 현황 반영'; drawDays(); drawSlots();
-    }).catch(function () { if (o.status) o.status.textContent = '· 고르신 날짜는 대표가 확인 후 확정해 드려요'; });
+      requestAnimationFrame(function () { jump(true); });
+    }).catch(function () { if (o.status) o.status.textContent = '· 고르신 날짜는 대표가 확인 후 확정해 드려요'; requestAnimationFrame(function () { jump(true); }); });
     return {
       refresh: function () { drawDays(); drawSlots(); },
+      jump: function () { jump(true); },
       date: function () { return selD; },
       noonOnly: function (k) { return mode === 'movein' && noonOnly(k || selD); },
       time: function () { return mode === 'care' ? (selT === null ? null : WIN[selT]) : selD ? 9 : null; },
