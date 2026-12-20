@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>입주청소 · 이사청소 정찰제 | 블링하우스</title>
-<meta name="description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 12평 이하 기본 180,000원, 1평 추가마다 10,000원, 원룸 140,000원 정찰제." />
+<meta name="description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 12평 이하 기본 140,000원, 1평 추가마다 10,000원 정찰제." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -465,7 +465,7 @@
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
   window.PRICE={
     basePy:12,        /* 기본요금 적용 평수(이하) */
-    minFee:180000,    /* 12평 이하 기본요금 */
+    minFee:140000,    /* 12평 이하 기본요금 */
     perPy:10000,      /* 12평 초과 1평당 추가 */
     oneroom:140000,   /* 원룸 정찰제 (방 1개·12평 이하) */
     liftFloor:10000,  /* 승강기 없는 3층 이상, 층당 양중비 */
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="블링하우스" />
 <meta property="og:title" content="입주청소 · 이사청소 정찰제 | 블링하우스" />
-<meta property="og:description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 12평 이하 기본 180,000원, 1평 추가마다 10,000원, 원룸 140,000원 정찰제." />
+<meta property="og:description" content="수원 입주청소·이사청소 블링하우스. 하청 없이 대표가 직접 방문해 서랍·후드·배수구까지 분해하고 고온 스팀으로 마감합니다. 12평 이하 기본 140,000원, 1평 추가마다 10,000원 정찰제." />
 <meta property="og:url" content="https://blinghouse.kr/movein.html" />
 <meta property="og:image" content="https://blinghouse.kr/assets/images/og_movein.jpg" />
 <meta property="og:image:width" content="1000" />
@@ -754,7 +754,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       </video>
     </div>
     <div class="trust">
-      <div><b>12평 이하 180,000원</b><span>분양평수 기준 · 1평 추가마다 +10,000원</span></div>
+      <div><b>12평 이하 140,000원</b><span>분양평수 기준 · 1평 추가마다 +10,000원</span></div>
       <div><b>대표 직접 · 하루 한 집</b><span>9시부터 끝날 때까지 한 집만</span></div>
       <div><b>완료 후 함께 검수</b><span>구역별로 같이 확인</span></div>
       <div><b>7일 이내 보완 A/S</b><span>미흡한 부분은 다시 방문</span></div>
@@ -967,7 +967,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div class="step"><button type="button" id="fl-m" aria-label="층 빼기">−</button><span id="fl">3</span><button type="button" id="fl-p" aria-label="층 더하기">+</button></div>
     </div>
     <div class="item" id="py-row" style="border-top:1px solid var(--line)">
-      <div class="tx"><b>분양평수</b><div class="note">부동산 계약서의 분양(공급) 면적 · 12평 이하는 기본요금</div><div class="pr" id="py-price">300,000원</div></div>
+      <div class="tx"><b>분양평수</b><div class="note">부동산 계약서의 분양(공급) 면적 · 12평 이하는 기본요금</div><div class="pr" id="py-price">260,000원</div></div>
       <div class="step"><button type="button" id="py-m" aria-label="평수 빼기">−</button><input id="py" type="text" inputmode="numeric" maxlength="2" value="0" aria-label="분양평수" autocomplete="off" /><button type="button" id="py-p" aria-label="평수 더하기">+</button></div>
     </div>
   </div>
@@ -1063,7 +1063,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   </div>
   <div class="wrap">
     <div class="faq">
-      <details><summary>요금은 어떻게 정해지나요?</summary><p>분양평수 12평 이하는 기본 180,000원이고, 12평을 넘으면 1평마다 10,000원씩 더해집니다(예: 24평 300,000원). 방 1개·12평 이하 원룸은 140,000원 정찰제입니다. 승강기 없는 건물은 3층 10,000원부터 층마다 10,000원씩 양중비가 추가됩니다(4층 20,000원). 분양평수는 부동산 계약서에서 확인하실 수 있습니다. 특수 오염이 심한 경우에만 현장 확인 후 별도로 안내합니다.</p></details>
+      <details><summary>요금은 어떻게 정해지나요?</summary><p>분양평수 12평 이하는 기본 140,000원이고, 12평을 넘으면 1평마다 10,000원씩 더해집니다(예: 24평 260,000원). 방 1개·12평 이하 원룸은 140,000원 정찰제입니다. 승강기 없는 건물은 3층 10,000원부터 층마다 10,000원씩 양중비가 추가됩니다(4층 20,000원). 분양평수는 부동산 계약서에서 확인하실 수 있습니다. 특수 오염이 심한 경우에만 현장 확인 후 별도로 안내합니다.</p></details>
       <details><summary>작업 시간은 얼마나 걸리나요?</summary><p>원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외입니다. 오염 정도에 따라 달라질 수 있습니다.</p></details>
       <details><summary>언제 청소하는 게 가장 좋나요?</summary><p>짐이 들어오기 전, 빈집 상태일 때가 가장 좋습니다. 이사 당일 오전보다는 이사 전날을 권합니다. 전기와 수도는 연결되어 있어야 합니다.</p></details>
       <details><summary>외창(바깥 유리)과 방충망도 해주시나요?</summary><p>창은 안쪽 유리(내창)를 청소하고, 방충망은 틀 위주로 닦습니다. 외창과 방충망 망은 기본 범위에 포함되지 않습니다.</p></details>
@@ -1247,7 +1247,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
-  var P={base:180000, basePy:12, perPy:10000, lift:10000, oneroom:140000, build:0.30, curvy:7000};  // oneroom: 원룸 정찰가, build: 시공청소 가산율(30%), curvy: 프리미엄 컬비 1평당(원룸은 12평 기준)
+  var P={base:140000, basePy:12, perPy:10000, lift:10000, oneroom:140000, build:0.30, curvy:7000};  // oneroom: 원룸 정찰가, build: 시공청소 가산율(30%), curvy: 프리미엄 컬비 1평당(원룸은 12평 기준)
   var APPL=[
     {id:'tong',n:'통돌이 세탁기',p:80000,img:'p_tong.jpg'},
     {id:'drum',n:'드럼세탁기 단독·병렬',p:130000,img:'p_drum.jpg'},
