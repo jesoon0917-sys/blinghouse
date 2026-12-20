@@ -449,17 +449,47 @@
   }
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
 
+  /* 12/20 대표: 받는 문자(MMS)가 한눈에 보이게 구역별로 정리 (이모지 없이 ■ · ━ 만 사용) */
   function body(){
-    var L=['[블링하우스 예상견적 · 일정 요청]',
-      '서비스: '+(st.svc==='movein'?'입주청소':'가전 분해세척'),
-      '성함: '+$('f-name').value.trim(),
-      '연락처: '+$('f-tel').value.trim(),
-      '주소: '+$('f-area').value.trim()];
-    if(st.svc==='movein'){L.push('청소 날짜: '+dLab(st.clDate)+' '+clLab(st.clTime)+' 시작');L.push('이사 일정: '+mvText());mvRows().rows.forEach(function(r){L.push('- '+r[0]+': '+r[1]);});}
-    else L.push('방문 날짜: '+dLab(st.caDate)+' '+st.caTime);
-    var A=applRows();A.rows.forEach(function(r){L.push('- '+r[0]+' = '+r[1]);});
-    var g=grand();L.push('예상 금액: '+(g?won(g)+' (공급가액)':(st.svc==='movein'?'평수 확인 후 안내':'사진 확인 후 안내')));
-    var m=$('f-memo').value.trim();if(m)L.push('요청사항: '+m);
+    var mv=st.svc==='movein',L=['블링하우스 '+(mv?'입주청소':'가전 분해세척')+' 예상견적',''];
+    function sec(t){L.push('■ '+t);}
+    sec('고객 정보');
+    L.push('성함: '+$('f-name').value.trim());
+    L.push('연락처: '+$('f-tel').value.trim());
+    L.push('주소: '+$('f-area').value.trim());
+    L.push('');
+    sec('희망 일정');
+    if(mv){L.push('청소: '+dLab(st.clDate)+' '+clLab(st.clTime)+' 시작');L.push('이사: '+mvText());}
+    else L.push('방문: '+dLab(st.caDate)+' '+st.caTime);
+    L.push('');
+    if(mv){
+      var M=mvRows();
+      sec('집 구조');
+      L.push(M.rows[0][0].replace('입주청소 · ','')+' = '+M.rows[0][1]);
+      L.push(roomsText().replace(/ · /g,' / '));
+      L.push('');
+      if(H.paid.length){
+        sec('추가 작업');
+        H.paid.forEach(function(k){
+          if(k==='프리미엄 컬비 벽지청소')L.push('· 프리미엄 컬비 '+cPy()+'평 × 7,000원 = '+won(cPy()*P.curvy));
+          else if(k==='시공청소 포함')L.push('· 시공청소 '+cPy()+'평 × 5,000원 = '+won(cPy()*P.build));
+          else L.push('· '+k+' (현장 확인 후)');
+        });
+        L.push('');
+      }
+    }
+    var A=applRows();
+    if(A.n){
+      sec('가전 분해세척');
+      A.rows.forEach(function(r){L.push('· '+r[0].replace(/ × (\d+)$/,' $1대')+' = '+r[1]);});
+      L.push('');
+    }
+    var g=grand();
+    L.push('━━━━━━━━━━━━');
+    L.push('예상 금액: '+(g?won(g)+' (공급가액)':(mv?'평수 확인 후 안내':'사진 확인 후 안내')));
+    L.push('━━━━━━━━━━━━');
+    var m=$('f-memo').value.trim();if(m){L.push('');sec('요청사항');L.push(m);}
+    L.push('');
     L.push('확인 후 연락 부탁드립니다.');
     return L.join('\n');
   }
