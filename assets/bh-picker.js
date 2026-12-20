@@ -14,7 +14,8 @@
   css.textContent =
     '.bhp-days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;outline:none;-webkit-overflow-scrolling:touch}' +
     '.bhp-m{flex:none;display:flex;flex-direction:column;gap:4px}' +
-    '.bhp-m>small{font-size:11.5px;font-weight:800;color:#5b6577;padding-left:2px;letter-spacing:-.01em;white-space:nowrap}' +
+    '.bhp-m>small{position:sticky;left:0;align-self:flex-start;font-size:11.5px;font-weight:800;color:#fff!important;background:#1d4ed8;border-radius:999px;padding:1px 9px;letter-spacing:-.01em;white-space:nowrap}' +
+    '.bhp-m:nth-child(2n)>small{background:#ea580c}.bhp-m:nth-child(2n) .bhp-d:not(:disabled){border-color:#fdba74}' +
     '.bhp-m+.bhp-m{border-left:1.5px dashed #cbd5e1;padding-left:10px}' +
     '.bhp-row{display:flex;gap:7px}' +
     '.bhp-d{flex:0 0 58px;scroll-snap-align:start;font-family:inherit;border:1.5px solid #dbe4f3;background:#fff;border-radius:14px;padding:7px 0 8px;cursor:pointer;color:#0f172a;text-align:center}' +
@@ -97,7 +98,7 @@
       var now = new Date(), cur = '', grp = null, row = null;
       for (var i = 0; i < DAYS; i++) {
         var d = new Date(now.getTime() + i * 86400000), k = keyOf(d), kd = kst(d), w = kd.getUTCDay();
-        var mk = kd.getUTCFullYear() + '년 ' + (kd.getUTCMonth() + 1) + '월';
+        var mk = kd.getUTCFullYear() + '년 ' + pad(kd.getUTCMonth() + 1) + '월';
         if (mk !== cur) {
           cur = mk; grp = document.createElement('div'); grp.className = 'bhp-m';
           var lb = document.createElement('small'); lb.textContent = mk; grp.appendChild(lb);

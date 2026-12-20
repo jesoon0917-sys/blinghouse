@@ -267,7 +267,7 @@
   <button type="button" class="go" id="go">🧾 예상견적 확인 · 요청하기</button>
 </div></div>
 
-<script src="assets/bh-picker.js?v=4"></script>
+<script src="assets/bh-picker.js?v=5"></script>
 <script src="assets/bh-book.js?v=2"></script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-sheet.js?v=4"></script>
@@ -405,7 +405,7 @@
     b.innerHTML='<img alt="" loading="lazy"><span><b></b><small></small><em></em></span><span class="ck">+</span>';
     b.querySelector('img').src='assets/images/'+o[1];b.querySelector('b').textContent=o[0];
     if(o[4]){var h=document.createElement('i');h.className='hot';h.textContent=o[4];b.querySelector('b').appendChild(h);}
-    b.querySelector('small').textContent=o[2];b.querySelector('em').textContent=o[3];
+    b.querySelector('small').textContent=o[2];b.querySelector('em').textContent=o[3];b.querySelector('em').dataset.k=o[0];
     b.onclick=function(){var i=H.paid.indexOf(o[0]);if(i>-1)H.paid.splice(i,1);else H.paid.push(o[0]);opDraw();upd();};
     $('opList').appendChild(b);
   });
@@ -416,6 +416,11 @@
   $('opOpen').onclick=function(){opShow(true);};$('opX').onclick=$('opDone').onclick=function(){opShow(false);};
   $('opLay').addEventListener('click',function(e){if(e.target===this)opShow(false);});
   function cPy(){return H.mode==='oneroom'?P.basePy:H.py;}
+  /* 12/20 대표: 추가 작업 고르기에 평당 단가 × 평수 계산식 (입주청소 페이지와 동일) */
+  function opPrice(){var py=cPy(),one=H.mode==='oneroom'?' (원룸 12평 기준)':'';
+    $('opList').querySelectorAll('em[data-k]').forEach(function(e){
+      if(e.dataset.k==='프리미엄 컬비 벽지청소')e.textContent='평당 7,000원 · '+py+'평 × 7,000원 = '+won(py*P.curvy)+one;
+      else if(e.dataset.k==='시공청소 포함')e.textContent='1평당 +5,000원 · '+py+'평 × 5,000원 = '+won(py*P.build)+one;});}
   function has(k){return H.paid.indexOf(k)>-1;}
   function mvRows(){ /* 견적서·문자용 입주청소 줄, 금액 모르면 null */
     var r=[],sum=0,known=H.mode==='oneroom'||(H.mode==='py'&&H.py>=8);
@@ -429,6 +434,7 @@
     if(etc.length)r.push(['추가 작업: '+etc.join(', '),'현장 확인 후']);
     return {rows:r,sum:sum,known:known};
   }
+  window.__opP=opPrice;opPrice();
   function grand(){var A=applRows();if(st.svc==='movein'){var M=mvRows();return M.known?M.sum+A.total:null;}return A.n?A.total:null;}
 
   /* 아래 요약 */
@@ -439,6 +445,7 @@
     else if(st.svc)s=(st.svc==='movein'?'입주청소':'가전 분해세척')+' · 날짜를 골라 주세요';
     var g=st.svc?grand():null;if(g)s+='<span class="tt">예상 금액 <b>'+won(g)+'</b></span>';
     $('sum').innerHTML=s;
+    if(window.__opP)__opP();
   }
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
 
