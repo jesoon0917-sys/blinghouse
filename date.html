@@ -209,9 +209,9 @@
       <button type="button" data-v="oneroom"><b>원룸 정찰제</b><small>140,000원 고정</small></button>
       <button type="button" data-v="py"><b>평수로 계산</b><small>투룸·쓰리룸·아파트</small></button>
     </div>
-    <div id="pyRow" class="pyrow" hidden>
+    <div id="pyRow" class="pyrow">
       <span>분양(공급) 평수<small>계약서 기준 · 12평 이하 기본요금</small></span>
-      <div class="stp"><button type="button" id="pyM">−</button><input id="py" inputmode="numeric" value="" placeholder="0" aria-label="분양 평수" /><b>평</b><button type="button" id="pyP">+</button></div>
+      <div class="stp"><button type="button" id="pyM">−</button><input id="py" inputmode="numeric" value="12" placeholder="12" aria-label="분양 평수" /><b>평</b><button type="button" id="pyP">+</button></div>
     </div>
     <div class="rooms" id="rooms"></div>
   </section>
@@ -363,16 +363,20 @@
 
   /* ===== 입주청소: 집 구조 · 추가 작업 (가격은 movein.html var P 와 같게) ===== */
   var P={base:140000,basePy:12,perPy:10000,oneroom:140000,build:5000,curvy:7000};
-  var H={mode:'',py:0,paid:[]};
-  $('hMode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;H.mode=b.dataset.v;
-    $('hMode').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});$('hMode').classList.remove('bad');
-    $('pyRow').hidden=H.mode!=='py';
-    if(H.mode==='oneroom'){ROOMS[0].v=1;ROOMS[1].v=1;ROOMS[2].v=0;ROOMS[3].v=0;ROOMS[2].none=ROOMS[3].none=true;ROOMS[2].x='';ROOMS.forEach(function(r){r.draw();});}
-    upd();});
-  function pySet(v){H.py=Math.max(0,Math.min(80,v));$('py').value=H.py||'';$('pyRow').classList.remove('bad');upd();}
-  $('pyM').onclick=function(){pySet(H.py<=8?0:H.py-1);};
-  $('pyP').onclick=function(){pySet(H.py<8?12:H.py+1);};
-  $('py').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,2);this.value=d;H.py=Math.min(80,+d||0);$('pyRow').classList.remove('bad');upd();});
+  var H={mode:'oneroom',py:12,paid:[]};
+  /* 12/20 대표: 기본은 원룸 정찰제, 평수가 12평을 넘으면 '평수로 계산'으로 자동 전환 */
+  function setMode(m){var ch=H.mode!==m;H.mode=m;
+    $('hMode').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.v===m);});$('hMode').classList.remove('bad');
+    if(ch&&m==='oneroom'&&window.ROOMS_READY){ROOMS[0].v=1;ROOMS[1].v=1;ROOMS[2].v=0;ROOMS[3].v=0;ROOMS[2].none=ROOMS[3].none=true;ROOMS[2].x='';ROOMS.forEach(function(r){r.draw();});}}
+  function pyMode(){setMode(H.py>P.basePy?'py':'oneroom');}
+  $('hMode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.v==='py'){if(H.py<=P.basePy)H.py=P.basePy+1;}else H.py=Math.min(H.py,P.basePy);
+    $('py').value=H.py;pyMode();upd();});
+  function pySet(v){H.py=Math.max(1,Math.min(80,v));$('py').value=H.py;$('pyRow').classList.remove('bad');pyMode();upd();}
+  $('pyM').onclick=function(){pySet(H.py-1);};
+  $('pyP').onclick=function(){pySet(H.py+1);};
+  $('py').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,2);this.value=d;H.py=Math.min(80,+d||0);$('pyRow').classList.remove('bad');if(d.length>=2||H.py>2)pyMode();upd();});
+  $('py').addEventListener('blur',function(){if(!H.py){H.py=P.basePy;this.value=H.py;pyMode();upd();}});
   var ROOMS=[{k:'방',v:0,min:0,max:6},{k:'화장실',v:0,min:0,max:4},{k:'베란다',v:0,min:0,max:4,no:1,ext:1},{k:'다용도실',v:0,min:0,max:3,no:1}];
   ROOMS.forEach(function(r){
     var el=document.createElement('div');el.className='room';
@@ -387,6 +391,7 @@
       if(r.x==='비확장'&&H.paid.indexOf('통베란다')<0){H.paid.push('통베란다');opDraw();}upd();};});
     r.draw();$('rooms').appendChild(el);
   });
+  window.ROOMS_READY=1;H.mode='';setMode('oneroom');
   function roomsText(){return ROOMS.map(function(r){return r.k+' '+(r.v||(r.none?'없음':0))+(r.x&&r.v?'('+r.x+')':'');}).join(' · ');}
   var OPS=[['깊은 곰팡이 제거','mvi_mold.jpg','욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)','현장 확인 후 추가금','많이 선택'],
     ['프리미엄 컬비 벽지청소','mvi_curvy.jpg','고가 프리미엄 장비 · 회전 노즐로 두드려 벽지 속 미세먼지까지 흡입 · 필터로 눈으로 확인 · 타업체보다 훨씬 저렴해요','평당 7,000원','가장 많이 선택'],
@@ -460,8 +465,7 @@
     if(st.svc==='movein'){
       if(!st.clDate){calMv.flag('days');return toast('청소 날짜를 골라 주세요');}
       if(!st.clTime)return flag($('clTimes'),'청소 시작 시간을 골라 주세요');
-      if(!H.mode)return flag($('hMode'),'원룸인지 평수로 계산할지 골라 주세요');
-      if(H.mode==='py'&&H.py<8)return flag($('pyRow'),'분양 평수를 넣어 주세요');
+      if(H.mode==='py'&&H.py<=P.basePy)return flag($('pyRow'),'분양 평수를 넣어 주세요');
       if(mvBad()||(st.mv==='other'&&$('mv-date').value&&$('mv-date').value<st.clDate))return flag($('mvRow'),'이사 일정을 다시 확인해 주세요');
     }else{
       if(!st.caDate){calCa.flag('days');return toast('방문 날짜를 골라 주세요');}
