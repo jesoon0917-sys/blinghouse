@@ -264,7 +264,7 @@
 
 <div class="foot"><div class="wrap">
   <div class="sum" id="sum">서비스와 날짜를 골라 주세요</div>
-  <button type="button" class="go" id="go">🧾 견적서 확인 · 요청하기</button>
+  <button type="button" class="go" id="go">🧾 예상견적 확인 · 요청하기</button>
 </div></div>
 
 <script src="assets/bh-picker.js?v=4"></script>
@@ -443,7 +443,7 @@
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
 
   function body(){
-    var L=['[블링하우스 일정 요청]',
+    var L=['[블링하우스 예상견적 · 일정 요청]',
       '서비스: '+(st.svc==='movein'?'입주청소':'가전 분해세척'),
       '성함: '+$('f-name').value.trim(),
       '연락처: '+$('f-tel').value.trim(),
@@ -493,12 +493,13 @@
       notes=['LG전자 세척매니저 출신 대표가 직접 분해세척해요.','2대 이상 맡기시면 대당 10,000원 할인돼요.','공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.'];
     }
     var m=$('f-memo').value.trim();if(m)items.push(['요청사항',m]);
-    BHSheet({title:'블링하우스 일정 요청서',sub:'예상 견적 (대표 확인 후 확정)',cust:cu,items:items,total:total,notes:notes,onSend:send});
+    BHSheet({title:'블링하우스 예상견적',sub:'대표 확인 후 확정돼요',sendLabel:'💬 문자로 예상견적 요청',cust:cu,items:items,total:total,notes:notes,onSend:send});
     /* 12/20 대표: 추가 작업·가전이 견적서에 들어간 게 바로 보이게, 예상 금액을 맨 위로 */
     var sh=document.querySelector('.bh-sheet:last-of-type'),tt=sh&&sh.querySelector('.tot'),pb=sh&&sh.querySelector('.pb');
     if(tt&&pb){var cnt=(st.svc==='movein'?H.paid.length:0),an=applRows().n;var tag=document.createElement('p');tag.style.cssText='margin:-2px 0 4px;font-size:12.5px;font-weight:800;color:#1d4ed8';
       tag.textContent=[st.svc==='movein'?'입주청소':'', cnt?'추가 작업 '+cnt+'개':'', an?'가전 '+an+'대':''].filter(Boolean).join(' + ')+' 포함';
       pb.insertBefore(tag,pb.firstChild);pb.insertBefore(tt,pb.firstChild);}
+    if(sh)sh.querySelectorAll('h4').forEach(function(h){if(h.textContent==='견적 내역')h.textContent='예상견적 내역';});
   });
 
   /* ?s=movein / ?s=care 로 들어오면 미리 골라 둠 */
