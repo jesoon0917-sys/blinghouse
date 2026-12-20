@@ -736,6 +736,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 #share .stage h3{font-size:16px;margin:2px 0 0}
 #share .stage{padding-top:12px;padding-bottom:12px}
 </style>
+<style>/* 12/20 월 바 좌우 버튼 */.m-nav{display:flex;gap:6px}.m-nav button{font:inherit;font-size:12.5px;font-weight:900;color:#0f172a;background:#fff;border:0;border-radius:999px;padding:5px 11px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}.m-nav button:disabled{opacity:.35;cursor:default}.m-bar{padding:6px 8px 6px 12px}</style>
 </head>
 <body data-theme="movein">
 
@@ -1425,7 +1426,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     if(window.BHBook)BHBook({svc:'movein',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body});
     BHSMS.send(window.__body,toast);
   };
-  window.__cal=BHPicker.mount({mode:'movein',days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;noonSync();upd();}});
+  window.__cal=BHPicker.mount({mode:'movein',daysAhead:90,days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;noonSync();upd();}});
   /* 12/20 대표: 계단청소만 있는 날은 청소 시작 낮 12시만 */
   function noonSync(){var c=window.__cal,no=!!(c&&c.noonOnly&&$('f-date').value&&c.noonOnly($('f-date').value)),sel=$('cl-time');document.querySelectorAll('#clTimes .tm-c').forEach(function(b){var off=no&&b.dataset.v!=='12';b.disabled=off;if(off&&b.classList.contains('on')){b.classList.remove('on');sel.value='';}});var n=$('noonNote');if(!n){n=document.createElement('p');n.id='noonNote';n.style.cssText='margin:6px 2px 0;font-size:12.5px;font-weight:700;color:#0369a1';$('clTimes').after(n);}n.textContent=no?'이 날은 오전 일정이 있어 낮 12시부터 시작할 수 있어요.':'';}
   window.__noonSync=noonSync;
@@ -1676,7 +1677,14 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 (function(){
   var COL=['#1d4ed8','#ea580c','#16a34a','#7c3aed'],DW=['일','월','화','수','목','금','토'];
   function mbar(days){if(!days)return;
-    var bar=document.createElement('div');bar.className='m-bar';bar.innerHTML='<span></span><small>옆으로 밀면 다음 달 →</small>';days.parentNode.insertBefore(bar,days);
+    var bar=document.createElement('div');bar.className='m-bar';bar.innerHTML='<span></span><span class="m-nav"><button type="button" class="m-prev" aria-label="이전 달">◀ 이전 달</button><button type="button" class="m-next" aria-label="다음 달">다음 달 ▶</button></span>';days.parentNode.insertBefore(bar,days);
+    /* 12/20 대표: 월 바 좌우 버튼으로 달 넘기기 (오늘부터 90일) */
+    function grps(){return [].filter.call(days.querySelectorAll('.bhp-m'),function(g){return g.querySelector('button.bhp-d[data-k]');});}
+    function curIdx(){var G=grps(),L=days.getBoundingClientRect().left,c=0;G.forEach(function(g,i){if(g.getBoundingClientRect().left<=L+30)c=i;});return c;}
+    function goM(d){var G=grps(),i=Math.max(0,Math.min(G.length-1,curIdx()+d)),g=G[i];if(!g)return;days.scrollTo({left:days.scrollLeft+g.getBoundingClientRect().left-days.getBoundingClientRect().left,behavior:'smooth'});}
+    bar.querySelector('.m-prev').onclick=function(){goM(-1);};bar.querySelector('.m-next').onclick=function(){goM(1);};
+    function navUp(){var G=grps(),i=curIdx(),end=days.scrollLeft+days.clientWidth>=days.scrollWidth-4;bar.querySelector('.m-prev').disabled=i<=0&&days.scrollLeft<4;bar.querySelector('.m-next').disabled=i>=G.length-1||end;}
+    days.addEventListener('scroll',navUp,{passive:true});setInterval(navUp,600);
     function up(){var bs=days.querySelectorAll('button.bhp-d');if(!bs.length)return;var L=days.getBoundingClientRect().left,pick=bs[0];
       for(var i=0;i<bs.length;i++){if(!bs[i].dataset.k)continue;var r=bs[i].getBoundingClientRect();pick=bs[i];if(r.right>L+20)break;}
       var k=pick.dataset.k||'',y=+k.slice(0,4),m=+k.slice(5,7);if(!m)return;
