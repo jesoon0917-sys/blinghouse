@@ -63,6 +63,13 @@
       }
       return false;
     }
+    /* 12/20 대표: 그날 일정이 오전 짧은 일(계단청소 등, 11시 전에 끝남)뿐이면 입주청소 낮 12시 시작 가능 */
+    function noonOnly(k) {
+      if (!loaded) return false;
+      var lo = at(k, 8 * 60 + 30), hi = at(k, 20 * 60), any = false;
+      for (var i = 0; i < busy.length; i++) { var x = busy[i]; if (x[0] < hi && x[1] > lo) { any = true; if (x[1] > at(k, 11 * 60) || x[0] < at(k, 5 * 60)) return false; } }
+      return any;
+    }
     function slotFree(k, w) {
       var s = w[0] * 60, e = w[1] * 60;
       if (at(k, s) < Date.now() + LEAD * 3600000) return false;
@@ -81,7 +88,7 @@
       if (dow === 0) return false;
       if (mode === 'care') return WIN.some(function (w) { return slotFree(k, w); });
       if (at(k, 9 * 60) < Date.now() + LEAD * 3600000) return false;
-      if (mode === 'movein') return !loaded || !overlap(at(k, 8 * 60 + 30), at(k, 20 * 60));
+      if (mode === 'movein') return !loaded || !overlap(at(k, 8 * 60 + 30), at(k, 20 * 60)) || noonOnly(k);
       return true; // stair
     }
     function emit() { if (o.onChange) o.onChange(selD, mode === 'care' ? (selT === null ? '' : WIN[selT][0] + '~' + WIN[selT][1] + '시 사이 방문') : mode === 'movein' ? (selD ? '오전 9시 시작' : '') : (selD ? '방문 시간 연락 후 협의' : '')); }
@@ -102,7 +109,7 @@
         b.innerHTML = '<small></small><b></b><i></i>';
         b.querySelector('small').textContent = i === 0 ? '오늘' : i === 1 ? '내일' : DW[w];
         b.querySelector('b').textContent = kd.getUTCDate();
-        b.querySelector('i').textContent = w === 0 ? '휴무' : !ok ? '마감' : loaded || mode === 'stair' ? '가능' : '';
+        b.querySelector('i').textContent = w === 0 ? '휴무' : !ok ? '마감' : mode === 'movein' && noonOnly(k) ? '12시만' : loaded || mode === 'stair' ? '가능' : '';
         b.disabled = !ok;
         b.setAttribute('aria-label', mk + ' ' + kd.getUTCDate() + '일 ' + DW[w] + '요일 ' + (w === 0 ? '휴무' : ok ? '예약 가능' : '예약 마감'));
         b.onclick = function () { selD = this.dataset.k; selT = null; daysEl.classList.remove('bhp-bad'); drawDays(); drawSlots(); emit(); };
@@ -132,6 +139,7 @@
     return {
       refresh: function () { drawDays(); drawSlots(); },
       date: function () { return selD; },
+      noonOnly: function (k) { return mode === 'movein' && noonOnly(k || selD); },
       time: function () { return mode === 'care' ? (selT === null ? null : WIN[selT]) : selD ? 9 : null; },
       flag: function (which) { var el = which === 'slots' ? slotsEl : daysEl; el.classList.add('bhp-bad'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     };

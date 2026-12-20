@@ -678,7 +678,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 .dt-box.mv .bhp-d.on,.dt-box.mv .tm-c.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .dt-box .bhp-d.on small,.dt-box .bhp-d.on i{color:#e0f2fe}
 .tm-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
-.tm-c{font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid #dbe4f3;background:#fff;border-radius:10px;padding:8px 0;cursor:pointer;color:#0f172a}
+.tm-c:disabled{background:#f1f5f9;border-color:#eef2f7;color:#b6c0ce;cursor:not-allowed;text-decoration:line-through}.tm-c{font:inherit;font-size:13.5px;font-weight:800;border:1.5px solid #dbe4f3;background:#fff;border-radius:10px;padding:8px 0;cursor:pointer;color:#0f172a}
 .dt-box .m-bar{margin-top:0}
 .m-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px;padding:6px 12px;border-radius:10px;color:#fff;font-size:13.5px;font-weight:900;transition:background .35s}
 .m-bar small{font-size:11.5px;font-weight:700;opacity:.9}
@@ -1249,7 +1249,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 </script>
 <script src="assets/hero-video.js"></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
-<script src="assets/bh-picker.js?v=2"></script>
+<script src="assets/bh-picker.js?v=3"></script>
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
@@ -1423,7 +1423,10 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     if(window.BHBook)BHBook({svc:'movein',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body});
     BHSMS.send(window.__body,toast);
   };
-  window.__cal=BHPicker.mount({mode:'movein',days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;upd();}});
+  window.__cal=BHPicker.mount({mode:'movein',days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;noonSync();upd();}});
+  /* 12/20 대표: 계단청소만 있는 날은 청소 시작 낮 12시만 */
+  function noonSync(){var c=window.__cal,no=!!(c&&c.noonOnly&&$('f-date').value&&c.noonOnly($('f-date').value)),sel=$('cl-time');document.querySelectorAll('#clTimes .tm-c').forEach(function(b){var off=no&&b.dataset.v!=='12';b.disabled=off;if(off&&b.classList.contains('on')){b.classList.remove('on');sel.value='';}});var n=$('noonNote');if(!n){n=document.createElement('p');n.id='noonNote';n.style.cssText='margin:6px 2px 0;font-size:12.5px;font-weight:700;color:#0369a1';$('clTimes').after(n);}n.textContent=no?'이 날은 오전 일정이 있어 낮 12시부터 시작할 수 있어요.':'';}
+  window.__noonSync=noonSync;
   upd();
   window.__mv={st:st,ROOMS:ROOMS};
 })();
