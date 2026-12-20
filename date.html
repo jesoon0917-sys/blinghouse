@@ -463,18 +463,16 @@
     L.push('연락처: '+$('f-tel').value.trim());
     L.push('주소: '+$('f-area').value.trim());
     L.push('');
-    sec('희망 일정');
-    if(mv){L.push('청소: '+dLab(st.clDate)+' '+clLab(st.clTime)+' 시작');L.push('이사: '+mvText());}
-    else L.push('방문: '+dLab(st.caDate)+' '+st.caTime);
-    L.push('');
     if(mv){
       var M=mvRows();
-      sec('집 구조');
+      sec('입주청소 요청');
+      L.push('청소: '+dLab(st.clDate)+' '+clLab(st.clTime)+' 시작');
+      L.push('이사: '+mvText());
       L.push(M.rows[0][0].replace('입주청소 · ','')+' = '+M.rows[0][1]);
       L.push(roomsText().replace(/ · /g,' / '));
       L.push('');
       if(H.paid.length){
-        sec('추가 작업');
+        sec('추가 옵션');
         H.paid.forEach(function(k){
           if(k==='프리미엄 컬비 벽지청소')L.push('· 프리미엄 컬비 '+cPy()+'평 × 7,000원 = '+won(cPy()*P.curvy));
           else if(k==='시공청소 포함')L.push('· 시공청소 '+cPy()+'평 × 5,000원 = '+won(cPy()*P.build));
@@ -485,15 +483,17 @@
       if(M.known)L.push('▶ 입주청소 소계: '+won(M.sum),'');
     }
     var A=applRows();
+    if(!mv){sec('가전케어 요청');L.push('방문: '+dLab(st.caDate)+' '+st.caTime);if(!A.n)L.push('가전: 사진 확인 후 안내');L.push('');}
     if(A.n){
-      sec('가전 분해세척');
+      sec(mv?'가전케어 (함께 맡김)':'가전케어 품목');
       A.rows.forEach(function(r){L.push('· '+r[0].replace(/ × (\d+)$/,' $1대')+' = '+r[1]);});
       L.push('');
-      if(mv)L.push('▶ 가전 분해세척 소계: '+won(A.total),'');
+      if(mv)L.push('▶ 가전케어 소계: '+won(A.total),'');
     }
     var g=grand();
+    sec('합계');
     L.push('━━━━━━━━━━━━');
-    if(mv&&A.n&&g){L.push('입주청소 '+won(mvRows().sum));L.push('가전 분해세척 '+won(A.total));L.push('합계 예상 금액: '+won(g)+' (공급가액)');}
+    if(mv&&A.n&&g){L.push('입주청소 '+won(mvRows().sum));L.push('가전케어 '+won(A.total));L.push('합계 예상 금액: '+won(g)+' (공급가액)');}
     else L.push('예상 금액: '+(g?won(g)+' (공급가액)':(mv?'평수 확인 후 안내':'사진 확인 후 안내')));
     L.push('━━━━━━━━━━━━');
     var m=$('f-memo').value.trim();if(m){L.push('');sec('요청사항');L.push(m);}
