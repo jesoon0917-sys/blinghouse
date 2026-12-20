@@ -126,6 +126,11 @@
   .lay-ft{padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
   .deal{font-size:12.5px;font-weight:700;color:#9a3412;background:#fff7ed;border:1.5px solid #fdba74;border-radius:10px;padding:7px 10px;margin-bottom:10px}
   .deal b{color:#c2410c}
+  .bh-sheet tr.sub td{color:#0f172a!important;font-weight:900;border-bottom:2px solid #cbd5e1}
+  .bh-sheet .tot .trow{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;font-size:14px}
+  .bh-sheet .tot .trow b{font-size:17px;color:#0f172a}
+  .bh-sheet .tot .trow.g{border-top:1.5px dashed #93c5fd;margin-top:4px;padding-top:7px}
+  .bh-sheet .tot .trow.g b{font-size:24px;color:#1d4ed8}
   .foot .sum .tt{display:block;font-size:15px;color:var(--ink);font-weight:900}
   .foot .sum .tt b{font-size:19px}
   .foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:50}
@@ -477,16 +482,19 @@
         });
         L.push('');
       }
+      if(M.known)L.push('▶ 입주청소 소계: '+won(M.sum),'');
     }
     var A=applRows();
     if(A.n){
       sec('가전 분해세척');
       A.rows.forEach(function(r){L.push('· '+r[0].replace(/ × (\d+)$/,' $1대')+' = '+r[1]);});
       L.push('');
+      if(mv)L.push('▶ 가전 분해세척 소계: '+won(A.total),'');
     }
     var g=grand();
     L.push('━━━━━━━━━━━━');
-    L.push('예상 금액: '+(g?won(g)+' (공급가액)':(mv?'평수 확인 후 안내':'사진 확인 후 안내')));
+    if(mv&&A.n&&g){L.push('입주청소 '+won(mvRows().sum));L.push('가전 분해세척 '+won(A.total));L.push('합계 예상 금액: '+won(g)+' (공급가액)');}
+    else L.push('예상 금액: '+(g?won(g)+' (공급가액)':(mv?'평수 확인 후 안내':'사진 확인 후 안내')));
     L.push('━━━━━━━━━━━━');
     var m=$('f-memo').value.trim();if(m){L.push('');sec('요청사항');L.push(m);}
     L.push('');
@@ -520,7 +528,8 @@
     var cu=[['성함',$('f-name').value.trim()],['연락처',$('f-tel').value.trim()],['주소',$('f-area').value.trim()]],items,total,notes;
     if(st.svc==='movein'){
       var M=mvRows(),A2=applRows();
-      items=[['서비스','입주청소'],['청소 날짜',dLab(st.clDate)+' '+clLab(st.clTime)+' 시작'],['이사 일정',mvText()]].concat(M.rows,A2.rows);
+      items=[['서비스','입주청소'],['청소 날짜',dLab(st.clDate)+' '+clLab(st.clTime)+' 시작'],['이사 일정',mvText()]].concat(M.rows);
+      if(M.known&&A2.n)items.push(['입주청소 소계',won(M.sum),'sub']);
       total=M.known?won(M.sum+A2.total):'평수 확인 후 안내';
       notes=['하루 한 집만 작업해요.','승강기 없는 3층 이상은 층당 10,000원이 더해져요.','곰팡이·복층 등은 현장 확인 후 금액을 안내드려요.','가전 분해세척 2대 이상 맡기시면 대당 10,000원 할인돼요.','LG전자 세척매니저 출신 대표가 직접 해요.'];
     }else{
@@ -536,6 +545,15 @@
     if(tt&&pb){var cnt=(st.svc==='movein'?H.paid.length:0),an=applRows().n;var tag=document.createElement('p');tag.style.cssText='margin:-2px 0 4px;font-size:12.5px;font-weight:800;color:#1d4ed8';
       tag.textContent=[st.svc==='movein'?'입주청소':'', cnt?'추가 작업 '+cnt+'개':'', an?'가전 '+an+'대':''].filter(Boolean).join(' + ')+' 포함';
       pb.insertBefore(tag,pb.firstChild);pb.insertBefore(tt,pb.firstChild);}
+    /* 12/20 대표: 가전케어는 따로 구분 (입주청소가 비싸 보이지 않게) */
+    if(sh&&st.svc==='movein'){var A3=applRows(),M3=mvRows();
+      if(A3.n){var tb=sh.querySelectorAll('.pb table');tb=tb[tb.length-1];
+        var h=document.createElement('h4');h.textContent='가전 분해세척 (함께 맡김)';h.style.color='#0369a1';
+        var t=document.createElement('table');
+        A3.rows.concat([['가전 분해세척 소계',won(A3.total),'sub']]).forEach(function(r){var tr=document.createElement('tr');if(r[2])tr.className=r[2];var a=document.createElement('td');a.textContent=r[0];var b2=document.createElement('td');b2.className='v';b2.textContent=r[1];tr.appendChild(a);tr.appendChild(b2);t.appendChild(tr);});
+        tb.parentNode.insertBefore(t,tb.nextSibling);tb.parentNode.insertBefore(h,t);
+        if(M3.known&&tt){tt.style.display='block';tt.innerHTML='';
+          [['입주청소',won(M3.sum),''],['가전 분해세척',won(A3.total),''],['합계 예상 금액',won(M3.sum+A3.total),'g']].forEach(function(r){var d=document.createElement('div');d.className='trow '+r[2];var a=document.createElement('span');a.textContent=r[0];var v=document.createElement('b');v.textContent=r[1];d.appendChild(a);d.appendChild(v);tt.appendChild(d);});}}}
     if(sh)sh.querySelectorAll('h4').forEach(function(h){if(h.textContent==='견적 내역')h.textContent='예상견적 내역';});
   });
 
