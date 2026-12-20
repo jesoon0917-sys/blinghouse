@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>블링하우스 일정 선택 | 원하시는 날짜를 골라 주세요</title>
+<!-- v1 (2026-12-20): 전화·채팅 문의 고객에게 보내는 짧은 일정 선택 페이지. 입주청소·가전케어 공용.
+     ?s=movein 이면 입주청소, ?s=care 이면 가전케어가 처음부터 골라져 있음 -->
+<meta name="description" content="블링하우스 일정 선택. 입주청소·가전 분해세척 희망 날짜를 고르고 요청하면 대표가 확인 후 연락드려요." />
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="블링하우스 일정 선택" />
+<meta property="og:description" content="원하시는 날짜를 골라 주세요. 대표가 확인 후 바로 연락드려요." />
+<meta property="og:image" content="https://blinghouse.kr/assets/images/og_blinghouse.jpg" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#1d4ed8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--blue:#1d4ed8;--sky:#0ea5e9;--ink:#0f172a;--sub:#5b6577;--line:#e3e9f3;--soft:#f3f7fd}
+  body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--soft);line-height:1.55;word-break:keep-all;padding-bottom:110px}
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  header img{height:34px;display:block}
+  header a.tel{font-size:13px;font-weight:800;color:var(--blue);border:1.5px solid #bfdbfe;border-radius:999px;padding:5px 11px;text-decoration:none}
+  .hi{padding:20px 4px 6px}
+  .hi h1{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+  .hi p{margin-top:6px;font-size:14.5px;color:var(--sub)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .card h2{font-size:16px;font-weight:900;letter-spacing:-.02em;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .card h2 small{font-size:12px;font-weight:700;color:var(--sub)}
+  .req{color:#ef4444}
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .svc button{font:inherit;border:2px solid #dbe4f3;background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;color:var(--ink);text-align:center}
+  .svc button b{display:block;font-size:16.5px;font-weight:900}
+  .svc button small{display:block;font-size:12px;color:var(--sub);font-weight:700;margin-top:2px}
+  .svc button.on{border-color:var(--blue);background:#eef4ff}
+  .svc button.on b{color:var(--blue)}
+  label.f{display:block;font-size:13.5px;font-weight:800;margin:10px 0 5px}
+  label.f:first-of-type{margin-top:0}
+  label.f small{font-weight:600;color:var(--sub)}
+  input.t,textarea.t{width:100%;font:inherit;font-size:16px;border:1.5px solid #dbe4f3;border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink)}
+  input.t:focus,textarea.t:focus{outline:none;border-color:var(--blue)}
+  textarea.t{min-height:64px;resize:vertical}
+  .bad{border-color:#ef4444!important;box-shadow:0 0 0 2px #fecaca}
+  .sub{font-size:13.5px;font-weight:800;margin:12px 0 6px;color:#334155}
+  .cal-st{font-size:12px;font-weight:700;color:#16a34a}
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .chips.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chip{font:inherit;font-size:14px;font-weight:800;border:1.5px solid #dbe4f3;background:#fff;border-radius:10px;padding:9px 0;cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip:disabled{background:#f1f5f9;border-color:#eef2f7;color:#b6c0ce;cursor:not-allowed;text-decoration:line-through}
+  #mvRow .chip.on{background:#1d4ed8}
+  #clTimes .chip.on{background:var(--sky);border-color:var(--sky)}
+  .note{margin:6px 2px 0;font-size:12.5px;font-weight:700;color:#0369a1;min-height:0}
+  .warn{color:#dc2626}
+  .mvbox{display:none;margin-top:8px;gap:8px;grid-template-columns:1fr 1fr}
+  .mvbox.show{display:grid}
+  .mvbox input,.mvbox select{width:100%;font:inherit;font-size:15px;border:1.5px solid #dbe4f3;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
+  .tip{font-size:12.5px;color:var(--sub);margin-top:8px}
+  .pane{display:none}.pane.show{display:block}
+  .foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:50}
+  .foot .wrap{padding:0}
+  .foot .sum{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px;text-align:center;min-height:18px}
+  .foot .sum b{color:var(--blue)}
+  .go{width:100%;font:inherit;font-size:17.5px;font-weight:900;border:0;border-radius:14px;padding:15px;background:#16a34a;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.3)}
+  .toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#0f172a;color:#fff;font-weight:700;font-size:14.5px;padding:12px 16px;border-radius:12px;z-index:99;max-width:90vw;text-align:center}
+  .done{display:none;text-align:center;padding:26px 10px}
+  .done.show{display:block}
+  .done h2{display:block;font-size:20px}
+  .done p{font-size:14.5px;color:var(--sub);margin-top:8px}
+  footer{text-align:center;font-size:12px;color:#8792a6;padding:20px 0}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="/"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
+  <a class="tel" href="tel:01082934151">📞 010-8293-4151</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hi">
+    <h1>원하시는 날짜를 골라 주세요</h1>
+    <p>예약 현황이 그대로 보여요. 고르신 날짜는 대표가 확인 후 바로 연락드려 확정해 드려요.</p>
+  </div>
+
+  <section class="card">
+    <h2>서비스 <span class="req">*</span></h2>
+    <div class="svc" id="svc">
+      <button type="button" data-s="movein"><b>입주청소</b><small>이사·입주 빈집 청소</small></button>
+      <button type="button" data-s="care"><b>가전 분해세척</b><small>세탁기·에어컨 등</small></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>고객 정보</h2>
+    <label class="f" for="f-name">성함 <span class="req">*</span></label>
+    <input class="t" id="f-name" autocomplete="name" placeholder="홍길동" />
+    <label class="f" for="f-tel">연락처 <span class="req">*</span></label>
+    <input class="t" id="f-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-1234" />
+    <label class="f" for="f-area">주소 <span class="req">*</span> <small>(아파트명·동 정도만 적어도 돼요)</small></label>
+    <input class="t" id="f-area" autocomplete="street-address" placeholder="정자동 OO아파트 101동" />
+  </section>
+
+  <!-- 입주청소 -->
+  <section class="card pane" id="p-movein">
+    <h2>청소 날짜 <span class="req">*</span> <small class="cal-st" id="st-mv">예약 현황 불러오는 중…</small></h2>
+    <div id="days-mv" tabindex="-1"></div>
+    <div class="sub">청소 시작 시간 <span class="req">*</span></div>
+    <div class="chips" id="clTimes">
+      <button type="button" class="chip" data-v="8">오전 8시</button>
+      <button type="button" class="chip" data-v="9">오전 9시</button>
+      <button type="button" class="chip" data-v="10">오전 10시</button>
+      <button type="button" class="chip" data-v="11">오전 11시</button>
+      <button type="button" class="chip" data-v="12">낮 12시</button>
+      <button type="button" class="chip" data-v="13">오후 1시</button>
+    </div>
+    <p class="note" id="noonNote"></p>
+    <div class="sub">이사 날짜</div>
+    <div class="chips" id="mvRow">
+      <button type="button" class="chip" data-v="same">같은 날</button>
+      <button type="button" class="chip" data-v="other">다른 날</button>
+      <button type="button" class="chip" data-v="na">아직 미정</button>
+    </div>
+    <div class="mvbox" id="mvBox">
+      <input type="date" id="mv-date" aria-label="이사 날짜" />
+      <select id="mv-time" aria-label="이사 시간">
+        <option value="">이사 시간 (모르면 비움)</option>
+        <option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option>
+        <option value="13">오후 1시</option><option value="14">오후 2시</option><option value="15">오후 3시</option>
+        <option value="16">오후 4시</option><option value="17">오후 5시</option><option value="18">오후 6시</option>
+        <option value="19">오후 7시</option><option value="20">오후 8시</option><option value="21">오후 9시</option>
+      </select>
+    </div>
+    <p class="note" id="mvNote"></p>
+    <p class="tip">입주청소는 하루 한 집만 작업해요.</p>
+  </section>
+
+  <!-- 가전케어 -->
+  <section class="card pane" id="p-care">
+    <h2>방문 날짜 <span class="req">*</span> <small class="cal-st" id="st-ca">예약 현황 불러오는 중…</small></h2>
+    <div id="days-ca" tabindex="-1"></div>
+    <div class="sub">방문 시간대 <span class="req">*</span></div>
+    <div id="slots-ca" tabindex="-1"></div>
+    <div class="sub">맡기실 가전 <small style="font-weight:600;color:#5b6577">(여러 개 선택 가능, 모르면 건너뛰기)</small></div>
+    <div class="chips four" id="appl">
+      <button type="button" class="chip" data-v="드럼세탁기">드럼</button>
+      <button type="button" class="chip" data-v="통돌이세탁기">통돌이</button>
+      <button type="button" class="chip" data-v="건조기">건조기</button>
+      <button type="button" class="chip" data-v="빌트인세탁기">빌트인</button>
+      <button type="button" class="chip" data-v="벽걸이 에어컨">벽걸이</button>
+      <button type="button" class="chip" data-v="스탠드 에어컨">스탠드</button>
+      <button type="button" class="chip" data-v="2in1 에어컨">2in1</button>
+      <button type="button" class="chip" data-v="시스템 에어컨">시스템</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>요청사항 <small>(선택)</small></h2>
+    <textarea class="t" id="f-memo" placeholder="궁금한 점이나 전달할 내용이 있으면 적어 주세요"></textarea>
+  </section>
+
+  <section class="card done" id="done">
+    <h2>요청이 접수됐어요 🙌</h2>
+    <p>문자 창에서 <b>전송</b>까지 눌러 주시면 대표가 확인 후 바로 연락드려요.</p>
+  </section>
+
+  <footer>블링하우스 · LG전자 세척매니저 출신 대표가 직접 · <a href="/">홈페이지</a></footer>
+</main>
+
+<div class="foot"><div class="wrap">
+  <div class="sum" id="sum">서비스와 날짜를 골라 주세요</div>
+  <button type="button" class="go" id="go">📅 이 날짜로 요청하기</button>
+</div></div>
+
+<script src="assets/bh-picker.js?v=3"></script>
+<script src="assets/bh-book.js?v=2"></script>
+<script src="assets/bh-sms.js?v=4"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var DW=['일','월','화','수','목','금','토'];
+  var st={svc:'',clDate:'',clTime:'',mv:'',caDate:'',caTime:'',appl:[]};
+  function hLab(h){h=+h;return h<12?'오전 '+h+'시':h===12?'낮 12시':'오후 '+(h-12)+'시';}
+  function dLab(k){if(!k)return '';var d=new Date(k+'T12:00:00+09:00');return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일('+DW[d.getUTCDay()]+')';}
+  function toast(t){var b=document.createElement('div');b.className='toast';b.textContent=t;document.body.appendChild(b);setTimeout(function(){b.remove();},3200);}
+
+  /* 서비스 고르기 */
+  function pick(s){
+    st.svc=s;
+    document.querySelectorAll('#svc button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);});
+    $('p-movein').classList.toggle('show',s==='movein');
+    $('p-care').classList.toggle('show',s==='care');
+    $('svc').classList.remove('bad');
+    upd();
+  }
+  $('svc').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.s);});
+
+  /* 달력 (예약 현황 반영) */
+  var calMv=BHPicker.mount({mode:'movein',daysAhead:90,days:$('days-mv'),status:$('st-mv'),onChange:function(d){st.clDate=d;noonSync();mvSync();upd();}});
+  var calCa=BHPicker.mount({mode:'care',days:$('days-ca'),slots:$('slots-ca'),status:$('st-ca'),onChange:function(d,t){st.caDate=d;st.caTime=t;upd();}});
+
+  /* 청소 시작 시간 */
+  $('clTimes').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;
+    $('clTimes').querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});
+    st.clTime=b.dataset.v;$('clTimes').classList.remove('bad');mvSync();upd();});
+  function noonSync(){
+    var no=!!(st.clDate&&calMv.noonOnly(st.clDate));
+    $('clTimes').querySelectorAll('.chip').forEach(function(b){var off=no&&b.dataset.v!=='12';b.disabled=off;if(off&&b.classList.contains('on')){b.classList.remove('on');st.clTime='';}});
+    $('noonNote').textContent=no?'이 날은 오전 일정이 있어 낮 12시부터 시작할 수 있어요.':'';
+  }
+
+  /* 이사 날짜 (선택) */
+  $('mvRow').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;
+    $('mvRow').querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});
+    st.mv=b.dataset.v;$('mvBox').classList.toggle('show',st.mv!=='na');
+    $('mv-date').style.display=st.mv==='other'?'':'none';
+    $('mvBox').style.gridTemplateColumns=st.mv==='other'?'1fr 1fr':'1fr';
+    mvSync();upd();});
+  ['mv-date','mv-time'].forEach(function(id){$(id).addEventListener('change',function(){mvSync();upd();});});
+  function mvDate(){return st.mv==='same'?st.clDate:st.mv==='other'?$('mv-date').value:'';}
+  function mvBad(){ /* 같은 날 이사면 청소 시작 후 6시간 이상 여유 필요 */
+    var d=mvDate(),t=$('mv-time').value;
+    if(!d||!t||!st.clDate||!st.clTime||d!==st.clDate)return false;
+    return +t-+st.clTime<6;
+  }
+  function mvSync(){
+    var n=$('mvNote');
+    if(st.mv==='other'&&$('mv-date').value&&st.clDate&&$('mv-date').value<st.clDate){n.textContent='이사 날짜가 청소 날짜보다 빨라요. 다시 확인해 주세요.';n.className='note warn';return;}
+    if(mvBad()){n.textContent='같은 날 이사는 청소 시작 후 6시간 이상 여유가 있어야 해요. 시간을 조정해 주세요.';n.className='note warn';return;}
+    n.textContent='';n.className='note';
+  }
+  function mvText(){
+    if(st.mv==='na'||!st.mv)return '미정';
+    var d=mvDate(),t=$('mv-time').value;
+    return (d?dLab(d):'날짜 미정')+(st.mv==='same'?' (청소날과 같은 날)':'')+' '+(t?hLab(t):'시간 미정');
+  }
+
+  /* 가전 품목 */
+  $('appl').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;b.classList.toggle('on');
+    st.appl=[].map.call($('appl').querySelectorAll('.chip.on'),function(x){return x.dataset.v;});upd();});
+
+  /* 아래 요약 */
+  function upd(){
+    var s='서비스와 날짜를 골라 주세요';
+    if(st.svc==='movein'&&st.clDate)s='입주청소 · <b>'+dLab(st.clDate)+(st.clTime?' '+hLab(st.clTime)+' 시작':'')+'</b>';
+    else if(st.svc==='care'&&st.caDate)s='가전 분해세척 · <b>'+dLab(st.caDate)+(st.caTime?' '+st.caTime.replace(' 방문',''):'')+'</b>';
+    else if(st.svc)s=(st.svc==='movein'?'입주청소':'가전 분해세척')+' · 날짜를 골라 주세요';
+    $('sum').innerHTML=s;
+  }
+  ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
+
+  function body(){
+    var L=['[블링하우스 일정 요청]',
+      '서비스: '+(st.svc==='movein'?'입주청소':'가전 분해세척'),
+      '성함: '+$('f-name').value.trim(),
+      '연락처: '+$('f-tel').value.trim(),
+      '주소: '+$('f-area').value.trim()];
+    if(st.svc==='movein'){L.push('청소 날짜: '+dLab(st.clDate)+' '+hLab(st.clTime)+' 시작');L.push('이사 일정: '+mvText());}
+    else{L.push('방문 날짜: '+dLab(st.caDate)+' '+st.caTime);if(st.appl.length)L.push('가전: '+st.appl.join(', '));}
+    var m=$('f-memo').value.trim();if(m)L.push('요청사항: '+m);
+    L.push('확인 후 연락 부탁드립니다.');
+    return L.join('\n');
+  }
+
+  function flag(el,msg){el.classList.add('bad');el.scrollIntoView({behavior:'smooth',block:'center'});toast(msg);}
+  $('go').addEventListener('click',function(){
+    if(!st.svc)return flag($('svc'),'서비스를 골라 주세요');
+    if(!$('f-name').value.trim())return flag($('f-name'),'성함을 적어 주세요');
+    if($('f-tel').value.replace(/[^0-9]/g,'').length<10)return flag($('f-tel'),'연락처를 확인해 주세요');
+    if(!$('f-area').value.trim())return flag($('f-area'),'주소를 적어 주세요');
+    if(st.svc==='movein'){
+      if(!st.clDate){calMv.flag('days');return toast('청소 날짜를 골라 주세요');}
+      if(!st.clTime)return flag($('clTimes'),'청소 시작 시간을 골라 주세요');
+      if(mvBad()||(st.mv==='other'&&$('mv-date').value&&$('mv-date').value<st.clDate))return flag($('mvRow'),'이사 일정을 다시 확인해 주세요');
+    }else{
+      if(!st.caDate){calCa.flag('days');return toast('방문 날짜를 골라 주세요');}
+      if(!st.caTime){calCa.flag('slots');return toast('방문 시간대를 골라 주세요');}
+    }
+    var b=body();
+    if(window.BHBook)BHBook({svc:st.svc,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),
+      date:st.svc==='movein'?st.clDate:st.caDate,time:st.svc==='movein'?hLab(st.clTime)+' 시작':st.caTime,body:b});
+    BHSMS.send(b,toast);
+    $('done').classList.add('show');
+  });
+
+  /* ?s=movein / ?s=care 로 들어오면 미리 골라 둠 */
+  var q=(location.search.match(/[?&]s=(movein|care)/)||[])[1];
+  if(q)pick(q);
+  upd();
+})();
+</script>
+</body>
+</html>
