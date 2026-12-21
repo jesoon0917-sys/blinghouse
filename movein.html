@@ -460,6 +460,31 @@
   @media (max-width:860px){.share{grid-template-columns:1fr;gap:28px}.sh-phone{margin-left:auto;margin-right:auto}}
 #paidNone.bh-soft:not(.on){animation:bhSoftM 1.4s ease-in-out infinite}
 @keyframes bhSoftM{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
+
+  /* 조끼 작업 배너 3컷 (12/22 대표) */
+  .wb{padding:0;overflow:hidden}
+  .wb-split{display:grid;grid-template-columns:1fr 1.15fr;min-height:480px}
+  .wb-split .wb-txt{display:flex;flex-direction:column;justify-content:center;padding:56px clamp(24px,5vw,72px)}
+  .wb-split .wb-img{position:relative;min-height:320px}
+  .wb-split .wb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wb-navy{background:#0b1a3a;color:#fff}
+  .wb-soft{background:#f3f6fb;color:#0b1a3a}
+  .wb small{display:block;font-size:13px;font-weight:800;letter-spacing:.22em;opacity:.75;margin-bottom:16px}
+  .wb h3{font-size:clamp(30px,4.2vw,50px);font-weight:900;line-height:1.22;letter-spacing:-.04em}
+  .wb h3 em{font-style:normal;color:#ffd600}
+  .wb-soft h3 em{color:#2563eb}
+  .wb p{font-size:clamp(16px,1.6vw,19px);margin-top:18px;opacity:.88;line-height:1.6}
+  .wb .wb-btn{align-self:flex-start;margin-top:26px;background:#2563eb;color:#fff;font-weight:800;font-size:16px;padding:14px 22px;border-radius:12px}
+  .wb-full{position:relative;height:clamp(420px,46vw,640px)}
+  .wb-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+  .wb-full::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,58,0) 28%,rgba(11,26,58,.55) 60%,rgba(11,26,58,.93) 100%)}
+  .wb-full .wb-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;color:#fff;padding:0 20px 48px;max-width:1080px;margin:0 auto}
+  @media(max-width:760px){
+    .wb-split{grid-template-columns:1fr;min-height:0}
+    .wb-split .wb-img{order:-1;min-height:300px}
+    .wb-split .wb-txt{padding:36px 22px 40px}
+    .wb-full .wb-txt{padding-bottom:32px}
+  }
 </style>
 <script>
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
@@ -813,6 +838,18 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 </section>
 
 <!-- 2. 누가 방문하나 -->
+<!-- 조끼 작업 배너 1 -->
+<section class="wb" aria-label="블링하우스 작업 모습">
+  <div class="wb-split wb-navy">
+    <div class="wb-txt">
+      <small>BLING HOUSE</small>
+      <h3>입주청소,<br /><em>대표가 직접</em> 합니다</h3>
+      <p>하청 없이 LG전자 세척매니저 출신 대표가 직접 방문해 청소합니다.</p>
+    </div>
+    <div class="wb-img"><img src="assets/images/mv_work_man.jpg" alt="블링하우스 조끼를 입고 주방 상판을 닦는 작업자" loading="lazy" /></div>
+  </div>
+</section>
+
 <section class="lg" id="who">
   <div class="wrap lg-grid">
     <div>
@@ -882,6 +919,18 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 
 
 <!-- 4-1. 과정 공유 (v2.4) -->
+<!-- 조끼 작업 배너 2 -->
+<section class="wb" aria-label="블링하우스 입주청소 현장">
+  <div class="wb-full">
+    <img src="assets/images/mv_work_wide.jpg" alt="블링하우스 작업자들이 주방과 창문을 청소하는 모습" loading="lazy" />
+    <div class="wb-txt">
+      <small>MOVE-IN CLEANING</small>
+      <h3>새 집의 첫날을<br /><em>깨끗하게</em> 시작하세요</h3>
+      <p>서랍·후드·배수구까지 분해해서 닦습니다.</p>
+    </div>
+  </div>
+</section>
+
 <section id="share">
   <div class="wrap share">
     <div>
@@ -937,6 +986,19 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div><span class="tag">구축 이사 전</span><b>입주청소 + 세탁기·에어컨 분해세척</b><p>이전 거주자의 생활 때와 함께, 두고 간 가전 속 오염까지 같은 날 정리할 수 있습니다.</p><a href="#calc">가전 분해세척 가격 보기 →</a></div>
       <div><span class="tag">인테리어·준공 후</span><b>입주청소 + 준공청소 함께</b><p>공사 후 시멘트 가루·분진·잔여물 제거(준공청소)를 입주청소와 같은 날 함께 진행할 수 있습니다. 짐이 있는 집은 진행하지 않습니다.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- 조끼 작업 배너 3 -->
+<section class="wb" aria-label="입주청소와 가전 분해세척">
+  <div class="wb-split wb-soft">
+    <div class="wb-txt">
+      <small>BLING HOUSE</small>
+      <h3>입주청소와<br /><em>가전 분해세척</em>을 한 번에</h3>
+      <p>에어컨·세탁기를 함께 맡기면 2대부터 대당 1만원 할인됩니다.</p>
+      <a class="wb-btn" href="#calc">예상가격 알아보기</a>
+    </div>
+    <div class="wb-img"><img src="assets/images/mv_work_win.jpg" alt="블링하우스 조끼를 입고 창문을 닦는 작업자" loading="lazy" /></div>
   </div>
 </section>
 
