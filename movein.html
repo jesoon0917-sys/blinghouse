@@ -479,6 +479,34 @@
   .wb-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
   .wb-full::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,58,0) 28%,rgba(11,26,58,.55) 60%,rgba(11,26,58,.93) 100%)}
   .wb-full .wb-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;color:#fff;padding:0 20px 48px;max-width:1080px;margin:0 auto}
+  .wb-kp{position:relative;min-height:640px;background:#fff;color:#0b1a3a}
+  .wb-kp .kp-ph{position:absolute;top:0;right:0;bottom:0;width:64%}
+  .wb-kp .kp-ph img{width:100%;height:100%;object-fit:cover;object-position:25% 30%}
+  .wb-kp .kp-ph::before{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.85) 40%,rgba(255,255,255,0) 100%);z-index:1}
+  .wb-kp .kp-txt{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px 24px 60px}
+  .wb-kp .kp-logo{width:230px;margin-left:-8px}
+  .wb-kp h3{margin-top:18px;font-size:clamp(40px,5.2vw,68px);line-height:1.08}
+  .wb-kp h3 em{color:#2563eb}
+  .wb-kp .kp-sub{font-size:clamp(20px,2vw,26px);font-weight:800;opacity:1;margin-top:18px}
+  .wb-kp p{color:#475569;opacity:1;margin-top:10px}
+  .kp-cards{display:grid;grid-template-columns:repeat(4,178px);gap:14px;margin-top:32px}
+  .kp{background:rgba(255,255,255,.96);border:1.5px solid #e2e8f0;border-radius:18px;box-shadow:0 12px 28px rgba(11,26,58,.12);padding:20px 12px;text-align:center}
+  .kp svg{width:48px;height:48px;stroke:#1d4ed8;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .kp b{display:block;font-size:19px;font-weight:800;margin-top:10px;letter-spacing:-.03em}
+  .kp span{display:block;font-size:14px;font-weight:600;color:#64748b;margin-top:4px;line-height:1.4}
+  .kp.hl{background:#0b1a3a;border-color:#0b1a3a}.kp.hl b{color:#fff}.kp.hl span{color:#cbd5e1}.kp.hl svg{stroke:#ffd600}
+  @media(max-width:900px){
+    .wb-kp .kp-ph{position:relative;width:100%;height:300px}
+    .wb-kp .kp-ph::before{display:none}
+    .wb-kp .kp-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+    .wb-kp .kp-txt{padding:4px 22px 44px}
+    .wb-kp .kp-logo{width:190px}
+    .kp-cards{grid-template-columns:1fr 1fr;gap:10px}
+    .kp{display:grid;grid-template-columns:40px 1fr;column-gap:10px;text-align:left;padding:14px 12px;align-items:center}
+    .kp svg{width:38px;height:38px;grid-row:span 2}
+    .kp b{margin-top:0;font-size:16px}
+    .kp span{font-size:12.5px;margin-top:2px}
+  }
   @media(max-width:760px){
     .wb-split{grid-template-columns:1fr;min-height:0}
     .wb-split .wb-img{order:-1;min-height:300px}
@@ -989,16 +1017,17 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   </div>
 </section>
 
-<!-- 조끼 작업 배너 3 -->
-<section class="wb" aria-label="입주청소와 가전 분해세척">
-  <div class="wb-split wb-soft">
-    <div class="wb-txt">
-      <small>BLING HOUSE</small>
-      <h3>입주청소와<br /><em>가전 분해세척</em>을 한 번에</h3>
-      <p>에어컨·세탁기를 함께 맡기면 2대부터 대당 1만원 할인됩니다.</p>
-      <a class="wb-btn" href="#calc">예상가격 알아보기</a>
+<!-- 조끼 작업 배너 3: 핵심 포인트 (12/22 대표) -->
+<section class="wb" aria-label="블링하우스 핵심 포인트">
+  <div class="wb-kp">
+    <div class="kp-ph"><img src="assets/images/mv_work_wide.jpg" alt="블링하우스 조끼를 입은 작업자들이 주방과 창문을 청소하는 모습" loading="lazy" /></div>
+    <div class="kp-txt">
+      <img class="kp-logo" src="assets/images/logo_blinghouse.png" alt="블링하우스" />
+      <h3>입주청소<br /><em>가전 분해세척</em></h3>
+      <p class="kp-sub">새 집의 첫날, 분해해서 닦습니다.</p>
+      <p>LG전자 세척매니저 출신 대표가 직접<br />서랍·후드·배수구까지 꼼꼼하게</p>
+      <div class="kp-cards"><div class="kp hl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M15.5 16.5l1.7 1.7 3.3-3.3"/></svg><b>대표 직접 시공</b><span>하청 없이 LG 세척매니저 출신</span></div><div class="kp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M12 13v4"/><path d="M10.5 14.2L12 13"/></svg><b>하루 한 집</b><span>한 집에 하루를 다 씁니다</span></div><div class="kp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>정찰제 요금</b><span>분양평수 기준, 평수로 바로 계산</span></div><div class="kp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.2"/><path d="M8 6h2M14 6h2"/><path d="M10 13.5c.7-.8 1.3-.8 2 0s1.3.8 2 0"/></svg><b>가전 분해세척</b><span>에어컨·세탁기 함께 맡기면 할인</span></div></div>
     </div>
-    <div class="wb-img"><img src="assets/images/mv_work_win.jpg" alt="블링하우스 조끼를 입고 창문을 닦는 작업자" loading="lazy" /></div>
   </div>
 </section>
 
