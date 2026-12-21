@@ -1587,6 +1587,7 @@ header .hd{flex-wrap:nowrap}
   });
   $('stOpNone').onclick=function(){$('stOp').querySelectorAll('.stc-op2.on').forEach(function(r){r.classList.remove('on');r.querySelector('.ck').textContent='+';});opNone=true;opSync();};
   window.__stOpDone=function(){return opNone||st.op.length>0;};
+  if(window.PEST_FREE){var pr0=$('stOp').querySelector('[data-k="pest"]');if(pr0){pr0.classList.add('on');pr0.querySelector('.ck').textContent='✓';setTimeout(opSync,0);}}
   window.__stFlDone=function(){return true;};
   function toast(t){var e=$('stToast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   function upd(){
