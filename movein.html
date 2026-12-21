@@ -479,6 +479,17 @@
   .wb-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
   .wb-full::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,58,0) 28%,rgba(11,26,58,.55) 60%,rgba(11,26,58,.93) 100%)}
   .wb-full .wb-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;color:#fff;padding:0 20px 48px;max-width:1080px;margin:0 auto}
+  .wb-appl{background:#0b1a3a;color:#fff;padding:64px 0 68px}
+  .wb-appl h3 em{color:#ffd600}
+  .wb-appl p{max-width:720px}
+  .wa-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  .wa-grid figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#13254d}
+  .wa-grid img{width:100%;height:100%;object-fit:cover}
+  .wa-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(180deg,rgba(11,26,58,0),rgba(11,26,58,.9))}
+  .wa-grid b{display:block;font-size:21px;font-weight:800}
+  .wa-grid span{display:block;font-size:14.5px;opacity:.85;margin-top:2px}
+  .wb-appl .wb-btn{display:inline-block;background:#ffd600;color:#0b1a3a}
+  @media(max-width:760px){.wb-appl{padding:44px 0 48px}.wa-grid{grid-template-columns:1fr;gap:12px}.wa-grid b{font-size:18px}}
   .wb-kp{position:relative;min-height:640px;background:#fff;color:#0b1a3a}
   .wb-kp .kp-ph{position:absolute;top:0;right:0;bottom:0;width:64%}
   .wb-kp .kp-ph img{width:100%;height:100%;object-fit:cover;object-position:25% 30%}
@@ -832,6 +843,22 @@ body:has(.bh-down.on) .bh-arrows{display:none}
         <h2>블링하우스는<br /><em>하루 한 집만</em> 방문해 청소합니다</h2>
         <p>오전 9시에 들어가 그 집이 끝날 때까지 다른 현장으로 옮기지 않습니다. 시간에 쫓겨 서두르지 않고, 한 집에 하루를 다 씁니다.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 가전 분해세척 소개 (12/22 대표: 상단에 가전 이야기 보강) -->
+<section class="wb" aria-label="가전 분해세척">
+  <div class="wb-appl">
+    <div class="wrap">
+      <small>APPLIANCE CARE</small>
+      <h3>에어컨·세탁기도<br /><em>분해해서</em> 씻습니다</h3>
+      <p>LG전자 세척매니저 출신 대표가 직접 분해해 곰팡이·물때까지 세척합니다. 입주청소와 같은 날 함께 맡기면 2대부터 대당 1만원 할인됩니다.</p>
+      <div class="wa-grid">
+        <figure><img src="assets/images/ac_step4_fan.jpg" alt="에어컨을 분해해 송풍구를 솔로 세척하는 실제 작업" loading="lazy" /><figcaption><b>에어컨 분해세척</b><span>커버·송풍팬을 떼어내 냉각핀까지</span></figcaption></figure>
+        <figure><img src="assets/images/hero_drum_removed.jpg" alt="드럼세탁기 통을 분리해 점검하는 실제 작업" loading="lazy" /><figcaption><b>세탁기 분해세척</b><span>세탁조를 분리해 안쪽 때까지</span></figcaption></figure>
+      </div>
+      <a class="wb-btn" href="#fd-appl">가전 분해세척 예상가격 보기</a>
     </div>
   </div>
 </section>
