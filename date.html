@@ -71,6 +71,12 @@
   .rail.show{display:block}
   .rail.wa{background:#eef2ff}.rail.ac{background:#e0f2fe}
   .rail{position:relative}
+  .rail .rt{margin:2px 12px 2px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
+  .rail .rt small{font-size:12px;font-weight:700;opacity:.75}
+  .rail.wa .rt{color:#1e3a8a}.rail.ac .rt{color:#0369a1}
+  .rail .rc{display:none;margin-left:auto;font-style:normal;font-size:12px;font-weight:900;color:#fff;border-radius:999px;padding:2px 9px}
+  .rail .rc.n{display:inline-block}.rail.wa .rc{background:#1e3a8a}.rail.ac .rc{background:#0ea5e9}
+  .rail.ac{margin-top:12px}
   .rnav{display:none;position:absolute;top:50%;width:38px;height:38px;border-radius:50%;border:0;background:rgba(15,23,42,.72);color:#fff;font-size:22px;font-weight:900;cursor:pointer;z-index:2;line-height:1}
   .rnav.p{left:4px}.rnav.n{right:4px}
   @media(hover:hover) and (pointer:fine){.rnav{display:block}.rh:after{content:' (마우스로 끌어도 돼요)'}}
@@ -248,14 +254,10 @@
 
   <!-- 가전 (입주청소·가전케어 공용) -->
   <section class="card pane both" id="p-appl">
-    <h2><span id="applT">맡기실 가전</span> <small id="applS">(누르면 사진이 나와요 · 모르면 건너뛰기)</small></h2>
+    <h2><span id="applT">맡기실 가전</span> <small id="applS">(사진에서 수량을 골라 주세요 · 모르면 건너뛰기)</small></h2>
     <div class="deal" id="applDeal">🔥 가전 분해세척 <b>2대 이상 대당 1만원 할인</b> · LG전자 세척매니저 출신 대표가 직접</div>
-    <div class="cats" id="cats">
-      <button type="button" class="cat wa" data-c="wa"><b>세탁기</b><small>건조기·워시타워 포함</small><em></em></button>
-      <button type="button" class="cat ac" data-c="ac"><b>에어컨</b><small>공기청정기 포함</small><em></em></button>
-    </div>
-    <div class="rail wa" id="rail-wa"><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div><button type="button" class="rnav p" aria-label="이전">‹</button><button type="button" class="rnav n" aria-label="다음">›</button></div>
-    <div class="rail ac" id="rail-ac"><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div><button type="button" class="rnav p" aria-label="이전">‹</button><button type="button" class="rnav n" aria-label="다음">›</button></div>
+    <div class="rail wa show" id="rail-wa"><p class="rt">세탁기 <small>(건조기·워시타워 포함)</small><em class="rc"></em></p><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div><button type="button" class="rnav p" aria-label="이전">‹</button><button type="button" class="rnav n" aria-label="다음">›</button></div>
+    <div class="rail ac show" id="rail-ac"><p class="rt">에어컨 <small>(공기청정기 포함)</small><em class="rc"></em></p><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div><button type="button" class="rnav p" aria-label="이전">‹</button><button type="button" class="rnav n" aria-label="다음">›</button></div>
   </section>
 
   <section class="card">
@@ -303,7 +305,7 @@
     document.querySelectorAll('#svc button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);});
     document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('show',p.classList.contains('both')||(s==='movein'?(p.id==='p-movein'||p.classList.contains('mv')):p.id==='p-care'));});
     setTimeout(function(){if(s==='movein'){calMv.jump();}else calCa.jump();},30);
-    $('applT').textContent=s==='movein'?'가전 분해세척 함께':'맡기실 가전';$('applS').textContent=s==='movein'?'(선택 · 누르면 사진이 나와요)':'(누르면 사진이 나와요 · 모르면 건너뛰기)';
+    $('applT').textContent=s==='movein'?'가전 분해세척 함께':'맡기실 가전';$('applS').textContent=s==='movein'?'(선택 · 누르면 사진이 나와요)':'(사진에서 수량을 골라 주세요 · 모르면 건너뛰기)';
     $('svc').classList.remove('bad');
     upd();
   }
@@ -378,11 +380,9 @@
   }
   document.querySelectorAll('.rail .track').forEach(bhDrag);
   document.querySelectorAll('.rail').forEach(function(r){var tr=r.querySelector('.track');r.querySelector('.rnav.p').onclick=function(){tr.scrollBy({left:-tr.clientWidth*0.8,behavior:'smooth'});};r.querySelector('.rnav.n').onclick=function(){tr.scrollBy({left:tr.clientWidth*0.8,behavior:'smooth'});};});
-  $('cats').addEventListener('click',function(e){var b=e.target.closest('.cat');if(!b)return;var c=b.dataset.c,r=$('rail-'+c),on=!r.classList.contains('show');
-    r.classList.toggle('show',on);b.classList.toggle('open',on);});
   function applSync(){
     st.appl=[];Object.keys(IT).forEach(function(c){var sum=0;IT[c].forEach(function(x){var v=qty[x[0]]||0;if(v){st.appl.push(x[0]+' '+v+'대');sum+=v;}});
-      var em=document.querySelector('.cat.'+c+' em');em.textContent=sum;em.classList.toggle('n',sum>0);});
+      var em=document.querySelector('#rail-'+c+' .rc');if(em){em.textContent=sum?sum+'대 선택':'';em.classList.toggle('n',sum>0);}});
     upd();
   }
 
