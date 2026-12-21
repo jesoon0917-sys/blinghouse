@@ -48,13 +48,24 @@
     return busyP;
   }
 
+  /* 12/21 대표: PC에서 마우스로 좌우 끌어서 넘기기 (휴대폰은 원래대로 손가락으로 밀기) */
+  function bhDrag(tr){
+    var down=false,moved=false,x0=0,s0=0;
+    tr.style.cursor='grab';
+    tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=tr.scrollLeft;});
+    window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;tr.style.scrollSnapType='none';tr.style.cursor='grabbing';tr.style.userSelect='none';}if(moved){tr.scrollLeft=s0-dx;e.preventDefault();}});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;tr.style.cursor='grab';tr.style.userSelect='';if(moved){setTimeout(function(){tr.style.scrollSnapType='';},50);}});
+    tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    tr.addEventListener('dragstart',function(e){e.preventDefault();});
+  }
+  window.BHDrag = bhDrag;
   function mount(o) {
     var mode = o.mode || 'care', DAYS = o.daysAhead || 35;
     var WIN = mode === 'care' ? [[9, 12], [13, 16], [16, 19]] : [];
     var END_LIMIT = 21 * 60, BUF = 30, LEAD = mode === 'movein' ? 18 : 3; // 시간 단위 여유
     var busy = [], loaded = false, selD = '', selT = null;
     var daysEl = o.days, slotsEl = o.slots;
-    daysEl.classList.add('bhp-days'); if (slotsEl) slotsEl.classList.add('bhp-slots');
+    daysEl.classList.add('bhp-days'); bhDrag(daysEl); if (slotsEl) slotsEl.classList.add('bhp-slots');
     function need() { return Math.max(60, (o.need && o.need()) || 60); }
     function overlap(a, b) { for (var i = 0; i < busy.length; i++) { if (busy[i][0] < b && busy[i][1] > a) return true; } return false; }
     function moveinDay(k) { // 입주청소로 보이는 일정: 08~10시 시작, 3시간 이상

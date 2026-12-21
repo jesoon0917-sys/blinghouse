@@ -33,7 +33,7 @@
     '.bhr-rail.ac .bhr-track>.on{border-color:#0ea5e9!important;box-shadow:0 0 0 2px #0ea5e9 inset}' +
     '.bhr-nav{display:none;position:absolute;top:50%;width:38px;height:38px;border-radius:50%;border:0;background:rgba(15,23,42,.72);color:#fff;font-size:22px;font-weight:900;cursor:pointer;z-index:2;line-height:1}' +
     '.bhr-nav.p{left:4px}.bhr-nav.n{right:4px}' +
-    '@media(min-width:861px){.bhr-track>*{flex:0 0 190px!important}.bhr-nav{display:block}}';
+    '@media(min-width:861px){.bhr-track>*{flex:0 0 190px!important}}@media(hover:hover) and (pointer:fine){.bhr-nav{display:block}.bhr-rh:after{content:" (마우스로 끌어도 돼요)"}}';
   document.head.appendChild(css);
 
   var CAT = {
@@ -45,6 +45,16 @@
     return /ac_|puri/.test(src) ? 'ac' : 'wa';
   }
 
+  /* 12/21 대표: PC에서 마우스로 좌우 끌어서 넘기기 (휴대폰은 원래대로 손가락으로 밀기) */
+  function bhDrag(tr){
+    var down=false,moved=false,x0=0,s0=0;
+    tr.style.cursor='grab';
+    tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=tr.scrollLeft;});
+    window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;tr.style.scrollSnapType='none';tr.style.cursor='grabbing';tr.style.userSelect='none';}if(moved){tr.scrollLeft=s0-dx;e.preventDefault();}});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;tr.style.cursor='grab';tr.style.userSelect='';if(moved){setTimeout(function(){tr.style.scrollSnapType='';},50);}});
+    tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    tr.addEventListener('dragstart',function(e){e.preventDefault();});
+  }
   window.BHRail = function (o) {
     var box = o.box; if (!box) return;
     var items = [].slice.call(box.querySelectorAll(o.item));
@@ -59,7 +69,7 @@
       cats.appendChild(b); ems[c] = b.querySelector('em');
       var r = document.createElement('div'); r.className = 'bhr-rail ' + c;
       r.innerHTML = '<p class="bhr-rh">옆으로 밀어서 골라 주세요 →</p><div class="bhr-track"></div><button type="button" class="bhr-nav p" aria-label="이전">‹</button><button type="button" class="bhr-nav n" aria-label="다음">›</button>';
-      var tr = r.querySelector('.bhr-track');
+      var tr = r.querySelector('.bhr-track'); bhDrag(tr);
       r.querySelector('.p').onclick = function () { tr.scrollBy({ left: -tr.clientWidth * 0.8, behavior: 'smooth' }); };
       r.querySelector('.n').onclick = function () { tr.scrollBy({ left: tr.clientWidth * 0.8, behavior: 'smooth' }); };
       rails[c] = { el: r, tr: tr };

@@ -1251,8 +1251,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 </script>
 <script src="assets/hero-video.js"></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
-<script src="assets/bh-rail.js?v=1"></script>
-<script src="assets/bh-picker.js?v=5"></script>
+<script src="assets/bh-rail.js?v=2"></script>
+<script src="assets/bh-picker.js?v=6"></script>
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
@@ -1719,7 +1719,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       days.querySelectorAll('.bhp-m').forEach(function(g){var b=g.querySelector('button.bhp-d[data-k]');if(!b)return;var mm=+(b.dataset.k||'').slice(5,7);var lb=g.querySelector(':scope>small');if(lb){lb.style.color=COL[mm%COL.length];}g.style.borderLeftColor=COL[mm%COL.length];});}
     days.addEventListener('scroll',up,{passive:true});setInterval(up,600);up();}
   /* 이사 날짜: 청소와 같은 모양의 날짜 줄 (오늘부터 90일, 맨 앞 '미정') */
-  var mv=document.getElementById('mv-days'),mi=document.getElementById('mv-date');
+  var mv=document.getElementById('mv-days'),mi=document.getElementById('mv-date');if(mv&&window.BHDrag)BHDrag(mv);
   if(mv&&mi){var t0=new Date(Date.now()+9*3600000),html='<div class="bhp-m"><small>&nbsp;</small><div class="bhp-row"><button type="button" class="bhp-d" data-v="na"><small>이사일</small><b>미정</b><i></i></button></div></div>',cm=-1;
     for(var i=0;i<90;i++){var d=new Date(Date.UTC(t0.getUTCFullYear(),t0.getUTCMonth(),t0.getUTCDate()+i)),y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate(),w=d.getUTCDay(),k=y+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;
       if(m!==cm){if(cm!==-1)html+='</div></div>';html+='<div class="bhp-m"><small>'+y+'년 '+m+'월</small><div class="bhp-row">';cm=m;}

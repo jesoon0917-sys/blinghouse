@@ -64,6 +64,10 @@
   .rail{display:none;margin-top:10px;border-radius:14px;padding:8px 0 10px}
   .rail.show{display:block}
   .rail.wa{background:#eef2ff}.rail.ac{background:#e0f2fe}
+  .rail{position:relative}
+  .rnav{display:none;position:absolute;top:50%;width:38px;height:38px;border-radius:50%;border:0;background:rgba(15,23,42,.72);color:#fff;font-size:22px;font-weight:900;cursor:pointer;z-index:2;line-height:1}
+  .rnav.p{left:4px}.rnav.n{right:4px}
+  @media(hover:hover) and (pointer:fine){.rnav{display:block}.rh:after{content:' (마우스로 끌어도 돼요)'}}
   .rh{font-size:12px;font-weight:800;padding:0 12px 6px;color:#334155}
   .track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 12px 4px;-webkit-overflow-scrolling:touch}
   .it{flex:0 0 46%;max-width:180px;scroll-snap-align:start;background:#fff;border:2px solid #e2e8f0;border-radius:14px;overflow:hidden;cursor:pointer;text-align:center}
@@ -244,8 +248,8 @@
       <button type="button" class="cat wa" data-c="wa"><b>세탁기</b><small>건조기·워시타워 포함</small><em></em></button>
       <button type="button" class="cat ac" data-c="ac"><b>에어컨</b><small>공기청정기 포함</small><em></em></button>
     </div>
-    <div class="rail wa" id="rail-wa"><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div></div>
-    <div class="rail ac" id="rail-ac"><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div></div>
+    <div class="rail wa" id="rail-wa"><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div><button type="button" class="rnav p" aria-label="이전">‹</button><button type="button" class="rnav n" aria-label="다음">›</button></div>
+    <div class="rail ac" id="rail-ac"><p class="rh">옆으로 밀어서 골라 주세요 →</p><div class="track"></div><button type="button" class="rnav p" aria-label="이전">‹</button><button type="button" class="rnav n" aria-label="다음">›</button></div>
   </section>
 
   <section class="card">
@@ -272,7 +276,7 @@
   <button type="button" class="go" id="go">🧾 예상견적 확인 · 요청하기</button>
 </div></div>
 
-<script src="assets/bh-picker.js?v=5"></script>
+<script src="assets/bh-picker.js?v=6"></script>
 <script src="assets/bh-book.js?v=2"></script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-sheet.js?v=4"></script>
@@ -356,6 +360,18 @@
       tr.appendChild(d);
     });
   });
+  /* 12/21 대표: PC에서 마우스로 좌우 끌어서 넘기기 (휴대폰은 원래대로 손가락으로 밀기) */
+  function bhDrag(tr){
+    var down=false,moved=false,x0=0,s0=0;
+    tr.style.cursor='grab';
+    tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=tr.scrollLeft;});
+    window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;tr.style.scrollSnapType='none';tr.style.cursor='grabbing';tr.style.userSelect='none';}if(moved){tr.scrollLeft=s0-dx;e.preventDefault();}});
+    window.addEventListener('pointerup',function(){if(!down)return;down=false;tr.style.cursor='grab';tr.style.userSelect='';if(moved){setTimeout(function(){tr.style.scrollSnapType='';},50);}});
+    tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    tr.addEventListener('dragstart',function(e){e.preventDefault();});
+  }
+  document.querySelectorAll('.rail .track').forEach(bhDrag);
+  document.querySelectorAll('.rail').forEach(function(r){var tr=r.querySelector('.track');r.querySelector('.rnav.p').onclick=function(){tr.scrollBy({left:-tr.clientWidth*0.8,behavior:'smooth'});};r.querySelector('.rnav.n').onclick=function(){tr.scrollBy({left:tr.clientWidth*0.8,behavior:'smooth'});};});
   $('cats').addEventListener('click',function(e){var b=e.target.closest('.cat');if(!b)return;var c=b.dataset.c,r=$('rail-'+c),on=!r.classList.contains('show');
     r.classList.toggle('show',on);b.classList.toggle('open',on);});
   function applSync(){
