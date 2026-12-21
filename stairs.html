@@ -442,6 +442,12 @@
   .opt-list div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
   .opt-list div:last-child{border-bottom:0}
   .opt-list b{white-space:nowrap}
+  .opt-list div{font-size:19px;padding:16px 0;align-items:center}
+  .opt-list div>span{font-weight:900;color:#0f172a}
+  .opt-list div>b{font-weight:900;font-size:20px}
+  .opt-list .pf-old{font-size:17px}
+  .opt-list .pf-tag{font-size:14px!important;padding:2px 10px;background:#dc2626}
+  @media(max-width:560px){.opt-list div{font-size:16.5px;flex-wrap:wrap}.opt-list div>b{font-size:17px}}
   .calc select{font:inherit;font-weight:700;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
   .calc label.chk{justify-content:flex-start;gap:10px;font-weight:600;cursor:pointer}
   .calc label.chk input{width:20px;height:20px;accent-color:var(--blue)}
@@ -1243,7 +1249,7 @@ header .hd{flex-wrap:nowrap}
         </div>
         <div class="opt-list">
           <div><span>계단 화장실 청소</span><b>월 <span data-price="toilet"></span>원~</b></div>
-          <div><span>승강기 내부 청소</span><b>월 +<span data-price="lift"></span>원</b></div>
+          <div><span>승강기 내부 청소</span><b>월 <span data-price="lift"></span>원</b></div>
           <div><span>정기 해충방제</span><b>월 +<span data-price="pest"></span>원</b></div>
         </div>
       </div>
