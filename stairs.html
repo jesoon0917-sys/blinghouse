@@ -609,6 +609,14 @@
 @keyframes bhSoft{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
 .stc-op2{cursor:pointer}
 
+.stc-cyc{display:flex;align-items:center;gap:10px;background:#fff;color:#0f172a;border-radius:14px;padding:12px 14px;margin-bottom:16px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.stc-cyc .cy-ic{font-size:24px;flex:none}
+.stc-cyc div{flex:1;min-width:0;line-height:1.35}
+.stc-cyc small{display:block;font-size:11.5px;font-weight:800;color:#dc2626}
+.stc-cyc b{display:block;font-size:16px;font-weight:900}
+.stc-cyc span{display:block;font-size:12px;color:#64748b;font-weight:600}
+.stc-cyc em{flex:none;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#dc2626;border-radius:999px;padding:4px 10px}
+
 .opc .dl{position:absolute;left:0;right:0;bottom:0;font-style:normal;background:linear-gradient(transparent,rgba(127,29,29,.92) 35%);color:#fff;font-weight:900;font-size:14px;line-height:1.2;padding:18px 4px 7px;letter-spacing:-.03em}
 .opc .dl small{display:block;font-size:12px;font-weight:900;color:#fde047}
 .opc .rb{font-size:13px!important}
@@ -1345,17 +1353,16 @@ header .hd{flex-wrap:nowrap}
             <label for="s-memo">추가로 알려주실 내용 <small>(선택)</small></label>
             <textarea id="s-memo" placeholder="필로티 주차장 있어요, 거미줄이 많아요"></textarea>
           </div>
-          <h4>② 방문 주기</h4>
-          <div class="stc-card stc-info"><div><b>주 1회 정기 방문 (월 4회)</b><span>월요일부터 정해진 구역을 순서대로 대표가 직접 방문</span></div><em>기본 적용</em></div>
           <ul class="stc-notes">
             <li>안내 금액은 공급가액이에요. 매달 1일~말일 서비스 후 다음 달 1일에 결제해요.</li>
             <li>기본 작업: 계단·복도 쓸기와 닦기, 거미줄 제거, 출입문 유리·손잡이·우편함·난간·창틀 먼지 관리</li>
-            <li>엘리베이터 내부, 필로티 주차장 바닥, 분리수거장 주변 정리 포함 · 물청소와 적재물 정리는 하지 않아요.</li>
+            <li>필로티 주차장 바닥, 분리수거장 주변 정리 포함 (승강기 내부는 옵션) · 물청소와 적재물 정리는 하지 않아요.</li>
             <li>현장 확인은 대표가 그날 작업을 마친 뒤 오후 늦게 방문해요. 방문 시간은 연락드려 협의해요.</li>
             <li>해지는 그달 말일 7일 전까지 알려 주시면 돼요.</li>
           </ul>
         </div>
         <aside class="stc-r">
+          <div class="stc-cyc"><span class="cy-ic">📅</span><div><small>방문 주기</small><b>주 1회 정기 방문 (월 4회)</b><span>월요일부터 정해진 구역을 순서대로 대표가 직접 방문</span></div><em>기본 적용</em></div>
           <p class="stc-t">내 예상 금액</p>
           <ul id="stList"></ul>
           <div class="stc-tot"><span>월 예상 금액 (주 1회)</span><b id="stTot">70,000원</b></div>
