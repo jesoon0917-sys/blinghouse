@@ -524,6 +524,14 @@
     .wb-split .wb-txt{padding:36px 22px 40px}
     .wb-full .wb-txt{padding-bottom:32px}
   }
+.sale-bd{position:absolute;right:18px;top:50%;width:104px;height:104px;margin-top:-52px;transform:rotate(-10deg);z-index:2;filter:drop-shadow(0 6px 12px rgba(120,0,0,.35));animation:saleGlow 3s ease-in-out infinite}
+.sale-bd svg{position:absolute;inset:0;width:100%;height:100%}
+.sale-bd em{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;color:#be123c;font-size:15px;font-weight:900;line-height:1.05;letter-spacing:-.02em}
+.sale-bd em b{font-size:26px;color:#e11d48;letter-spacing:-.04em}
+@keyframes saleGlow{0%,100%{filter:drop-shadow(0 6px 12px rgba(120,0,0,.35))}50%{filter:drop-shadow(0 0 14px rgba(255,236,140,.95))}}
+@media (max-width:520px){.sale-bd{width:78px;height:78px;margin-top:-39px;right:10px}.sale-bd em{font-size:11.5px}.sale-bd em b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.sale-bd{animation:none}}
+.bh-est .deal-lg{padding-right:132px!important}@media (max-width:520px){.bh-est .deal-lg{padding-right:92px!important}}
 </style>
 <script>
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 (요금표·계산기·상담창 자동 반영) ===== */
@@ -1137,7 +1145,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 
 
   <div id="fd-appl" class="plain-sec"><div class="appl-hd"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><a class="appl-down" href="#applDone">아래에서 예상견적 보기 <i>↓</i></a></div>
-  <div class="deal deal-lg" id="dealLg"><span class="lgb">LG전자 세척매니저 출신 대표가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 2대 이상 맡기시면 <b>대당 1만원 할인</b></span><small>2대 2만원 · 3대 3만원 · 4대 4만원 할인</small></div>
+  <div class="deal deal-lg" id="dealLg"><span class="sale-bd" aria-label="할인행사중"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="100.0,50.0 93.3,57.6 97.0,67.1 88.1,72.0 88.3,82.1 78.3,83.7 75.0,93.3 65.0,91.3 58.7,99.2 50.0,94.0 41.3,99.2 35.0,91.3 25.0,93.3 21.7,83.7 11.7,82.1 11.9,72.0 3.0,67.1 6.7,57.6 0.0,50.0 6.7,42.4 3.0,32.9 11.9,28.0 11.7,17.9 21.7,16.3 25.0,6.7 35.0,8.7 41.3,0.8 50.0,6.0 58.7,0.8 65.0,8.7 75.0,6.7 78.3,16.3 88.3,17.9 88.1,28.0 97.0,32.9 93.3,42.4" fill="#ffe066"/><circle cx="50" cy="50" r="38" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3 3"/></svg><em><b>할인</b>행사중</em></span><span class="lgb">LG전자 세척매니저 출신 대표가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 2대 이상 맡기시면 <b>대당 1만원 할인</b></span><small>2대 2만원 · 3대 3만원 · 4대 4만원 할인</small></div>
   <div class="card" id="appl"></div>
   <button type="button" class="done-btn" id="applDone">가전 필요없음 · 예상견적 보기</button>
   </div>
