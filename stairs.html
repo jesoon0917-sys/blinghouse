@@ -603,6 +603,19 @@
 @keyframes bhSoft{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
 .stc-op2{cursor:pointer}
 
+.op-sws{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.op-sw .ot{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.op-sw .ot b{font-size:15px;font-weight:800}
+.op-sw .ot small{font-size:12.5px}
+.op-sw .ot small i{font-style:normal}
+.op-sw.op-pest{border-color:#10b981}
+.op-sw.op-pest.on{border-color:#10b981;background:#f0fdf4}.op-sw.op-pest.on .sw{background:#10b981}
+.op-sw .pf-tag{font-size:13px!important;padding:1px 9px;background:#dc2626}
+
+.stc-op2 .op-ic{position:relative;width:64px;height:64px;flex:none;border-radius:10px;overflow:hidden;display:block}
+.stc-op2 .op-ic svg{width:100%;height:100%;display:block}
+.stc-op2 .op-ic em{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-style:normal;font-size:9.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
 .pest-free{flex-direction:row!important;align-items:center;gap:14px!important}
 .pest-free .pf-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .pf-gift{flex:none;width:96px;height:96px;display:block}
@@ -762,6 +775,7 @@ section.pest .pest-free{max-width:620px;margin:14px auto 6px}
     f6:90000,     /* 6층 */
     /* 7층 이상: 현장 확인 후 협의 (정찰가 없음) */
     toilet:20000, /* 계단 화장실 옵션 (1곳~) */
+    lift:10000,   /* 승강기(엘리베이터) 내부 청소 옵션 */
     pest:20000    /* 정기 해충방제 옵션 */
   };
   /* ===== 해충방제 무상 이벤트: 2027년 1월 31일까지 계약 고객은 계약기간 내내 무료 (2월 1일 0시부터 자동으로 원래 요금) ===== */
@@ -1029,7 +1043,7 @@ header .hd{flex-wrap:nowrap}
       </div>
       <div class="scope-card">
         <h3>🚪 현관·공용부 <small class="inc">기본</small></h3>
-        <ul><li>현관·필로티 낙엽·흙먼지</li><li>필로티 주차장 바닥 쓸기·거미줄 제거</li><li>엘리베이터 내부 벽면·바닥</li><li>현관 앞·분리수거장 주변 정리</li><li>출입문 유리·손잡이, 우편함·난간 먼지</li><li>계단 창틀·초인종 (유리 전체 제외)</li></ul>
+        <ul><li>현관·필로티 낙엽·흙먼지</li><li>필로티 주차장 바닥 쓸기·거미줄 제거</li><li>승강기 내부 청소는 옵션 (월 +<span data-price="lift"></span>원)</li><li>현관 앞·분리수거장 주변 정리</li><li>출입문 유리·손잡이, 우편함·난간 먼지</li><li>계단 창틀·초인종 (유리 전체 제외)</li></ul>
       </div>
       <div class="scope-card">
         <h3>🚻 계단 화장실 <small class="opt">옵션</small></h3>
@@ -1229,6 +1243,7 @@ header .hd{flex-wrap:nowrap}
         </div>
         <div class="opt-list">
           <div><span>계단 화장실 청소</span><b>월 <span data-price="toilet"></span>원~</b></div>
+          <div><span>승강기 내부 청소</span><b>월 +<span data-price="lift"></span>원</b></div>
           <div><span>정기 해충방제</span><b>월 +<span data-price="pest"></span>원</b></div>
         </div>
       </div>
@@ -1251,20 +1266,14 @@ header .hd{flex-wrap:nowrap}
               <div class="flr-row"><span><b>층수</b><small>필로티층 포함</small></span><div class="flr-st"><button type="button" id="fl-up-m" aria-label="층 빼기">−</button><em id="fl-up">4층</em><button type="button" id="fl-up-p" aria-label="층 더하기">+</button></div></div>
               <button type="button" class="flr-base" id="fl-base" aria-pressed="false"><span class="sw"></span>지하층 있음 <small>(있으면 1층 더해져요)</small></button>
               <button type="button" class="flr-base" id="fl-park" aria-pressed="false" style="margin-top:8px"><span class="sw"></span>지하주차장 있음 <small>(현장 확인용)</small></button>
+              <div class="op-sws" id="stOp"><button type="button" class="flr-base op-sw op-pest" data-k="pest" aria-pressed="false"><span class="sw"></span><span class="ot"><b>해충방제 동시 진행</b><small>월 +<i data-price="pest"></i>원</small></span></button><button type="button" class="flr-base op-sw" data-k="toilet" aria-pressed="false"><span class="sw"></span><span class="ot"><b>계단 화장실 청소</b><small>월 +<i data-price="toilet"></i>원~ (1개 기준, 크기에 따라 추가)</small></span></button><button type="button" class="flr-base op-sw" data-k="lift" aria-pressed="false"><span class="sw"></span><span class="ot"><b>승강기 내부 청소</b><small>월 +<i data-price="lift"></i>원 (벽면·바닥·버튼·거울)</small></span></button></div>
             </div>
             <p class="stc-flsum" id="s-flsum">필로티 1층도 층수에 넣어 주세요. 지하가 있으면 1층이 더해져요.</p>
+            <div class="pest-free"><span class="pf-gift" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="gfB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient><linearGradient id="gfL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="gfR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient><radialGradient id="gfG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs><circle class="gf-glow" cx="60" cy="50" r="48" fill="url(#gfG)"/><rect x="22" y="56" width="76" height="54" rx="5" fill="url(#gfB)"/><rect x="52" y="56" width="16" height="54" fill="url(#gfR)"/><rect x="22" y="56" width="76" height="6" fill="#7f1d1d" opacity=".35"/><g class="gf-lid"><rect x="16" y="40" width="88" height="18" rx="4" fill="url(#gfL)"/><rect x="51" y="40" width="18" height="18" fill="url(#gfR)"/><path d="M60 40 C46 22 26 26 34 36 C38 41 50 41 60 40Z" fill="url(#gfR)"/><path d="M60 40 C74 22 94 26 86 36 C82 41 70 41 60 40Z" fill="url(#gfR)"/><circle cx="60" cy="39" r="5" fill="#d97706"/></g><path class="gf-sp s1" d="M100 18 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#fbbf24"/><path class="gf-sp s2" d="M16 20 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2z" fill="#fbbf24"/><path class="gf-sp s3" d="M108 58 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#fde68a"/></svg></span><div class="pf-tx"><b>해충방제 무상 서비스 · <em class="pf-big">연간 24만원 할인</em></b><span>월 20,000원 × 12개월 = 240,000원 혜택!<br /><em>2027년 1월 말일</em>까지 계약하신 모든 고객님께 <em>계약기간 내내</em> 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</span></div></div>
             <label>현장 확인 방문 희망일 <small>(선택)</small></label>
             <input type="hidden" id="s-date" />
             <div id="s-days" tabindex="-1"></div>
             <div id="s-slots"></div>
-            <div class="op-wrap" id="stOpWrap" data-blink="1" data-nofinger="1">
-            <div class="op-hd"><label>추가 옵션 <small>(필요한 것만 눌러 주세요)</small></label><button type="button" class="op-none" id="stOpNone">필요없음</button></div>
-            <div class="pest-free"><span class="pf-gift" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="gfB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient><linearGradient id="gfL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="gfR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient><radialGradient id="gfG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs><circle class="gf-glow" cx="60" cy="50" r="48" fill="url(#gfG)"/><rect x="22" y="56" width="76" height="54" rx="5" fill="url(#gfB)"/><rect x="52" y="56" width="16" height="54" fill="url(#gfR)"/><rect x="22" y="56" width="76" height="6" fill="#7f1d1d" opacity=".35"/><g class="gf-lid"><rect x="16" y="40" width="88" height="18" rx="4" fill="url(#gfL)"/><rect x="51" y="40" width="18" height="18" fill="url(#gfR)"/><path d="M60 40 C46 22 26 26 34 36 C38 41 50 41 60 40Z" fill="url(#gfR)"/><path d="M60 40 C74 22 94 26 86 36 C82 41 70 41 60 40Z" fill="url(#gfR)"/><circle cx="60" cy="39" r="5" fill="#d97706"/></g><path class="gf-sp s1" d="M100 18 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#fbbf24"/><path class="gf-sp s2" d="M16 20 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2z" fill="#fbbf24"/><path class="gf-sp s3" d="M108 58 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#fde68a"/></svg></span><div class="pf-tx"><b>해충방제 무상 서비스 · <em class="pf-big">연간 24만원 할인</em></b><span>월 20,000원 × 12개월 = 240,000원 혜택!<br /><em>2027년 1월 말일</em>까지 계약하신 모든 고객님께 <em>계약기간 내내</em> 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</span></div></div>
-            <div class="stc-ops" id="stOp">
-              <div class="stc-op2" data-k="pest" role="button" tabindex="0"><img src="assets/images/pest_roach.jpg" alt="해충방제" loading="lazy" /><span class="tx"><b>해충방제 동시 진행 <i class="hot">많이 선택</i></b><small>기어다니는 해충·날벌레 약제를 번갈아 사용</small><em>월 +<i data-price="pest"></i>원</em></span><span class="ck">+</span></div>
-              <div class="stc-op2" data-k="toilet" role="button" tabindex="0"><img src="assets/images/opt_toilet.jpg" alt="계단 화장실 청소" loading="lazy" /><span class="tx"><b>계단 화장실 청소</b><small>화장실 1개 기준 · 크기에 따라 추가금</small><em>월 +<i data-price="toilet"></i>원~</em></span><span class="ck">+</span></div>
-            </div>
-            </div>
             <label for="s-memo">추가로 알려주실 내용 <small>(선택)</small></label>
             <textarea id="s-memo" placeholder="필로티 주차장 있어요, 거미줄이 많아요"></textarea>
           </div>
@@ -1345,7 +1354,7 @@ header .hd{flex-wrap:nowrap}
       <details><summary>대형 폐기물도 치워주시나요?</summary><p>대형 폐기물 수거·배출 대행은 기본에 포함되지 않아 별도로 협의합니다.</p></details>
       <details><summary>오래 방치된 건물도 가능한가요?</summary><p>가능합니다. 다만 오염이 심하면 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용 여부를 먼저 안내합니다.</p></details>
       <details><summary>겨울에도 물걸레를 하나요?</summary><p>한파 때는 계단이 얼지 않도록 물 사용을 줄이고, 건조 상태를 확인하며 작업합니다.</p></details>
-      <details><summary>엘리베이터와 필로티 주차장도 청소하나요?</summary><p>네. 엘리베이터 내부 측면 벽면과 바닥 청소, 필로티 주차장 바닥 쓸기와 거미줄 제거가 기본에 포함됩니다. 물청소는 하지 않습니다.</p></details>
+      <details><summary>엘리베이터와 필로티 주차장도 청소하나요?</summary><p>네. 엘리베이터 내부 청소는 월 10,000원 옵션으로 선택하실 수 있고, 필로티 주차장 바닥 쓸기와 거미줄 제거가 기본에 포함됩니다. 물청소는 하지 않습니다.</p></details>
       <details><summary>결제와 해지는 어떻게 하나요?</summary><p>매월 1일부터 말일까지 관리하고 다음 달 1일에 결제합니다. 해지는 그달 말일 7일 전까지 알려 주시면 됩니다. 세금계산서는 발행할 수 없고 현금영수증은 발행합니다.</p></details>
       <details><summary>방문 요일을 정할 수 있나요?</summary><p>월요일부터 정해진 구역을 순서대로 돌며 방문해, 요일·시간 지정은 어렵습니다. 순회 일정에 따라 요일이 바뀔 수 있습니다.</p></details>
       <details><summary>견적 문의 때 무엇을 알려드리면 되나요?</summary><p>건물 위치(장안구 동 이름), 층수(지하 포함)와 엘리베이터 유무, 계단 화장실·해충방제 옵션 필요 여부를 알려주시면 바로 월 관리비를 안내해 드립니다.</p></details>
@@ -1442,8 +1451,8 @@ header .hd{flex-wrap:nowrap}
       {k:['적재','짐','물건','자전거','박스'],a:['계단실에 쌓아 둔 물건은 치워 가며 청소하지 않아요. 물건이 없는 공간을 기준으로 관리합니다.']},
       {k:['요일','무슨 요일','몇 시','몇시','시간 지정'],a:['월요일부터 정해진 구역을 순서대로 돌며 방문해서, 요일·시간 지정은 어려워요. 순회 일정에 따라 요일이 바뀔 수 있어요.']},
       {k:['지역','어디','오시','조원','영화','송죽','정자','율전','천천','파장','연무','장안','팔달','권선','영통'],a:['계단청소는 수원시 장안구 전용이에요(조원동·영화동·송죽동·정자동·율전동·천천동·파장동·연무동 등). 다른 지역은 전화로 먼저 확인해 주세요.'],l:'tel'},
-      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 방문 기준 월 요금은 지하와 필로티를 포함한 층수로 정해져요. 4층 이하는 '+W('f4')+', 5층은 '+W('f5')+', 6층은 '+W('f6')+'이고, 7층 이상은 현장을 확인한 뒤 협의해요. 옵션으로 계단 화장실 청소는 월 '+W('toilet')+'부터, 해충방제는 '+(PEST_FREE?PW():'월 '+W('pest')+'이 더해져요')+'.'],l:'price'},
-      {k:['범위','뭐 해','무엇','어디까지','포함','우편함','유리','손잡이','난간','창틀','초인종','현관','분리수거','낙엽'],a:['기본 관리는 계단·복도 쓸기와 물걸레, 거미줄 제거, 필로티 주차장 쓸기, 엘리베이터 내부 벽면·바닥, 현관 앞·분리수거장 주변 정리, 출입문 유리·손잡이·우편함·난간·창틀·초인종 먼지 관리예요. 매주 작업 영상도 보내드려요.']},
+      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 방문 기준 월 요금은 지하와 필로티를 포함한 층수로 정해져요. 4층 이하는 '+W('f4')+', 5층은 '+W('f5')+', 6층은 '+W('f6')+'이고, 7층 이상은 현장을 확인한 뒤 협의해요. 옵션으로 계단 화장실 청소는 월 '+W('toilet')+'부터, 승강기 내부 청소는 월 '+W('lift')+', 해충방제는 '+(PEST_FREE?PW():'월 '+W('pest')+'이 더해져요')+'.'],l:'price'},
+      {k:['범위','뭐 해','무엇','어디까지','포함','우편함','유리','손잡이','난간','창틀','초인종','현관','분리수거','낙엽'],a:['기본 관리는 계단·복도 쓸기와 물걸레, 거미줄 제거, 필로티 주차장 쓸기, 현관 앞·분리수거장 주변 정리, 출입문 유리·손잡이·우편함·난간·창틀·초인종 먼지 관리예요. 매주 작업 영상도 보내드려요.']},
       {k:['더러','오염','방치','심한'],a:['오래 방치된 건물도 가능해요. 다만 첫 방문 때 집중 정리가 필요하면 현장 확인 후 추가 비용 여부를 먼저 안내드립니다.'],l:'kakao'},
       {k:['대표','직접','하청','알바','누가','경력'],a:['하청·알바 없이 대표가 직접 매주 방문해요. 승강기 유지보수 14년 경력과 해충퇴치 교육 이수 이력이 있습니다.']},
       {k:['예약','시작','상담','문의','신청'],a:['건물 위치(장안구 동 이름), 층수와 엘리베이터 유무, 화장실·해충방제 옵션 필요 여부를 알려주시면 월 관리비를 바로 안내드려요.'],l:'kakao,tel'},
@@ -1563,7 +1572,7 @@ header .hd{flex-wrap:nowrap}
 (function(){
   var $=function(id){return document.getElementById(id);};if(!$('calc'))return;
   var won=function(n){return n.toLocaleString('ko-KR')+'원';};
-  var NAMES={pest:'해충방제',toilet:'계단 화장실 청소'};
+  var NAMES={pest:'해충방제',toilet:'계단 화장실 청소',lift:'승강기 내부 청소'};
   var st={k:'f4',v:'',op:[]}, opNone=false, up=4, dn=0;
   pestPromo();
   if(PEST_FREE)NAMES.pest='해충방제(무상 이벤트)';
@@ -1580,14 +1589,12 @@ header .hd{flex-wrap:nowrap}
   $('fl-base').onclick=function(){dn=dn?0:1;this.classList.toggle('on',!!dn);this.setAttribute('aria-pressed',dn?'true':'false');window.__flAt=Date.now();flr();upd();};
   var park=0;$('fl-park').onclick=function(){park=park?0:1;this.classList.toggle('on',!!park);this.setAttribute('aria-pressed',park?'true':'false');window.__flAt=Date.now();upd();};
   flr();
-  function opSync(){st.op=[];$('stOp').querySelectorAll('.stc-op2').forEach(function(r){if(r.classList.contains('on'))st.op.push(r.dataset.k);});if(st.op.length)opNone=false;$('stOpNone').classList.toggle('on',opNone);upd();}
-  $('stOp').querySelectorAll('.stc-op2').forEach(function(r){
-    function tg(){var on=!r.classList.contains('on');r.classList.toggle('on',on);r.querySelector('.ck').textContent=on?'✓':'+';opSync();}
-    r.onclick=tg;r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}};
+  function opSync(){st.op=[];$('stOp').querySelectorAll('.op-sw').forEach(function(r){if(r.classList.contains('on'))st.op.push(r.dataset.k);});upd();}
+  $('stOp').querySelectorAll('.op-sw').forEach(function(r){
+    r.onclick=function(){var on=!r.classList.contains('on');r.classList.toggle('on',on);r.setAttribute('aria-pressed',on?'true':'false');opSync();};
   });
-  $('stOpNone').onclick=function(){$('stOp').querySelectorAll('.stc-op2.on').forEach(function(r){r.classList.remove('on');r.querySelector('.ck').textContent='+';});opNone=true;opSync();};
-  window.__stOpDone=function(){return opNone||st.op.length>0;};
-  if(window.PEST_FREE){var pr0=$('stOp').querySelector('[data-k="pest"]');if(pr0){pr0.classList.add('on');pr0.querySelector('.ck').textContent='✓';setTimeout(opSync,0);}}
+  window.__stOpDone=function(){return true;};
+  if(window.PEST_FREE){var pr0=$('stOp').querySelector('[data-k="pest"]');if(pr0){pr0.classList.add('on');pr0.setAttribute('aria-pressed','true');setTimeout(opSync,0);}}
   window.__stFlDone=function(){return true;};
   function toast(t){var e=$('stToast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   function upd(){
@@ -1653,8 +1660,6 @@ header .hd{flex-wrap:nowrap}
     if(!areaOk){if(document.activeElement!==A||now-areaAt>=2000){areaOk=true;if(document.activeElement===A)A.blur();}else return A;}
     if(!flOk){if(!flStart)flStart=now;var la=Math.max(flStart,window.__flAt||0);if(now-la>=((window.__flAt||0)>flStart?2000:3000))flOk=true;else return $('fl-up-p');}
     if(!$('s-date').value)return $('s-days');
-    if(!window.__stOpDone()){$('stOpNone').classList.add('bh-soft');return $('stOpWrap');}
-    $('stOpNone').classList.remove('bh-soft');
     return BHGuide.sendBtn($('stKakao'));
   }});
 })();
