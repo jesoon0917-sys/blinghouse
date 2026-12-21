@@ -609,6 +609,9 @@
 @keyframes bhSoft{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
 .stc-op2{cursor:pointer}
 
+.op-descs{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.op-descs .op-desc{margin-top:0}
+
 .stc-cyc{display:flex;align-items:center;gap:10px;background:#fff;color:#0f172a;border-radius:14px;padding:12px 14px;margin-bottom:16px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .stc-cyc .cy-ic{font-size:24px;flex:none}
 .stc-cyc div{flex:1;min-width:0;line-height:1.35}
@@ -1668,15 +1671,18 @@ header .hd{flex-wrap:nowrap}
     toilet:['계단 화장실 청소','공용 화장실의 변기·바닥·세면대·거울을 청소합니다. 화장실 1개 기준 월 '+W('toilet')+'이고, 크기와 상태에 따라 추가될 수 있어요.'],
     lift:['승강기 내부 청소','엘리베이터 안 벽면·바닥·버튼·거울의 먼지와 손때를 닦습니다. 월 '+W('lift')+' 추가예요.']};
   var pfBox=$('calc').querySelector('.pest-free'),pfGift=pfBox?pfBox.querySelector('.pf-gift').outerHTML:'';if(pfBox)pfBox.remove();
-  function opDesc(k,on){var d=$('stOpDesc');d.hidden=false;
-    if(k==='pest'&&window.PEST_FREE){d.className='op-desc pest-free pf-merged'+(on?' on':'');d.innerHTML=pfGift+'<div class="pf-tx"><b>해충방제 동시 진행 '+(on?'<span>선택됨</span>':'<span class="off">선택 안 함</span>')+'</b><b class="pf-t2">무상 서비스 · <em class="pf-big">연간 24만원 할인</em></b><span>월 20,000원 × 12개월 = 240,000원 혜택!<br /><em>2027년 1월 말일</em>까지 계약하신 모든 고객님께 <em>계약기간 내내</em> 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</span><p>매주 청소가 끝난 뒤 실내용(롱다운 플러스)·실외용(하이킬 유제) 약제를 계절에 맞춰 번갈아 뿌려 내성을 줄입니다.</p></div>';return;}
-    d.className='op-desc'+(on?' on':'');d.innerHTML='<b>'+OPD[k][0]+(on?' <span>선택됨</span>':' <span class="off">선택 안 함</span>')+'</b><p>'+OPD[k][1]+'</p>';}
+  function opDesc(){var d=$('stOpDesc'),h='';d.hidden=false;d.className='op-descs';
+    $('stOp').querySelectorAll('.opc').forEach(function(r){var k=r.dataset.k,on=r.classList.contains('on');
+      if(k==='pest'&&window.PEST_FREE){h+='<div class="op-desc pest-free pf-merged'+(on?' on':'')+'">'+pfGift+'<div class="pf-tx"><b>해충방제 동시 진행 '+(on?'<span>선택됨</span>':'<span class="off">선택 안 함</span>')+'</b><b class="pf-t2">무상 서비스 · <em class="pf-big">연간 24만원 할인</em></b><span>월 20,000원 × 12개월 = 240,000원 혜택!<br /><em>2027년 1월 말일</em>까지 계약하신 모든 고객님께 <em>계약기간 내내</em> 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</span><p>'+OPD.pest[1].split(' 2027')[0]+'</p></div></div>';return;}
+      if(!on)return;
+      h+='<div class="op-desc on"><b>'+OPD[k][0]+' <span>선택됨</span></b><p>'+OPD[k][1]+'</p></div>';});
+    d.innerHTML=h;d.hidden=!h;}
   function opSync(){st.op=[];$('stOp').querySelectorAll('.opc').forEach(function(r){if(r.classList.contains('on'))st.op.push(r.dataset.k);});upd();}
   $('stOp').querySelectorAll('.opc').forEach(function(r){
-    r.onclick=function(){var on=!r.classList.contains('on');r.classList.toggle('on',on);r.setAttribute('aria-pressed',on?'true':'false');opDesc(r.dataset.k,on);opSync();};
+    r.onclick=function(){var on=!r.classList.contains('on');r.classList.toggle('on',on);r.setAttribute('aria-pressed',on?'true':'false');opDesc();opSync();};
   });
   window.__stOpDone=function(){return true;};
-  if(window.PEST_FREE){var pr0=$('stOp').querySelector('.opc[data-k="pest"]');if(pr0){pr0.classList.add('on');pr0.setAttribute('aria-pressed','true');setTimeout(function(){opSync();opDesc('pest',true);},0);}}
+  if(window.PEST_FREE){var pr0=$('stOp').querySelector('.opc[data-k="pest"]');if(pr0){pr0.classList.add('on');pr0.setAttribute('aria-pressed','true');setTimeout(function(){opSync();opDesc();},0);}}
   window.__stFlDone=function(){return true;};
   function toast(t){var e=$('stToast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   function upd(){
