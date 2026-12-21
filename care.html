@@ -513,6 +513,22 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
 <style>.bh-est #list .card{display:grid;grid-template-columns:1fr 1fr}.bh-est #list .item{display:grid;grid-template-columns:44px 1fr;grid-template-rows:1fr auto;column-gap:8px;row-gap:6px;align-items:start;padding:9px 9px;border-top:1px solid var(--line)}.bh-est #list .item:nth-child(-n+2){border-top:0}.bh-est #list .item:nth-child(2n){border-left:1px solid var(--line)}.bh-est #list .item img{width:44px;height:44px;border-radius:10px}.bh-est #list .item b{font-size:13.5px;line-height:1.25;word-break:keep-all}.bh-est #list .item .pr{font-size:13.5px;margin-top:1px}.bh-est #list .item .pr small{display:block;margin-left:0;font-size:11.5px;font-weight:600}.bh-est #list .item .note{font-size:11px;line-height:1.35;margin-top:3px}.bh-est #list .item .step{grid-column:1/-1;justify-content:space-between;padding:2px}.bh-est #list .item .step button{width:30px;height:30px}@media(min-width:861px){.bh-est #list .item{grid-template-columns:64px 1fr;padding:12px}.bh-est #list .item img{width:64px;height:64px}.bh-est #list .item b{font-size:15px}.bh-est #list .item .note{display:block;font-size:12px}}</style>
+<style>/* 가전 분해세척 3컷 소개 (12/22 대표, movein과 동일) */
+.wb-appl{background:#0b1a3a;color:#fff;padding:64px 0 68px}
+.wb-appl small{display:block;font-size:13px;font-weight:800;letter-spacing:.22em;opacity:.75;margin-bottom:16px}
+.wb-appl h3{font-size:clamp(30px,4.2vw,50px);font-weight:900;line-height:1.22;letter-spacing:-.04em;color:#fff}
+.wb-appl h3 em{font-style:normal;color:#ffd600}
+.wb-appl p{font-size:clamp(16px,1.6vw,19px);margin-top:18px;opacity:.88;line-height:1.6;max-width:720px}
+.wb-appl .wb-btn{display:inline-block;margin-top:26px;background:#ffd600;color:#0b1a3a;font-weight:800;font-size:16px;padding:14px 22px;border-radius:12px}
+.wb-appl .wa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.wb-appl .wa-grid figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#13254d;margin:0}
+.wb-appl .wa-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.wb-appl .wa-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(180deg,rgba(11,26,58,0),rgba(11,26,58,.9))}
+.wb-appl .wa-grid b{display:block;font-size:19px;font-weight:800}
+.wb-appl .wa-grid span{display:block;font-size:14.5px;opacity:.85;margin-top:2px}
+@media(max-width:760px){.wb-appl{padding:44px 0 48px}.wb-appl .wa-grid{grid-template-columns:1fr;gap:12px}.wb-appl .wa-grid b{font-size:18px}}
+</style>
+
 </head>
 <body data-theme="care">
 
@@ -577,6 +593,23 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
 </section>
 
+
+<!-- 가전 분해세척 소개 (12/22 대표: 상단에 가전 이야기 보강) -->
+<section class="wb" style="padding:0" aria-label="가전 분해세척">
+  <div class="wb-appl">
+    <div class="wrap">
+      <small>APPLIANCE CARE</small>
+      <h3>에어컨·세탁기,<br /><em>분해해서</em> 씻습니다</h3>
+      <p>LG전자 세척매니저 출신 대표가 직접 분해해 곰팡이·물때까지 세척합니다. 2대 이상 함께 맡기시면 대당 1만원 할인됩니다.</p>
+      <div class="wa-grid">
+        <figure><img src="assets/images/appl_ac_vest.jpg" alt="블링하우스 조끼를 입은 기사가 분해한 벽걸이 에어컨 내부를 점검하는 모습" loading="lazy" /><figcaption><b>벽걸이 에어컨 분해세척</b><span>커버·송풍팬을 떼어내 냉각핀까지</span></figcaption></figure>
+        <figure><img src="assets/images/appl_stand_vest.jpg" alt="블링하우스 조끼를 입은 기사가 분해한 스탠드 에어컨 내부를 점검하는 모습" loading="lazy" /><figcaption><b>스탠드 에어컨 분해세척</b><span>앞판을 열고 냉각핀·내부까지</span></figcaption></figure>
+        <figure><img src="assets/images/appl_drum_vest.jpg" alt="블링하우스 조끼를 입은 기사가 분해한 드럼세탁기 세탁조를 점검하는 모습" loading="lazy" /><figcaption><b>세탁기 분해세척</b><span>세탁조를 분리해 안쪽 때까지</span></figcaption></figure>
+      </div>
+      <a class="wb-btn" href="#calc">예상가격 바로 계산하기</a>
+    </div>
+  </div>
+</section>
 
 <!-- LG 세척매니저 출신 -->
 <section class="lg">
