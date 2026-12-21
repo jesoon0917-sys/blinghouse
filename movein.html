@@ -1370,7 +1370,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 </script>
 <script src="assets/hero-video.js"></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
-<script src="assets/bh-rail.js?v=2"></script>
+<script src="assets/bh-rail.js?v=3"></script>
 <script src="assets/bh-picker.js?v=6"></script>
 <script>
 (function(){
@@ -1432,7 +1432,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   });
 
   /* 12/20 대표: 세탁기·에어컨 버튼 → 사진 가로 슬라이드 */
-  if(window.BHRail)BHRail({box:$('appl'),item:'.item',qty:'.step span'});
+  if(window.BHRail)BHRail({box:$('appl'),item:'.item',qty:'.step span',flat:true});
 
   /* 12/20 대표: 베란다 '비확장' 고르면 추가 작업 '통베란다' 자동 + 체크 (확장으로 바꾸면 자동으로 켠 것만 끔) */
   function tbAuto(on){var c=document.querySelector('#paidBox .op2[data-k="통베란다"]');if(!c)return;var is=c.classList.contains('on');if(on&&!is){c.click();c.dataset.auto='1';}else if(!on&&is&&c.dataset.auto){c.click();delete c.dataset.auto;}}

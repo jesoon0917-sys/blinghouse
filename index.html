@@ -466,7 +466,7 @@ body{background:#fff}
 }
 </style>
 <style>.bh-sheet tr.sub td{color:#0f172a!important;font-weight:900;border-bottom:2px solid #cbd5e1}.bh-sheet .tot.tsplit{display:block}.bh-sheet .tot .trow{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;font-size:14px}.bh-sheet .tot .trow b{font-size:17px;color:#0f172a}.bh-sheet .tot .trow.g{border-top:1.5px dashed #93c5fd;margin-top:4px;padding-top:7px}.bh-sheet .tot .trow.g:first-child{border-top:0;margin-top:0;padding-top:0}.bh-sheet .tot .trow.g b{font-size:24px;color:#1d4ed8}</style>
-<script src="assets/bh-rail.js?v=2"></script>
+<script src="assets/bh-rail.js?v=3"></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var f=document.getElementById('chatFab'),cs=document.querySelectorAll('.calc');
@@ -1087,7 +1087,7 @@ els.forEach(function(e){io.observe(e)});})();
     box.appendChild(wrap);
   });
   /* 12/20 대표: 세탁기·에어컨 버튼 → 사진 가로 슬라이드 */
-  if(window.BHRail)BHRail({box:box,item:'.ai',qty:'.stp b',hide:[].slice.call(box.querySelectorAll('.ag'))});
+  if(window.BHRail)BHRail({box:box,item:'.ai',qty:'.stp b',flat:true,hide:[].slice.call(box.querySelectorAll('.ag'))});
 
   function big(){return st.mode==='py'&&st.py>MV.maxPy;}
   function mvBase(){if(!st.mv)return 0;if(st.mode==='oneroom')return MV.oneroom;if(big())return 0;return MV.base+Math.max(0,st.py-MV.basePy)*MV.perPy;}

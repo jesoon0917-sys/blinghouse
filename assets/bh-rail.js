@@ -1,4 +1,5 @@
-/* 블링하우스 가전 선택 슬라이드 v1 (2026-12-20 대표)
+/* 블링하우스 가전 선택 슬라이드 v3 (12/22 대표: flat:true 면 세탁기·에어컨 버튼 없이 두 줄 항상 펼침 — 입주·메인)
+   v1 (2026-12-20 대표)
    '세탁기'(진한 파랑) / '에어컨'(하늘색) 버튼 두 개만 보이고, 누르면 사진 카드가 옆으로 밀리는 슬라이드로 열림.
    기존 계산기 품목(가격·수량·할인·견적서 연결)은 그대로 두고, 품목 칸만 슬라이드 안으로 옮겨 모양만 바꿉니다.
    사용: BHRail({box: 품목들이 들어있는 칸, item: '.item', qty: '.step span', hide: [숨길 제목·묶음 칸들]}) */
@@ -18,6 +19,8 @@
     '.bhr-cat.wa.open{background:#1e3a8a;color:#fff}.bhr-cat.ac.open{background:#0ea5e9;color:#fff}' +
     '.bhr-rail{display:none;position:relative;margin-top:10px;border-radius:14px;padding:8px 0 10px}' +
     '.bhr-rail.show{display:block}' +
+    '.bhr.flat .bhr-cats{display:none}.bhr.flat .bhr-rail{display:block}.bhr.flat .bhr-rail+.bhr-rail{margin-top:12px}' +
+    '.bhr-rh i{font-style:normal;font-size:14.5px;font-weight:900;margin-right:6px}.bhr-rail.wa .bhr-rh i{color:#1e3a8a}.bhr-rail.ac .bhr-rh i{color:#0369a1}' +
     '.bhr-rail.wa{background:#eef2ff}.bhr-rail.ac{background:#e0f2fe}' +
     '.bhr-rh{font-size:12px;font-weight:800;padding:0 12px 6px;color:#334155;margin:0}' +
     '.bhr-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 12px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}' +
@@ -59,7 +62,7 @@
     var box = o.box; if (!box) return;
     var items = [].slice.call(box.querySelectorAll(o.item));
     if (!items.length) return;
-    var w = document.createElement('div'); w.className = 'bhr';
+    var w = document.createElement('div'); w.className = 'bhr' + (o.flat ? ' flat' : '');
     var cats = document.createElement('div'); cats.className = 'bhr-cats'; w.appendChild(cats);
     var rails = {}, ems = {};
     ['wa', 'ac'].forEach(function (c) {
@@ -68,7 +71,7 @@
       b.querySelector('b').textContent = CAT[c].t; b.querySelector('small').textContent = CAT[c].s;
       cats.appendChild(b); ems[c] = b.querySelector('em');
       var r = document.createElement('div'); r.className = 'bhr-rail ' + c;
-      r.innerHTML = '<p class="bhr-rh">옆으로 밀어서 골라 주세요 →</p><div class="bhr-track"></div><button type="button" class="bhr-nav p" aria-label="이전">‹</button><button type="button" class="bhr-nav n" aria-label="다음">›</button>';
+      r.innerHTML = '<p class="bhr-rh">' + (o.flat ? '<i>' + CAT[c].t + ' <small>(' + CAT[c].s + ')</small></i>' : '') + '옆으로 밀어서 골라 주세요 →</p><div class="bhr-track"></div><button type="button" class="bhr-nav p" aria-label="이전">‹</button><button type="button" class="bhr-nav n" aria-label="다음">›</button>';
       var tr = r.querySelector('.bhr-track'); bhDrag(tr);
       r.querySelector('.p').onclick = function () { tr.scrollBy({ left: -tr.clientWidth * 0.8, behavior: 'smooth' }); };
       r.querySelector('.n').onclick = function () { tr.scrollBy({ left: tr.clientWidth * 0.8, behavior: 'smooth' }); };
