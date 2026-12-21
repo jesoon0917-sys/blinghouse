@@ -602,6 +602,15 @@
 .op-none.bh-soft:not(.on){animation:bhSoft 1.4s ease-in-out infinite}
 @keyframes bhSoft{0%,100%{background:#fff;border-color:#cbd5e1}50%{background:#fee2e2;border-color:#f87171;color:#b91c1c}}
 .stc-op2{cursor:pointer}
+.pest-free{display:flex;flex-direction:column;gap:3px;margin:8px 0 10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:2px solid #10b981;box-shadow:0 0 0 0 rgba(16,185,129,.35);animation:pfGlow 2.4s ease-in-out infinite;text-align:left;line-height:1.45}
+.pest-free b{font-size:16px;font-weight:900;color:#047857}
+.pest-free span{font-size:13.5px;font-weight:700;color:#065f46}
+.pest-free .pf-big{font-size:17px}
+.pest-free em{font-style:normal;color:#dc2626;font-weight:900}
+section.pest .pest-free{max-width:620px;margin:14px auto 6px}
+@keyframes pfGlow{50%{box-shadow:0 0 18px 2px rgba(16,185,129,.35)}}
+.pf-old{color:#94a3b8;font-weight:700;text-decoration:line-through}
+.pf-tag{display:inline-block;white-space:nowrap;font-size:12px!important;background:#10b981;color:#fff;border-radius:999px;padding:0 8px;font-weight:900;font-size:.95em}
 .stc-op2 .ck{width:34px;height:34px;border-radius:10px;border:1.5px solid #fca5a5;display:grid;place-items:center;font-weight:900;color:#dc2626;flex:none;font-size:18px}
 .stc-op2.on .ck{background:#dc2626;color:#fff;border-color:#dc2626}
 .stc-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -636,10 +645,18 @@
     toilet:20000, /* 계단 화장실 옵션 (1곳~) */
     pest:20000    /* 정기 해충방제 옵션 */
   };
-  window.W=function(k){return PRICE[k].toLocaleString('ko-KR')+'원';};
-  document.addEventListener('DOMContentLoaded',function(){
+  /* ===== 해충방제 무상 이벤트: 2027년 1월 31일까지 계약 고객은 계약기간 내내 무료 (2월 1일 0시부터 자동으로 원래 요금) ===== */
+  window.PEST_FREE=Date.now()<Date.parse('2027-02-01T00:00:00+09:00');
+  PRICE.pestOrig=PRICE.pest; if(PEST_FREE)PRICE.pest=0;
+  window.W=function(k){if(k==='pest'&&PEST_FREE)return '무료';return PRICE[k].toLocaleString('ko-KR')+'원';};
+  window.PW=function(){return PEST_FREE?'무료예요(2027년 1월 말일까지 계약하시면 계약기간 내내 무료, 원래 월 '+PRICE.pestOrig.toLocaleString('ko-KR')+'원이라 연간 24만원 할인 혜택)':'월 +'+W('pest');};
+  window.pestPromo=function(){
     document.querySelectorAll('[data-price]').forEach(function(e){e.textContent=PRICE[e.dataset.price].toLocaleString('ko-KR');});
-  });
+    if(!PEST_FREE){document.querySelectorAll('.pest-free').forEach(function(e){e.remove();});return;}
+    document.querySelectorAll('[data-price="pest"]').forEach(function(e){var p=e.parentNode;if(!p||p.dataset.pf)return;p.dataset.pf=1;
+      p.innerHTML=p.innerHTML.replace(/월 \+<(span|i) data-price="pest"[^>]*>[^<]*<\/\1>원/,'<s class="pf-old">월 '+PRICE.pestOrig.toLocaleString('ko-KR')+'원</s> <b class="pf-tag">무료 · 연 24만원 할인</b>');});
+  };
+  document.addEventListener('DOMContentLoaded',pestPromo);
 </script>
 <style>
 /* v0.4 상단 메뉴: 별도 파란 메뉴줄로 부각 */
@@ -917,6 +934,7 @@ header .hd{flex-wrap:nowrap}
   <div class="wrap center">
     <span class="eyebrow">PEST CONTROL</span>
     <h2 class="title">해충방제는<br /><em>약제 2종을 번갈아</em> 씁니다</h2>
+    <div class="pest-free"><b>🎁 해충방제 무상 서비스 · <em class="pf-big">연간 24만원 할인</em></b><span>월 20,000원 × 12개월 = 240,000원 혜택!<br /><em>2027년 1월 말일</em>까지 계약하신 모든 고객님께 <em>계약기간 내내</em> 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</span></div>
     <p class="lead">한 가지 약만 계속 쓰면 해충에 내성이 생깁니다. 해충퇴치 교육을 이수한 대표가 실내용·실외용 약제를 구분하고, 계절에 맞춰 번갈아 도포합니다. (계단청소 월 +<span data-price="pest"></span>원 옵션)</p>
   </div>
   <div class="wrap">
@@ -1095,6 +1113,7 @@ header .hd{flex-wrap:nowrap}
             <div id="s-slots"></div>
             <div class="op-wrap" id="stOpWrap" data-blink="1" data-nofinger="1">
             <div class="op-hd"><label>추가 옵션 <small>(필요한 것만 눌러 주세요)</small></label><button type="button" class="op-none" id="stOpNone">필요없음</button></div>
+            <div class="pest-free"><b>🎁 해충방제 무상 서비스 · <em class="pf-big">연간 24만원 할인</em></b><span>월 20,000원 × 12개월 = 240,000원 혜택!<br /><em>2027년 1월 말일</em>까지 계약하신 모든 고객님께 <em>계약기간 내내</em> 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</span></div>
             <div class="stc-ops" id="stOp">
               <div class="stc-op2" data-k="pest" role="button" tabindex="0"><img src="assets/images/opt_pest.jpg" alt="해충방제" loading="lazy" /><span class="tx"><b>해충방제 동시 진행 <i class="hot">많이 선택</i></b><small>기어다니는 해충·날벌레 약제를 번갈아 사용</small><em>월 +<i data-price="pest"></i>원</em></span><span class="ck">+</span></div>
               <div class="stc-op2" data-k="toilet" role="button" tabindex="0"><img src="assets/images/opt_toilet.jpg" alt="계단 화장실 청소" loading="lazy" /><span class="tx"><b>계단 화장실 청소</b><small>화장실 1개 기준 · 크기에 따라 추가금</small><em>월 +<i data-price="toilet"></i>원~</em></span><span class="ck">+</span></div>
@@ -1258,7 +1277,7 @@ header .hd{flex-wrap:nowrap}
       {k:['시기','언제','몇월','몇 월','월별','캘린더','계절','봄','여름','가을','겨울에','달마다'],a:['약제는 달마다 바꿔서 써요. 1월부터 4월까지는 실내 잔류 방어로 롱다운 플러스를 쓰고, 5월은 실외를 집중으로 하면서 실내도 함께 두 약제를 번갈아 써요. 6월은 실외와 실내를 교차해 하이킬 유제를 쓰고, 7월은 다시 실외 집중에 실내 교차로 두 약제를 함께 써요. 8월과 9월은 실내 교차로 하이킬 유제를 쓰고, 10월부터 12월까지는 다시 실내 잔류 방어로 롱다운 플러스를 씁니다. 해충이 가장 많은 5월과 7월에 두 약제를 함께 쓰는 셈이에요.']},
       {k:['원칙','도포','뿌리','희석','손잡이'],a:['약은 네 가지 원칙을 지켜서 발라요. 첫째, 걸레질로 닦여 나가지 않도록 청소가 다 끝난 뒤 마지막에 뿌려요. 둘째, 물 1L당 정해진 희석 배율만큼 계량해서 섞어요. 셋째, 해충이 다니는 길을 따라 20~30cm 폭으로 띠처럼 밀착 분무해요. 넷째, 손잡이나 버튼처럼 입주민 손이 닿는 곳에는 뿌리지 않고 따로 닦아요.']},
       {k:['모기','파리','날파리','나방파리','화단','정화조','배수구'],a:['모기·파리처럼 날아다니는 해충은 1층 화단, 주차장 배수구, 분리수거장, 정화조 주변에 하이킬 유제를 뿌려 원천 차단해요. 하이킬 유제는 5월부터 9월까지 집중해서 쓰고, 특히 5월과 7월에는 실내용 롱다운 플러스와 함께 번갈아 써요.']},
-      {k:['해충','벌레','바퀴','개미','그리마','거미','방제','방역'],a:['정기 해충방제는 월 +'+W('pest')+' 옵션이에요. 해충퇴치 교육을 이수한 대표가 실내용(롱다운 플러스)·실외용(하이킬 유제) 약제를 계절에 맞춰 번갈아 도포해 내성을 줄입니다. 해충방제만 따로 하는 단독 서비스는 하지 않아요.']},
+      {k:['해충','벌레','바퀴','개미','그리마','거미','방제','방역'],a:['정기 해충방제는 계단청소 옵션이고, 지금은 '+PW()+'. 해충퇴치 교육을 이수한 대표가 실내용(롱다운 플러스)·실외용(하이킬 유제) 약제를 계절에 맞춰 번갈아 도포해 내성을 줄입니다. 해충방제만 따로 하는 단독 서비스는 하지 않아요.']},
       {k:['단톡','카톡방','대화방','소통','연락'],a:['건물마다 전용 단톡방을 만들어요. 작업이 끝나면 영상과 사진으로 보고드리고, "박스 치워주세요" 같은 요청도 거기서 바로 받습니다.']},
       {k:['센서등','전구','누수','고장','시설'],a:['센서등·전구 교체 같은 시설관리는 아직 하지 않아요. '],l:'tel'},
       {k:['거미줄'],a:['네, 천장 모서리와 창틀 주변 거미줄 제거는 기본 관리에 포함돼요.']},
@@ -1277,7 +1296,7 @@ header .hd{flex-wrap:nowrap}
       {k:['적재','짐','물건','자전거','박스'],a:['계단실에 쌓아 둔 물건은 치워 가며 청소하지 않아요. 물건이 없는 공간을 기준으로 관리합니다.']},
       {k:['요일','무슨 요일','몇 시','몇시','시간 지정'],a:['월요일부터 정해진 구역을 순서대로 돌며 방문해서, 요일·시간 지정은 어려워요. 순회 일정에 따라 요일이 바뀔 수 있어요.']},
       {k:['지역','어디','오시','조원','영화','송죽','정자','율전','천천','파장','연무','장안','팔달','권선','영통'],a:['계단청소는 수원시 장안구 전용이에요(조원동·영화동·송죽동·정자동·율전동·천천동·파장동·연무동 등). 다른 지역은 전화로 먼저 확인해 주세요.'],l:'tel'},
-      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 방문 기준 월 요금은 지하와 필로티를 포함한 층수로 정해져요. 4층 이하는 '+W('f4')+', 5층은 '+W('f5')+', 6층은 '+W('f6')+'이고, 7층 이상은 현장을 확인한 뒤 협의해요. 옵션으로 계단 화장실 청소는 월 '+W('toilet')+'부터, 해충방제는 월 '+W('pest')+'이 더해져요.'],l:'price'},
+      {k:['층','가격','얼마','비용','요금','견적','월'],a:['주 1회 방문 기준 월 요금은 지하와 필로티를 포함한 층수로 정해져요. 4층 이하는 '+W('f4')+', 5층은 '+W('f5')+', 6층은 '+W('f6')+'이고, 7층 이상은 현장을 확인한 뒤 협의해요. 옵션으로 계단 화장실 청소는 월 '+W('toilet')+'부터, 해충방제는 '+(PEST_FREE?PW():'월 '+W('pest')+'이 더해져요')+'.'],l:'price'},
       {k:['범위','뭐 해','무엇','어디까지','포함','우편함','유리','손잡이','난간','창틀','초인종','현관','분리수거','낙엽'],a:['기본 관리는 계단·복도 쓸기와 물걸레, 거미줄 제거, 필로티 주차장 쓸기, 엘리베이터 내부 벽면·바닥, 현관 앞·분리수거장 주변 정리, 출입문 유리·손잡이·우편함·난간·창틀·초인종 먼지 관리예요. 매주 작업 영상도 보내드려요.']},
       {k:['더러','오염','방치','심한'],a:['오래 방치된 건물도 가능해요. 다만 첫 방문 때 집중 정리가 필요하면 현장 확인 후 추가 비용 여부를 먼저 안내드립니다.'],l:'kakao'},
       {k:['대표','직접','하청','알바','누가','경력'],a:['하청·알바 없이 대표가 직접 매주 방문해요. 승강기 유지보수 14년 경력과 해충퇴치 교육 이수 이력이 있습니다.']},
@@ -1399,7 +1418,8 @@ header .hd{flex-wrap:nowrap}
   var won=function(n){return n.toLocaleString('ko-KR')+'원';};
   var NAMES={pest:'해충방제',toilet:'계단 화장실 청소'};
   var st={k:'f4',v:'',op:[]}, opNone=false, up=4, dn=0;
-  document.querySelectorAll('[data-price]').forEach(function(e){e.textContent=PRICE[e.dataset.price].toLocaleString('ko-KR');});
+  pestPromo();
+  if(PEST_FREE)NAMES.pest='해충방제(무상 이벤트)';
   function flr(){
     var t=up+dn, big=up>=7||t>=7;
     st.k=big?'':t<=4?'f4':t===5?'f5':'f6';
@@ -1429,7 +1449,7 @@ header .hd{flex-wrap:nowrap}
     function li(a,b){var e=document.createElement('li');var x=document.createElement('span');x.textContent=a;var y=document.createElement('b');y.textContent=b;e.appendChild(x);e.appendChild(y);ul.appendChild(e);}
     li('계단청소 ('+st.v.replace(/ \(.*\)/,'')+')',nego?'현장 확인 후 협의':'월 '+won(base));
     li('방문 주기','주 1회 (월 4회)');
-    st.op.forEach(function(k){li(NAMES[k],'월 +'+won(PRICE[k])+(k==='toilet'?'~':''));});
+    st.op.forEach(function(k){li(NAMES[k],(k==='pest'&&PEST_FREE)?'무료 (연 240,000원 할인)':'월 +'+won(PRICE[k])+(k==='toilet'?'~':''));});
     $('stTot').textContent=txt;
     $('stNote').textContent=nego?'7층 이상은 대표가 현장을 보고 금액을 알려드려요.':(tl?'계단 화장실은 크기에 따라 금액이 달라질 수 있어요. ':'')+'공급가액 기준 · 카드·현금영수증은 10% 추가';
     var n=$('s-name').value.trim(),t=$('s-tel').value.trim(),a=$('s-area').value.trim(),d=$('s-date').value,m=$('s-memo').value.trim();
