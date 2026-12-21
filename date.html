@@ -305,7 +305,7 @@
     document.querySelectorAll('#svc button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);});
     document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('show',p.classList.contains('both')||(s==='movein'?(p.id==='p-movein'||p.classList.contains('mv')):p.id==='p-care'));});
     setTimeout(function(){if(s==='movein'){calMv.jump();}else calCa.jump();},30);
-    $('applT').textContent=s==='movein'?'가전 분해세척 함께':'맡기실 가전';$('applS').textContent=s==='movein'?'(선택 · 누르면 사진이 나와요)':'(사진에서 수량을 골라 주세요 · 모르면 건너뛰기)';
+    $('applT').textContent=s==='movein'?'가전 분해세척 함께':'맡기실 가전';$('applS').textContent=s==='movein'?'(선택 · 사진에서 수량을 골라 주세요)':'(사진에서 수량을 골라 주세요 · 모르면 건너뛰기)';
     $('svc').classList.remove('bad');
     upd();
   }
