@@ -33,12 +33,18 @@
   .card h2{font-size:16px;font-weight:900;letter-spacing:-.02em;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .card h2 small{font-size:12px;font-weight:700;color:var(--sub)}
   .req{color:#ef4444}
-  .svc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .svc button{font:inherit;border:2px solid #dbe4f3;background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;color:var(--ink);text-align:center}
-  .svc button b{display:block;font-size:16.5px;font-weight:900}
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .svc button{position:relative;font:inherit;border:3px solid #dbe4f3;background:#fff;border-radius:16px;padding:0;cursor:pointer;color:var(--ink);text-align:center;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+  .svc button img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.75) brightness(.97);transition:filter .15s}
+  .svc button .tx{display:block;padding:10px 6px 12px}
+  .svc button b{display:block;font-size:17px;font-weight:900}
   .svc button small{display:block;font-size:12px;color:var(--sub);font-weight:700;margin-top:2px}
-  .svc button.on{border-color:var(--blue);background:#eef4ff}
+  .svc button .ck{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid #c9d4e6;color:transparent;font-size:16px;font-weight:900;line-height:24px}
+  .svc button.on{border-color:var(--blue);box-shadow:0 6px 18px rgba(37,99,235,.22)}
+  .svc button.on img{filter:none}
+  .svc button.on .tx{background:#eef4ff}
   .svc button.on b{color:var(--blue)}
+  .svc button.on .ck{background:var(--blue);border-color:var(--blue);color:#fff}
   label.f{display:block;font-size:13.5px;font-weight:800;margin:10px 0 5px}
   label.f:first-of-type{margin-top:0}
   label.f small{font-weight:600;color:var(--sub)}
@@ -166,8 +172,8 @@
   <section class="card">
     <h2>서비스 <span class="req">*</span></h2>
     <div class="svc" id="svc">
-      <button type="button" data-s="movein"><b>입주청소</b><small>이사·입주 빈집 청소</small></button>
-      <button type="button" data-s="care"><b>가전 분해세척</b><small>세탁기·에어컨 등</small></button>
+      <button type="button" data-s="movein"><img src="assets/images/svc_movein.jpg" alt="입주청소" /><span class="ck">✓</span><span class="tx"><b>입주청소</b><small>이사·입주 빈집 청소</small></span></button>
+      <button type="button" data-s="care"><img src="assets/images/svc_care.jpg" alt="가전 분해세척" /><span class="ck">✓</span><span class="tx"><b>가전 분해세척</b><small>세탁기·에어컨 등</small></span></button>
     </div>
   </section>
 
