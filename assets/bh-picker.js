@@ -66,7 +66,7 @@
     var busy = [], loaded = false, selD = '', selT = null;
     var daysEl = o.days, slotsEl = o.slots;
     daysEl.classList.add('bhp-days'); bhDrag(daysEl); if (slotsEl) slotsEl.classList.add('bhp-slots');
-    function need() { return Math.min(300, Math.max(60, (o.need && o.need()) || 60)); }
+    function need() { return Math.min(300, Math.max(90, (o.need && o.need()) || 90)); // 최소 90분(다음 집 이동 포함) }
     function overlap(a, b) { for (var i = 0; i < busy.length; i++) { if (busy[i][0] < b && busy[i][1] > a) return true; } return false; }
     function moveinDay(k) { // 입주청소로 보이는 일정: 08~10시 시작, 3시간 이상
       for (var i = 0; i < busy.length; i++) {
