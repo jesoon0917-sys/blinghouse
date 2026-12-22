@@ -186,3 +186,6 @@ section.bh-calc{padding:84px 0 72px}
 .bh-est .fg.f3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
 .bh-est .fg.f3>.fc:last-child{grid-column:1/-1}
 }
+/* 할인행사중 배지: 위 공통 규칙(margin:0, .deal b 색)에 눌려 잘리고 '할인'이 안 보이던 것 */
+.bh-est .sale-bd{margin-top:-52px}.bh-est .deal .sale-bd em b{color:#e11d48;font-size:26px}
+@media(max-width:520px){.bh-est .sale-bd{margin-top:-39px}.bh-est .deal .sale-bd em b{font-size:19px}}
