@@ -285,7 +285,7 @@
   <button type="button" class="go" id="go">🧾 예상견적 확인 · 요청하기</button>
 </div></div>
 
-<script src="assets/bh-picker.js?v=9"></script>
+<script src="assets/bh-picker.js?v=10"></script>
 <script src="assets/bh-book.js?v=2"></script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-sheet.js?v=4"></script>
@@ -545,7 +545,7 @@
     }
     var b=body();
     function send(){
-      if(window.BHBook)BHBook({svc:st.svc,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),
+      if(window.BHBook)BHBook({svc:st.svc,py:st.svc==='movein'?(H.mode==='oneroom'?12:H.py):0,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),
         date:st.svc==='movein'?st.clDate:st.caDate,time:st.svc==='movein'?clLab(st.clTime)+' 시작':BHPicker.span(st.caTime,applMin()),body:b});
       BHSMS.send(b,toast);
       $('done').classList.add('show');

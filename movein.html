@@ -1379,7 +1379,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 <script src="assets/hero-video.js"></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
 <script src="assets/bh-rail.js?v=3"></script>
-<script src="assets/bh-picker.js?v=9"></script>
+<script src="assets/bh-picker.js?v=10"></script>
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
@@ -1574,7 +1574,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       toast(f==='이사 일정(작업 불가)'?'같은 날 이사는 청소 시작부터 최소 6시간이 필요해요 (평수에 따라 달라집니다)':window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
     }
     if(!window.__sheetGo&&window.bhSheet)return window.bhSheet();window.__sheetGo=0;  /* 12/17 대표: 버튼은 견적서부터 보여주고, 창 안에서 발송 */
-    if(window.BHBook)BHBook({svc:'movein',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body});
+    if(window.BHBook)BHBook({svc:'movein',py:st.mode==='oneroom'?12:st.py,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body});
     BHSMS.send(window.__body,toast);
   };
   window.__cal=BHPicker.mount({mode:'movein',daysAhead:90,days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;noonSync();upd();}});
