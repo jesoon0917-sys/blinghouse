@@ -1392,7 +1392,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     {id:'acwall',n:'벽걸이 에어컨',p:80000,img:'p_ac_wall.jpg'},
     {id:'acstand',n:'스탠드 에어컨',p:120000,img:'p_ac_stand.jpg'},
     {id:'ac1way',n:'천장형 1way (가정용)',p:90000,img:'ac_ceiling_1way.jpg'},
-    {id:'puri1',n:'LG 퓨리케어 1단',p:60000,img:'p_puri1.jpg'}
+    {id:'puri1',n:'LG 퓨리케어 1단',note:'LG 퓨리케어 360 모델만 가능',p:60000,img:'p_puri1.jpg'}
   ];
   var ROOMS=[{k:'방',v:0,min:0,max:6},{k:'화장실',v:0,min:0,max:4},{k:'베란다',v:0,min:0,max:4,no:1,ext:1},{k:'다용도실',v:0,min:0,max:3,no:1}];
   var st={mode:'py',house:'아파트',py:0,elev:null,fl:3,paid:[],q:{}};
@@ -1431,7 +1431,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     var r=document.createElement('div');r.className='item';
     var im=document.createElement('img');im.src='assets/images/'+it.img;im.alt=it.n;im.loading='lazy';im.className='zm';var zw=document.createElement('span');zw.className='zw';zw.title='눌러서 크게 보기';zw.setAttribute('role','button');zw.setAttribute('aria-label',it.n+' 사진 크게 보기');zw.appendChild(im);zw.insertAdjacentHTML('beforeend','<i class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></i>');zw.addEventListener('click',function(){window.bhZoom&&window.bhZoom(im,it.n);});r.appendChild(zw);
     var tx=document.createElement('div');tx.className='tx';var b=document.createElement('b');b.textContent=it.n;tx.appendChild(b);var HOT=it.id==='tong'||it.id==='builtin'||it.id==='acwall';if(HOT){var hb=document.createElement('i');hb.className='hot';hb.textContent='많이 선택';b.appendChild(document.createTextNode(' '));b.appendChild(hb);}
-    var pr=document.createElement('div');pr.className='pr';pr.textContent=won(it.p);tx.appendChild(pr);r.appendChild(tx);
+    var pr=document.createElement('div');pr.className='pr';pr.textContent=won(it.p);tx.appendChild(pr);if(it.note){var nt=document.createElement('div');nt.className='note';nt.textContent=it.note;tx.appendChild(nt);}r.appendChild(tx);
     var s=document.createElement('div');s.className='step';
     var mi=document.createElement('button');mi.type='button';mi.textContent='−';var q=document.createElement('span');q.textContent='0';
     var pl=document.createElement('button');pl.type='button';pl.textContent='+';if(HOT)pl.className='hotp';pl.dataset.id=it.id;
