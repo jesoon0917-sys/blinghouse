@@ -1070,7 +1070,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
 </script>
 <script src="assets/hero-video.js"></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
-<script src="assets/bh-rail.js?v=2"></script>
+<script src="assets/bh-rail.js?v=3"></script>
 <script src="assets/bh-picker.js?v=10"></script>
 <script>
 (function(){
@@ -1125,7 +1125,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
     });
   });
   /* 12/20 대표: 세탁기·에어컨 버튼 → 사진 가로 슬라이드 */
-  if(window.BHRail)BHRail({box:list,item:'.item',qty:'.step span',hide:[].slice.call(list.querySelectorAll(':scope>h2,:scope>.card'))});
+  if(window.BHRail)BHRail({box:list,item:'.item',qty:'.step span',flat:true,hide:[].slice.call(list.querySelectorAll(':scope>h2,:scope>.card'))});
   function fmt(m){var h=Math.floor(m/60),mm=m%60;return (h?h+'시간':'')+(h&&mm?' ':'')+(mm?mm+'분':'')+(m===180||m===300?' 내외':'');}
   var $=function(id){return document.getElementById(id);};
   var today=new Date();var pad=function(n){return(n<10?'0':'')+n;};
