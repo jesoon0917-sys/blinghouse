@@ -145,3 +145,44 @@ section.bh-calc{padding:64px 0 56px;background:#f4f7fc;scroll-margin-top:14px!im
 @keyframes bhRip{0%,40%{opacity:0;transform:scale(.3)}55%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 @media(max-width:480px){header .logo{flex:0 1 auto;min-width:0}header .logo img{max-width:120px;height:auto}.bh-hd-est{padding:0 11px;font-size:13.5px;gap:6px;white-space:nowrap}.bh-hd-est svg{display:none}}
 @media(max-width:860px){body.bh-typing .dock,body.bh-typing .float,body.bh-typing .chat-fab,body.bh-typing .est-pc{display:none!important}}
+/* 12/23 대표: 계산기도 위 소개 부분과 같은 폭(1080px)으로. 휴대폰은 한 줄 그대로 */
+.bh-est .fg,.bh-est .fc{display:contents}
+.bh-est .form .fg label:first-child{margin-top:12px}
+.bh-est .form .fg:first-child>.fc:first-child>label:first-child{margin-top:0}
+@media(min-width:861px){
+section.bh-calc{padding:84px 0 72px}
+.bh-calc .bh-calc-h{max-width:1080px;padding:0 20px;margin-bottom:26px;text-align:center}
+.bh-calc .bh-calc-h h2{font-size:clamp(34px,3.6vw,42px);margin:8px 0 10px}
+.bh-calc .bh-calc-h p{font-size:16.5px}
+.bh-est{max-width:1080px;padding:0 20px}
+.bh-est h2.sec{font-size:22px!important}
+.bh-est .card.form{padding:28px}
+.bh-est .fg{display:grid;gap:0 24px;align-items:start}
+.bh-est .fc{display:block;min-width:0}
+.bh-est .fg.f2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+.bh-est .fg.f3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.bh-est .form .fg .fc>label:first-child{margin-top:0}
+.bh-est .form label{font-size:15px}
+.bh-est .fg.f-dt{align-items:stretch}
+.bh-est .fg.f-dt>.dt-box{min-width:0;margin:0;padding:18px}
+.bh-est #fd-paid{margin-top:26px}
+.bh-est .op-ring>.op-info{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;font-size:18px}
+.bh-est .op-ring>.op-info p+p{margin-top:0}
+.bh-est .op-ring>.op-info b{font-size:22px}
+.bh-est #paidBox{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bh-est .fg.f-memo{align-items:stretch;gap:0 16px;margin-top:14px}
+.bh-est .fg.f-memo>*{margin-top:0}
+.bh-est .fg.f-memo>.tip{padding:22px 24px;font-size:15px;line-height:1.7}
+.bh-est .sum{padding:22px 28px}
+.bh-est .notes{columns:2;column-gap:36px;margin-top:18px}
+.bh-est .notes li{break-inside:avoid}
+.bh-est .bar{padding:24px 28px}
+.bh-est .bar-in{max-width:none}
+.bh-est #clTimes{grid-template-columns:repeat(3,1fr)}
+.bh-est .bhr .bhr-track>*{flex:1 0 190px!important;max-width:none!important}
+}
+@media(min-width:1081px){.bh-est #appl .bhr-nav{display:none}.bh-est #appl .bhr-rh:after{content:none}.bh-est #appl .bhr-rh{font-size:0!important}.bh-est #appl .bhr-rh i{font-size:16px}.bh-est #appl .bhr-rh small{font-size:13px}}
+@media(min-width:861px) and (max-width:1020px){
+.bh-est .fg.f3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+.bh-est .fg.f3>.fc:last-child{grid-column:1/-1}
+}

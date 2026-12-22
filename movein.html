@@ -644,7 +644,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/bh-menu.css?v=6" />
-<link rel="stylesheet" href="assets/est-in.css?v=3" />
+<link rel="stylesheet" href="assets/est-in.css?v=4" />
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
 <style>.op2 .tx b .hot{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#ef4444;color:#fff;font-style:normal;font-size:11px;font-weight:800;vertical-align:2px}.op2 img{width:68px;height:68px}.op-info{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#f5f9ff;border:1px solid #dbe7fb;font-size:13px;line-height:1.55;color:#334155}.op-info p{margin:0}.op-info p+p{margin-top:8px}.op-info b{display:block;color:#1e3a8a;font-size:13.5px;margin-bottom:2px}</style>
 <style>.bh-est #appl{display:grid;grid-template-columns:1fr 1fr}.bh-est #appl .item{display:grid;grid-template-columns:44px 1fr;grid-template-rows:1fr auto;column-gap:8px;row-gap:6px;align-items:start;padding:9px 9px;border-top:1px solid var(--line)}.bh-est #appl .item:nth-child(-n+2){border-top:0}.bh-est #appl .item:nth-child(2n){border-left:1px solid var(--line)}.bh-est #appl .item img{width:44px;height:44px;border-radius:10px}.bh-est #appl .item b{font-size:13.5px;line-height:1.25;word-break:keep-all}.bh-est #appl .item .pr{font-size:13.5px;margin-top:1px}.bh-est #appl .item .pr small{display:block;margin-left:0;font-size:11.5px;font-weight:600}.bh-est #appl .item .note{font-size:11px;line-height:1.35;margin-top:3px}.bh-est #appl .item .step{grid-column:1/-1;justify-content:space-between;padding:2px}.bh-est #appl .item .step button{width:30px;height:30px}@media(min-width:861px){.bh-est #appl .item{grid-template-columns:64px 1fr;padding:12px}.bh-est #appl .item img{width:64px;height:64px}.bh-est #appl .item b{font-size:15px}.bh-est #appl .item .note{display:block;font-size:12px}}</style>
@@ -1075,12 +1075,17 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   <div class="fold big" id="fd-info" data-peek="260" data-more="예약 정보 펼치기"><button type="button" class="fold-hd" aria-expanded="true"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2><span class="fs"></span><span class="fa" aria-hidden="true"></span></button>
   <div class="fold-bd"><div class="fold-in">
   <div class="card form">
+    <div class="fg f3"><div class="fc">
     <label for="f-name">성함 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(입금자, 신청자 동일명으로 넣어주세요)</small></label>
     <input id="f-name" placeholder="홍길동" autocomplete="name" />
+    </div><div class="fc">
     <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 대표가 연락드릴 번호)</small></label>
     <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
+    </div><div class="fc">
     <label for="f-area">방문 주소 <span class="req">*</span></label>
     <input id="f-area" placeholder="정자동 OO아파트 101동 1203호" />
+    </div></div>
+    <div class="fg f2"><div class="fc">
     <label>집 정보 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(평수·엘리베이터)</small></label>
     <div class="card in-card" id="houseBox">
     <div class="choice c2" id="mode" style="border-bottom:1px solid var(--line)">
@@ -1106,8 +1111,11 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div class="step"><button type="button" id="py-m" aria-label="평수 빼기">−</button><input id="py" type="text" inputmode="numeric" maxlength="2" value="0" aria-label="분양평수" autocomplete="off" /><button type="button" id="py-p" aria-label="평수 더하기">+</button></div>
     </div>
   </div>
+    </div><div class="fc">
     <label>공간 구조 <small style="color:var(--sub);font-weight:600">(현장 파악용 · 금액 영향 없음)</small></label>
     <div class="card in-card" id="rooms"></div>
+    </div></div>
+    <div class="fg f2 f-dt">
     <div class="dt-box cl" id="dt-cl">
       <div class="dt-hd"><b>🧹 청소 일자 및 시간 설정 <span class="req">*</span></b><small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></div>
       <input type="hidden" id="f-date" />
@@ -1126,6 +1134,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div class="tm-chips" data-for="mv-time" id="mvTimes"></div>
       <div class="mv-warn" id="mv-warn" hidden></div>
       <p class="mv-note">⏱ 청소 중 현장 상황에 따라 예정보다 늦어질 수 있어요. 요청하신 시간에 최대한 맞춰 드리지만, 완료 시간은 조금 달라질 수 있어요.</p>
+    </div>
     </div>
     <div id="fd-paid" class="plain-sec"><div class="op-ring"><div class="op-ttl"><b>추가작업 안내사항</b><small>필요한 것만 골라 주세요 · 현장 확인 후 안내</small></div>
     <div class="op-info">

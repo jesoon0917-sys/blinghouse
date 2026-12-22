@@ -1019,6 +1019,17 @@ html{scroll-behavior:smooth}
 header .hd{flex-wrap:nowrap}
 @media(max-width:860px){.stc{padding:18px;border-radius:20px}.stc-grid{grid-template-columns:1fr}.stc-r{position:static}}
 @media(max-width:480px){header .logo{flex:0 1 auto;min-width:0}header .logo img{max-width:120px;height:auto}.bh-hd-est{padding:0 11px;font-size:13.5px;gap:6px}.bh-hd-est svg{display:none}.stc-2{grid-template-columns:1fr}}
+/* 12/23 대표: 계산기도 위 소개 부분처럼 전체 폭으로(흰 상자 테두리 없앰). 휴대폰은 그대로 */
+.stc-form .st2>div+div label{margin-top:12px}
+@media(min-width:861px){
+.stc{margin-top:64px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.stc-hd{text-align:center}.stc-hd h3{font-size:clamp(34px,3.6vw,42px);margin:8px 0 10px}.stc-hd p{font-size:16.5px}.stc-pills{justify-content:center;margin-top:16px}
+.stc-grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);margin-top:14px}
+.stc h4{font-size:22px}
+.stc-card{background:#fff;border-color:var(--line);padding:28px}
+.stc-form .st2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:end}.stc-form .st2>div{min-width:0}.stc-form .st2>div+div label{margin-top:0}
+.stc-r{margin-top:67px}
+}
 </style>
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
 </head>
@@ -1350,10 +1361,13 @@ header .hd{flex-wrap:nowrap}
         <div class="stc-l">
           <h4>① 건물 정보 <small><i class="req">*</i> 표시는 꼭 적어 주세요</small></h4>
           <div class="stc-card stc-form">
+            <div class="st2"><div>
             <label for="s-name">성함 또는 건물명 <i class="req">*</i> <small>(둘 중 하나만 적어도 돼요)</small></label>
             <input id="s-name" placeholder="홍길동 또는 장안빌라" />
+            </div><div>
             <label for="s-tel">연락처 <small>(선택 · 대표가 연락드릴 번호)</small></label>
             <input id="s-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
+            </div></div>
             <label for="s-dong">건물 위치 <i class="req">*</i></label>
             <div class="stc-2"><select id="s-dong"><option>조원동</option><option>정자동</option><option>율전동</option><option>천천동</option><option>영화동</option><option>송죽동</option><option>연무동</option><option>파장동</option><option>이목동</option></select><input id="s-area" placeholder="경수대로844번길 9-13" /></div>
             <label>건물 층수 <i class="req">*</i> <small>(필로티층 포함)</small></label>
