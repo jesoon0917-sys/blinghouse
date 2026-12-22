@@ -814,7 +814,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <label>희망 날짜 <span class="req">*</span> <small class="cal-st" id="cal-st">예약 현황 불러오는 중…</small></label>
     <input type="hidden" id="f-date" /><input type="hidden" id="f-time" />
     <div class="days" id="days" tabindex="-1"></div>
-    <label>방문 시간 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(방문 시간대 · 회색은 이미 예약된 시간)</small></label>
+    <label>방문 시간 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(대략적인 시간 · 회색은 마감)</small></label>
     <div class="slots" id="slots" tabindex="-1"><p class="slot-hint">날짜를 먼저 골라 주세요</p></div>
   </div>
 
@@ -1071,7 +1071,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
 <script src="assets/hero-video.js"></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
 <script src="assets/bh-rail.js?v=2"></script>
-<script src="assets/bh-picker.js?v=6"></script>
+<script src="assets/bh-picker.js?v=7"></script>
 <script>
 (function(){
   var IMG='assets/images/';
@@ -1202,7 +1202,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});$(id).addEventListener('change',function(){this.classList.remove('bad');});});
   $('b-kakao').onclick=function(){
     if(block())return;
-    function send(){if(window.BHBook)BHBook({svc:'care',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:$('f-time').value,body:window.__body});
+    function send(){if(window.BHBook)BHBook({svc:'care',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:BHPicker.span($('f-time').value,window.__need),body:window.__body});
     BHSMS.send(window.__body,function(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},3200);});}
     if(!window.BHSheet)return send();
     var d=$('f-date').value,tm=$('f-time').value,m=$('f-memo').value.trim(),cu=[['성함',$('f-name').value.trim()],['연락처',$('f-tel').value.trim()||'-'],['방문 주소',$('f-area').value.trim()],['희망 일정',d?d.replace(/-/g,'.')+(tm?' '+tm:''):'(미선택)']];

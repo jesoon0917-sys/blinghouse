@@ -1,9 +1,8 @@
-/* 블링하우스 예약 날짜·시간 선택기 v4 (2026-12-20: 가장 빠른 예약 가능일로 자동 이동)
-   v2: 가전 방문 시간대 09~12 / 13~16 / 16~19, 입주청소 일정이 있는 날은 09~16 막음
+/* 블링하우스 예약 날짜·시간 선택기 v7 (2026-12-23 대표: 가전 방문 시간을 채팅 안내와 같은 A~D타임으로)
    - 구글 캘린더 '바쁨' 시간(/busy)을 읽어 이미 예약된 날짜·시간을 막습니다.
    - 모든 서비스: 일요일 선택 불가, 월이 바뀌면 'YYYY년 M월' 작은 제목.
-   - care(가전): 방문 시간대 09~12 / 13~16 / 16~19. 그 시간대(앞 30분 포함)에 일정이 있으면 불가.
-     입주청소 일정(오전 8~10시에 시작해 3시간 이상)이 있는 날은 09~16을 막아 16~19만 남김.
+   - care(가전): 방문 시간대 A 9~10 / B 12~13 / C 15~16 / D 18~19. 시작 30분 전부터 작업이 끝날 때까지 일정이 있으면 불가.
+     입주청소 일정(오전 8~10시에 시작해 3시간 이상)이 있는 날은 D타임만 남김.
    - movein(입주): 오전 9시 시작 고정, 하루 한 집 → 그날 일정이 있으면 날짜 불가.
    - stair(계단 현장 확인): 날짜만 선택, 방문 시간은 연락 후 협의.
    사용: BHPicker.mount({mode, days, slots, status, need, onChange}) */
@@ -25,7 +24,8 @@
     '.bhp-d.sat small{color:#2563eb}.bhp-d.sun small{color:#dc2626}' +
     '.bhp-d.on{background:#2563eb;border-color:#2563eb;color:#fff}.bhp-d.on small,.bhp-d.on i{color:#dbeafe}' +
     '.bhp-d:disabled{background:#f1f5f9;border-color:#eef2f7;color:#b6c0ce;cursor:not-allowed}.bhp-d:disabled small,.bhp-d:disabled i{color:#b6c0ce}' +
-    '.bhp-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 0 6px;outline:none}' +
+    '.bhp-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px 0 6px;outline:none}' +
+    '@media(max-width:480px){.bhp-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
     '.bhp-s{font-family:inherit;font-size:15.5px;font-weight:800;border:1.5px solid #dbe4f3;background:#fff;border-radius:12px;padding:10px 0;cursor:pointer;color:#0f172a}' +
     '.bhp-s small{display:block;font-size:11px;font-weight:600;color:#5b6577}' +
     '.bhp-s.on{background:#2563eb;border-color:#2563eb;color:#fff}.bhp-s.on small{color:#dbeafe}' +
@@ -61,12 +61,12 @@
   window.BHDrag = bhDrag;
   function mount(o) {
     var mode = o.mode || 'care', DAYS = o.daysAhead || 35;
-    var WIN = mode === 'care' ? [[9, 12], [13, 16], [16, 19]] : [];
-    var END_LIMIT = 21 * 60, BUF = 30, LEAD = mode === 'movein' ? 18 : 3; // 시간 단위 여유
+    var WIN = mode === 'care' ? [[9, 10, 'A'], [12, 13, 'B'], [15, 16, 'C'], [18, 19, 'D']] : [];
+    var END_LIMIT = 22 * 60, BUF = 30, LEAD = mode === 'movein' ? 18 : 3; // 시간 단위 여유
     var busy = [], loaded = false, selD = '', selT = null;
     var daysEl = o.days, slotsEl = o.slots;
     daysEl.classList.add('bhp-days'); bhDrag(daysEl); if (slotsEl) slotsEl.classList.add('bhp-slots');
-    function need() { return Math.max(60, (o.need && o.need()) || 60); }
+    function need() { return Math.min(300, Math.max(60, (o.need && o.need()) || 60)); }
     function overlap(a, b) { for (var i = 0; i < busy.length; i++) { if (busy[i][0] < b && busy[i][1] > a) return true; } return false; }
     function moveinDay(k) { // 입주청소로 보이는 일정: 08~10시 시작, 3시간 이상
       for (var i = 0; i < busy.length; i++) {
@@ -83,14 +83,15 @@
       return any;
     }
     function slotFree(k, w) {
-      var s = w[0] * 60, e = w[1] * 60;
+      var s = w[0] * 60, e = s + need(); // 작업이 끝나는 시간까지 비어 있어야 함
+      if (e > END_LIMIT) return false;
       if (at(k, s) < Date.now() + LEAD * 3600000) return false;
       if (!loaded) return true;
       if (w[0] < 16 && moveinDay(k)) return false;
       var a = at(k, s) - BUF * 60000, b = at(k, e), cut = at(k, 16 * 60);
       for (var i = 0; i < busy.length; i++) {
         var x = busy[i], end = x[1], from = a;
-        // 입주청소 일정은 16시까지만 막음 (16~19 가전 가능, 이동 여유 없이)
+        // 입주청소 일정은 16시까지만 막음 (D타임 가전 가능)
         if (x[0] >= at(k, 8 * 60) && x[0] <= at(k, 10 * 60) && x[1] - x[0] >= 3 * 3600000) { end = Math.min(end, cut); from = at(k, s); }
         if (x[0] < b && end > from) return false;
       }
@@ -103,7 +104,7 @@
       if (mode === 'movein') return !loaded || !overlap(at(k, 8 * 60 + 30), at(k, 20 * 60)) || noonOnly(k);
       return true; // stair
     }
-    function emit() { if (o.onChange) o.onChange(selD, mode === 'care' ? (selT === null ? '' : WIN[selT][0] + '~' + WIN[selT][1] + '시 사이 방문') : mode === 'movein' ? (selD ? '오전 9시 시작' : '') : (selD ? '방문 시간 연락 후 협의' : '')); }
+    function emit() { if (o.onChange) o.onChange(selD, mode === 'care' ? (selT === null ? '' : WIN[selT][2] + '타임 ' + WIN[selT][0] + '~' + WIN[selT][1] + '시 방문') : mode === 'movein' ? (selD ? '오전 9시 시작' : '') : (selD ? '방문 시간 연락 후 협의' : '')); }
     function drawDays() {
       daysEl.innerHTML = '';
       var now = new Date(), cur = '', grp = null, row = null;
@@ -137,7 +138,7 @@
       if (!selD) { slotsEl.innerHTML = '<p class="bhp-hint">날짜를 먼저 골라 주세요</p>'; return; }
       WIN.forEach(function (w, idx) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'bhp-s' + (selT === idx ? ' on' : '');
-        b.innerHTML = w[0] + '~' + w[1] + '시<small>' + (w[0] < 12 ? '오전' : w[0] < 16 ? '오후' : '늦은 오후') + ' 방문</small>';
+        b.innerHTML = w[2] + '타임<small>' + w[0] + '~' + w[1] + '시 방문</small>';
         b.disabled = !slotFree(selD, w);
         b.onclick = function () { selT = idx; slotsEl.classList.remove('bhp-bad'); drawSlots(); emit(); };
         slotsEl.appendChild(b);
@@ -167,5 +168,10 @@
       flag: function (which) { var el = which === 'slots' ? slotsEl : daysEl; el.classList.add('bhp-bad'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     };
   }
-  window.BHPicker = { mount: mount };
+  /* 캘린더에 넣을 시간: 방문 시간대가 아니라 작업이 끝나는 시간까지 (예: B타임 드럼 → 12~15시). 품목을 모르면 2시간 */
+  function span(t, need) {
+    var m = String(t || '').match(/(\d{1,2})~\d{1,2}시/); if (!m) return t;
+    return m[1] + '~' + (+m[1] + Math.ceil(Math.min(300, need || 120) / 60)) + '시 (' + t + ')';
+  }
+  window.BHPicker = { mount: mount, span: span };
 })();

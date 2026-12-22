@@ -249,7 +249,7 @@
   <section class="card pane" id="p-care">
     <h2>방문 날짜 <span class="req">*</span> <small class="cal-st" id="st-ca">예약 현황 불러오는 중…</small></h2>
     <div id="days-ca" tabindex="-1"></div>
-    <div class="sub">방문 시간대 <span class="req">*</span></div>
+    <div class="sub">방문 시간대 <span class="req">*</span> <small style="font-weight:600;color:#5b6577">(대략적인 시간 · 하루 전에 방문 문자를 드려요)</small></div>
     <div id="slots-ca" tabindex="-1"></div>
   </section>
 
@@ -285,7 +285,7 @@
   <button type="button" class="go" id="go">🧾 예상견적 확인 · 요청하기</button>
 </div></div>
 
-<script src="assets/bh-picker.js?v=6"></script>
+<script src="assets/bh-picker.js?v=7"></script>
 <script src="assets/bh-book.js?v=2"></script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-sheet.js?v=4"></script>
@@ -314,7 +314,7 @@
 
   /* 달력 (예약 현황 반영) */
   var calMv=BHPicker.mount({mode:'movein',daysAhead:90,days:$('days-mv'),status:$('st-mv'),onChange:function(d){st.clDate=d;noonSync();mvSync();upd();}});
-  var calCa=BHPicker.mount({mode:'care',days:$('days-ca'),slots:$('slots-ca'),status:$('st-ca'),onChange:function(d,t){st.caDate=d;st.caTime=t;upd();}});
+  var calCa=BHPicker.mount({mode:'care',days:$('days-ca'),slots:$('slots-ca'),status:$('st-ca'),need:function(){return applMin();},onChange:function(d,t){st.caDate=d;st.caTime=t;upd();}});
 
   /* 청소 시작 시간 */
   $('clTimes').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b||b.disabled)return;
@@ -384,9 +384,12 @@
   function applSync(){
     st.appl=[];Object.keys(IT).forEach(function(c){var sum=0;IT[c].forEach(function(x){var v=qty[x[0]]||0;if(v){st.appl.push(x[0]+' '+v+'대');sum+=v;}});
       var em=document.querySelector('#rail-'+c+' .rc');if(em){em.textContent=sum?sum+'대 선택':'';em.classList.toggle('n',sum>0);}});
-    upd();
+    calCa.refresh();upd();
   }
 
+  /* 작업 시간(분): care.html GROUPS 의 m 과 맞춤 */
+  var MIN={'p_tong.jpg':90,'p_drum.jpg':180,'p_builtin.jpg':120,'p_dryer_side.jpg':120,'p_stack_drum.jpg':180,'p_washtower.jpg':300,'p_ac_wall.jpg':60,'p_ac_stand.jpg':120,'p_ac_2in1.jpg':240,'ac_ceiling_1way.jpg':90,'p_puri1.jpg':60,'p_puri2.jpg':60};
+  function applMin(){var s=0;if(!qty||!MIN)return 0;Object.keys(IT||{}).forEach(function(c){IT[c].forEach(function(x){s+=(qty[x[0]]||0)*(MIN[x[1]]||120);});});return s;}
   function applRows(){var r=[],n=0,sum=0;Object.keys(IT).forEach(function(c){IT[c].forEach(function(x){var v=qty[x[0]]||0;if(v){r.push([x[0]+' × '+v,won(x[2]*v)]);n+=v;sum+=x[2]*v;}});});
     var dc=n>=2?n*10000:0;if(dc)r.push(['함께 맡김 할인 ('+n+'대 × 10,000원)','-'+won(dc),'dc']);return {rows:r,n:n,total:sum-dc};}
 
@@ -543,7 +546,7 @@
     var b=body();
     function send(){
       if(window.BHBook)BHBook({svc:st.svc,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),
-        date:st.svc==='movein'?st.clDate:st.caDate,time:st.svc==='movein'?clLab(st.clTime)+' 시작':st.caTime,body:b});
+        date:st.svc==='movein'?st.clDate:st.caDate,time:st.svc==='movein'?clLab(st.clTime)+' 시작':BHPicker.span(st.caTime,applMin()),body:b});
       BHSMS.send(b,toast);
       $('done').classList.add('show');
     }
