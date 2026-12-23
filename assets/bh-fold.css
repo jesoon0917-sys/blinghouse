@@ -1,0 +1,96 @@
+/* 12/23 대표: 상단 바로가기 버튼 + 접이식 안내로 페이지 길이 줄이기 */
+.mtabs{position:sticky;top:64px;z-index:48;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 6px 14px rgba(11,42,107,.08)}
+.mtabs>div{max-width:1080px;margin:0 auto;display:flex}
+.mtabs a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;height:52px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#334155;white-space:nowrap;border-bottom:3px solid transparent}
+.mtabs svg,.mf-h svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtabs a:hover{background:var(--blue-soft)}
+.mtabs a.on{color:var(--blue-d);border-bottom-color:var(--blue)}
+.mfs{padding:44px 0 48px;background:var(--bg-soft)}
+.mfs-t{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.mf{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:8px;overflow:hidden}
+.mf.open{border-color:#93b4f8}
+.mf-h button{width:100%;display:flex;align-items:center;gap:14px;padding:15px 18px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mf-h button:focus-visible,.mtabs a:focus-visible,.mf-x:focus-visible{outline:3px solid #93c5fd;outline-offset:-3px}
+.mf-h svg{width:28px;height:28px}
+.mf-h button>span{flex:1;min-width:0}
+.mf-h b{display:block;font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.mf-h small{display:block;font-size:14px;font-weight:500;line-height:1.45;color:var(--sub)}
+.mf-h i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);position:relative}
+.mf-h i::before,.mf-h i::after{content:"";position:absolute;left:9px;top:15px;width:14px;height:2.5px;border-radius:2px;background:var(--blue)}
+.mf-h i::after{transform:rotate(90deg);transition:transform .2s}
+.mf.open .mf-h i::after{transform:none}
+.mf-in{padding:6px 18px 18px}
+.mf-in>*{margin-top:0!important}
+.mf-in>*+*{margin-top:18px!important}
+.mf-in .faq{max-width:none}
+.mf-in .faq details:first-child{padding-top:6px}
+.mf-in .rate{grid-template-columns:repeat(4,1fr)}
+.mf-sub{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.mf-p{font-size:15.5px;color:var(--sub)}
+.mf-in .mf-sub+.mf-p{margin-top:4px!important}
+.mf-in .sh-strip{max-width:640px}
+.mf-list{list-style:none;display:grid;gap:12px}
+.mf-list b{display:block;font-size:16px}
+.mf-list span{display:block;font-size:14.5px;color:var(--sub);line-height:1.55}
+.mf-who{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.mf-who .mf-list{margin-top:16px}
+.mf-who .lg-card{transform:none;box-shadow:none;border:1px solid var(--line);border-radius:16px;padding:12px}
+.mf-x{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);font:inherit;font-size:15px;font-weight:700;color:#334155;cursor:pointer}
+.wb-appl{padding:48px 0 50px}
+@media(max-width:760px){
+  .mtabs{top:56px}
+  .mtabs a{flex-direction:column;gap:1px;height:54px;font-size:13px}
+  .mtabs svg{width:20px;height:20px}
+  .wb-appl{padding:30px 0 32px}
+  .wb-appl p{font-size:15px;margin-top:10px}
+  .wb-appl .wa-grid{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:18px}
+  .wb-appl .wa-grid figure{aspect-ratio:auto;background:none;border-radius:0}
+  .wb-appl .wa-grid img{aspect-ratio:4/5;height:auto;border-radius:12px}
+  .wb-appl .wa-grid figcaption{position:static;padding:7px 0 0;background:none;text-align:center}
+  .wb-appl .wa-grid b{font-size:14px;line-height:1.35}.wb-appl .wa-grid span{display:none}
+  .wb-appl .wb-btn{display:block;text-align:center;margin-top:18px}
+  .mfs{padding:28px 0 30px}
+  .mfs-t{margin-bottom:12px}
+  .mf-h button{padding:12px 14px;gap:12px}
+  .mf-h b{font-size:17px}.mf-h small{font-size:13.5px}
+  .mf-in{padding:4px 14px 14px}
+  .mf-in .rate{grid-template-columns:1fr 1fr}
+  .mf-who{grid-template-columns:1fr;gap:18px}
+  .mf-in .scope-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mf-in .price-wrap{grid-template-columns:minmax(0,1fr)}.mf-in .price-wrap>div{min-width:0}
+  .mf-in .price-wrap .rate{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mf-in .price-wrap .rate>div{padding:14px}
+  .mf-in .price-wrap .opt-list{padding:4px 14px}
+  .mf-in .scope-card{padding:14px 12px}
+}
+@media(prefers-reduced-motion:reduce){.mf-h i::after{transition:none}}
+
+/* 칸 안 공통 부품 */
+.mf-tt{font-size:clamp(19px,2.4vw,24px)!important;line-height:1.35!important;font-weight:800;letter-spacing:-.02em}
+.mf-tt em{font-style:normal;color:var(--blue)}
+.mf-in .lead{font-size:15.5px;margin-top:8px;max-width:none}
+.mf-in>div>.lead{margin-bottom:18px}
+.mf-in .stack,.mf-in .pest,.mf-in .ac{background:none;padding:0}
+.mf-in .stack-grid,.mf-in .agent-grid,.mf-in .scope-grid,.mf-in .lift-grid,.mf-in .sym-grid,.mf-in .cmp,.mf-in .rules,.mf-in .report-grid{margin-top:0}
+.mf-in .report-grid{max-width:none}
+.mf-in .proc.pshort{gap:10px;grid-template-columns:repeat(var(--n,6),1fr)!important}
+.mf-in .proc.pshort .proc-card{border-radius:14px}
+.mf-in .proc.pshort .slot{border-radius:0}
+.mf-in .proc.pshort .body{padding:10px 12px 12px}
+.mf-in .proc.pshort .step{font-size:11px;letter-spacing:.02em}
+.mf-in .proc.pshort h3{font-size:14px;line-height:1.35;margin:2px 0 0}
+.mf-in .proc.pshort p{display:none}
+.mf-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mf-rows img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.mf-rows b{display:block;font-size:16px;line-height:1.4;margin:10px 0 2px}
+.mf-rows span{display:block;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.mf-in .faq details>div{padding-top:14px}
+.mf-in .dongs{justify-content:flex-start}
+@media(max-width:760px){
+  .mf-in .proc.pshort{grid-template-columns:repeat(var(--nm,3),1fr)!important;gap:6px}
+  .mf-in .proc.pshort .body{padding:6px 7px 8px}
+  .mf-in .proc.pshort .step{font-size:10px;letter-spacing:0}
+  .mf-in .proc.pshort h3{font-size:12px;line-height:1.3}
+  .mf-rows{grid-template-columns:1fr;gap:12px}
+  .mf-rows figure{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center}
+  .mf-rows b{margin-top:0;font-size:15.5px}.mf-rows span{font-size:14px}
+}

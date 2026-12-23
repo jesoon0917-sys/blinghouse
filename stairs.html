@@ -1032,6 +1032,36 @@ header .hd{flex-wrap:nowrap}
 }
 </style>
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
+<link rel="stylesheet" href="assets/bh-fold.css?v=1" />
+<style>
+/* 12/23 첫 화면 간격 */
+.hero{padding:44px 0 40px}
+.hero .hero-grid{grid-template-columns:1fr;gap:0}
+.hero p.sub{max-width:640px;margin-bottom:22px}
+.hero .hv{margin-top:26px}
+.hero .trust{margin-top:18px}
+@media(max-width:760px){
+  .hero{padding:26px 0 26px}
+  .hero h1{margin:12px 0 10px}
+  .hero p.sub{font-size:16px;margin-bottom:16px}
+  .hero .btns{gap:8px}.hero .btn{flex:1 1 40%;padding:14px 8px;font-size:15px;gap:5px;white-space:nowrap}
+  .hero .hv{margin-top:18px}
+  .hero .trust{margin-top:12px;gap:8px}.hero .trust div{padding:11px 12px}.hero .trust b{font-size:14.5px}.hero .trust span{font-size:12.5px;line-height:1.4;display:block}
+}
+.pf-ev{padding:40px 0!important}
+.mf-in .lift-grid{grid-template-columns:repeat(5,1fr)}
+@media(max-width:760px){
+  .pf-ev{padding:28px 0!important}.pf-ev h2{margin:12px 0 14px}
+  .pf-ev .pe-lead{display:none}
+  .mf-in .lift-grid{grid-template-columns:repeat(2,1fr)}
+  .mf-in .rules{grid-template-columns:1fr 1fr;gap:8px}.mf-in .rules>div{padding:12px}
+  .mf-in .sym{padding:12px}
+  .mf-in .scope-card ul{grid-template-columns:minmax(0,1fr)}
+  .mf-in .scope-card .pf-tag{white-space:normal;font-size:12px!important;display:inline-block;margin-left:0}
+  .mf-in .rate b{font-size:19px;white-space:nowrap}.mf-in .rate b.nego{font-size:16px;white-space:normal}
+  .mf-in .opt-list .pf-tag{font-size:12px!important;padding:2px 8px}
+}
+</style>
 </head>
 <body data-theme="stairs">
 
@@ -1043,6 +1073,8 @@ header .hd{flex-wrap:nowrap}
 </header>
 
 
+<div class="intro">
+<nav class="mtabs" aria-label="궁금한 내용 바로가기"><div><a href="#price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><circle cx="12" cy="12.5" r="2.6"/></svg><span>요금</span></a><a href="#scope"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>청소범위</span></a><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13" r="3.2"/></svg><span>작업과정</span></a><a href="#pest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.500-7-9V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg><span>해충방제</span></a><a href="#who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>대표소개</span></a><a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7M12 16.6v.1"/></svg><span>질문</span></a></div></nav>
 <section class="banner" aria-label="실제 계단청소 현장">
   <div class="bn" id="bn">
     <div class="bn-track"><figure class="bn-slide bn-pfree" data-svc="pest"><div class="pf-giftph" aria-hidden="true"><img src="assets/images/pf_gift.jpg" alt="" /><i class="gl g1"></i><i class="gl g2"></i><i class="gl g3"></i></div><div class="pf-pics" aria-hidden="true"><i><img src="assets/images/pest_roach.jpg" alt="" /><em>바퀴벌레</em></i><i><img src="assets/images/pest_ant.jpg" alt="" /><em>개미</em></i><i><img src="assets/images/pest_mosq.jpg" alt="" /><em>모기</em></i><i><img src="assets/images/pest_fly.jpg" alt="" /><em>파리</em></i></div><div class="pf-main"><span class="pf-kick">계단청소 고객 한정 · 해충방제 무상 혜택</span><b class="pf-h">해충방제 <strong>무상</strong> 제공</b><div class="pf-pr"><s>연 240,000원</s><span>→</span><b>0원</b><small>계약기간 내내</small></div><div class="pf-dl"><span>가입 마감</span><b><i class="l">2027년 1월 31일</i><i class="s">2027.1.31</i></b><em class="bnDday">D-42</em></div></div></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b1.jpg" alt="빌라 현관 입구 청소 전후 실제 현장" /><figcaption><small>실제 현장 · 빌라 현관 입구</small><b>건물의 첫인상,<br />현관부터 바꿉니다</b></figcaption></figure><figure class="bn-slide" data-svc="lift"><img src="assets/images/s_b_lift.jpg" alt="승강기 도어 장치 점검과 브레이크 정비 현장" loading="lazy" /><figcaption><small>승강기 유지보수 14년 · 현장팀장</small><b>승강기 고장 처리,<br />현장에서 직접 했습니다</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b2.jpg" alt="계단 바닥 물걸레 청소 후 광택 비교 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 계단 바닥</small><b>쓸고, 흡입하고,<br />물걸레로 마무리</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b3.jpg" alt="계단 모서리 틈새 먼지 흡입 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 틈새 먼지</small><b>빗자루가 못 닿는<br />모서리는 흡입합니다</b></figcaption></figure><figure class="bn-slide" data-svc="lift"><img src="assets/images/s_b_lift2.jpg" alt="승강기 조작반 배선 작업과 권상기 점검 현장" loading="lazy" /><figcaption><small>승강기 유지보수 · 조작반·권상기</small><b>고장 원인부터<br />직접 찾아 고쳤습니다</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b4.jpg" alt="현관 낙엽 쓸기와 물걸레 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 낙엽·흙먼지</small><b>계절마다 쌓이는<br />낙엽까지 정리</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b5.jpg" alt="다세대 건물 출입구 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 다세대 출입구</small><b>매주 같은 날,<br />같은 사람이 갑니다</b></figcaption></figure><figure class="bn-slide" data-svc="lift"><img src="assets/images/s_b_lift3.jpg" alt="승강기 도르래 교체 작업 현장" loading="lazy" /><figcaption><small>승강기 유지보수 서비스 준비 중</small><b>승강기 유지보수도<br />준비하고 있습니다</b></figcaption></figure><figure class="bn-slide" data-svc="clean"><img src="assets/images/s_b6.jpg" alt="계단 로비 최종 마무리 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 계단 로비</small><b>끝나면 영상으로<br />보내드립니다</b></figcaption></figure><figure class="bn-slide bn-pest" data-svc="pest"><div class="pest-art" role="img" aria-label="1~12월 해충방제 약제 캘린더"><div class="pa-cal"><i class="in"><b>1월</b></i><i class="in"><b>2월</b></i><i class="in"><b>3월</b></i><i class="in"><b>4월</b></i><i class="both"><b>5월</b></i><i class="out"><b>6월</b></i><i class="both"><b>7월</b></i><i class="out"><b>8월</b></i><i class="out"><b>9월</b></i><i class="in"><b>10월</b></i><i class="in"><b>11월</b></i><i class="in"><b>12월</b></i></div><div class="pa-lg"><span class="in">롱다운 플러스 · 실내</span><span class="out">하이킬 유제 · 실외</span><span class="both">2종 교차</span></div></div><figcaption><small>해충퇴치 · 계단청소 옵션</small><b>약제 2종을<br />달마다 바꿔 씁니다</b></figcaption></figure></div>
@@ -1061,25 +1093,14 @@ header .hd{flex-wrap:nowrap}
       <div>
         <span class="chip">🏢 수원 장안구 전용 · 대표 직접 방문</span>
         <h1>매주 한 번,<br /><em>건물 첫인상</em>을 관리합니다</h1>
-        <p class="sub">14년 경력의 승강기 유지보수 전문가가 직접 관리하는 우리 동네 건물관리. 빌라·다세대 공용 계단과 현관을 주 1회 정기 관리하고, 끝나면 그 주의 작업 영상을 카톡으로 보내드립니다.</p>
-        <div class="svc-chips"><a href="#scope">🧹 계단 정기청소</a><a href="#pest">🐜 해충 방역</a></div>
+        <p class="sub">14년 경력의 승강기 유지보수 전문가가 빌라·다세대 공용 계단과 현관을 직접 관리하고, 매주 작업 영상을 카톡으로 보내드립니다.</p>
+        
         <div class="btns">
           <a class="btn btn-blue" href="#calc">📋 월 관리비 바로 계산</a>
           <a class="btn btn-kakao" href="sms:010-8293-4151">💬 문자로 상담</a>
         </div>
       </div>
-      <div class="strength">
-        <div class="st-hd"><span>STRENGTH</span><b>블링하우스 계단청소가 다른 점</b></div>
-        <ol>
-          <li><b>승강기 유지보수 14년 경력</b><span>건물 동선과 구조를 잘 알아, 계단·현관 공용부를 꼼꼼하게 관리합니다.</span></li>
-          <li><b>해충퇴치 교육 이수</b><span>현관·모서리·배수구 주변처럼 해충이 꼬이기 쉬운 곳을 먼저 살핍니다.</span></li>
-          <li><b>하청·알바 없이 대표가 직접</b><span>매주 같은 사람이 같은 기준으로 관리합니다.</span></li>
-          <li><b>매주 완료 영상 카톡 전송</b><span>건물별 전용 대화방으로 그 주의 작업 영상을 보내드립니다.</span></li>
-          <li><b>쓸기 → 흡입 → 물걸레</b><span>빗자루로 끝내지 않고, 틈새 먼지는 흡입한 뒤 물걸레로 마무리합니다.</span></li>
-          <li><b>장안구 집중 관리</b><span>한 지역만 다녀 이동이 짧고, 정해진 요일을 지킵니다.</span></li>
-        </ol>
       </div>
-    </div>
     <div class="hv" role="region" aria-label="계단청소 주간 보고 영상">
       <div class="hv-bar"><i></i><i></i><i></i><span>blinghouse.kr · 매주 카톡방 작업 보고</span><button class="hv-pause" type="button">❚❚ 멈춤</button></div>
       <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero_stairs.jpg" width="1280" height="720" aria-label="계단청소 주간 보고 영상">
@@ -1096,34 +1117,42 @@ header .hd{flex-wrap:nowrap}
   </div>
 </section>
 
-<!-- 2. 관리 안 하면 -->
-<section class="light">
-  <div class="wrap center">
-    <span class="eyebrow">WHY REGULAR CARE</span>
-    <h2 class="title">공용 계단은<br /><em>일주일이면</em> 티가 납니다</h2>
-    <p class="lead">입주민 모두가 매일 지나가지만, 누구도 따로 치우지 않는 곳이 공용 계단입니다.</p>
-  </div>
-  <div class="wrap">
-    <div class="sym-grid">
-      <div class="sym"><i>1</i><div><b>먼지·흙·낙엽이 쌓입니다</b><span>현관에서 들어온 흙먼지가 계단 모서리에 모입니다</span></div></div>
-      <div class="sym"><i>2</i><div><b>거미줄이 생깁니다</b><span>천장 모서리와 창틀 주변부터 생기기 시작합니다</span></div></div>
-      <div class="sym"><i>3</i><div><b>해충이 꼬이는 환경이 됩니다</b><span>음식물 흔적과 습기가 남은 구석이 원인입니다</span></div></div>
-      <div class="sym"><i>4</i><div><b>건물 가치가 떨어져 보입니다</b><span>세입자와 방문객이 가장 먼저 보는 곳입니다</span></div></div>
-      <div class="sym"><i>5</i><div><b>계단 화장실은 한 달이면 냄새</b><span>관리하지 않으면 금세 얼룩과 냄새가 생깁니다</span></div></div>
-      <div class="sym"><i>6</i><div><b>입주민 민원이 생깁니다</b><span>건물주·관리인이 매번 직접 확인하기 어렵습니다</span></div></div>
-    </div>
-  </div>
-</section>
+<!-- 해충방제 무상 이벤트 (2027-01-31까지) -->
+<section class="pf-ev" id="pest-free"><div class="wrap center"><span class="pe-dday" id="peDday">혜택 마감 2027년 1월 31일</span><h2>이 벌레들, 우리 건물 계단에서<br /><em>매주 만나고 계신가요?</em></h2><div class="pe-bugs"><div class="pe-bug"><span><img src="assets/images/pest_roach.jpg" alt="바퀴벌레" loading="lazy" /></span><b>바퀴벌레</b><i>✕</i></div><div class="pe-bug"><span><img src="assets/images/pest_ant.jpg" alt="개미" loading="lazy" /></span><b>개미</b><i>✕</i></div><div class="pe-bug"><span><img src="assets/images/pest_mosq.jpg" alt="모기" loading="lazy" /></span><b>모기</b><i>✕</i></div><div class="pe-bug"><span><img src="assets/images/pest_fly.jpg" alt="파리" loading="lazy" /></span><b>파리</b><i>✕</i></div></div><p class="pe-lead">음식물 냄새, 습한 구석, 화단과 배수구. 계단은 해충이 가장 먼저 들어오는 길입니다.<br />블링하우스는 매주 청소가 끝난 뒤 <b>약제 2종을 번갈아</b> 뿌려 길목부터 막습니다.</p><div class="pe-price"><div class="pe-l"><small>해충방제 옵션 1년</small><s class="pf-old">월 20,000원 × 12개월 = 240,000원</s></div><div class="pe-arrow">→</div><div class="pe-r"><small>1월 말까지 계약하면</small><b>0원</b><span>연간 24만원 할인</span></div></div><div class="pe-cmp"><div><small>보통 업체</small><b>청소 따로, 방역 따로</b><span>방역 업체를 또 불러야 해요</span></div><div class="on"><small>블링하우스</small><b>청소 + 해충방제 무료</b><span>계약기간 내내, 대표가 직접</span></div></div><p class="pe-note">2027년 1월 말일까지 계약하신 모든 고객님께 계약기간 내내 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</p><a class="pe-go" href="#calc">무료 혜택으로 예상가격 알아보기 →</a></div></section>
 
-<!-- 3. 작업 범위 -->
-<section id="scope">
-  <div class="wrap center">
-    <span class="eyebrow">SCOPE</span>
-    <h2 class="title">매주 무엇을 하는지<br />정확히 알려드립니다</h2>
-    <p class="lead">기본 관리에 포함되는 것과 필요할 때 더하는 옵션을 나눠 안내합니다.</p>
-  </div>
+<script>(function(){var e=document.getElementById('peDday');if(!e)return;var d=Math.ceil((Date.parse('2027-02-01T00:00:00+09:00')-Date.now())/864e5);if(d>0){e.textContent='혜택 마감까지 D-'+d+' · 2027년 1월 31일까지';document.querySelectorAll('.bnDday').forEach(function(x){x.textContent='D-'+d;});}})();</script>
+
+<!-- 접이식 안내 (12/23 대표: 스크롤 줄이기). 새 내용은 섹션을 늘리지 말고 여기 칸 안에 넣기 -->
+<section class="mfs" aria-label="궁금한 내용 골라 보기">
   <div class="wrap">
-    <div class="scope-grid">
+    <h2 class="mfs-t">궁금한 것만 눌러서 보세요</h2>
+    <div class="mf" id="price">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="price-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><circle cx="12" cy="12.5" r="2.6"/></svg><span><b>층수로 정해지는 월 요금</b><small>4층까지 월 <span data-price="f4"></span>원, 주 1회 방문</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="price-p" hidden="until-found"><div class="mf-in">
+      <div class="price-wrap one"><div><div class="rate">
+          <div><small>4층 이하 (필로티 포함)</small><b>월 <span data-price="f4"></span>원</b></div>
+          <div><small>5층</small><b>월 <span data-price="f5"></span>원</b></div>
+          <div><small>6층</small><b>월 <span data-price="f6"></span>원</b></div>
+          <div><small>7층 이상</small><b class="nego">현장 확인 후 협의</b></div>
+        </div>
+        <div class="opt-list">
+          <div><span>계단 화장실 청소</span><b>월 <span data-price="toilet"></span>원~</b></div>
+          <div><span>승강기 내부 청소</span><b>월 <span data-price="lift"></span>원</b></div>
+          <div><span>정기 해충방제</span><b>월 +<span data-price="pest"></span>원</b></div>
+        </div></div></div>
+      <div class="pnotes">
+      <p>층수는 지하층을 포함해 셉니다. 예: 지하 1층 + 지상 4층 = 5층 요금.</p>
+      <p>매월 1일부터 말일까지 관리하고 다음 달 1일에 결제합니다. 해지는 그달 말일 7일 전까지 알려 주시면 됩니다.</p>
+      <p>간이사업자라 세금계산서는 발행할 수 없고, 현금영수증은 발행합니다(카드·현금영수증 10% 추가).</p>
+      <p>방문 요일은 월요일부터 정해진 구역을 순서대로 돌기 때문에, 요일·시간을 따로 지정하기는 어렵습니다.</p>
+    </div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
+    <div class="mf" id="scope">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="scope-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span><b>매주 어디를 청소하나요?</b><small>계단·복도·현관 기본, 화장실은 옵션</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="scope-p" hidden="until-found"><div class="mf-in">
+      <div class="scope-grid">
       <div class="scope-card">
         <h3>🪜 계단·복도 <small class="inc">기본</small></h3>
         <ul><li>계단·복도 바닥 쓸기</li><li>틈새·모서리 먼지 흡입</li><li>물걸레 마무리</li><li>천장·모서리 거미줄 제거</li></ul>
@@ -1147,45 +1176,40 @@ header .hd{flex-wrap:nowrap}
       <p>호스를 쓰는 물청소 · 계단실에 쌓아 둔 물건(적재물)을 치워 가며 하는 청소 · 옥상(계단까지만 청소) · 과도한 쓰레기·폐지 수거는 하지 않습니다.</p>
       <p class="muted">오염이 심한 건물은 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용을 미리 안내합니다.</p>
     </div>
-  </div>
-</section>
-
-<!-- 해충방제 무상 이벤트 (2027-01-31까지) -->
-<section class="pf-ev" id="pest-free"><div class="wrap center"><span class="pe-dday" id="peDday">혜택 마감 2027년 1월 31일</span><h2>이 벌레들, 우리 건물 계단에서<br /><em>매주 만나고 계신가요?</em></h2><div class="pe-bugs"><div class="pe-bug"><span><img src="assets/images/pest_roach.jpg" alt="바퀴벌레" loading="lazy" /></span><b>바퀴벌레</b><i>✕</i></div><div class="pe-bug"><span><img src="assets/images/pest_ant.jpg" alt="개미" loading="lazy" /></span><b>개미</b><i>✕</i></div><div class="pe-bug"><span><img src="assets/images/pest_mosq.jpg" alt="모기" loading="lazy" /></span><b>모기</b><i>✕</i></div><div class="pe-bug"><span><img src="assets/images/pest_fly.jpg" alt="파리" loading="lazy" /></span><b>파리</b><i>✕</i></div></div><p class="pe-lead">음식물 냄새, 습한 구석, 화단과 배수구. 계단은 해충이 가장 먼저 들어오는 길입니다.<br />블링하우스는 매주 청소가 끝난 뒤 <b>약제 2종을 번갈아</b> 뿌려 길목부터 막습니다.</p><div class="pe-price"><div class="pe-l"><small>해충방제 옵션 1년</small><s class="pf-old">월 20,000원 × 12개월 = 240,000원</s></div><div class="pe-arrow">→</div><div class="pe-r"><small>1월 말까지 계약하면</small><b>0원</b><span>연간 24만원 할인</span></div></div><div class="pe-cmp"><div><small>보통 업체</small><b>청소 따로, 방역 따로</b><span>방역 업체를 또 불러야 해요</span></div><div class="on"><small>블링하우스</small><b>청소 + 해충방제 무료</b><span>계약기간 내내, 대표가 직접</span></div></div><p class="pe-note">2027년 1월 말일까지 계약하신 모든 고객님께 계약기간 내내 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</p><a class="pe-go" href="#calc">무료 혜택으로 예상가격 알아보기 →</a></div></section>
-
-<script>(function(){var e=document.getElementById('peDday');if(!e)return;var d=Math.ceil((Date.parse('2027-02-01T00:00:00+09:00')-Date.now())/864e5);if(d>0){e.textContent='혜택 마감까지 D-'+d+' · 2027년 1월 31일까지';document.querySelectorAll('.bnDday').forEach(function(x){x.textContent='D-'+d;});}})();</script>
-<!-- 해충 퇴치가 중요한 이유 · 통합 서비스 장점 -->
-<section class="pw" id="pest-why">
-  <div class="wrap center">
-    <span class="eyebrow">WHY PEST CONTROL</span>
-    <h2 class="title">해충 퇴치,<br /><em>왜 계단청소와 함께</em> 해야 할까요?</h2>
-    <div class="pw-cards">
-      <div class="pw-card"><div class="pw-ic"><i><img src="assets/images/pest_roach.jpg" alt="바퀴벌레" loading="lazy" /></i><i><img src="assets/images/pest_mosq.jpg" alt="모기" loading="lazy" /></i><i><img src="assets/images/pest_fly.jpg" alt="파리" loading="lazy" /></i></div><small>해충 퇴치의 중요성 1</small><b>질병 예방</b><p>바퀴벌레, 모기, 파리는 세균과 바이러스를 옮기는 대표적인 해충입니다. 식중독, 장티푸스, 말라리아, 뎅기열처럼 해충을 매개로 감염되는 병이 있어 정기적인 해충방제는 질병 예방의 첫걸음입니다.</p></div>
-      <div class="pw-card"><div class="pw-ic"><i><img src="assets/images/pest_ant.jpg" alt="개미" loading="lazy" /></i><i><img src="assets/images/pest_roach.jpg" alt="바퀴벌레" loading="lazy" /></i><i><img src="assets/images/pest_fly.jpg" alt="파리" loading="lazy" /></i></div><small>해충 퇴치의 중요성 2</small><b>주거 환경 개선</b><p>해충이 사는 곳은 곰팡이, 먼지, 악취와 함께 청결도가 크게 떨어집니다. 음식물이나 습기가 많은 곳에서 해충이 번식하면 위생이 나빠지고, 건물과 사업장의 신뢰도에도 좋지 않은 영향을 줍니다.</p></div>
+      <div class="faq"><details><summary>관리하지 않으면 이런 일이 생겨요</summary><div><div class="sym-grid">
+      <div class="sym"><i>1</i><div><b>먼지·흙·낙엽이 쌓입니다</b><span>현관에서 들어온 흙먼지가 계단 모서리에 모입니다</span></div></div>
+      <div class="sym"><i>2</i><div><b>거미줄이 생깁니다</b><span>천장 모서리와 창틀 주변부터 생기기 시작합니다</span></div></div>
+      <div class="sym"><i>3</i><div><b>해충이 꼬이는 환경이 됩니다</b><span>음식물 흔적과 습기가 남은 구석이 원인입니다</span></div></div>
+      <div class="sym"><i>4</i><div><b>건물 가치가 떨어져 보입니다</b><span>세입자와 방문객이 가장 먼저 보는 곳입니다</span></div></div>
+      <div class="sym"><i>5</i><div><b>계단 화장실은 한 달이면 냄새</b><span>관리하지 않으면 금세 얼룩과 냄새가 생깁니다</span></div></div>
+      <div class="sym"><i>6</i><div><b>입주민 민원이 생깁니다</b><span>건물주·관리인이 매번 직접 확인하기 어렵습니다</span></div></div>
+    </div></div></details></div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
     </div>
-    <h3 class="pw-h3">청소 + 해충방제 통합 서비스의 장점</h3>
-    <div class="pw-tb">
-      <div><b>해충의 근본 원인 제거</b><span>해충은 먼지, 음식물 찌꺼기, 곰팡이처럼 오염된 곳에서 번식합니다. 계단청소를 함께 하면 이런 서식 환경 자체를 없애 재발을 크게 줄일 수 있습니다.</span></div>
-      <div><b>방역 효과 극대화</b><span>청소 후 약제를 뿌리면 오염물질에 막히지 않아 약이 직접 닿습니다. 그래서 청소 → 방역 순서로 해야 효과가 높아집니다.</span></div>
-      <div><b>냄새·미관 개선</b><span>계단청소로 악취 원인을 없애고, 해충 약제로 깔끔한 환경을 더 오래 유지합니다.</span></div>
-      <div><b>관리비 절감</b><span>청소 업체와 방역 업체를 따로 부르지 않아도 되니 인건비와 출장비가 절약됩니다.</span></div>
-      <div><b>입주민 만족도 향상</b><span>깨끗하고 해충 없는 계단은 입주민의 신뢰와 만족도를 높이고, 건물 관리에 대한 평판도 좋아집니다.</span></div>
+    <div class="mf" id="process">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="process-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13" r="3.2"/></svg><span><b>어떻게 작업하고 알려주나요?</b><small>매주 작업 순서, 카톡방 영상 보고</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="process-p" hidden="until-found"><div class="mf-in">
+      <div class="proc tall pshort" style="--n:4;--nm:2">
+      <div class="proc-card"><div class="slot"><img src="assets/images/s_s1.jpg" alt="현관 낙엽 쓸기와 물걸레 작업 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 1 · 쓸기</div><h3>현관·계단 쓸기</h3><p>현관과 필로티의 낙엽·흙먼지부터 쓸어내고, 계단 위층에서 아래층으로 내려오며 쓸어냅니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/s_s2.jpg" alt="계단 모서리와 틈새 먼지 흡입 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 2 · 흡입</div><h3>틈새 먼지 흡입</h3><p>빗자루가 닿지 않는 계단 모서리, 걸레받이, 창틀 틈새 먼지를 흡입하고 거미줄을 걷어냅니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/s_s3.jpg" alt="계단 건식 쓸기 후 습식 물걸레 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 3 · 물걸레</div><h3>습식 물걸레</h3><p>마른 먼지를 먼저 걷어낸 뒤 물걸레로 닦아, 계단 바닥의 얼룩과 발자국을 정리합니다.</p></div></div>
+      <div class="proc-card"><div class="slot"><img src="assets/images/s_s4.jpg" alt="계단 복도 최종 마무리 모습" loading="lazy" /></div><div class="body"><div class="step">STEP 4 · 마무리·보고</div><h3>마무리 후 영상 전송</h3><p>난간·출입문 유리까지 정리한 뒤, 그 주의 작업 영상을 건물 전용 카톡방으로 보내드립니다.</p></div></div>
     </div>
-    <p class="pw-tip">💡 통합 서비스는 비용·시간·번거로움을 함께 줄이면서 관리 품질을 한 사람이 책임집니다. 따로 맡기면 업체마다 책임이 나뉘고 비용이 겹치기 쉽습니다.</p>
-    <p class="pw-end">멀리 있는 업체는 오기 힘듭니다! 장안구에 상주하는 <b>블링하우스</b>가<br /><em>청소, 방역, 그리고 승강기 관리까지 한 번에</em> 해결해 드립니다.</p>
-  </div>
-</section>
-
-<!-- 해충방제 -->
-<section class="pest" id="pest">
-  <div class="wrap center">
-    <span class="eyebrow">PEST CONTROL</span>
-    <h2 class="title">해충방제는<br /><em>약제 2종을 번갈아</em> 씁니다</h2>
-    <div class="pest-free"><span class="pf-gift" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="gfB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient><linearGradient id="gfL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="gfR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient><radialGradient id="gfG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs><circle class="gf-glow" cx="60" cy="50" r="48" fill="url(#gfG)"/><rect x="22" y="56" width="76" height="54" rx="5" fill="url(#gfB)"/><rect x="52" y="56" width="16" height="54" fill="url(#gfR)"/><rect x="22" y="56" width="76" height="6" fill="#7f1d1d" opacity=".35"/><g class="gf-lid"><rect x="16" y="40" width="88" height="18" rx="4" fill="url(#gfL)"/><rect x="51" y="40" width="18" height="18" fill="url(#gfR)"/><path d="M60 40 C46 22 26 26 34 36 C38 41 50 41 60 40Z" fill="url(#gfR)"/><path d="M60 40 C74 22 94 26 86 36 C82 41 70 41 60 40Z" fill="url(#gfR)"/><circle cx="60" cy="39" r="5" fill="#d97706"/></g><path class="gf-sp s1" d="M100 18 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#fbbf24"/><path class="gf-sp s2" d="M16 20 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2z" fill="#fbbf24"/><path class="gf-sp s3" d="M108 58 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#fde68a"/></svg></span><div class="pf-tx"><b>해충방제 무상 서비스 · <em class="pf-big">연간 24만원 할인</em></b><span>월 20,000원 × 12개월 = 240,000원 혜택!<br /><em>2027년 1월 말일</em>까지 계약하신 모든 고객님께 <em>계약기간 내내</em> 서비스 받으실 수 있습니다. 혜택 기간을 놓치지 마세요~</span></div></div>
-    <p class="lead">한 가지 약만 계속 쓰면 해충에 내성이 생깁니다. 해충퇴치 교육을 이수한 대표가 실내용·실외용 약제를 구분하고, 계절에 맞춰 번갈아 도포합니다. (계단청소 월 +<span data-price="pest"></span>원 옵션)</p>
-  </div>
-  <div class="wrap">
-    <div class="agent-grid">
+      <h3 class="mf-sub" id="report">끝나면 카톡방으로 바로 보고해요</h3>
+      <p class="mf-p">건물별 전용 카톡방에 매주 작업 영상과 사진을 보내드립니다. 궁금한 점도 카톡방에 남기시면 확인하고 답변드립니다.</p>
+      <div class="report-grid">
+      <figure><img src="assets/images/s_w1.jpg" alt="계단청소 작업 전 12컷 현장 기록" loading="lazy" /><figcaption>실제 전송 기록 · 작업 전</figcaption></figure>
+      <figure><img src="assets/images/s_w2.jpg" alt="계단청소 작업 후 12컷 현장 기록" loading="lazy" /><figcaption>실제 전송 기록 · 작업 후</figcaption></figure>
+    </div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
+    <div class="mf" id="pest">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="pest-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.500-7-9V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg><span><b>해충방제는 어떻게 하나요?</b><small>약제 2종을 계절에 맞춰 번갈아 사용</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="pest-p" hidden="until-found"><div class="mf-in">
+      <p class="mf-p">한 가지 약만 계속 쓰면 해충에 내성이 생깁니다. 해충퇴치 교육을 이수한 대표가 실내용·실외용 약제를 구분하고, 계절에 맞춰 번갈아 도포합니다. (계단청소 월 +<span data-price="pest"></span>원 옵션)</p>
+      <div class="pest"><div class="agent-grid">
       <div class="agent in">
         <div class="ag-hd"><span>실내 공용부 전용 · <em class="ag-cal">캘린더 파란 달</em></span><b>롱다운 플러스</b></div>
         <ul>
@@ -1202,10 +1226,18 @@ header .hd{flex-wrap:nowrap}
           <li><b>도포 구역</b>1층 화단, 주차장 배수구, 분리수거장, 정화조 주변</li>
         </ul>
       </div>
+    </div></div>
+      <div class="faq"><details><summary>왜 계단청소와 함께 해야 하나요?</summary><div><div class="pw-cards">
+      <div class="pw-card"><div class="pw-ic"><i><img src="assets/images/pest_roach.jpg" alt="바퀴벌레" loading="lazy" /></i><i><img src="assets/images/pest_mosq.jpg" alt="모기" loading="lazy" /></i><i><img src="assets/images/pest_fly.jpg" alt="파리" loading="lazy" /></i></div><small>해충 퇴치의 중요성 1</small><b>질병 예방</b><p>바퀴벌레, 모기, 파리는 세균과 바이러스를 옮기는 대표적인 해충입니다. 식중독, 장티푸스, 말라리아, 뎅기열처럼 해충을 매개로 감염되는 병이 있어 정기적인 해충방제는 질병 예방의 첫걸음입니다.</p></div>
+      <div class="pw-card"><div class="pw-ic"><i><img src="assets/images/pest_ant.jpg" alt="개미" loading="lazy" /></i><i><img src="assets/images/pest_roach.jpg" alt="바퀴벌레" loading="lazy" /></i><i><img src="assets/images/pest_fly.jpg" alt="파리" loading="lazy" /></i></div><small>해충 퇴치의 중요성 2</small><b>주거 환경 개선</b><p>해충이 사는 곳은 곰팡이, 먼지, 악취와 함께 청결도가 크게 떨어집니다. 음식물이나 습기가 많은 곳에서 해충이 번식하면 위생이 나빠지고, 건물과 사업장의 신뢰도에도 좋지 않은 영향을 줍니다.</p></div>
     </div>
-
-    <h3 class="cal-title">1~12월 연간 방역 캘린더</h3>
-    <p class="cal-sub">계절마다 해충이 다르기 때문에, 달마다 약제와 구역을 바꿔 관리합니다.</p>
+<div style="height:14px"></div><div class="pw-tb">
+      <div><b>해충의 근본 원인 제거</b><span>해충은 먼지, 음식물 찌꺼기, 곰팡이처럼 오염된 곳에서 번식합니다. 계단청소를 함께 하면 이런 서식 환경 자체를 없애 재발을 크게 줄일 수 있습니다.</span></div>
+      <div><b>방역 효과 극대화</b><span>청소 후 약제를 뿌리면 오염물질에 막히지 않아 약이 직접 닿습니다. 그래서 청소 → 방역 순서로 해야 효과가 높아집니다.</span></div>
+      <div><b>냄새·미관 개선</b><span>계단청소로 악취 원인을 없애고, 해충 약제로 깔끔한 환경을 더 오래 유지합니다.</span></div>
+      <div><b>관리비 절감</b><span>청소 업체와 방역 업체를 따로 부르지 않아도 되니 인건비와 출장비가 절약됩니다.</span></div>
+      <div><b>입주민 만족도 향상</b><span>깨끗하고 해충 없는 계단은 입주민의 신뢰와 만족도를 높이고, 건물 관리에 대한 평판도 좋아집니다.</span></div>
+    </div></div></details><details><summary>1~12월 연간 방역 캘린더</summary><div><p class="cal-sub">계절마다 해충이 다르기 때문에, 달마다 약제와 구역을 바꿔 관리합니다.</p>
     <div class="cal-legend"><span><i class="lg-in"></i>롱다운 플러스 (실내)</span><span><i class="lg-out"></i>하이킬 유제 (실외·습한 곳)</span><span><i class="lg-hot"></i>2종 교차 (해충 많은 달)</span></div>
     <div class="cal">
       <div class="c-in"><b>1월</b><span>실내 잔류 방어</span><small>롱다운 플러스</small></div>
@@ -1220,140 +1252,73 @@ header .hd{flex-wrap:nowrap}
       <div class="c-in2"><b>10월</b><span>실내 잔류 방어</span><small>롱다운 플러스</small></div>
       <div class="c-in2"><b>11월</b><span>실내 잔류 방어</span><small>롱다운 플러스</small></div>
       <div class="c-in2"><b>12월</b><span>실내 잔류 방어</span><small>롱다운 플러스</small></div>
-    </div>
-
-    <h3 class="cal-title">안심 도포 4원칙</h3>
-    <div class="rules">
+    </div></div></details><details><summary>안심 도포 4원칙</summary><div><div class="rules">
       <div><i>1</i><b>청소 끝난 뒤 도포</b><span>걸레질 전에는 뿌리지 않습니다. 닦여 나가지 않도록 마지막에 합니다.</span></div>
       <div><i>2</i><b>표준 희석 배율 준수</b><span>물 1L당 정해진 배율만큼 계량해서 섞습니다.</span></div>
       <div><i>3</i><b>이동 경로에 띠 도포</b><span>해충이 다니는 길을 따라 20~30cm 폭으로 밀착 분무합니다.</span></div>
       <div><i>4</i><b>손 닿는 곳은 제외</b><span>손잡이·버튼 등 입주민 손이 닿는 곳에는 뿌리지 않고 따로 닦습니다.</span></div>
+    </div></div></details></div>
+      <p class="mf-p">해충방제는 계단청소와 함께 받는 옵션입니다. 해충방제만 따로 하는 단독 서비스는 하지 않습니다.</p>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
     </div>
-    <p class="pest-note">해충방제는 계단청소와 함께 받는 옵션입니다. 해충방제만 따로 하는 단독 서비스는 하지 않습니다.</p>
-  </div>
-</section>
-
-<!-- 4. 작업 과정 -->
-<section class="light" id="process">
-  <div class="wrap center">
-    <span class="eyebrow">PROCESS</span>
-    <h2 class="title">실제 현장에서 찍은<br />매주 작업 순서</h2>
-    <p class="lead">아래 사진은 모두 블링하우스가 관리 중인 건물에서 직접 촬영한 것입니다.</p>
-  </div>
-  <div class="wrap">
-    <div class="proc tall four">
-      <div class="proc-card"><div class="slot"><img src="assets/images/s_s1.jpg" alt="현관 낙엽 쓸기와 물걸레 작업 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 1 · 쓸기</div><h3>현관·계단 쓸기</h3><p>현관과 필로티의 낙엽·흙먼지부터 쓸어내고, 계단 위층에서 아래층으로 내려오며 쓸어냅니다.</p></div></div>
-      <div class="proc-card"><div class="slot"><img src="assets/images/s_s2.jpg" alt="계단 모서리와 틈새 먼지 흡입 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 2 · 흡입</div><h3>틈새 먼지 흡입</h3><p>빗자루가 닿지 않는 계단 모서리, 걸레받이, 창틀 틈새 먼지를 흡입하고 거미줄을 걷어냅니다.</p></div></div>
-      <div class="proc-card"><div class="slot"><img src="assets/images/s_s3.jpg" alt="계단 건식 쓸기 후 습식 물걸레 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 3 · 물걸레</div><h3>습식 물걸레</h3><p>마른 먼지를 먼저 걷어낸 뒤 물걸레로 닦아, 계단 바닥의 얼룩과 발자국을 정리합니다.</p></div></div>
-      <div class="proc-card"><div class="slot"><img src="assets/images/s_s4.jpg" alt="계단 복도 최종 마무리 모습" loading="lazy" /></div><div class="body"><div class="step">STEP 4 · 마무리·보고</div><h3>마무리 후 영상 전송</h3><p>난간·출입문 유리까지 정리한 뒤, 그 주의 작업 영상을 건물 전용 카톡방으로 보내드립니다.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8. 지역 -->
-<section class="area-sec">
-  <div class="wrap">
-    <div class="area">
-      <h2>장안구 계단청소,<br />멀리서 찾지 마세요</h2>
-      <p>블링하우스는 수원시 장안구만 집중 관리합니다. 가까이 있어 정해진 요일을 지킵니다.</p>
-      <div class="dongs"><span>조원동</span><span>영화동</span><span>송죽동</span><span>정자동</span><span>율전동</span><span>천천동</span><span>파장동</span><span>연무동</span></div>
-      <small>장안구 외 지역은 전화로 먼저 확인해 주세요.</small>
-    </div>
-  </div>
-</section>
-
-<!-- 5. 실시간 소통 -->
-<section class="talk" id="report">
-  <div class="wrap talk-grid">
-    <div>
-      <span class="eyebrow">REAL-TIME REPORT</span>
-      <h2 class="title">답답한 연락은 그만!<br /><mark>실시간 소통</mark></h2>
-      <p class="lead">건물주님은 편하게 계세요. 현장 상황을 카톡으로 생중계해 드립니다.</p>
-      <div class="talk-pts">
-        <div><span class="ic" style="background:#fff7cc">💬</span><div><b>건물별 전용 단톡방</b><p>건물마다 대화방을 따로 만들어, 관리 기록이 한곳에 쌓입니다.</p></div></div>
-        <div><span class="ic" style="background:#e0edff">📸</span><div><b>작업 직후 '영상·사진 보고'</b><p>말로만 "했습니다" 하지 않습니다. 청소 상태와 특이사항을 영상과 사진으로 보여드립니다.</p></div></div>
-        <div><span class="ic" style="background:#dcfce7">⚡</span><div><b>가장 빠른 '피드백'</b><p>궁금한 점이나 전하실 말씀은 단톡방에 편하게 남겨 주세요. 바로 확인하고 답변드립니다.</p></div></div>
-      </div>
-    </div>
-    <div class="phone" aria-label="건물별 전용 카톡방 예시 화면">
-      <div class="ph-top"><span>‹</span><b>장안빌라 계단관리 · 3</b><span>≡</span></div>
-      <div class="ph-body" id="kakao">
-        <div class="k-date">12월 5일 금요일</div>
-        <div class="k-row bot"><span class="k-av"><img src="assets/images/logo_blinghouse.png" alt="" /></span><div><small>블링하우스</small><div class="k-bub"><b>[장안빌라 12월 1주차 케어 완료]</b><br />✅ 계단·복도 청소 완료 ✨<br />✅ 거미줄 제거 · 현관 낙엽 정리<br />✅ 1층 화단 방역 (하이킬 유제)</div></div><em>오전 11:20</em></div>
-        <div class="k-row bot"><span class="k-av"></span><div><div class="k-media"><div class="vid">▶</div><div class="pics"><i></i><i></i><i></i><i></i></div></div><small class="k-cap">🎬 작업 영상 1개 · 📷 사진 6장</small></div><em>오전 11:21</em></div>
-        <div class="k-row me"><em>오전 11:25 <span>1</span></em><div class="k-bub y">수고하셨습니다 대표님!<br />사진 보니 계단이 깨끗해졌네요 👍</div></div>
-        <div class="k-row bot"><span class="k-av"><img src="assets/images/logo_blinghouse.png" alt="" /></span><div><small>블링하우스</small><div class="k-bub">감사합니다 😊<br />이번 주도 깨끗하게 관리했습니다.<br />다음 주에 뵙겠습니다!</div></div><em>오전 11:27</em></div>
-      </div>
-      <div class="ph-note">실제 운영 방식을 보여드리는 예시 화면입니다</div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="report-grid">
-      <figure><img src="assets/images/s_w1.jpg" alt="계단청소 작업 전 12컷 현장 기록" loading="lazy" /><figcaption>실제 전송 기록 · 작업 전</figcaption></figure>
-      <figure><img src="assets/images/s_w2.jpg" alt="계단청소 작업 후 12컷 현장 기록" loading="lazy" /><figcaption>실제 전송 기록 · 작업 후</figcaption></figure>
-    </div>
-    <div class="bh-blog-row"><a class="bh-blog" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><span class="n">N</span><span>블로그 작업완료 현장 둘러보기<small>실제 작업을 마친 현장 사진을 네이버 블로그에서 보실 수 있어요</small></span></a></div>
-  </div>
-</section>
-
-<!-- 비교 -->
-<section>
-  <div class="wrap center">
-    <span class="eyebrow">WHY BLING HOUSE</span>
-    <h2 class="title">블링하우스를 선택하면<br />달라지는 것</h2>
-  </div>
-  <div class="wrap">
-    <div class="cmp" role="table">
+    <div class="mf" id="who">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="who-p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span><b>다른 업체와 뭐가 다른가요?</b><small>대표 직접 관리, 장안구 집중</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="who-p" hidden="until-found"><div class="mf-in">
+      <div class="cmp" role="table">
       <div class="cmp-row head" role="row"><span>구분</span><span>일반 청소 업체</span><span>블링하우스 (장안구 전문)</span></div>
       <div class="cmp-row" role="row"><span>서비스 범위</span><span>청소만 진행 (방역·시설 별도)</span><span>청소 + 해충방제 <em>2 in 1</em></span></div>
       <div class="cmp-row" role="row"><span>소통 방식</span><span>작업 후 문자 통보</span><span>건물별 단톡방 + 매주 영상·사진 보고</span></div>
       <div class="cmp-row" role="row"><span>지역성</span><span>먼 거리 이동으로 방문 지연</span><span>장안구 집중 관리로 정해진 요일 방문</span></div>
     </div>
-  </div>
-</section>
-
-<!-- 승강기 유지보수 준비 중 -->
-<section class="lift-soon" id="lift">
-  <div class="wrap center">
-    <span class="eyebrow">COMING SOON</span>
-    <h2 class="title">승강기 유지보수 서비스<br />준비 중입니다</h2>
-    <p class="lead">대표는 승강기 유지보수 분야에서 14년 동안 일했고, 현장팀장으로 현장을 이끌었습니다. 계단청소로 관리하는 건물의 승강기까지 믿고 맡기실 수 있도록 유지보수 서비스를 준비하고 있어요. 지금은 접수하지 않고, 시작하면 이 자리에서 먼저 알려드릴게요.</p>
-  </div>
-  <div class="wrap">
-    <div class="lift-grid">
+      <ul class="mf-list"><li><b>승강기 유지보수 14년 경력</b><span>건물 동선과 구조를 잘 알아 공용부를 꼼꼼하게 관리합니다.</span></li><li><b>해충퇴치 교육 이수</b><span>현관·모서리·배수구 주변처럼 해충이 꼬이기 쉬운 곳을 먼저 살핍니다.</span></li><li><b>하청·알바 없이 대표가 직접</b><span>매주 같은 사람이 같은 기준으로 관리합니다.</span></li></ul>
+      <h3 class="mf-sub">수원 장안구만 집중 관리해요</h3>
+      <div class="dongs"><span>조원동</span><span>영화동</span><span>송죽동</span><span>정자동</span><span>율전동</span><span>천천동</span><span>파장동</span><span>연무동</span></div>
+      <p class="mf-p">장안구 외 지역은 전화로 먼저 확인해 주세요.</p>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
+    <div class="mf" id="lift">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="lift-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="2"/><path d="M12 3.500v17M8.500 10.500v3M15.500 10.500v3"/></svg><span><b>승강기 유지보수도 하나요?</b><small>준비 중이에요. 지금은 접수하지 않아요</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="lift-p" hidden="until-found"><div class="mf-in">
+      <p class="mf-p">대표는 승강기 유지보수 분야에서 14년 동안 일했고, 현장팀장으로 현장을 이끌었습니다. 관리하는 건물의 승강기까지 맡기실 수 있도록 준비하고 있고, 시작하면 이 자리에서 먼저 알려드릴게요. 아래는 현장팀장으로 근무할 때 직접 작업한 사진입니다.</p>
+      <div class="lift-grid">
       <figure><img src="assets/images/lift_1.jpg" alt="승강기 조작반 배선 작업 현장" loading="lazy" /><figcaption>조작반 배선 작업</figcaption></figure>
       <figure><img src="assets/images/lift_2.jpg" alt="권상기 점검 현장" loading="lazy" /><figcaption>권상기 점검</figcaption></figure>
       <figure><img src="assets/images/lift_3.jpg" alt="승강기 도어 장치 점검 현장" loading="lazy" /><figcaption>도어 장치 점검</figcaption></figure>
       <figure><img src="assets/images/lift_4.jpg" alt="브레이크 정비 현장" loading="lazy" /><figcaption>브레이크 정비</figcaption></figure>
       <figure><img src="assets/images/lift_5.jpg" alt="도르래 교체 작업 현장" loading="lazy" /><figcaption>도르래(시브) 교체</figcaption></figure>
     </div>
-    <p class="lift-note">현장팀장으로 근무할 때 직접 작업한 사진입니다. 승강기 유지보수는 아직 서비스하지 않아요.</p>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
+    <div class="mf" id="faq">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="faq-p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7M12 16.6v.1"/></svg><span><b>자주 묻는 질문</b><small>지역, 결제·해지, 방문 요일</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="faq-p" hidden="until-found"><div class="mf-in">
+      <div class="faq">
+      <details><summary>어느 지역까지 하시나요?</summary><p>수원시 장안구 전용입니다(조원동·영화동·송죽동·정자동·율전동·천천동·파장동·연무동 등). 다른 지역은 전화로 먼저 확인해 주세요.</p></details>
+      <details><summary>얼마나 자주 오시나요?</summary><p>주 1회 정기 방문입니다. 주 2회가 필요하시면 방문 상담 후 안내해 드립니다.</p></details>
+      <details><summary>청소가 잘 됐는지 어떻게 확인하나요?</summary><p>건물별 전용 카톡방을 만들어, 매주 청소가 끝나면 그 주의 작업 영상을 편집해 보내드립니다.</p></details>
+      <details><summary>해충방제만 따로 맡길 수 있나요?</summary><p>해충방제는 계단청소와 함께 받는 옵션으로만 진행합니다. 단독 서비스는 하지 않습니다.</p></details>
+      <details><summary>대형 폐기물도 치워주시나요?</summary><p>대형 폐기물 수거·배출 대행은 기본에 포함되지 않아 별도로 협의합니다.</p></details>
+      <details><summary>오래 방치된 건물도 가능한가요?</summary><p>가능합니다. 다만 오염이 심하면 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용 여부를 먼저 안내합니다.</p></details>
+      <details><summary>겨울에도 물걸레를 하나요?</summary><p>한파 때는 계단이 얼지 않도록 물 사용을 줄이고, 건조 상태를 확인하며 작업합니다.</p></details>
+      <details><summary>엘리베이터와 필로티 주차장도 청소하나요?</summary><p>네. 엘리베이터 내부 청소는 월 10,000원 옵션으로 선택하실 수 있고, 필로티 주차장 바닥 쓸기와 거미줄 제거가 기본에 포함됩니다. 물청소는 하지 않습니다.</p></details>
+      <details><summary>결제와 해지는 어떻게 하나요?</summary><p>매월 1일부터 말일까지 관리하고 다음 달 1일에 결제합니다. 해지는 그달 말일 7일 전까지 알려 주시면 됩니다. 세금계산서는 발행할 수 없고 현금영수증은 발행합니다.</p></details>
+      <details><summary>방문 요일을 정할 수 있나요?</summary><p>월요일부터 정해진 구역을 순서대로 돌며 방문해, 요일·시간 지정은 어렵습니다. 순회 일정에 따라 요일이 바뀔 수 있습니다.</p></details>
+      <details><summary>견적 문의 때 무엇을 알려드리면 되나요?</summary><p>건물 위치(장안구 동 이름), 층수(지하 포함)와 엘리베이터 유무, 계단 화장실·해충방제 옵션 필요 여부를 알려주시면 바로 월 관리비를 안내해 드립니다.</p></details>
+    </div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
   </div>
 </section>
 
-<!-- 6. 요금 -->
-<section class="light" id="price">
-  <div class="wrap center">
-    <span class="eyebrow">PRICE</span>
-    <h2 class="title">층수로 정해지는<br />월 정찰 요금</h2>
-    <p class="lead">주 1회 방문 기준입니다. 층수와 옵션을 고르면 아래 계산기에서 월 관리비가 바로 나와요.</p>
-  </div>
+</div>
+
+<!-- 예상가격 계산기 -->
+<section class="light" style="padding-top:44px">
   <div class="wrap">
-    <div class="price-wrap one">
-      <div>
-        <div class="rate">
-          <div><small>4층 이하 (필로티 포함)</small><b>월 <span data-price="f4"></span>원</b></div>
-          <div><small>5층</small><b>월 <span data-price="f5"></span>원</b></div>
-          <div><small>6층</small><b>월 <span data-price="f6"></span>원</b></div>
-          <div><small>7층 이상</small><b class="nego">현장 확인 후 협의</b></div>
-        </div>
-        <div class="opt-list">
-          <div><span>계단 화장실 청소</span><b>월 <span data-price="toilet"></span>원~</b></div>
-          <div><span>승강기 내부 청소</span><b>월 <span data-price="lift"></span>원</b></div>
-          <div><span>정기 해충방제</span><b>월 +<span data-price="pest"></span>원</b></div>
-        </div>
-      </div>
-    </div>
     <div class="stc" id="calc" aria-label="계단청소 예상가격 알아보기">
       <div class="stc-hd"><small>ESTIMATE</small><h3>예상가격 알아보기</h3><p>층수만 고르면 월 금액이 바로 나와요. 건물 정보를 적고 문자 버튼을 누르면 견적 내용이 그대로 전달돼요.</p>
         <div class="stc-pills"><span>수원 장안구 전용</span><span>주 1회 정기 방문</span><span>작업 후 영상 카톡 전송</span></div></div>
@@ -1404,62 +1369,6 @@ header .hd{flex-wrap:nowrap}
           <button type="button" class="stc-kakao" id="stKakao" data-sms-send>🧾 견적서 확인 · 요청서 발송</button>
           <a class="stc-tel" href="tel:010-8293-4151">📞 전화로 바로 상담</a>
         </aside>
-      </div>
-    </div>
-    <div class="pnotes">
-      <p>계단 화장실은 개수와 상태를 확인한 뒤 확정합니다.</p>
-      <p>상가·오피스텔 복합 건물은 층수·면적·화장실 수를 확인한 뒤 별도로 견적을 드립니다.</p>
-      <p>층수는 지하층을 포함해 셉니다. 예: 지하 1층 + 지상 4층 = 5층 요금.</p>
-      <p>매월 1일부터 말일까지 관리하고 다음 달 1일에 결제합니다. 해지는 그달 말일 7일 전까지 알려 주시면 됩니다.</p>
-      <p>간이사업자라 세금계산서는 발행할 수 없고, 현금영수증은 발행합니다(카드·현금영수증 10% 추가).</p>
-      <p>방문 요일은 월요일부터 정해진 구역을 순서대로 돌기 때문에, 요일·시간을 따로 지정하기는 어렵습니다.</p>
-      <p>겨울 한파에는 계단이 얼지 않도록 물 사용을 줄이고 건조 상태를 확인하며 작업합니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- AI 상담 -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="ask">
-      <div class="ask-l"><span class="ask-av">🤖</span><div><b>궁금한 건 AI 블링이에게 바로 물어보세요</b><p>24시간 답변 · 월 요금, 해충방제 약제, 단톡방 보고까지</p></div></div>
-      <div class="ask-q"><button type="button" data-q="5층 건물 월 요금 얼마예요?">5층 월 요금?</button><button type="button" data-q="해충방제 약제는 뭐 쓰세요?">방역 약제?</button><button type="button" data-q="단톡방으로 보고해주나요?">단톡방 보고?</button><button type="button" class="go" data-q="">AI챗 열기 →</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- 9. FAQ -->
-<section id="faq">
-  <div class="wrap center">
-    <span class="eyebrow">FAQ</span>
-    <h2 class="title">자주 묻는 질문</h2>
-  </div>
-  <div class="wrap">
-    <div class="faq">
-      <details><summary>어느 지역까지 하시나요?</summary><p>수원시 장안구 전용입니다(조원동·영화동·송죽동·정자동·율전동·천천동·파장동·연무동 등). 다른 지역은 전화로 먼저 확인해 주세요.</p></details>
-      <details><summary>얼마나 자주 오시나요?</summary><p>주 1회 정기 방문입니다. 주 2회가 필요하시면 방문 상담 후 안내해 드립니다.</p></details>
-      <details><summary>청소가 잘 됐는지 어떻게 확인하나요?</summary><p>건물별 전용 카톡방을 만들어, 매주 청소가 끝나면 그 주의 작업 영상을 편집해 보내드립니다.</p></details>
-      <details><summary>해충방제만 따로 맡길 수 있나요?</summary><p>해충방제는 계단청소와 함께 받는 옵션으로만 진행합니다. 단독 서비스는 하지 않습니다.</p></details>
-      <details><summary>대형 폐기물도 치워주시나요?</summary><p>대형 폐기물 수거·배출 대행은 기본에 포함되지 않아 별도로 협의합니다.</p></details>
-      <details><summary>오래 방치된 건물도 가능한가요?</summary><p>가능합니다. 다만 오염이 심하면 첫 방문 때 집중 정리가 필요할 수 있어, 현장 확인 후 추가 비용 여부를 먼저 안내합니다.</p></details>
-      <details><summary>겨울에도 물걸레를 하나요?</summary><p>한파 때는 계단이 얼지 않도록 물 사용을 줄이고, 건조 상태를 확인하며 작업합니다.</p></details>
-      <details><summary>엘리베이터와 필로티 주차장도 청소하나요?</summary><p>네. 엘리베이터 내부 청소는 월 10,000원 옵션으로 선택하실 수 있고, 필로티 주차장 바닥 쓸기와 거미줄 제거가 기본에 포함됩니다. 물청소는 하지 않습니다.</p></details>
-      <details><summary>결제와 해지는 어떻게 하나요?</summary><p>매월 1일부터 말일까지 관리하고 다음 달 1일에 결제합니다. 해지는 그달 말일 7일 전까지 알려 주시면 됩니다. 세금계산서는 발행할 수 없고 현금영수증은 발행합니다.</p></details>
-      <details><summary>방문 요일을 정할 수 있나요?</summary><p>월요일부터 정해진 구역을 순서대로 돌며 방문해, 요일·시간 지정은 어렵습니다. 순회 일정에 따라 요일이 바뀔 수 있습니다.</p></details>
-      <details><summary>견적 문의 때 무엇을 알려드리면 되나요?</summary><p>건물 위치(장안구 동 이름), 층수(지하 포함)와 엘리베이터 유무, 계단 화장실·해충방제 옵션 필요 여부를 알려주시면 바로 월 관리비를 안내해 드립니다.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 10. 상담 -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="cta">
-      <h2>건물 관리, 이제 매주<br />영상으로 확인하세요</h2>
-      <p>동 이름·층수·엘리베이터 유무만 보내주시면 월 관리비를 바로 안내해 드립니다.</p>
-      <div class="btns">
-        <a class="btn btn-kakao" href="sms:010-8293-4151">💬 문자로 상담</a>
-        <a class="btn btn-line" href="tel:010-8293-4151">📞 010-8293-4151</a>
       </div>
     </div>
   </div>
@@ -1765,5 +1674,6 @@ header .hd{flex-wrap:nowrap}
 </script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-sheet.js?v=5"></script>
+<script src="assets/bh-fold.js?v=1"></script>
 </body>
 </html>
