@@ -75,6 +75,9 @@
     tr.addEventListener('dragstart',function(e){e.preventDefault();});
   }
   window.BHDrag = bhDrag;
+  /* 대표가 정한 특별 휴무일 (일요일은 자동 휴무). 추가할 땐 날짜만 넣기 */
+  var OFF = ['2026-12-25'];
+  function isOff(k, w) { return w === 0 || OFF.indexOf(k) > -1; }
   function mount(o) {
     var mode = o.mode || 'care', DAYS = o.daysAhead || 35;
     var WIN = mode === 'care' ? [[9, 10, 'A'], [12, 13, 'B'], [15, 16, 'C'], [18, 19, 'D']] : [];
@@ -115,7 +118,7 @@
       return true;
     }
     function dayOk(k, dow) {
-      if (dow === 0) return false;
+      if (isOff(k, dow)) return false;
       if (mode === 'care') return WIN.some(function (w) { return slotFree(k, w); });
       if (at(k, 9 * 60) < Date.now() + LEAD * 3600000) return false;
       if (mode === 'movein') return !loaded || !overlap(at(k, 8 * 60 + 30), at(k, 20 * 60)) || noonOnly(k);
@@ -134,14 +137,14 @@
           row = document.createElement('div'); row.className = 'bhp-row'; grp.appendChild(row); daysEl.appendChild(grp);
         }
         var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k;
-        b.className = 'bhp-d' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (k === selD ? ' on' : '');
+        b.className = 'bhp-d' + (isOff(k, w) ? ' sun' : w === 6 ? ' sat' : '') + (k === selD ? ' on' : '');
         var ok = dayOk(k, w);
         b.innerHTML = '<small></small><b></b><i></i>';
         b.querySelector('small').textContent = i === 0 ? '오늘' : i === 1 ? '내일' : DW[w];
         b.querySelector('b').textContent = kd.getUTCDate();
-        b.querySelector('i').textContent = w === 0 ? '휴무' : !ok ? '마감' : mode === 'movein' && noonOnly(k) ? '오후만' : loaded || mode === 'stair' ? '가능' : '';
+        b.querySelector('i').textContent = isOff(k, w) ? '휴무' : !ok ? '마감' : mode === 'movein' && noonOnly(k) ? '오후만' : loaded || mode === 'stair' ? '가능' : '';
         b.disabled = !ok;
-        b.setAttribute('aria-label', mk + ' ' + kd.getUTCDate() + '일 ' + DW[w] + '요일 ' + (w === 0 ? '휴무' : ok ? '예약 가능' : '예약 마감'));
+        b.setAttribute('aria-label', mk + ' ' + kd.getUTCDate() + '일 ' + DW[w] + '요일 ' + (isOff(k, w) ? '휴무' : ok ? '예약 가능' : '예약 마감'));
         b.onclick = function () { selD = this.dataset.k; selT = null; daysEl.classList.remove('bhp-bad'); drawDays(); drawSlots(); emit(); };
         row.appendChild(b);
       }
