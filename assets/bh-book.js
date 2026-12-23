@@ -13,4 +13,15 @@
     } catch (e) {}
     try { fetch(URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: data }); } catch (e) {}
   };
+  /* 12/23 대표: 문자 없이 바로 캘린더 등록. 결과('ok' | 'date' | 'limit' | 'tel' | 'missing' | 'net')를 돌려줌 */
+  var done = {};
+  window.BHReserve = function (d) {
+    var data = JSON.stringify(d);
+    if (done[data]) return Promise.resolve('ok');
+    var post = fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: data })
+      .then(function (r) { return r.ok ? r.text() : 'net'; })
+      .then(function (t) { t = t.trim(); if (!/^(ok|date|limit|tel|missing)$/.test(t)) return 'net'; if (t === 'ok') done[data] = 1; return t; })
+      .catch(function () { return 'net'; });
+    return Promise.race([post, new Promise(function (res) { setTimeout(function () { res('net'); }, 30000); })]);
+  };
 })();

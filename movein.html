@@ -1070,7 +1070,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 <!-- 7. 요금·견적 -->
 
 <section class="bh-calc" id="calc">
-  <div class="bh-calc-h"><small>ESTIMATE</small><h2>입주청소 예상가격 알아보기</h2><p>평수와 추가 작업을 고르면 금액이 바로 나와요. 예약 정보를 적고 문자 버튼을 누르면 견적 내용이 그대로 전달돼요.</p></div>
+  <div class="bh-calc-h"><small>ESTIMATE</small><h2>입주청소 예상가격 알아보기</h2><p>평수와 추가 작업을 고르면 금액이 바로 나와요. 예약 정보를 적고 예약신청을 누르면 견적 내용이 그대로 접수돼요.</p></div>
   <div class="bh-est">
   <div class="fold big" id="fd-info" data-peek="260" data-more="예약 정보 펼치기"><button type="button" class="fold-hd" aria-expanded="true"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">① 예약 정보 <small style="font-size:13px;color:var(--sub);font-weight:600"><span class="req">*</span> 표시는 꼭 적어 주세요</small></h2><span class="fs"></span><span class="fa" aria-hidden="true"></span></button>
   <div class="fold-bd"><div class="fold-in">
@@ -1079,7 +1079,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     <label for="f-name">성함 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(입금자, 신청자 동일명으로 넣어주세요)</small></label>
     <input id="f-name" placeholder="홍길동" autocomplete="name" />
     </div><div class="fc">
-    <label for="f-tel">연락처 <small style="color:var(--sub);font-weight:600">(선택 · 대표가 연락드릴 번호)</small></label>
+    <label for="f-tel">연락처 <span style="color:#ef4444">*</span> <small style="color:var(--sub);font-weight:600">(대표가 연락드릴 번호)</small></label>
     <input id="f-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" />
     </div><div class="fc">
     <label for="f-area">방문 주소 <span class="req">*</span></label>
@@ -1561,6 +1561,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     if($('fs-appl'))$('fs-appl').innerHTML=applCount()?'가전 '+applCount()+'대 선택'+(applDisc()?' · -'+won(applDisc())+' 할인':' · 2대부터 대당 1만원 할인'):'<em>🔥 2대 이상 대당 1만원 할인</em>';
     var miss=[];
     if(!$('f-name').value.trim())miss.push('성함');
+    if(!/^01[016789]\d{7,8}$/.test($('f-tel').value.replace(/\D/g,'')))miss.push('연락처');
     if(!$('f-area').value.trim())miss.push('주소');
     if(st.elev===null)miss.push('엘리베이터 유무');
     if(st.mode==='py'&&!st.py)miss.push('분양평수');
@@ -1574,18 +1575,20 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   }
   ['f-name','f-area','f-memo','f-vat','f-tel','f-build','cl-time','mv-date','mv-time'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});
   $('f-tel').addEventListener('input',function(e){var d=e.target.value.replace(/[^0-9]/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);});
-  ['f-name','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
+  ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});});
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2600);}
   $('b-kakao').onclick=function(){
     if(window.__miss.length){if(window.bhFoldOpen)bhFoldOpen($('f-name'));
-      var ids={'성함':'f-name','주소':'f-area','엘리베이터 유무':'elev','분양평수':'py','이사 일정(작업 불가)':'mvTimes','청소 시작 시간':'clTimes','이사 일자·시간':'dt-mv'},f=window.__miss[0];
+      var ids={'성함':'f-name','연락처':'f-tel','주소':'f-area','엘리베이터 유무':'elev','분양평수':'py','이사 일정(작업 불가)':'mvTimes','청소 시작 시간':'clTimes','이사 일자·시간':'dt-mv'},f=window.__miss[0];
       window.__miss.forEach(function(k){if(ids[k])$(ids[k]).classList.add('bad');});
       if(ids[f]){$(ids[f]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$(ids[f]).focus();},350);}else if(window.__cal)window.__cal.flag('days');
       toast(f==='이사 일정(작업 불가)'?'같은 날 이사는 청소 시작부터 최소 6시간이 필요해요 (평수에 따라 달라집니다)':window.__miss.join(', ')+'을(를) 먼저 입력해 주세요');return;
     }
-    if(!window.__sheetGo&&window.bhSheet)return window.bhSheet();window.__sheetGo=0;  /* 12/17 대표: 버튼은 견적서부터 보여주고, 창 안에서 발송 */
-    if(window.BHBook)BHBook({svc:'movein',py:st.mode==='oneroom'?12:st.py,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body});
-    BHSMS.send(window.__body,toast);
+    window.bhSheet();  /* 12/17 대표: 버튼은 견적서부터 보여주고, 창 안에서 예약신청 */
+  };
+  /* 12/23 대표: 문자 대신 바로 캘린더에 등록 */
+  window.__reserve=function(){
+    return BHReserve({svc:'movein',py:st.mode==='oneroom'?12:st.py,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body.replace(/\n+※ 주방[^\n]*$/,'')});
   };
   window.__cal=BHPicker.mount({mode:'movein',daysAhead:90,days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;noonSync();upd();}});
   /* 12/20 대표: 계단청소만 있는 날은 청소 시작 낮 12시만 */
@@ -1651,7 +1654,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   });
 })();
 </script>
-<script src="assets/bh-book.js?v=2"></script>
+<script src="assets/bh-book.js?v=3"></script>
 <script>
 (function(){var sd=document.getElementById('epSend');if(sd)sd.addEventListener('click',function(){var k=document.getElementById('b-kakao');if(k)k.click();});var g=document.getElementById('epGo');if(!g)return;g.addEventListener('click',function(e){
   var h=document.querySelector('.bh-est h2.sec'),n=document.getElementById('f-name');if(!h)return;e.preventDefault();if(window.bhFoldOpen)bhFoldOpen(n);
@@ -1795,7 +1798,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   /* 12/17 대표: 주소에 #calc 가 있어도 맨 위 첫 화면부터 */
 })();
 </script>
-<style>.bh-sheet tr.sub td{color:#0f172a!important;font-weight:900;border-bottom:2px solid #cbd5e1}.bh-sheet .tot.tsplit{display:block}.bh-sheet .tot .trow{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;font-size:14px}.bh-sheet .tot .trow b{font-size:17px;color:#0f172a}.bh-sheet .tot .trow.g{border-top:1.5px dashed #93c5fd;margin-top:4px;padding-top:7px}.bh-sheet .tot .trow.g:first-child{border-top:0;margin-top:0;padding-top:0}.bh-sheet .tot .trow.g b{font-size:24px;color:#1d4ed8}</style>
+<style>.bh-sheet .rs{background:#ecfdf5;border:1.5px solid #86efac;border-radius:12px;padding:13px 14px;margin:0 0 12px;line-height:1.5}.bh-sheet .rs b{display:block;font-size:17px;color:#15803d}.bh-sheet .rs.no{background:#fef2f2;border-color:#fca5a5}.bh-sheet .rs.no b{color:#b91c1c}.bh-sheet .rs a{color:#1d4ed8;font-weight:800}.bh-sheet .pf button:disabled{opacity:.6;cursor:default}.bh-sheet tr.sub td{color:#0f172a!important;font-weight:900;border-bottom:2px solid #cbd5e1}.bh-sheet .tot.tsplit{display:block}.bh-sheet .tot .trow{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;font-size:14px}.bh-sheet .tot .trow b{font-size:17px;color:#0f172a}.bh-sheet .tot .trow.g{border-top:1.5px dashed #93c5fd;margin-top:4px;padding-top:7px}.bh-sheet .tot .trow.g:first-child{border-top:0;margin-top:0;padding-top:0}.bh-sheet .tot .trow.g b{font-size:24px;color:#1d4ed8}</style>
 <script src="assets/bh-sms.js?v=4"></script>
 <script>
 /* 12/17 밤 대표: 가전 '필요없음'(또는 선택 완료) 누르면 견적서 창 + 견적요청 발송 */
@@ -1822,13 +1825,27 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       +tb([['입주청소 소계',won(Q.mvSum),'sub']])
       +(Q.ap.length?'<h4 style="color:#0369a1">가전케어 (함께 맡김)</h4>'+tb(Q.ap.concat([['가전케어 소계',won(Q.apSum),'sub']])):'')
       +'<ul class="nt"><li>LG전자 세척매니저 출신 대표가 직접 가전 분해세척해요.</li><li>가전 분해세척 2대 이상 맡기시면 대당 10,000원 할인돼요.</li><li>곰팡이·복층 등은 현장 확인 후 금액을 안내드려요.</li><li>청소 중 현장 상황에 따라 완료 시간은 조금 달라질 수 있어요.</li><li>예약금 60,000원을 받고 일정을 확정해요.</li></ul>'
-      +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 문자로 예상견적 요청</button></div></div>';
+      +'</div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">📅 예약신청</button></div></div>';
     document.body.appendChild(w);document.body.classList.add('bh-sheet-on');
     requestAnimationFrame(function(){w.classList.add('on');});
     function close(){w.classList.remove('on');document.body.classList.remove('bh-sheet-on');setTimeout(function(){w.remove();},300);}
     w.addEventListener('click',function(e){if(e.target===w)close();});
     w.querySelector('.ed').onclick=close;
-    w.querySelector('.go').onclick=function(){close();setTimeout(function(){window.__sheetGo=1;$('b-kakao').click();},60);};
+    var go=w.querySelector('.go'),ed=w.querySelector('.ed'),pf=w.querySelector('.pf'),pp=w.querySelector('.pp');
+    function note(ok,h,t){var b=w.querySelector('.rs')||document.createElement('div');b.className='rs'+(ok?'':' no');b.setAttribute('role','status');b.innerHTML='<b>'+h+'</b><span>'+t+'</span>';w.querySelector('.pb').prepend(b);pp.scrollTop=0;}
+    var CALL='전화 <a href="tel:010-8293-4151">010-8293-4151</a>로 말씀해 주시면 바로 도와드릴게요.';
+    go.onclick=function(){
+      if(window.__miss.length){close();setTimeout(function(){$('b-kakao').click();},60);return;}
+      go.disabled=ed.disabled=true;go.textContent='신청 중이에요…';
+      window.__reserve().then(function(r){
+        if(r==='ok'){
+          note(1,'✅ 예약신청이 접수됐어요','대표가 확인하고 '+esc(t)+'(으)로 연락드려요. 예약금 60,000원을 입금하시면 일정이 확정돼요.');
+          pf.style.gridTemplateColumns='1fr';ed.remove();go.disabled=false;go.textContent='확인';go.onclick=close;return;
+        }
+        note(0,'예약신청이 접수되지 않았어요',(r==='date'?'이 날짜는 아직 온라인 신청을 받지 못해요. ':r==='limit'?'오늘 온라인 신청 횟수를 넘었어요. ':r==='tel'?'연락처를 다시 확인해 주세요. ':'인터넷 연결을 확인하고 다시 눌러 주세요. ')+CALL);
+        go.disabled=ed.disabled=false;go.textContent='📅 다시 신청하기';
+      });
+    };
   }
   window.bhSheet=open;
 
