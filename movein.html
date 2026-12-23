@@ -810,6 +810,90 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 </style>
 <style>/* 12/20 월 바 좌우 버튼 */.m-nav{display:flex;gap:6px}.m-nav button{font:inherit;font-size:12.5px;font-weight:900;color:#0f172a;background:#fff;border:0;border-radius:999px;padding:5px 11px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}.m-nav button:disabled{opacity:.35;cursor:default}.m-bar{padding:6px 8px 6px 12px}</style>
 <style>/* 12/20 대표: 안내 박스 제목 아이콘 = 아래 선택 카드 그림 */.op-info b.oi-t{display:flex!important;align-items:center;gap:10px}.op-info b.oi-t img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}@media (max-width:600px){.op-info b.oi-t img{width:36px;height:36px}}</style>
+<style>
+/* 12/23 대표: 상단 바로가기 버튼 + 접이식 안내로 페이지 길이 줄이기 */
+.mtabs{position:sticky;top:64px;z-index:48;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 6px 14px rgba(11,42,107,.08)}
+.mtabs>div{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.mtabs a{display:flex;align-items:center;justify-content:center;gap:7px;height:52px;font-size:16px;font-weight:800;letter-spacing:-.03em;color:#334155;white-space:nowrap;border-bottom:3px solid transparent}
+.mtabs svg,.mf-h svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtabs a:hover{background:var(--blue-soft)}
+.mtabs a.on{color:var(--blue-d);border-bottom-color:var(--blue)}
+.mfs{padding:44px 0 48px;background:var(--bg-soft)}
+.mfs-t{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.mf{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:8px;overflow:hidden}
+.mf.open{border-color:#93b4f8}
+.mf-h button{width:100%;display:flex;align-items:center;gap:14px;padding:15px 18px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mf-h button:focus-visible,.mtabs a:focus-visible,.mf-x:focus-visible{outline:3px solid #93c5fd;outline-offset:-3px}
+.mf-h svg{width:28px;height:28px}
+.mf-h button>span{flex:1;min-width:0}
+.mf-h b{display:block;font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.mf-h small{display:block;font-size:14px;font-weight:500;line-height:1.45;color:var(--sub)}
+.mf-h i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue-soft);position:relative}
+.mf-h i::before,.mf-h i::after{content:"";position:absolute;left:9px;top:15px;width:14px;height:2.5px;border-radius:2px;background:var(--blue)}
+.mf-h i::after{transform:rotate(90deg);transition:transform .2s}
+.mf.open .mf-h i::after{transform:none}
+.mf-in{padding:6px 18px 18px}
+.mf-in>*{margin-top:0!important}
+.mf-in>*+*{margin-top:18px!important}
+.mf-in .faq{max-width:none}
+.mf-in .faq details:first-child{padding-top:6px}
+.mf-in .rate{grid-template-columns:repeat(4,1fr)}
+.mf-sub{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.mf-p{font-size:15.5px;color:var(--sub)}
+.mf-in .mf-sub+.mf-p{margin-top:4px!important}
+.mf-in .sh-strip{max-width:640px}
+.mf-list{list-style:none;display:grid;gap:12px}
+.mf-list b{display:block;font-size:16px}
+.mf-list span{display:block;font-size:14.5px;color:var(--sub);line-height:1.55}
+.mf-who{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.mf-who .mf-list{margin-top:16px}
+.mf-who .lg-card{transform:none;box-shadow:none;border:1px solid var(--line);border-radius:16px;padding:12px}
+.mf-x{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);font:inherit;font-size:15px;font-weight:700;color:#334155;cursor:pointer}
+#fd-appl{scroll-margin-top:76px}
+.hero{padding:44px 0 40px}
+.hero .onehouse{margin:30px 0 0}
+.wb-appl{padding:48px 0 50px}
+.wb-kp{min-height:0}
+@media(max-width:760px){
+  .mtabs{top:56px}
+  .mtabs a{flex-direction:column;gap:1px;height:54px;font-size:13px}
+  .mtabs svg{width:20px;height:20px}
+  .hero{padding:26px 0 24px}
+  .hero h1{margin:12px 0 10px}
+  .hero p.sub{font-size:16px}
+  .hero .btns{margin-top:18px;flex-wrap:nowrap}.hero .btn{flex:1;padding:14px 8px;font-size:15px;gap:5px;white-space:nowrap}
+  .hero .onehouse{margin-top:20px;padding:20px 18px;border-radius:20px;grid-template-columns:auto 1fr;gap:16px}
+  .hero .onehouse .big{font-size:58px}.hero .onehouse .big small{font-size:13px;margin-top:6px}
+  .hero .onehouse h2{font-size:22px}
+  .hero .onehouse p{font-size:14px;line-height:1.5;margin-top:6px}
+  .wb-appl{padding:30px 0 32px}
+  .wb-appl p{font-size:15px;margin-top:10px}
+  .wa-grid{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:18px}
+  .wa-grid figure{aspect-ratio:auto;background:none;border-radius:0}
+  .wa-grid img{aspect-ratio:4/5;height:auto;border-radius:12px}
+  .wa-grid figcaption{position:static;padding:7px 0 0;background:none;text-align:center}
+  .wa-grid b{font-size:14px;line-height:1.35}.wa-grid span{display:none}
+  .wb-appl .wb-btn{display:block;text-align:center;margin-top:18px}
+  .mfs{padding:28px 0 30px}
+  .mfs-t{margin-bottom:12px}
+  .mf-h button{padding:12px 14px;gap:12px}
+  .mf-h b{font-size:17px}.mf-h small{font-size:13.5px}
+  .mf-in{padding:4px 14px 14px}
+  .mf-in .rate{grid-template-columns:1fr 1fr}
+  .mf-who{grid-template-columns:1fr;gap:18px}
+  .mf-in .scope-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .mf-in .scope-card{padding:14px 12px}
+  .wb-kp .kp-ph{height:190px}
+  .wb-kp .kp-txt{padding:0 20px 30px}
+  .wb-kp .kp-logo{width:150px}
+  .wb-kp h3{font-size:32px;margin-top:8px}
+  .wb-kp .kp-sub{font-size:18px;margin-top:10px}
+  .wb-kp p{font-size:15px;margin-top:6px}
+  .kp-cards{margin-top:18px}
+  .kp{align-content:center}
+}
+@media(prefers-reduced-motion:reduce){.mf-h i::after{transition:none}}
+</style>
 </head>
 <body data-theme="movein">
 
@@ -821,6 +905,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 </header>
 
 
+<div class="intro">
+<nav class="mtabs" aria-label="궁금한 내용 바로가기"><div><a href="#price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><circle cx="12" cy="12.5" r="2.6"/></svg><span>요금</span></a><a href="#scope"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>청소범위</span></a><a href="#process"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13" r="3.2"/></svg><span>작업과정</span></a><a href="#cases"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M6.5 15l2-3M15.5 9.5h2.5M15.5 13h2.5"/></svg><span>전후사진</span></a><a href="#who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>대표소개</span></a><a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7M12 16.6v.1"/></svg><span>질문</span></a></div></nav>
 <section class="banner" aria-label="실제 입주청소 현장">
   <div class="bn" id="bn">
     <div class="bn-track"><figure class="bn-slide"><img src="assets/images/m_b1.jpg" alt="주방 후드 필터 청소 전후 실제 현장" /><figcaption><small>실제 현장 · 조원동 옥탑 복층</small><b>후드 필터까지<br />떼어내 닦습니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b2.jpg" alt="싱크대 수전 물때 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 송죽동 빌라</small><b>싱크대 물때,<br />광택까지 되살립니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b3.jpg" alt="욕실 배수구 트랩 분해 세척 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 욕실 배수구</small><b>배수구 트랩을<br />분해해서 씻습니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b4.jpg" alt="욕실 샤워부스 물때 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 샤워부스</small><b>하얗게 굳은 물때를<br />걷어냅니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b5.jpg" alt="창틀 레일 묵은 먼지 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 창틀 레일</small><b>레일 속 묵은 먼지까지<br />스팀으로</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b6.jpg" alt="현관 신발장 수납장 내부 청소 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 현관 수납장</small><b>수납장 안쪽부터<br />살균합니다</b></figcaption></figure><figure class="bn-slide"><img src="assets/images/m_b7.jpg" alt="바닥 페인트 자국 오염 제거 전후 실제 현장" loading="lazy" /><figcaption><small>실제 현장 · 바닥</small><b>바닥 자국까지<br />확인하고 닦습니다</b></figcaption></figure></div>
@@ -837,9 +923,9 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div>
         <span class="chip">🏠 하청 없이 대표 직접 · 하루 한 집만</span>
         <h1>보이는 곳만 닦지 않고<br /><em>분해해서</em> 닦습니다</h1>
-        <p class="sub">서랍과 걸레받이를 떼어내고, 후드 필터와 배수구 트랩을 분해해 고온 스팀으로 씻습니다. 이전 사람이 남긴 흔적을 새 집의 첫날에 남기지 않습니다.</p>
+        <p class="sub">서랍과 걸레받이를 떼어내고, 후드 필터와 배수구 트랩을 분해해 고온 스팀으로 씻습니다.</p>
         <div class="btns">
-          <a class="btn btn-blue" href="#price">📋 예상 견적 바로 계산</a>
+          <a class="btn btn-blue" href="#calc">📋 예상 견적 바로 계산</a>
           <a class="btn btn-kakao" href="sms:010-8293-4151">💬 문자로 일정 문의</a>
         </div>
       </div>
@@ -849,7 +935,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div class="big">1<small>하루 1집</small></div>
       <div>
         <h2>블링하우스는<br /><em>하루 한 집만</em> 방문해 청소합니다</h2>
-        <p>오전 9시에 들어가 그 집이 끝날 때까지 다른 현장으로 옮기지 않습니다. 시간에 쫓겨 서두르지 않고, 한 집에 하루를 다 씁니다.</p>
+        <p>오전 9시에 들어가 끝날 때까지 한 집에 하루를 다 씁니다.</p>
       </div>
     </div>
   </div>
@@ -872,76 +958,31 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   </div>
 </section>
 
-<!-- 요금 (12/20 대표: 하루 한 집 아래로 이동·축약) -->
-<section class="light" id="price">
-  <div class="wrap center">
-    <span class="eyebrow">PRICE</span>
-    <h2 class="title">분양평수 기준<br />정찰제 요금</h2>
-    <p class="lead">12평 이하 기본요금, 넘으면 1평마다 같은 금액이 더해져요.</p>
-  </div>
+<!-- 접이식 안내 (12/23 대표: 스크롤 줄이기). 새 내용은 여기 칸 안에 넣기 -->
+<section class="mfs" aria-label="궁금한 내용 골라 보기">
   <div class="wrap">
-    <div class="price-wrap">
+    <h2 class="mfs-t">궁금한 것만 눌러서 보세요</h2>
+    <div class="mf" id="price">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="price-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><circle cx="12" cy="12.5" r="2.6"/></svg><span><b>정찰제 요금</b><small>12평까지 <span data-price="minFee"></span>원, 1평당 +<span data-price="perPy"></span>원</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="price-p" hidden="until-found"><div class="mf-in">
       <div class="rate">
         <div><small>12평 이하 기본요금</small><b><span data-price="minFee"></span>원</b></div>
         <div><small>12평 초과 1평마다</small><b>+<span data-price="perPy"></span>원</b></div>
         <div><small>승강기 없는 3층 이상</small><b>층당 +<span data-price="liftFloor"></span>원</b></div>
         <div><small>예약금</small><b><span data-price="deposit"></span>원</b></div>
       </div>
-      <a class="go-est" href="#calc">
-        <small>ESTIMATE</small>
-        <h3>방·화장실·가전까지<br />한 번에 견적 내기</h3>
-        <p>평수만 넣으면 예상 금액이 바로 나와요.</p>
-      </a>
-    </div>
-    <div class="pnotes">
+      <div class="pnotes">
       <p>공급가액 기준이에요. 카드 결제·현금영수증은 <span data-price="vat"></span>% 추가돼요.</p>
       <p>예약금 <span data-price="deposit"></span>원으로 일정 확정 (당일 취소·변경 시 반환 안 됨)</p>
       <p>특수 오염은 현장 확인 후 추가 요금 · 주말·공휴일 추가 요금 없음</p>
     </div>
-  </div>
-</section>
-
-<!-- 2. 누가 방문하나 -->
-<!-- 조끼 작업 배너 1 -->
-<section class="wb" aria-label="블링하우스 작업 모습">
-  <div class="wb-split wb-navy">
-    <div class="wb-txt">
-      <small>BLING HOUSE</small>
-      <h3>입주청소,<br /><em>대표가 직접</em> 합니다</h3>
-      <p>하청 없이 LG전자 세척매니저 출신 대표가 직접 방문해 청소합니다.</p>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
     </div>
-    <div class="wb-img"><img src="assets/images/mv_work_man.jpg" alt="블링하우스 조끼를 입고 주방 상판을 닦는 작업자" loading="lazy" /></div>
-  </div>
-</section>
-
-<section class="lg" id="who">
-  <div class="wrap lg-grid">
-    <div>
-      <span class="eyebrow">WHO VISITS</span>
-      <h2 class="title">누가 오는지<br /><em>먼저 알려드립니다</em></h2>
-      <p class="lead">입주청소는 집 열쇠를 맡기는 일입니다. 블링하우스는 다른 팀에 넘기지 않습니다. 상담한 대표 장순제가 직접 방문해 현장에 따라 1~2인이 함께 청소하고, 마무리 검수까지 대표가 직접 합니다.</p>
-      <ul class="lg-points">
-        <li><b>상담한 사람이 그대로 방문</b><span>통화한 내용이 현장에서 달라지지 않습니다.</span></li>
-        <li><b>서두르지 않는 마무리</b><span>정해진 시간만 채우고 철수하지 않습니다. 한 곳이라도 더 닦고 확인합니다.</span></li>
-        <li><b>가전까지 아는 사람</b><span>LG전자 세척매니저 출신이라, 입주 전 세탁기·에어컨 분해세척까지 한 번에 맡기실 수 있습니다.</span></li>
-      </ul>
-    </div>
-    <figure class="lg-card">
-      <img src="assets/images/lg_manager_card.jpg" alt="장순제 대표의 LG전자 협력 서비스센터 세척전문매니저 시절 명함" loading="lazy" />
-      <figcaption>대표 장순제 · LG전자 협력 서비스센터 세척전문매니저 출신</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 3. 작업 범위 -->
-<section id="scope">
-  <div class="wrap center">
-    <span class="eyebrow">SCOPE</span>
-    <h2 class="title">어디까지 청소하는지<br />미리 정확히 알려드립니다</h2>
-    <p class="lead">짐이 없는 빈집(아파트·빌라·오피스텔) 기준입니다. 포함되는 것과 따로 상담이 필요한 것을 나눠 안내합니다.</p>
-  </div>
-  <div class="wrap">
-    <div class="scope-grid">
+    <div class="mf" id="scope">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="scope-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span><b>어디까지 청소하나요?</b><small>주방·욕실·창틀·방, 짐 없는 빈집 기준</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="scope-p" hidden="until-found"><div class="mf-in">
+      <div class="scope-grid">
       <div class="scope-card">
         <h3>🍳 주방</h3>
         <ul><li>상·하부장 안쪽과 선반</li><li>서랍 분리 후 레일·안쪽 공간</li><li>하부장 걸레받이 탈거 후 바닥 틈새</li><li>후드 필터 분리 기름때 세척</li><li>싱크볼·수전 물때, 배수구 스팀 살균</li></ul>
@@ -959,18 +1000,18 @@ body:has(.bh-down.on) .bh-arrows{display:none}
         <ul><li>현관 신발장 안쪽 살균</li><li>붙박이장·수납장 내부</li><li>전등 커버 분리 세척</li><li>콘센트·스위치 주변</li><li>바닥 전체 마감 청소</li></ul>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 4. 작업 과정 -->
-<section class="light" id="process">
-  <div class="wrap center">
-    <span class="eyebrow">PROCESS</span>
-    <h2 class="title">실제 현장에서 찍은<br />작업 과정 그대로</h2>
-    <p class="lead">아래 사진은 모두 블링하우스가 실제 입주청소 현장에서 직접 촬영한 것입니다.</p>
-  </div>
-  <div class="wrap">
-    <div class="proc tall pshort">
+      <ul class="mf-list">
+        <li><b>신축 입주</b><span>수납장 안, 창틀 레일, 걸레받이 틈의 공사 분진 위주로 청소합니다.</span></li>
+        <li><b>구축 이사</b><span>이전 거주자의 생활 때를 지우고, 세탁기·에어컨 분해세척도 같은 날 함께 할 수 있습니다.</span></li>
+        <li><b>인테리어·준공 후</b><span>시멘트 가루·분진·잔여물 제거(준공청소)를 입주청소와 함께 진행합니다.</span></li>
+      </ul>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
+    <div class="mf" id="process">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="process-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13" r="3.2"/></svg><span><b>어떻게 작업하나요?</b><small>실제 현장 사진 6장, 작업 중 카톡 공유</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="process-p" hidden="until-found"><div class="mf-in">
+      <div class="proc tall pshort">
       <div class="proc-card"><div class="slot"><img src="assets/images/m_s1.jpg" alt="주방 걸레받이와 서랍 탈거, 후드 필터 스팀 세척 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 1 · 주방 탈거</div><h3>떼어낼 수 있는 건 떼어냅니다</h3><p>하부장 걸레받이와 서랍을 분리하고, 후드 필터를 빼서 기름때를 녹인 뒤 스팀으로 세척합니다.</p></div></div>
       <div class="proc-card"><div class="slot"><img src="assets/images/m_s2.jpg" alt="주방 후드 내부와 가스레인지 분해 스팀 세척 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 2 · 주방 스팀</div><h3>후드 안쪽과 화구까지</h3><p>후드 내부, 레인지 삼발이, 싱크대 배수통까지 고온 스팀으로 기름막과 물때를 걷어냅니다.</p></div></div>
       <div class="proc-card"><div class="slot"><img src="assets/images/m_s3.jpg" alt="주방 수납장 탈거 후 내부 청소 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 3 · 수납장</div><h3>수납장은 안쪽부터</h3><p>서랍 레일과 선반 안쪽의 분진·이물질을 빼내고 살균 세정합니다. 짐을 바로 넣으셔도 됩니다.</p></div></div>
@@ -978,29 +1019,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div class="proc-card"><div class="slot"><img src="assets/images/m_s5.jpg" alt="창틀 레일 고온 스팀 청소와 베란다 마감 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 5 · 창틀·베란다</div><h3>레일 속 먼지는 스팀으로</h3><p>창틀 레일과 방충망 틀의 묵은 먼지를 스팀으로 불려 빼내고, 베란다 바닥까지 마감합니다.</p></div></div>
       <div class="proc-card"><div class="slot"><img src="assets/images/m_s6.jpg" alt="전등 커버 탈거 세척과 실내 바닥 마감 후 모습" loading="lazy" /></div><div class="body"><div class="step">STEP 6 · 마감·검수</div><h3>마지막은 함께 확인</h3><p>전등 커버와 바닥까지 마감한 뒤, 고객님과 구역별로 함께 둘러보며 확인하고 철수합니다.</p></div></div>
     </div>
-  </div>
-</section>
-
-
-<!-- 4-1. 과정 공유 (v2.4) -->
-<!-- 조끼 작업 배너 2 -->
-<section class="wb" aria-label="블링하우스 입주청소 현장">
-  <div class="wb-full">
-    <img src="assets/images/mv_work_wide.jpg" alt="블링하우스 작업자들이 주방과 창문을 청소하는 모습" loading="lazy" />
-    <div class="wb-txt">
-      <small>MOVE-IN CLEANING</small>
-      <h3>새 집의 첫날을<br /><em>깨끗하게</em> 시작하세요</h3>
-      <p>서랍·후드·배수구까지 분해해서 닦습니다.</p>
-    </div>
-  </div>
-</section>
-
-<section id="share">
-  <div class="wrap share">
-    <div>
-      <span class="eyebrow">LIVE SHARE</span>
-      <h2 class="title">현장에 안 계셔도,<br />과정은 다 보실 수 있어요</h2>
-      <p class="lead2">작업하는 동안 고객님 카톡으로 사진을 바로바로 보내드려요.</p>
+      <h3 class="mf-sub" id="share">현장에 안 계셔도 카톡으로 보내드려요</h3>
+      <p class="mf-p">원래 있던 흠과 오염, 떼어낸 후드·서랍 안쪽, 마무리까지 사진·영상으로 공유합니다.</p>
       <div class="sh-real">
         <h4>실제 고객 채팅방 · 작업 공유 모습</h4>
         <div class="sh-strip">
@@ -1012,43 +1032,57 @@ body:has(.bh-down.on) .bh-arrows{display:none}
         </div>
         <p>2026년 12월 실제 입주청소 현장 카톡방입니다. 고객님 정보는 가렸습니다.</p>
       </div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
     </div>
-    <div class="stages">
-      <div class="stage"><div class="k">작업 전</div><h3>원래 있던 흠과 오염부터 사진으로 공유</h3></div>
-      <div class="stage"><div class="k">작업 중</div><h3>떼어낸 후드·서랍 안쪽까지 중간 사진 전송</h3></div>
-      <div class="stage"><div class="k">작업 후</div><h3>구역별로 함께 검수, 못 오시면 사진·영상으로</h3></div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. 결과 -->
-<section class="results" id="cases">
-  <div class="wrap center">
-    <span class="eyebrow">REAL CASES</span>
-    <h2 class="title">결과로 보여드립니다</h2>
-    <p class="lead">꾸민 후기 대신 실제 현장 기록을 그대로 공개합니다. 전체 과정은 블로그 시공사례에서 확인하실 수 있습니다.</p>
-  </div>
-  <div class="wrap">
-    <div class="slider" id="resSlider"><div class="track"><figure class="slide"><img src="assets/images/m_r1.jpg" alt="주방 전체 청소 전후 비교" loading="lazy" /><figcaption><small>KITCHEN</small><b>주방 전체 청소 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r2.jpg" alt="싱크대 수전과 배수구 청소 전후 비교" loading="lazy" /><figcaption><small>SINK</small><b>싱크대·배수구 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r3.jpg" alt="욕실 변기 하단과 바닥 청소 전후 비교" loading="lazy" /><figcaption><small>BATHROOM</small><b>변기 하단·바닥 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r4.jpg" alt="창틀 샷시 레일 청소 전후 비교" loading="lazy" /><figcaption><small>WINDOW</small><b>창틀 레일 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r5.jpg" alt="욕실 천장과 배수구 세정 과정" loading="lazy" /><figcaption><small>BATHROOM</small><b>욕실 천장·배수구 세정</b></figcaption></figure></div><button class="sl-btn prev" aria-label="이전">‹</button><button class="sl-btn next" aria-label="다음">›</button><div class="sl-dots"></div></div>
+    <div class="mf" id="cases">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="cases-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M6.5 15l2-3M15.5 9.5h2.5M15.5 13h2.5"/></svg><span><b>청소 전후 사진</b><small>실제 현장 기록 그대로</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="cases-p" hidden="until-found"><div class="mf-in">
+      <div class="slider" id="resSlider"><div class="track"><figure class="slide"><img src="assets/images/m_r1.jpg" alt="주방 전체 청소 전후 비교" loading="lazy" /><figcaption><small>KITCHEN</small><b>주방 전체 청소 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r2.jpg" alt="싱크대 수전과 배수구 청소 전후 비교" loading="lazy" /><figcaption><small>SINK</small><b>싱크대·배수구 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r3.jpg" alt="욕실 변기 하단과 바닥 청소 전후 비교" loading="lazy" /><figcaption><small>BATHROOM</small><b>변기 하단·바닥 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r4.jpg" alt="창틀 샷시 레일 청소 전후 비교" loading="lazy" /><figcaption><small>WINDOW</small><b>창틀 레일 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/m_r5.jpg" alt="욕실 천장과 배수구 세정 과정" loading="lazy" /><figcaption><small>BATHROOM</small><b>욕실 천장·배수구 세정</b></figcaption></figure></div><button class="sl-btn prev" aria-label="이전">‹</button><button class="sl-btn next" aria-label="다음">›</button><div class="sl-dots"></div></div>
     <div class="case-grid">
       <a class="case" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><img src="assets/images/m_case1.jpg" alt="수원 장안구 송죽동 빌라 입주청소 현장 기록" loading="lazy" /><div><small>2026.11 · 수원 장안구 송죽동</small><b>빌라 입주청소 현장</b><span>주방 후드·싱크대 분해, 욕실 물때, 배수구 살균, 창틀·바닥 케어</span><em>블로그에서 전체 과정 보기 ↗</em></div></a>
       <a class="case" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><img src="assets/images/m_case2.jpg" alt="수원 장안구 조원동 옥탑 복층 입주청소 현장 기록" loading="lazy" /><div><small>2026.11 · 수원 장안구 조원동</small><b>옥탑 복층 입주청소 현장</b><span>주방 후드·싱크대, 욕실 고압 살균, 복층 다락 케어</span><em>블로그에서 전체 과정 보기 ↗</em></div></a>
     </div>
-    <div class="bh-blog-row"><a class="bh-blog" href="https://blog.naver.com/jesoon0917" target="_blank" rel="noopener"><span class="n">N</span><span>블로그 작업완료 현장 둘러보기<small>입주청소를 마친 현장 사진을 네이버 블로그에서 보실 수 있어요</small></span></a></div>
-  </div>
-</section>
-
-<!-- 6. 상황별 추천 -->
-<section>
-  <div class="wrap center">
-    <span class="eyebrow">FOR YOUR MOVE</span>
-    <h2 class="title">우리 집 상황에 맞게<br />한 번에 상담하세요</h2>
-  </div>
-  <div class="wrap">
-    <div class="combo">
-      <div><span class="tag">신축 입주 전</span><b>입주청소</b><p>공사 분진이 수납장 안, 창틀 레일, 걸레받이 틈에 남아 있습니다. 분진 제거 위주로 꼼꼼히 진행합니다.</p></div>
-      <div><span class="tag">구축 이사 전</span><b>입주청소 + 세탁기·에어컨 분해세척</b><p>이전 거주자의 생활 때와 함께, 두고 간 가전 속 오염까지 같은 날 정리할 수 있습니다.</p><a href="#calc">가전 분해세척 가격 보기 →</a></div>
-      <div><span class="tag">인테리어·준공 후</span><b>입주청소 + 준공청소 함께</b><p>공사 후 시멘트 가루·분진·잔여물 제거(준공청소)를 입주청소와 같은 날 함께 진행할 수 있습니다. 짐이 있는 집은 진행하지 않습니다.</p></div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
+    <div class="mf" id="who">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="who-p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span><b>누가 오나요? A/S는요?</b><small>상담한 대표가 직접, 7일 이내 보완</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="who-p" hidden="until-found"><div class="mf-in">
+      <div class="mf-who">
+        <div>
+          <p class="mf-p">하청을 주지 않습니다. 상담한 대표 장순제가 직접 방문해 현장에 따라 1~2인이 함께 청소하고, 마무리 검수까지 대표가 직접 합니다.</p>
+          <ul class="mf-list">
+            <li><b>가전까지 아는 사람</b><span>LG전자 세척매니저 출신이라 세탁기·에어컨 분해세척까지 한 번에 맡기실 수 있습니다.</span></li>
+            <li><b>끝나면 함께 확인합니다</b><span>구역별로 함께 둘러보고 확인한 뒤 철수합니다.</span></li>
+            <li><b>7일 이내 다시 보완합니다</b><span>청소가 미흡한 부분은 작업 후 7일 안에 말씀해 주시면 다시 와서 보완합니다.</span></li>
+          </ul>
+        </div>
+        <figure class="lg-card">
+      <img src="assets/images/lg_manager_card.jpg" alt="장순제 대표의 LG전자 협력 서비스센터 세척전문매니저 시절 명함" loading="lazy" />
+      <figcaption>대표 장순제 · LG전자 협력 서비스센터 세척전문매니저 출신</figcaption>
+    </figure>
+      </div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
+    </div>
+    <div class="mf" id="faq">
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="faq-p"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7M12 16.6v.1"/></svg><span><b>자주 묻는 질문</b><small>작업 시간, 방충망, 예약, 지역</small></span><i aria-hidden="true"></i></button></h3>
+      <div class="mf-p0" id="faq-p" hidden="until-found"><div class="mf-in">
+      <div class="faq">
+      <details><summary>요금은 어떻게 정해지나요?</summary><p>분양평수 12평 이하는 기본 140,000원이고, 12평을 넘으면 1평마다 10,000원씩 더해집니다(예: 24평 260,000원). 방 1개·12평 이하 원룸은 140,000원 정찰제입니다. 승강기 없는 건물은 3층 10,000원부터 층마다 10,000원씩 양중비가 추가됩니다(4층 20,000원). 분양평수는 부동산 계약서에서 확인하실 수 있습니다. 특수 오염이 심한 경우에만 현장 확인 후 별도로 안내합니다.</p></details>
+      <details><summary>작업 시간은 얼마나 걸리나요?</summary><p>원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외입니다. 오염 정도에 따라 달라질 수 있습니다.</p></details>
+      <details><summary>언제 청소하는 게 가장 좋나요?</summary><p>짐이 들어오기 전, 빈집 상태일 때가 가장 좋습니다. 이사 당일 오전보다는 이사 전날을 권합니다. 전기와 수도는 연결되어 있어야 합니다.</p></details>
+      <details><summary>외창(바깥 유리)과 방충망도 해주시나요?</summary><p>창은 안쪽 유리(내창)를 청소하고, 방충망은 틀 위주로 닦습니다. 외창과 방충망 망은 기본 범위에 포함되지 않습니다.</p></details>
+      <details><summary>오래된 얼룩도 다 지워지나요?</summary><p>청소로 지울 수 있는 오염은 최대한 제거하지만, 노후로 인한 변색·스크래치·녹·자재 손상은 새것처럼 되돌릴 수 없습니다. 걱정되는 부분은 사진으로 먼저 보내주시면 가능 여부를 미리 말씀드립니다.</p></details>
+      <details><summary>청소 후 마음에 안 드는 곳이 있으면요?</summary><p>작업이 끝나면 함께 확인하고, 작업 후 7일 이내에 청소가 미흡한 부분을 말씀해 주시면 다시 방문해 보완합니다. (작업 범위 밖, 외창·방충망 망, 노후·자재 손상, 검수 후 새로 생긴 오염은 제외)</p></details>
+      <details><summary>세탁기·에어컨 청소도 같이 할 수 있나요?</summary><p>네. 냉장고 내부, 세탁기 세제함·고무패킹, 에어컨 필터 같은 간단청소는 1대당 20,000원이 추가됩니다. 속까지 씻는 완전 분해세척은 가전 분해세척 가격으로 LG전자 세척매니저 출신 대표가 진행하며, 함께 신청하실 때의 일정과 혜택은 상담 때 안내해 드립니다.</p></details>
+      <details><summary>짐이 있는 집도 되나요?</summary><p>아니요. 블링하우스는 짐이 없는 빈집의 신축 입주청소, 구축 이사·입주청소만 진행합니다. 짐이 있는 집(거주 중)은 하지 않습니다. 인테리어 공사 후 준공청소는 입주청소와 함께 진행할 수 있습니다.</p></details>
+      <details><summary>예약은 어떻게 하나요?</summary><p>방문 지역, 주거 형태와 분양평수, 층수·승강기 유무, 희망 날짜, 함께 맡길 가전을 알려주세요. 주방·욕실·창틀 사진을 보내주시면 더 정확하게 안내됩니다. 예약금 60,000원 입금 시 일정이 확정됩니다.</p></details>
+      <details><summary>어느 지역까지 오시나요?</summary><p>수원시 장안구 기준 편도 약 1시간 이내로, 수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 장거리 출장비는 따로 없습니다. 상담은 매일 09:00~20:00이고, 문자로 남겨 주시면 대표가 현장에서도 바로 확인해요.</p></details>
+    </div>
+      <button type="button" class="mf-x">접기</button>
+      </div></div>
     </div>
   </div>
 </section>
@@ -1066,6 +1100,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     </div>
   </div>
 </section>
+
+</div>
 
 <!-- 7. 요금·견적 -->
 
@@ -1184,57 +1220,6 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   </div>
 </section>
 
-<!-- 8. 약속 -->
-<section class="results">
-  <div class="wrap center">
-    <span class="eyebrow">PROMISE</span>
-    <h2 class="title">블링하우스의 약속</h2>
-  </div>
-  <div class="wrap">
-    <div class="promise">
-      <div><b>하청 없이 대표가 직접</b><span>상담부터 청소, 마무리 검수까지 대표가 직접 합니다. 현장에 따라 대표 포함 1~2인이 작업합니다.</span></div>
-      <div><b>끝나면 함께 확인합니다</b><span>작업이 끝나면 고객님과 구역별로 함께 둘러보고 확인한 뒤 철수합니다.</span></div>
-      <div><b>7일 이내 다시 보완합니다</b><span>청소가 미흡한 부분은 작업 후 7일 안에 말씀해 주시면 다시 와서 보완합니다.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 9. FAQ -->
-<section id="faq">
-  <div class="wrap center">
-    <span class="eyebrow">FAQ</span>
-    <h2 class="title">자주 묻는 질문</h2>
-  </div>
-  <div class="wrap">
-    <div class="faq">
-      <details><summary>요금은 어떻게 정해지나요?</summary><p>분양평수 12평 이하는 기본 140,000원이고, 12평을 넘으면 1평마다 10,000원씩 더해집니다(예: 24평 260,000원). 방 1개·12평 이하 원룸은 140,000원 정찰제입니다. 승강기 없는 건물은 3층 10,000원부터 층마다 10,000원씩 양중비가 추가됩니다(4층 20,000원). 분양평수는 부동산 계약서에서 확인하실 수 있습니다. 특수 오염이 심한 경우에만 현장 확인 후 별도로 안내합니다.</p></details>
-      <details><summary>작업 시간은 얼마나 걸리나요?</summary><p>원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외입니다. 오염 정도에 따라 달라질 수 있습니다.</p></details>
-      <details><summary>언제 청소하는 게 가장 좋나요?</summary><p>짐이 들어오기 전, 빈집 상태일 때가 가장 좋습니다. 이사 당일 오전보다는 이사 전날을 권합니다. 전기와 수도는 연결되어 있어야 합니다.</p></details>
-      <details><summary>외창(바깥 유리)과 방충망도 해주시나요?</summary><p>창은 안쪽 유리(내창)를 청소하고, 방충망은 틀 위주로 닦습니다. 외창과 방충망 망은 기본 범위에 포함되지 않습니다.</p></details>
-      <details><summary>오래된 얼룩도 다 지워지나요?</summary><p>청소로 지울 수 있는 오염은 최대한 제거하지만, 노후로 인한 변색·스크래치·녹·자재 손상은 새것처럼 되돌릴 수 없습니다. 걱정되는 부분은 사진으로 먼저 보내주시면 가능 여부를 미리 말씀드립니다.</p></details>
-      <details><summary>청소 후 마음에 안 드는 곳이 있으면요?</summary><p>작업이 끝나면 함께 확인하고, 작업 후 7일 이내에 청소가 미흡한 부분을 말씀해 주시면 다시 방문해 보완합니다. (작업 범위 밖, 외창·방충망 망, 노후·자재 손상, 검수 후 새로 생긴 오염은 제외)</p></details>
-      <details><summary>세탁기·에어컨 청소도 같이 할 수 있나요?</summary><p>네. 냉장고 내부, 세탁기 세제함·고무패킹, 에어컨 필터 같은 간단청소는 1대당 20,000원이 추가됩니다. 속까지 씻는 완전 분해세척은 가전 분해세척 가격으로 LG전자 세척매니저 출신 대표가 진행하며, 함께 신청하실 때의 일정과 혜택은 상담 때 안내해 드립니다.</p></details>
-      <details><summary>짐이 있는 집도 되나요?</summary><p>아니요. 블링하우스는 짐이 없는 빈집의 신축 입주청소, 구축 이사·입주청소만 진행합니다. 짐이 있는 집(거주 중)은 하지 않습니다. 인테리어 공사 후 준공청소는 입주청소와 함께 진행할 수 있습니다.</p></details>
-      <details><summary>예약은 어떻게 하나요?</summary><p>방문 지역, 주거 형태와 분양평수, 층수·승강기 유무, 희망 날짜, 함께 맡길 가전을 알려주세요. 주방·욕실·창틀 사진을 보내주시면 더 정확하게 안내됩니다. 예약금 60,000원 입금 시 일정이 확정됩니다.</p></details>
-      <details><summary>어느 지역까지 오시나요?</summary><p>수원시 장안구 기준 편도 약 1시간 이내로, 수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 장거리 출장비는 따로 없습니다. 상담은 매일 09:00~20:00이고, 문자로 남겨 주시면 대표가 현장에서도 바로 확인해요.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 10. 상담 -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="cta">
-      <h2>깨끗한 새 집의 첫날,<br />대표에게 직접 맡기세요</h2>
-      <p>지역·평수·층수·희망 날짜만 보내주시면 가능한 일정과 금액을 바로 안내해 드립니다.</p>
-      <div class="btns">
-        <a class="btn btn-kakao" href="sms:010-8293-4151">💬 문자로 일정 문의</a>
-        <a class="btn btn-line" href="tel:010-8293-4151">📞 010-8293-4151</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <img class="foot-logo" src="assets/images/logo_blinghouse.png" alt="블링하우스" />
@@ -1309,7 +1294,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       {k:['시간','얼마나 걸','소요','몇시간','몇 시간'],a:['작업 시간은 원룸 약 3시간, 투룸 약 6시간, 쓰리룸 약 8시간 내외예요. 오염 정도에 따라 달라질 수 있습니다.']},
       {k:['카드','현금영수증','부가세','세금계산서','vat'],a:['안내 금액은 공급가액입니다. 카드 결제나 현금영수증 발행 시 '+W('vat')+'가 추가돼요. 블링하우스는 간이사업자라 세금계산서는 발행할 수 없고, 현금영수증은 발행해 드려요.']},
       {k:['as','a/s','보완','재방문','미흡','불만'],a:['작업이 끝나면 함께 확인하고, 작업 후 7일 이내 청소가 미흡한 부분을 말씀해 주시면 다시 와서 보완합니다. (작업 범위 밖, 외창·방충망 망, 노후·자재 손상, 검수 후 새로 생긴 오염은 제외)']},
-      {k:['평','가격','얼마','비용','요금','견적'],a:['입주청소는 분양평수 12평 이하 기본 '+W('minFee')+'이고, 12평을 넘으면 1평마다 '+W('perPy')+'씩 더해져요. 예를 들어 24평이면 300,000원입니다. 방 1개·12평 이하 원룸은 '+W('oneroom')+' 정찰제예요. 승강기 없는 건물은 3층부터 양중비가 추가돼요. 분양평수는 부동산 계약서에서 확인하실 수 있어요.','12평까지는 '+W('minFee')+', 그 이상은 1평마다 '+W('perPy')+'이 더해져요. 하단 “입주청소 예상견적 받기” 버튼으로 정확한 금액을 확인해 보세요.'],l:'price'},
+      {k:['평','가격','얼마','비용','요금','견적'],a:['입주청소는 분양평수 12평 이하 기본 '+W('minFee')+'이고, 12평을 넘으면 1평마다 '+W('perPy')+'씩 더해져요. 예를 들어 24평이면 260,000원입니다. 방 1개·12평 이하 원룸은 '+W('oneroom')+' 정찰제예요. 승강기 없는 건물은 3층부터 양중비가 추가돼요. 분양평수는 부동산 계약서에서 확인하실 수 있어요.','12평까지는 '+W('minFee')+', 그 이상은 1평마다 '+W('perPy')+'이 더해져요. 하단 “입주청소 예상견적 받기” 버튼으로 정확한 금액을 확인해 보세요.'],l:'price'},
       {k:['신축','분진'],a:['신축은 공사 분진이 수납장 안, 창틀 레일, 걸레받이 틈에 많이 남아요. 분진 제거 위주로 꼼꼼히 진행합니다.']},
       {k:['언제','전날','당일','전기','수도','준비','미리'],a:['짐이 들어오기 전 빈집 상태가 가장 좋고, 이사 당일 오전보다는 이사 전날을 권해요. 전기와 수도는 연결되어 있어야 합니다.']},
       {k:['지역','출장','어디','오시','동탄','분당','광교','영통','장안','권선','팔달','광주','용인','화성'],a:['수원 전 지역(광교·영통·장안·권선·팔달)과 동탄, 분당, 경기 광주 등 인근 지역까지 방문합니다. 주소를 알려주시면 가능 여부를 바로 확인해 드려요.'],l:'kakao'},
@@ -1887,6 +1872,38 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   document.querySelectorAll('.tm-chips').forEach(function(box){var sel=document.getElementById(box.dataset.for);if(!sel)return;
     box.innerHTML=[].filter.call(sel.options,function(o){return o.value;}).map(function(o){return '<button type="button" class="tm-c'+(o.selected?' on':'')+'" data-v="'+o.value+'">'+o.text+'</button>';}).join('');
     box.addEventListener('click',function(e){var b=e.target.closest('.tm-c');if(!b)return;box.querySelectorAll('.tm-c.on').forEach(function(x){x.classList.remove('on');});b.classList.add('on');sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));});});
+})();
+</script>
+<script>
+/* 12/23 상단 바로가기 버튼 + 접이식 안내: 한 번에 하나만 펼침. 주소 끝에 #scope 처럼 붙이면 그 칸이 열린 채로 시작 */
+(function(){
+  var F=[].slice.call(document.querySelectorAll('.mf')),nav=document.querySelector('.mtabs'),tabs=[].slice.call(nav.querySelectorAll('a'));
+  function set(f,on){
+    var p=f.querySelector('.mf-p0');
+    if(on)p.removeAttribute('hidden');else p.setAttribute('hidden','until-found');
+    f.classList.toggle('open',on);
+    f.querySelector('.mf-h button').setAttribute('aria-expanded',on?'true':'false');
+    tabs.forEach(function(a){if(a.hash==='#'+f.id)a.classList.toggle('on',on);});
+  }
+  function only(f){F.forEach(function(x){if(x!==f&&x.classList.contains('open'))set(x,false);});set(f,true);}
+  function off(){return document.querySelector('header').offsetHeight+nav.offsetHeight+10;}
+  function to(el,b){scrollTo({top:pageYOffset+el.getBoundingClientRect().top-off(),behavior:b||'smooth'});}
+  function byHash(h){var el=h&&h.length>1&&document.getElementById(h.slice(1));return el&&el.closest('.mf')?el:null;}
+  F.forEach(function(f){
+    var h=f.querySelector('.mf-h button');
+    h.addEventListener('click',function(){
+      if(f.classList.contains('open')){set(f,false);return;}
+      only(f);to(f);
+    });
+    f.querySelector('.mf-x').addEventListener('click',function(){set(f,false);to(f,'instant');h.focus({preventScroll:true});});
+    f.querySelector('.mf-p0').addEventListener('beforematch',function(){only(f);});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'),el=a&&byHash(a.hash);if(!el)return;
+    e.preventDefault();only(el.closest('.mf'));to(el);
+  });
+  var s=byHash(location.hash);
+  if(s){only(s.closest('.mf'));addEventListener('load',function(){[120,600].forEach(function(ms){setTimeout(function(){to(s,'instant');},ms);});});}
 })();
 </script>
 </body>
