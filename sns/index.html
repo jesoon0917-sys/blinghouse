@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>블링하우스 영상 관제실</title>
+<!-- 대표 전용 페이지. 비밀값은 이 파일에 없음: 열쇠는 대표 기기의 브라우저에만, 토큰은 구글 Apps Script 에만 저장 -->
+<meta name="robots" content="noindex,nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#14254a" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="sns.css?v=1" />
+</head>
+<body>
+<header class="top">
+  <h1>블링하우스 영상 관제실</h1>
+  <p id="link" class="link" role="status"></p>
+  <nav id="tabs" aria-label="화면 고르기">
+    <button data-t="up">올리기</button>
+    <button data-t="watch">관제</button>
+    <button data-t="talk">댓글<b id="talkN" hidden></b></button>
+    <button data-t="conn">연결</button>
+  </nav>
+</header>
+<main id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>자바스크립트를 켜야 관제실을 쓸 수 있습니다.</noscript>
+<script src="sns.js?v=1"></script>
+</body>
+</html>
