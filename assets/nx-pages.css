@@ -280,7 +280,7 @@ html:not(.bh-open) body:not(.bh-open) .bh-menu{box-shadow:none}
 .nx-own ul{display:block;margin-top:12px;border-top:1px solid rgba(255,255,255,.38);padding-top:8px}
 .nx-own li,.nx-own li:last-child{display:flex;gap:12px;padding:3px 0;border:0;align-items:baseline}
 .nx-own li span{flex:0 0 66px;font-size:15px}.nx-own li b{margin:0;font-size:16px}
-.hd-own{margin-left:10px;padding-left:10px;font-size:13px;line-height:1.3}.hd-own br{display:inline}
+.hd-own{margin-left:6px;padding-left:6px;border-left:0;font-size:13px;line-height:1.3}.hd-own br{display:inline}
 .nx-main .hd-own{display:none}
 }
 @media(max-width:374px){.hd-own{display:none}}
