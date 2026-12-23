@@ -93,7 +93,7 @@ section.bh-calc{padding:64px 0 56px;background:#f4f7fc;scroll-margin-top:14px!im
 .bh-est .bar{position:static;margin-top:18px;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px rgba(15,40,100,.08);padding:16px;z-index:auto}
 .bh-est .b-kakao{background:#16a34a;color:#fff}
 .bh-est .form input::placeholder,.bh-est .form textarea::placeholder{color:#b8bec8;opacity:1}
-.bh-est .form .bh-on{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.16)!important}
+.bh-est .form .bh-on{border-color:#dc2626!important}
 .bh-est .form .bh-on:focus{outline:none}
 .bh-est #days.bh-on,.bh-est #slots.bh-on,.bh-est #list.bh-on,.bh-est #paidBox.bh-on{outline:2px solid #dc2626;outline-offset:4px;border-radius:14px}
 .bh-est .b-kakao.bh-on{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(220,38,38,.55)}
