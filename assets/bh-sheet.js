@@ -12,6 +12,7 @@
   '.bh-sheet .nt{font-size:12px;color:#64748b;line-height:1.55;margin:8px 0 0;padding-left:16px}'+
   '.bh-sheet .pf{display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:12px 20px 18px;position:sticky;bottom:0;background:#fff}.bh-sheet .pf button{font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:14px;cursor:pointer}.bh-sheet .pf .ed{background:#eef2ff;color:#1d4ed8}.bh-sheet .pf .go{background:#16a34a;color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.35)}'+
   'body.bh-sheet-on .bh-finger{display:none!important}'+
+  '.bh-sheet .rs{background:#ecfdf5;border:1.5px solid #86efac;border-radius:12px;padding:13px 14px;margin:0 0 12px;line-height:1.5}.bh-sheet .rs b{display:block;font-size:17px;color:#15803d}.bh-sheet .rs.no{background:#fef2f2;border-color:#fca5a5}.bh-sheet .rs.no b{color:#b91c1c}.bh-sheet .rs a{color:#1d4ed8;font-weight:800}.bh-sheet .pf button:disabled{opacity:.6;cursor:default}'+
   '.bh-sheet.red .ph{background:linear-gradient(90deg,#7f1d1d,#dc2626)}.bh-sheet.red h4{color:#b91c1c}.bh-sheet.red .tot{background:#fef2f2}.bh-sheet.red .tot b{color:#b91c1c}.bh-sheet.red .pf .ed{background:#fee2e2;color:#b91c1c}';
   document.head.appendChild(css);
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -27,7 +28,19 @@
     function close(){w.classList.remove('on');document.body.classList.remove('bh-sheet-on');setTimeout(function(){w.remove();},300);}
     w.addEventListener('click',function(e){if(e.target===w)close();});
     w.querySelector('.ed').onclick=close;
-    w.querySelector('.go').onclick=function(){close();if(o.onSend)setTimeout(o.onSend,60);};
+    var go=w.querySelector('.go'),ed=w.querySelector('.ed');
+    if(!o.onReserve){go.onclick=function(){close();if(o.onSend)setTimeout(o.onSend,60);};return;}
+    /* 12/23 대표: 문자 대신 바로 캘린더에 등록. onReserve 는 BHReserve 결과를 돌려주고, okText 는 접수 안내(HTML) */
+    function note(ok,h,t){var b=w.querySelector('.rs')||document.createElement('div');b.className='rs'+(ok?'':' no');b.setAttribute('role','status');b.innerHTML='<b>'+h+'</b><span>'+t+'</span>';w.querySelector('.pb').prepend(b);w.querySelector('.pp').scrollTop=0;}
+    go.onclick=function(){
+      go.disabled=ed.disabled=true;go.textContent='신청 중이에요…';
+      o.onReserve().then(function(r){
+        go.disabled=ed.disabled=false;
+        if(r==='ok'){note(1,'✅ 예약신청이 접수됐어요',o.okText||'대표가 확인하고 연락드려요.');w.querySelector('.pf').style.gridTemplateColumns='1fr';ed.remove();go.textContent='확인';go.onclick=close;return;}
+        note(0,'예약신청이 접수되지 않았어요',(r==='date'?'이 날짜는 아직 온라인 신청을 받지 못해요. ':r==='limit'?'오늘 온라인 신청 횟수를 넘었어요. ':r==='tel'?'연락처를 다시 확인해 주세요. ':'인터넷 연결을 확인하고 다시 눌러 주세요. ')+'전화 <a href="tel:010-8293-4151">010-8293-4151</a>로 말씀해 주시면 바로 도와드릴게요.');
+        go.textContent='📅 다시 신청하기';
+      });
+    };
   };
   window.BHSheet.list=function(ul){var r=[];[].forEach.call(ul?ul.children:[],function(li){var a=li.querySelector('span'),b=li.querySelector('b');if(!a)return;r.push([a.textContent,b?b.textContent:'',(/disc/.test(li.className)||/^[-−]/.test(b?b.textContent.trim():''))?'dc':'']);});return r;};
 })();
