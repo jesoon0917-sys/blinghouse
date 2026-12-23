@@ -1,0 +1,97 @@
+/* 계산기 모양 다듬기 (2026-12-23 대표): 메타 Astryx 디자인 시스템의 색·모서리·칸 모양을 본뜸.
+   모양만 바꾸고 가격·안내(손가락, 빨간 테두리)는 그대로. section.bh-calc 에 ax-sec, .bh-est 에 ax 를 붙인 페이지만 적용. */
+.ax-sec{--ax-accent:#0064e0;--ax-accent-d:#0050b5;--ax-soft:#e5f0fd;--ax-ink:#0a1317;--ax-sub:#445564;--ax-line:#dfe5eb;--ax-edge:#878d95;--ax-body:#f1f4f7;--ax-muted:#f4f7f9;--ax-r1:8px;--ax-r2:12px;--ax-ease:cubic-bezier(.24,1,.4,1)}
+section.bh-calc.ax-sec{background:var(--ax-body)}
+.ax{--blue:var(--ax-accent);--blue-d:var(--ax-accent-d);--ink:var(--ax-ink);--sub:var(--ax-sub);--line:var(--ax-line);--bg:var(--ax-muted);--soft:var(--ax-soft)}
+.ax-sec .bh-calc-h h2{color:var(--ax-ink);font-weight:800;text-wrap:balance}
+.ax-sec .bh-calc-h p{color:var(--ax-sub);text-wrap:pretty}
+.ax button:focus-visible,.ax a:focus-visible,.ax [role=button]:focus-visible{outline:2px solid var(--ax-accent);outline-offset:3px}
+
+/* 세탁기 분해 라인 그림: 보이면 한 번 그려지고 부품이 천천히 벌어짐 (Hairline 방식) */
+.hl-fig{display:block;width:150px;height:auto;margin:0 0 10px;fill:none;stroke:#5c6b7a;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hl-fig .s,.hl-fig .n{fill:var(--ax-body)}
+.hl-fig .n{stroke:none}
+.hl-fig .q{stroke:#a4b0bc;stroke-width:.9}
+.hl-fig .l3 path:not(.q){stroke:var(--ax-accent)}
+.hl-fig .l2{transform:translate(-29.4px,17px)}
+.hl-fig .l3{transform:translate(-79.7px,46px)}
+.hl-fig g{transition:transform 1.6s var(--ax-ease) 1s}
+.hl-fig.wait .l2,.hl-fig.wait .l3{transform:none}
+.hl-fig path[pathLength]{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s ease-out}
+.hl-fig.wait path[pathLength]{stroke-dashoffset:1}
+.hl-fig.wait,.hl-fig.wait *{transition:none}
+@media(prefers-reduced-motion:reduce){.hl-fig *{transition:none!important}}
+
+/* 카드·입력칸 */
+.ax .card,.ax .sum,.ax .bar{border-color:var(--ax-line);border-radius:var(--ax-r2);box-shadow:none}
+.ax .form label{font-weight:600;color:var(--ax-ink);margin-bottom:8px}
+.ax .form input:not([type=checkbox]),.ax .form textarea{border-color:var(--ax-edge);border-radius:var(--ax-r1);transition:border-color .175s var(--ax-ease),box-shadow .175s var(--ax-ease)}
+.ax .form input:not([type=checkbox]){height:48px;padding:0 14px}
+.ax .form textarea{min-height:96px;padding:12px 14px;display:block}
+.ax .form input::placeholder,.ax .form textarea::placeholder{color:#7b8794}
+@media(hover:hover){.ax .form input:not([type=checkbox]):hover:not(:focus),.ax .form textarea:hover:not(:focus){box-shadow:inset 0 0 0 2px rgba(135,141,149,.3)}}
+.ax .form input:not([type=checkbox]):focus,.ax .form textarea:focus{outline:none;border-color:var(--ax-accent);box-shadow:inset 0 0 0 2px rgba(0,130,251,.2)}
+.ax .form input.bad:not([type=checkbox]){border-color:#e3193b;background:#fff5f6}
+.ax .form label.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0}
+.ax .chk input{flex:none;accent-color:var(--ax-accent)}
+.ax .req,.ax .miss{color:#d0142f}
+
+/* 날짜·시간 */
+.ax .bhp-d,.ax .bhp-s{border:1px solid #ccd3db;border-radius:var(--ax-r1);color:var(--ax-ink);transition:background-color .175s var(--ax-ease),border-color .175s var(--ax-ease)}
+.ax .bhp-s{min-height:64px;font-weight:700}
+.ax .bhp-d small,.ax .bhp-s small{color:var(--ax-sub)}
+.ax .bhp-d i{color:#0b7a22}
+@media(hover:hover){.ax .bhp-d:hover:not(:disabled):not(.on),.ax .bhp-s:hover:not(:disabled):not(.on){background:var(--ax-muted);border-color:var(--ax-edge)}}
+.ax .bhp-m .bhp-d.on,.ax .bhp-s.on{background:var(--ax-accent);border-color:var(--ax-accent)!important;color:#fff}
+.ax .bhp-d.on small,.ax .bhp-d.on i,.ax .bhp-s.on small{color:#fff}
+.ax .bhp-d:disabled,.ax .bhp-s:disabled{background:var(--ax-muted);border-color:transparent;color:#a4b0bc}
+.ax .bhp-d:disabled small,.ax .bhp-d:disabled i,.ax .bhp-s:disabled small{color:#a4b0bc}
+
+/* 할인 안내: 색은 그대로, 테두리·그림자만 정리 */
+.ax .deal-lg{border:0;border-radius:var(--ax-r2);box-shadow:none;padding:20px}
+
+/* 제품 고르기 */
+.ax .bhr-rail.wa,.ax .bhr-rail.ac{background:#fff;border:1px solid var(--ax-line);border-radius:var(--ax-r2);padding:14px 0 10px;margin-top:12px}
+.ax .bhr-rh{padding:0 16px 10px;color:var(--ax-sub);font-weight:600}
+.ax .bhr-rh i{font-size:16px;font-weight:800}
+.ax .bhr-rail .bhr-rh i{color:var(--ax-ink)}
+.ax .bhr-rh small{font-size:13px;font-weight:600;color:var(--ax-sub)}
+.ax .bhr-track{padding:2px 16px 8px;scroll-padding-inline:16px;gap:12px}
+.ax #list .bhr-track>.item{border:1px solid #ccd3db!important;border-radius:var(--ax-r2)!important;padding:0 0 12px!important;text-align:left;transition:border-color .175s var(--ax-ease),box-shadow .175s var(--ax-ease)}
+.ax #list .bhr-track>.item.on{border-color:var(--ax-accent)!important;box-shadow:0 0 0 1px var(--ax-accent)!important;background:#fff!important}
+.ax #list .bhr-track .item img{aspect-ratio:4/3!important}
+.ax #list .bhr-track .item .tx{text-align:left;padding:10px 12px 0!important}
+.ax #list .bhr-track .item .tx b{font-size:15px!important;font-weight:700}
+.ax #list .bhr-track .item .pr{font-size:17px;font-weight:800;color:var(--ax-ink);margin-top:4px;font-variant-numeric:tabular-nums}
+.ax #list .bhr-track .item .pr small{font-size:13px;color:var(--ax-sub);margin-top:1px}
+.ax #list .bhr-track .item .note{font-size:12.5px;color:var(--ax-sub)}
+.ax #list .item .lift{margin:4px 12px!important;border:0;border-radius:var(--ax-r1);background:#fbf1d9;color:#753f07;font-size:12.5px;font-weight:600;padding:8px 10px}
+.ax #list .item .lift b{color:#753f07}
+.ax #list .item .lift u{margin-left:0;background:none;color:var(--ax-accent-d);padding:0;font-size:12.5px;font-weight:700}
+.ax #list .item .step{align-self:stretch!important;margin:8px 12px 0!important;justify-content:space-between!important;background:#fff;border:1px solid #ccd3db;border-radius:var(--ax-r1);padding:0}
+.ax #list .item .step button{width:44px;height:44px;border-radius:7px;background:transparent;box-shadow:none;color:var(--ax-accent);font-weight:600;font-size:22px}
+.ax #list .item .step button:disabled{color:#a4b0bc}
+@media(hover:hover){.ax #list .item .step button:hover:not(:disabled){background:var(--ax-soft)}}
+.ax #list .item .step span{font-size:17px;font-variant-numeric:tabular-nums}
+.ax #list .item.on .step{border-color:var(--ax-accent)}
+.ax #list .item .zw .zi{background:rgba(10,19,23,.62);border:0;box-shadow:none}
+.ax .bhr-nav{background:#fff;color:var(--ax-ink);border:1px solid #ccd3db;box-shadow:0 2px 8px rgba(10,19,23,.14)}
+
+/* 안내·내역·합계 */
+.ax .tip{background:#e9eef3;border:0;border-radius:var(--ax-r2);color:var(--ax-sub);line-height:1.65}
+.ax .tip b{color:var(--ax-ink)}
+.ax .sum li{padding:11px 0;border-bottom:1px solid var(--ax-line);font-size:15px;color:var(--ax-sub)}
+.ax .sum li b{color:var(--ax-ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax .sum li:last-child{border-bottom:0}
+.ax .sum li:last-child:not(:first-child),.ax .sum li:last-child:not(:first-child) b{color:var(--ax-ink);font-weight:800}
+.ax .pguide{background:#fff;border:1px solid var(--ax-line);border-radius:var(--ax-r2);color:var(--ax-ink);padding:24px 16px}
+.ax .pguide h2{color:var(--ax-ink)}
+.ax .pguide p{color:var(--ax-sub)}
+.ax .pguide img{border-radius:var(--ax-r1);box-shadow:none}
+.ax .tot .won{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.ax .btns{margin-top:16px}
+.ax .btns a,.ax .btns button{min-height:52px;border-radius:var(--ax-r1);font-size:16px;font-weight:700}
+.ax .b-sms{border:1px solid var(--ax-edge)!important;color:var(--ax-ink)}
+.ax .b-kakao{background:#0d7a2e}
+@media(max-width:860px){.hl-fig{width:128px}.ax .btns{grid-template-columns:2fr 3fr}}
+@media(min-width:861px){.hl-fig{width:176px;margin:0 auto 14px}.ax .bar{padding:28px}}

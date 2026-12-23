@@ -1,0 +1,171 @@
+/* 가전케어 새 디자인 시안 (care-new.html 전용, 2026-12-23 대표 요청) */
+.nx{--ac:#0064e0;--ac-d:#0050b5;--ink:#0a1317;--sub:#445564;--line:#dfe5eb;--bg-soft:#f1f4f7;--blue:#0064e0!important;--blue-d:#0050b5!important;--blue-soft:#e5f0fd!important;color:var(--ink)}
+.nx .wrap,.nx-w{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.nx h2{text-wrap:balance}
+.nx a:focus-visible,.nx button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+
+/* 머리글 */
+body.nx[data-theme] header{box-shadow:none;border-bottom:1px solid var(--line)!important;background:#fff;backdrop-filter:none}
+body.nx[data-theme] header::after{display:none}
+body.nx[data-theme] .bh-hd-est{background:var(--ac)!important;box-shadow:none!important;border-radius:8px;font-weight:700}
+.nx .bh-hd-est .bh-live,.nx .bh-hd-est svg{display:none}
+.nx .mtabs{box-shadow:none}
+.nx .mtabs>div{max-width:1200px;padding:0 12px;justify-content:flex-start}
+.nx .mtabs a{flex:0 0 auto;padding:0 14px;height:48px;font-weight:600;color:var(--sub);border-bottom-width:2px}
+.nx .mtabs a:hover{background:none;color:var(--ink)}
+.nx .mtabs svg{display:none}
+
+/* 첫 화면: 글은 왼쪽, 실제로 꺼낸 세탁조 사진은 오른쪽 끝까지 */
+.nx-hero{display:grid;grid-template-columns:minmax(24px,1fr) minmax(0,520px) minmax(0,632px) minmax(0,1fr);align-items:center;background:#fff}
+.nx-hero-t{grid-column:2;padding:48px 32px 48px 0}
+.nx-hero img{grid-column:3/-1;width:100%;height:min(640px,calc(100vh - 113px));min-height:460px;object-fit:cover;object-position:40% 50%;display:block}
+.nx-hero h1{font-size:clamp(40px,4.5vw,60px);font-weight:800;line-height:1.16;letter-spacing:-.04em}
+.nx-hero p{margin-top:20px;font-size:19px;line-height:1.6;color:var(--sub);max-width:22em}
+.nx-act{display:flex;gap:10px;margin-top:32px}
+.nx-act a{display:flex;align-items:center;justify-content:center;height:54px;padding:0 24px;border-radius:8px;font-size:17px;font-weight:700;white-space:nowrap}
+.nx-b1{background:var(--ac);color:#fff}.nx-b2{border:1px solid #878d95;color:var(--ink)}
+.nx-sms{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:16px;font-weight:600;color:var(--ac-d);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(hover:hover){.nx-b1:hover{background:var(--ac-d)}.nx-b2:hover{background:var(--bg-soft)}}
+
+/* 요금표 */
+.nx-price{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding-top:96px;padding-bottom:96px}
+.nx-price h2,.nx-hd h2,.nx .mfs-t{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.25;letter-spacing:-.035em}
+.nx-price-l p{margin-top:14px;font-size:17px;color:var(--sub)}
+.nx-price .hl-fig{--ax-ease:cubic-bezier(.24,1,.4,1);--ax-body:#fff;--ax-accent:#0064e0;width:260px;margin:36px 0 0}
+.nx-price-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-content:start}
+.nx-price table{width:100%;border-collapse:collapse}
+.nx-price caption{text-align:left;font-size:18px;font-weight:700;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.nx-price th,.nx-price td{height:58px;border-bottom:1px solid var(--line);text-align:left;font-weight:500;font-size:16px;line-height:1.35}
+.nx-price td:nth-child(2){font-size:14px;color:var(--sub);white-space:nowrap;padding:0 10px}
+.nx-price td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nx-price td b{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.nx-deal{grid-column:1/-1;margin-top:24px;padding:18px 20px;border-radius:8px;background:#ffd84d;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px}
+.nx-deal b{font-size:19px;font-weight:800;letter-spacing:-.02em}.nx-deal span{font-size:15px}
+
+/* 작업 모습 */
+.nx-work{background:var(--bg-soft);padding:88px 0}
+.nx-hd p{margin-top:12px;font-size:17px;color:var(--sub);max-width:36em}
+.nx-work-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px;margin-top:36px}
+.nx .hv{grid-column:1/-1;position:relative;margin:0;border:0;border-radius:12px;box-shadow:none;overflow:hidden;background:#fff;padding:0;max-width:none}
+.nx .hv video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
+.nx .hv-pause{position:absolute;right:14px;bottom:14px;height:40px;padding:0 14px;border:0;border-radius:8px;background:rgba(10,19,23,.72);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.nx-work-g img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block}
+.nx-work-g figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--sub)}
+.nx-work-g figcaption b{color:var(--ink);font-size:16px;margin-right:4px}
+
+/* 전후 사진·영상 */
+.nx .mfs{background:#fff;padding:88px 0 96px}
+.nx .mfs-t{margin-bottom:28px}
+.nx-ba{display:flex;gap:16px}
+.nx-ba figure{flex:var(--r) 1 0;min-width:0}
+.nx-ba img{width:100%;aspect-ratio:var(--r);object-fit:cover;border-radius:8px;display:block}
+.nx-ba figcaption{margin-top:8px;font-size:15px;color:var(--sub)}
+.nx .res-grid{margin-top:28px;gap:16px}.nx .video{border-radius:8px}
+
+/* 접이식 안내: 상자 대신 줄 */
+.nx-q{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;margin-top:96px}
+.nx-q>.mfs-t{position:sticky;top:140px;align-self:start;margin:14px 0 0}
+.nx .mf{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:none}
+.nx .mf:first-child{border-top:2px solid var(--ink)}
+.nx .mf-h button{padding:20px 0}
+.nx .mf-h svg{display:none}
+.nx .mf-h b{font-size:19px;font-weight:700}.nx .mf-h small{font-size:15px;margin-top:2px}
+.nx .mf-h i{background:none}.nx .mf-h i::before,.nx .mf-h i::after{background:var(--ink);height:2px}
+.nx .mf-in{padding:4px 0 28px}
+.nx .mf-x{border-radius:8px;background:#fff}
+.nx .proc-card,.nx .mf-rows img,.nx .stack-price,.nx .sym,.nx .mf-who .lg-card{border-radius:8px!important}
+.nx .stack-price{border:1px solid var(--line)}
+.nx .stack-price .badge{background:none;padding:0;color:var(--sub);border-radius:0}
+.nx .mf-in .proc.pshort{grid-template-columns:repeat(3,1fr)!important}
+.nx .stack-price .btn-kakao{background:var(--ac);border-radius:8px;box-shadow:none}
+.nx .stack-grid{grid-template-columns:1fr}
+
+/* 계산기: 왼쪽 입력, 오른쪽 금액이 따라옴 */
+.nx section.bh-calc{padding:88px 0}
+.nx .bh-calc .bh-calc-h{max-width:1200px;padding:0 24px}
+.nx .bh-est{max-width:1200px;padding:0 24px}
+.nx .deal-lg{background:#ffd84d;color:var(--ink)}
+.nx .ax .deal-lg .lgb{background:none;color:var(--ink);padding:0;box-shadow:none;font-size:15px;font-weight:700;margin-bottom:4px}
+.nx .ax .deal-lg strong u,.nx .ax .deal-lg .dl b{color:var(--ink);text-shadow:none;font-size:inherit}
+.nx .ax .bhp-m>small,.nx .ax .bhp-m:nth-child(2n)>small{background:none;color:var(--ink)!important;padding:0;font-size:14px;font-weight:700}
+.nx .ax .bhp-m:nth-child(2n) .bhp-d:not(:disabled):not(.on){border-color:#ccd3db}
+.nx-est-s .sum{margin-top:0}
+.nx-est-s .bar{margin-top:12px}
+@media(min-width:1081px){
+.nx .bh-est.ax{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:0 32px;align-items:start}
+.nx-est-m{min-width:0}
+.nx-est-s{position:sticky;top:136px;margin-top:22px}
+.nx-est-s .sum{padding:10px 20px}
+.nx-est-s .sum li{font-size:14.5px;padding:10px 0}
+.nx-est-s .bar{padding:20px}
+.nx-est-s .btns{grid-template-columns:1fr}
+.nx-est-s .btns .b-kakao{order:-1}
+.nx-est-m .fg.f3{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.nx-est-m .fg.f3>.fc:last-child{grid-column:1/-1}
+.nx-est-m .fg.f2:not(.f-memo){grid-template-columns:minmax(0,1fr)}
+.nx-est-m .fg.f2 .fc+.fc{margin-top:18px}
+.nx-calc .est-pc{opacity:0!important;visibility:hidden;pointer-events:none}
+}
+@media(max-width:1080px){.nx-est-s{margin-top:18px}}
+
+/* 떠 있는 버튼들: 자리·기능 그대로, 색만 차분하게 */
+body.nx[data-theme] .est-pc{background:var(--ink)!important;box-shadow:0 8px 24px rgba(10,19,23,.24)!important;border-radius:12px}
+.nx .est-pc .ep-go{background:#fff;color:var(--ink);border-radius:8px;font-weight:700}
+.nx .est-pc .ep-go b{display:none}
+.nx .est-pc .ep-send{background:var(--ac);border-radius:8px;font-weight:700;font-size:16px}
+.nx .bh-side2 a,.nx .bh-side2 .chat-fab{background:#fff!important;color:var(--ink)!important;border:1px solid #ccd3db!important;border-radius:8px!important;box-shadow:0 2px 8px rgba(10,19,23,.10);font-weight:700}
+.nx .bh-side2 .i{display:none!important}
+.nx .bh-side2 .ca{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
+body.nx[data-theme] .dock .est{background:var(--ink)!important;box-shadow:none!important;border-radius:8px}
+.nx .dock a{border-radius:8px}
+.nx .dock .bh-sms-go{background:var(--ac)!important}
+body.nx[data-theme] .dock a[href^="tel"]{background:#fff!important;color:var(--ink)!important;border:1px solid #878d95}
+.nx .ax .b-kakao{background:var(--ac)}
+.nx footer{background:#fff;color:var(--sub);border-top:1px solid var(--line);font-size:14px}.nx footer b{color:var(--ink)}
+
+@media(max-width:860px){
+.nx .wrap,.nx-w,.nx .bh-est,.nx .bh-calc .bh-calc-h{padding-left:18px;padding-right:18px}
+.nx .mtabs>div{overflow-x:auto;padding:0 6px;scrollbar-width:none}
+.nx .mtabs a{height:46px;font-size:15px;padding:0 12px}
+.nx-hero{display:flex;flex-direction:column;align-items:stretch}
+.nx-hero img{height:auto;min-height:0;aspect-ratio:4/3;order:-1}
+.nx-hero-t{padding:26px 18px 34px}
+.nx-hero h1{font-size:clamp(34px,10vw,42px)}
+.nx-hero p{font-size:17px;margin-top:12px}
+.nx-act{margin-top:22px}.nx-act a{flex:1;padding:0 8px;font-size:16px}
+.nx-price{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:44px;padding-bottom:52px}
+.nx-price-l{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:0 12px;align-items:center}
+.nx-price-l .hl-fig{width:124px;margin:0;grid-column:2;grid-row:1/3}
+.nx-price-l p{font-size:15.5px;margin-top:8px}
+.nx-price-r{grid-template-columns:minmax(0,1fr);gap:30px}
+.nx-price th,.nx-price td{height:52px}
+.nx-deal{margin-top:0;padding:16px}.nx-deal b{font-size:17.5px}
+.nx-work{padding:52px 0}.nx-work-g{gap:20px 8px;margin-top:22px}
+.nx .hv{border-radius:8px}
+.nx-work-g img{aspect-ratio:4/5}
+.nx-work-g figcaption{font-size:13.5px;margin-top:7px}.nx-work-g figcaption b{display:block;font-size:15px}
+.nx .mfs{padding:52px 0 56px}.nx .mfs-t{margin-bottom:18px}
+.nx-ba{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px}.nx-ba figure:first-child{grid-column:1/-1}
+.nx-ba figure:not(:first-child) img{aspect-ratio:1}
+.nx-q{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:56px}
+.nx-q>.mfs-t{position:static;margin:0}.nx-q>.mfs-t br{display:none}
+.nx section.bh-calc{padding:52px 0 40px}
+}
+
+/* 길이 줄이기·다듬기 */
+.nx .nx-hero{padding:0}
+.nx .chat-fab .dot{display:none!important}
+.nx .bh-est .pguide img{max-width:480px}
+@media(max-width:860px){
+.nx .res-grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.nx-price th,.nx-price td{height:44px}
+.nx-price td:nth-child(2){font-size:13px}
+.nx-price{padding-top:36px;padding-bottom:40px;gap:20px}.nx-price-r{gap:22px}
+.nx-work{padding:40px 0}.nx .mfs{padding:40px 0}.nx-q{margin-top:40px}
+.nx .mf-h button{padding:14px 0}
+.nx section.bh-calc{padding:40px 0 32px}
+}
+.nx .bhr-nav{top:92px}
+.nx .bh-sheet .ph{background:var(--ink)!important}
+.nx .bh-sheet .pp{border-radius:12px}
+@media(max-width:860px){.nx-hero img{aspect-ratio:16/10}.nx-hero-t{padding-top:20px}.nx .bh-arrows{bottom:138px}.nx .bhr-nav{top:84px}}
