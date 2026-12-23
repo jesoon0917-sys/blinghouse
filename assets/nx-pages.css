@@ -261,3 +261,26 @@ html:not(.bh-open) body:not(.bh-open) .bh-menu{box-shadow:none}
 @keyframes bhTap{0%,100%{transform:translate(0,8px)}45%{transform:translate(0,0)}55%{transform:translate(0,0) scale(.96)}}
 @keyframes bhRip{0%,40%{opacity:0;transform:scale(.3)}55%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 @media(max-width:860px){body.nx-main.bh-typing .dock,body.nx-main.bh-typing .float,body.nx-main.bh-typing .chat-fab,body.nx-main.bh-typing .calc-mini{display:none!important}}
+/* 고정 배너 (12/23 대표): 첫 화면 맨 위 파란 띠 + 위쪽 메뉴의 짧은 문구(스크롤해도 따라옴) */
+.nx-own{background:#0064e0;color:#fff;padding:30px 0}
+.nx-own .nx-w{display:flex;align-items:center;justify-content:space-between;gap:28px 56px}
+.nx-own .a{font-size:clamp(27px,2.7vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.25;white-space:nowrap}
+.nx-own p:not(.a){margin-top:8px;font-size:16px;line-height:1.55}
+.nx-own ul{list-style:none;margin:0;padding:0;display:flex}
+.nx-own li{padding:4px 26px;border-left:1px solid rgba(255,255,255,.38)}
+.nx-own li:last-child{padding-right:0}
+.nx-own li span{display:block;font-size:15px}
+.nx-own li b{display:block;margin-top:2px;font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.hd-own{margin:0 auto 0 20px;padding-left:20px;border-left:1px solid var(--line);font-size:17px;font-weight:700;letter-spacing:-.02em;color:#0050b5;white-space:nowrap}
+.hd-own br{display:none}
+@media(max-width:1080px){.nx-own .nx-w{display:block}.nx-own ul{margin-top:18px}.nx-own li:first-child{padding-left:0;border-left:0}}
+@media(max-width:640px){
+.nx-own{padding:18px 0 16px}
+.nx-own p:not(.a){font-size:15px;margin-top:6px}
+.nx-own ul{display:block;margin-top:12px;border-top:1px solid rgba(255,255,255,.38);padding-top:8px}
+.nx-own li,.nx-own li:last-child{display:flex;gap:12px;padding:3px 0;border:0;align-items:baseline}
+.nx-own li span{flex:0 0 66px;font-size:15px}.nx-own li b{margin:0;font-size:16px}
+.hd-own{margin-left:10px;padding-left:10px;font-size:13px;line-height:1.3}.hd-own br{display:inline}
+.nx-main .hd-own{display:none}
+}
+@media(max-width:374px){.hd-own{display:none}}

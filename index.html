@@ -777,6 +777,7 @@ html{scroll-behavior:smooth}
 <header>
   <div class="wrap hd">
     <a class="logo" href="index.html"><img src="assets/images/logo_blinghouse.png" alt="블링하우스" /></a>
+    <span class="hd-own" aria-hidden="true">수원 대표 <br />입주청소 전문가</span>
     <a class="bh-hd-est" href="#calc"><span class="bh-live" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg>예상가격 알아보기</a>
     <button class="bh-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="bhMenu"><span></span><span></span><span></span></button>
   </div>
@@ -794,6 +795,12 @@ html{scroll-behavior:smooth}
 </nav>
 
 <main class="m2">
+<section class="nx-own" aria-label="수원 대표 입주청소 전문가">
+  <div class="nx-w">
+    <div class="nx-own-t"><p class="a">수원 대표 입주청소 전문가</p><p>전국으로 연결만 해 주는 업체가 아닙니다.<br />수원 블링하우스 대표가 직접 찾아갑니다.</p></div>
+    <ul><li><span>1:1 상담</span><b>대표가 직접 답합니다</b></li><li><span>방문 청소</span><b>대표가 직접 갑니다</b></li><li><span>불편한 점</span><b>대표가 직접 대응합니다</b></li></ul>
+  </div>
+</section>
   <section class="nx-top">
     <div class="nx-w">
       <div class="nx-top-t">
@@ -1161,7 +1168,7 @@ els.forEach(function(e){io.observe(e)});})();
 </script>
 <link rel="stylesheet" href="assets/est-ax.css?v=1" />
 <link rel="stylesheet" href="assets/care-new.css?v=1" />
-<link rel="stylesheet" href="assets/nx-pages.css?v=2" />
+<link rel="stylesheet" href="assets/nx-pages.css?v=3" />
 <script>
 /* 라인 그림은 보일 때 한 번 그려짐 / 계산기 안에서는 옆에 금액 칸이 있어 아래 금액 바를 숨김(PC) */
 (function(){if(!window.IntersectionObserver)return;var f=document.querySelector('.hl-fig');
