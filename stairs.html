@@ -553,11 +553,13 @@
   .cmp-row>span{padding:18px 16px;text-align:center;border-top:1px solid var(--line);font-size:15px}
   .cmp-row>span:first-child{font-weight:800}
   .cmp-row>span:nth-child(2){color:var(--sub)}
-  .cmp-row>span:nth-child(3){background:#eff5ff;color:#1d4ed8;font-weight:800;border-left:2px solid var(--blue)}
+  .cmp-row>span:nth-child(3){background:#eff5ff;color:#1d4ed8;font-weight:800;border-left:3px solid #1d4ed8;border-right:3px solid #1d4ed8;border-top:0;box-shadow:inset 0 1px 0 var(--line)}
   .cmp-row.head>span{background:var(--bg-soft);font-weight:800;border-top:0}
-  .cmp-row.head>span:nth-child(3){background:#dbeafe}
+  /* 12/23 대표: 블링하우스 쪽 전체에 테두리 */
+  .cmp-row.head>span:nth-child(3){background:#dbeafe;border-top:3px solid #1d4ed8;border-radius:12px 21px 0 0}
+  .cmp-row:last-child>span:nth-child(3){border-bottom:3px solid #1d4ed8;border-radius:0 0 21px 12px}
   .cmp-row em{font-style:normal;background:var(--blue);color:#fff;font-size:12px;padding:2px 7px;border-radius:6px;margin-left:4px;white-space:nowrap}
-  @media(max-width:620px){.cmp-row{grid-template-columns:1fr 1fr}.cmp-row>span:first-child{grid-column:1/-1;background:var(--bg-soft);padding:10px}.cmp-row.head>span:first-child{display:none}.cmp-row>span{font-size:14px;padding:14px 10px}}
+  @media(max-width:620px){.cmp-row{grid-template-columns:64px 1fr 1.3fr}.cmp-row>span{font-size:14px;padding:14px 8px;word-break:keep-all;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}.cmp-row em{margin-left:0}}
   .soon-list li{gap:12px}
   .soon-list li small{display:block;font-size:13px;color:#94a3b8;margin-top:2px}
   .soon-now ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
