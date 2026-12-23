@@ -714,17 +714,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
 .bh-est #appl .item.on button.hotp{animation:none}
 .bh-est #applDone{animation:bhRedB 1.3s ease-in-out infinite}
 @keyframes bhRedB{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 0 4px rgba(220,38,38,.75)}}
-.bh-down{position:fixed;left:50%;bottom:210px;transform:translateX(-50%);z-index:66;width:220px;height:64px;border:0;padding:0;background:none;pointer-events:none;display:none;opacity:0;transition:opacity .4s;justify-content:space-between}
-.bh-down.on{display:flex;opacity:1}
-.bh-down span{position:relative;width:64px;height:64px;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.9)}
-body:has(.bh-down.on) .bh-arrows{display:none}
-.bh-down svg{position:absolute;left:0;top:0;width:100%;height:100%;animation:bhFloat 1.6s ease-in-out infinite}
-.bh-down span:nth-child(2) svg{animation-delay:.18s}.bh-down span:nth-child(3) svg{animation-delay:.36s}
-.bh-down svg path{fill:none;stroke:#dc2626;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.bh-down svg path+path{opacity:.4}
 @keyframes bhFloat{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-@media(min-width:861px){.bh-down{bottom:140px}}
-@media (prefers-reduced-motion:reduce){.bh-down svg{animation:none}}
 .lg-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:rgba(165,0,52,.85);border-radius:999px;padding:2px 9px;line-height:1.35}
 .est-pc .lg-tag{margin-left:4px}
 .dock .est .lg-tag{align-self:center}
@@ -1123,7 +1113,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 
 
 
-  <div id="fd-appl" class="plain-sec"><div class="appl-hd"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><a class="appl-down" href="#applDone">아래에서 예상견적 보기 <i>↓</i></a></div>
+  <div id="fd-appl" class="plain-sec"><div class="appl-hd"><h2 class="sec" style="font-size:18px;font-weight:800;margin:0">② 가전 분해세척 함께 <small style="font-size:13px;color:var(--sub);font-weight:600">(선택)</small></h2><a class="appl-down" href="#applDone">아래에서 예상견적 보기</a></div>
   <div class="deal deal-lg" id="dealLg"><span class="sale-bd" aria-label="할인행사중"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="100.0,50.0 93.3,57.6 97.0,67.1 88.1,72.0 88.3,82.1 78.3,83.7 75.0,93.3 65.0,91.3 58.7,99.2 50.0,94.0 41.3,99.2 35.0,91.3 25.0,93.3 21.7,83.7 11.7,82.1 11.9,72.0 3.0,67.1 6.7,57.6 0.0,50.0 6.7,42.4 3.0,32.9 11.9,28.0 11.7,17.9 21.7,16.3 25.0,6.7 35.0,8.7 41.3,0.8 50.0,6.0 58.7,0.8 65.0,8.7 75.0,6.7 78.3,16.3 88.3,17.9 88.1,28.0 97.0,32.9 93.3,42.4" fill="#ffe066"/><circle cx="50" cy="50" r="38" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3 3"/></svg><em><b>할인</b>행사중</em></span><span class="lgb">LG전자 세척매니저 출신 대표가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 2대 이상 맡기시면 <b>대당 1만원 할인</b></span><small>2대 2만원 · 3대 3만원 · 4대 4만원 할인</small></div>
   <div class="card" id="appl"></div>
   <button type="button" class="done-btn" id="applDone">가전 필요없음 · 예상견적 보기</button>
@@ -1624,7 +1614,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   };
 })();
 </script>
-<script src="assets/bh-guide.js?v=19"></script>
+<script src="assets/bh-guide.js?v=20"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -1681,8 +1671,6 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       if(sheetHit){sheetHit=0;go('sheet');}
       else{el=$('appl');show=false;noAuto=true;}}  /* 12/17 대표: 예약 정보 지나서는 손가락 끄고 큰 아래 화살표만 */
     else if(ph==='sheet'){if(document.body.classList.contains('bh-sheet-on'))return null;el=null;}
-    var BOT=innerHeight-(innerWidth<861?190:120);
-    downHint((ph==='ctime'&&$('clTimes').getBoundingClientRect().top>innerHeight*0.45)||(ph==='paid'&&!document.querySelector('#paidBox .op2.on')&&$('fd-paid').getBoundingClientRect().top>innerHeight*0.5)||(ph==='paid'&&!!document.querySelector('#paidBox .op2.on')&&$('paidDone').getBoundingClientRect().top>BOT)||(ph==='appl'&&$('applDone').getBoundingClientRect().top>BOT)||(ph==='sheet'&&!document.body.classList.contains('bh-sheet-on')&&$('b-kakao').getBoundingClientRect().top>BOT));
     window.__gph=ph+(el?':'+(el.id||el.className):':null');
     if(ph!=='paid'){pop(false);$('paidNone').classList.remove('bh-soft');}
     if(ph==='send')return null;
@@ -1695,9 +1683,6 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     el.dataset.nofinger=show?'':'1';if(show)delete el.dataset.nofinger;
     return el;
   }
-  var dh=document.createElement('button');dh.type='button';dh.className='bh-down';dh.setAttribute('aria-label','아래로 내려 선택 완료');dh.innerHTML='<span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span><span><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span>';document.body.appendChild(dh);
-  dh.addEventListener('click',function(){var b=$('paidDone');if(b)scrollTo({top:pageYOffset+b.getBoundingClientRect().top-innerHeight*0.55,behavior:'smooth'});});
-  function downHint(on){dh.classList.toggle('on',on);}
   var layNow=null;
   function lay(el){var L=el?el.closest('#clTimes,#dt-mv,#elev,#py-row,#rooms,#dt-cl,#fd-paid,#fd-appl'):null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
   function hoDone(){return /\d호\s*$/.test($('f-area').value);}
@@ -1814,7 +1799,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 <script src="assets/bh-fold.js?v=1"></script>
 <link rel="stylesheet" href="assets/est-ax.css?v=1" />
 <link rel="stylesheet" href="assets/care-new.css?v=1" />
-<link rel="stylesheet" href="assets/nx-pages.css?v=4" />
+<link rel="stylesheet" href="assets/nx-pages.css?v=5" />
 <script>
 /* 라인 그림은 보일 때 한 번 그려짐 / 계산기 안에서는 옆에 금액 칸이 있어 아래 금액 바를 숨김(PC) */
 (function(){if(!window.IntersectionObserver)return;var f=document.querySelector('.hl-fig');

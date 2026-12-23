@@ -1,54 +1,25 @@
-/* 블링하우스 계산기 손가락 안내 v1 (2026-12-16)
-   - 지금 써야 할 칸을 손가락이 톡톡 가리키고, 그 칸만 빨간 테두리(.bh-on)
+/* 블링하우스 계산기 칸 안내 (2026-12-16, 12/24 대표: 손가락·하단 화살표 모두 삭제, 빨간 테두리만 남김)
+   - 지금 써야 할 칸만 빨간 테두리(.bh-on)
    - 입력칸을 누르면 칸 제목까지 화면 맨 위(상단 메뉴 바로 아래)로 올라감 → 휴대폰 키보드에 안 가려짐
    - 글 쓰는 동안(휴대폰) 아래 고정 버튼들 숨김(body.bh-typing)
    사용: BHGuide({calc: 계산기 묶음, step: function(){ return 지금 안내할 요소 }})
          BHGuide.check(넣을곳, {title, no, yes, has, clear, onDone}) → '추가 옵션 없음/있음' 체크란 */
 (function () {
-  var HAND = '<i></i><svg viewBox="0 0 40 48"><path d="M12 2.5c2.2 0 3.8 1.7 3.8 3.9v13.2c.6-.5 1.5-.8 2.4-.8 1.6 0 2.9.9 3.4 2.2.6-.6 1.5-.9 2.5-.9 1.7 0 3 1 3.5 2.4.6-.4 1.3-.6 2.1-.6 2.1 0 3.6 1.6 3.6 3.7v8.6c0 6.6-4.6 11.8-11.4 11.8h-2.3c-3.8 0-6.4-1.6-8.6-4.6L4.4 31c-1.2-1.7-.9-3.9.7-5 1.5-1 3.4-.7 4.6.6l-1.5-1.8V6.4c0-2.2 1.6-3.9 3.8-3.9z" fill="#ffd9b8" stroke="#b9805a" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.8 19.6v6.2M21.6 21v5.6M27.6 22.4v5" stroke="#b9805a" stroke-width="1.3" stroke-linecap="round" opacity=".7"/><path d="M10 6.2c.3-1.4 1.3-2.2 2.3-2.2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8" fill="none"/></svg>';
 
   function BHGuide(o) {
     var calc = o.calc; if (!calc) return;
-    var f = document.createElement('div'); f.className = 'bh-finger'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = HAND;
-    document.body.appendChild(f);
-    var cv = document.createElement('canvas').getContext('2d'), cur = null;
+    var cur = null;
 
-    function tip(t, b) {
-      if (t.__tip) return t.__tip();
-      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') {
-        var cs = getComputedStyle(t); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-        var txt = t.value || t.placeholder || '', w = Math.min(cv.measureText(txt).width, b.width - 60);
-        var y = t.tagName === 'TEXTAREA' ? b.top + parseFloat(cs.paddingTop) + parseFloat(cs.fontSize) * 0.9 : b.top + b.height * 0.62;
-        return [b.left + parseFloat(cs.paddingLeft) + Math.max(w * 0.55, 18), y];
-      }
-      if (t.closest('.dock')) return [b.left + b.width * 0.62, b.top + b.height * 0.22];
-      if (t.tagName === 'BUTTON' || t.tagName === 'A') return [b.left + b.width * 0.72, b.top + b.height * 0.6];
-      var btn = null, bs = t.querySelectorAll('button:not([disabled])');
-      for (var i = 0; i < bs.length; i++) { var r0 = bs[i].getBoundingClientRect(); if (r0.width && r0.bottom > 60 && r0.top < innerHeight) { btn = bs[i]; break; } }
-      if (btn) { var r = btn.getBoundingClientRect(); return [r.left + r.width * 0.55, r.top + r.height * 0.62]; }
-      return [b.left + Math.min(150, b.width * 0.4), b.top + b.height * 0.5];
-    }
     var begun = false;
     function place() {
       /* 12/17 대표: 고객정보(첫 입력칸)가 화면에 나오고 나서부터 손가락 안내 시작 */
-      if (!begun) { var n0 = calc.querySelector('input:not([type=hidden]):not([type=checkbox])'), q0 = n0 ? n0.getBoundingClientRect() : calc.getBoundingClientRect(); if (q0.top < innerHeight - 80 && q0.bottom > 0) begun = true; else { f.classList.remove('show'); return; } }
+      if (!begun) { var n0 = calc.querySelector('input:not([type=hidden]):not([type=checkbox])'), q0 = n0 ? n0.getBoundingClientRect() : calc.getBoundingClientRect(); if (q0.top < innerHeight - 80 && q0.bottom > 0) begun = true; else { return; } }
       var t = o.step();
       if (t !== cur) {
         if (cur) cur.classList.remove('bh-on', 'bh-blink');
         cur = t;
         if (t) { t.classList.add('bh-on'); if (t.dataset.blink) { var rb = t.getBoundingClientRect(); if (rb.bottom > innerHeight - (innerWidth < 861 ? 160 : 20)) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); void t.offsetWidth; t.classList.add('bh-blink'); setTimeout(function () { t.classList.remove('bh-blink'); }, 3000); } }
       }
-      if (t && t.dataset.nofinger) { f.classList.remove('show'); return; }
-      if (!t) { f.classList.remove('show'); return; }
-      var r = calc.getBoundingClientRect(), vh = innerHeight;
-      if (r.bottom < 0 || r.top > vh) { f.classList.remove('show'); return; }
-      var b = t.getBoundingClientRect();
-      var bottomGap = innerWidth < 861 && !document.body.classList.contains('bh-typing') ? 170 : 40;
-      var hh = document.querySelector('header'); hh = hh ? hh.offsetHeight : 64;
-      var fixedT = !!t.closest('.dock');
-      if (!fixedT && (b.top < hh + 4 || b.top > vh - bottomGap)) { f.classList.remove('show'); return; }
-      var p = tip(t, b);
-      f.style.left = (p[0] + scrollX - 12) + 'px'; f.style.top = (p[1] + scrollY - 2) + 'px'; f.classList.add('show');
     }
     setInterval(place, 400); addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
     calc.addEventListener('input', place); calc.addEventListener('click', function () { setTimeout(place, 30); });
@@ -138,27 +109,6 @@
     window.scrollTo(0, 0);
   }
   fixLanding(); addEventListener('DOMContentLoaded', fixLanding); addEventListener('load', function () { setTimeout(fixLanding, 50); });
-  /* 화면 가운데 아래 '아래로' 화살표: 처음 들어왔을 때와 계산기 제목이 보일 때 */
-  var arw = document.createElement('div'); arw.className = 'bh-arrows'; arw.setAttribute('aria-hidden', 'true'); arw.innerHTML = '<span><svg viewBox="0 0 64 64"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span><span><svg viewBox="0 0 64 64"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span><span><svg viewBox="0 0 64 64"><path d="M22 24 L32 34 L42 24"/><path d="M22 34 L32 44 L42 34"/></svg></span>';
-  var acss = document.createElement('style');
-  acss.textContent = '.bh-arrows{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:58;width:196px;height:56px;display:flex;justify-content:space-between;pointer-events:none;opacity:0;transition:opacity .4s}.bh-arrows span{position:relative;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:0 8px 24px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.9)}.bh-arrows.show{opacity:1}.bh-arrows span:nth-child(2) svg{animation-delay:.18s}.bh-arrows span:nth-child(3) svg{animation-delay:.36s}.bh-arrows svg{position:absolute;left:0;top:0;width:100%;height:100%;animation:bhArwF 1.6s ease-in-out infinite}.bh-arrows path{fill:none;stroke:#dc2626;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.bh-arrows path+path{opacity:.4}@keyframes bhArwF{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){.bh-arrows svg{animation:none}}@media(max-width:860px){.bh-arrows{bottom:186px}}@media(min-width:861px){.bh-arrows{bottom:96px}}';
-  document.head.appendChild(acss);
-  var t0 = Date.now(), touched = false, chase = false;
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href$="#calc"]'); if (a) { chase = true; setTimeout(arrows, 60); } }, true);
-  /* 12/17 대표: 스크롤하는 동안엔 숨기고, 2초 이상 멈춰 있으면 다시 아래 화살표 (고객정보 칸이 나올 때까지) */
-  var lastScroll = 0;
-  function arrows() {
-    if (!arw.parentNode && document.body) document.body.appendChild(arw);
-    var c = document.getElementById('calc'), show = false;
-    if (c) {
-      var nm = c.querySelector('input:not([type=hidden]):not([type=checkbox])'), q = (nm || c).getBoundingClientRect();
-      if (q.top > innerHeight - (innerWidth < 861 ? 190 : 110) && Date.now() - lastScroll >= 2000) show = true;
-    }
-    if (document.body.classList.contains('bh-typing') || document.body.classList.contains('bh-sheet-on')) show = false;
-    arw.classList.toggle('show', show);
-  }
-  addEventListener('scroll', function () { lastScroll = Date.now(); arw.classList.remove('show'); }, { passive: true });
-  setInterval(arrows, 500);
   /* 오른쪽에 따라다니는 버튼: 블로그 + 예상견적 바로계산, 오른쪽 끝에 전체 페이지 현재 위치 게이지 */
   (function () {
     var css = document.createElement('style');
@@ -192,25 +142,6 @@
     addEventListener('scroll', sideTog, { passive: true }); setInterval(sideTog, 600);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
     addEventListener('load', mount);
-  })();
-  /* 12/17 대표: 오른쪽 '예상견적 바로계산' 버튼을 손가락이 계속 깜빡이며 가리키다가, 고객정보 입력칸이 화면에 나오면 사라짐 */
-  (function () {
-    var css = document.createElement('style');
-    css.textContent = '.bh-fca{position:fixed;z-index:70;width:40px;height:48px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));opacity:0;transition:opacity .3s}.bh-fca.show{animation:bhFcaB 1.2s ease-in-out infinite}.bh-fca svg{display:block;width:100%;height:100%;transform-origin:12px 2px}@keyframes bhFcaB{0%,100%{opacity:1}50%{opacity:.25}}.bh-side2 .ca.bh-fca-on{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(220,38,38,.75)}';
-    document.head.appendChild(css);
-    var fg = null, done = false;
-    function tick() {
-      var ca = document.querySelector('.bh-side2 .ca'), c = document.getElementById('calc');
-      if (!ca || !c) return;
-      if (!fg) { fg = document.createElement('div'); fg.className = 'bh-fca'; fg.setAttribute('aria-hidden', 'true'); fg.innerHTML = HAND.replace('<i></i>', ''); document.body.appendChild(fg); }
-      if (!done) { var nm = c.querySelector('input:not([type=hidden]):not([type=checkbox])'); if (nm) { var q = nm.getBoundingClientRect(); if (q.bottom > 0 && q.top < innerHeight) done = true; } }
-      var r = ca.getBoundingClientRect(), vis = !done && r.width > 0 && !ca.classList.contains('off') && getComputedStyle(ca).opacity !== '0' && !document.body.classList.contains('bh-typing');
-      ca.classList.toggle('bh-fca-on', vis);
-      if (!vis) { fg.classList.remove('show'); return; }
-      fg.style.left = (r.left + r.width * 0.55 - 12) + 'px'; fg.style.top = (r.top + r.height * 0.84) + 'px'; fg.classList.add('show');
-    }
-    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.bh-side2 .ca, a[href$="#calc"]')) done = true; }, true);
-    setInterval(tick, 300); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick);
   })();
   window.BHGuide = BHGuide;
 })();

@@ -253,13 +253,6 @@ html:not(.bh-open) body:not(.bh-open) .bh-menu{box-shadow:none}
 .nx .ci input.bad{border-color:#e3193b;background:#fff5f6}
 .nx .ci input.bh-on{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.16)}
 @media(max-width:560px){.nx .ci{grid-template-columns:minmax(0,1fr)}}
-/* 손가락 (est-in.css와 같음, 메인은 그 파일을 안 불러서 여기 둠) */
-.bh-finger{position:absolute;z-index:75;width:40px;height:48px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));transition:left .45s ease,top .45s ease,opacity .3s;opacity:0}
-.bh-finger.show{opacity:1}
-.bh-finger svg{display:block;width:100%;height:100%;animation:bhTap 1.1s ease-in-out infinite;transform-origin:12px 2px}
-.bh-finger i{position:absolute;left:12px;top:2px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(220,38,38,.7);animation:bhRip 1.1s ease-out infinite;opacity:0}
-@keyframes bhTap{0%,100%{transform:translate(0,8px)}45%{transform:translate(0,0)}55%{transform:translate(0,0) scale(.96)}}
-@keyframes bhRip{0%,40%{opacity:0;transform:scale(.3)}55%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 @media(max-width:860px){body.nx-main.bh-typing .dock,body.nx-main.bh-typing .float,body.nx-main.bh-typing .chat-fab,body.nx-main.bh-typing .calc-mini{display:none!important}}
 /* 고정 배너 (12/23 대표): 첫 화면 맨 위 파란 띠 + 위쪽 메뉴의 짧은 문구(스크롤해도 따라옴) */
 .nx-own{background:#0064e0;color:#fff;padding:30px 0}
