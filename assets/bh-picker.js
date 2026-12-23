@@ -76,7 +76,7 @@
       }
       return false;
     }
-    /* 12/20 대표: 그날 일정이 오전 짧은 일(계단청소 등, 11시 전에 끝남)뿐이면 입주청소 낮 12시 시작 가능 */
+    /* 12/20 대표: 그날 일정이 오전 짧은 일(계단청소 등, 11시 전에 끝남)뿐이면 입주청소 오후 1시 시작 가능 */
     function noonOnly(k) {
       if (!loaded) return false;
       var lo = at(k, 8 * 60 + 30), hi = at(k, 20 * 60), any = false;
@@ -124,7 +124,7 @@
         b.innerHTML = '<small></small><b></b><i></i>';
         b.querySelector('small').textContent = i === 0 ? '오늘' : i === 1 ? '내일' : DW[w];
         b.querySelector('b').textContent = kd.getUTCDate();
-        b.querySelector('i').textContent = w === 0 ? '휴무' : !ok ? '마감' : mode === 'movein' && noonOnly(k) ? '12시만' : loaded || mode === 'stair' ? '가능' : '';
+        b.querySelector('i').textContent = w === 0 ? '휴무' : !ok ? '마감' : mode === 'movein' && noonOnly(k) ? '1시만' : loaded || mode === 'stair' ? '가능' : '';
         b.disabled = !ok;
         b.setAttribute('aria-label', mk + ' ' + kd.getUTCDate() + '일 ' + DW[w] + '요일 ' + (w === 0 ? '휴무' : ok ? '예약 가능' : '예약 마감'));
         b.onclick = function () { selD = this.dataset.k; selT = null; daysEl.classList.remove('bhp-bad'); drawDays(); drawSlots(); emit(); };

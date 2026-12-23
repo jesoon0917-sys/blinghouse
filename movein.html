@@ -1122,8 +1122,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
       <div id="days" tabindex="-1"></div>
       <div id="slots" style="margin-top:6px"></div>
       <div class="dt-sub">🕘 청소 시작 시간 <small>하루 한 집만 작업해요</small></div>
-      <select id="cl-time" hidden aria-label="청소 시작 시간"><option value="" selected></option><option value="8">오전 8시</option><option value="9">오전 9시</option><option value="10">오전 10시</option><option value="11">오전 11시</option><option value="12">낮 12시</option><option value="13">오후 1시</option></select>
-      <div class="tm-chips" data-for="cl-time" id="clTimes"></div>
+      <select id="cl-time" hidden aria-label="청소 시작 시간"><option value="" selected></option><option value="9">오전 9시</option><option value="13">오후 1시</option></select>
+      <div class="tm-chips" data-for="cl-time" id="clTimes" style="grid-template-columns:1fr 1fr"></div>
     </div>
     <div class="dt-box mv" id="dt-mv">
       <div class="dt-hd"><b>🚚 이사 일자 및 시간 설정</b><small>(같은 날 이사면 청소 시작부터 최소 6시간 필요 · 평수에 따라 달라집니다)</small></div>
@@ -1388,7 +1388,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
 <script src="assets/hero-video.js"></script>
 <link rel="stylesheet" href="assets/bh-theme.css?v=1" />
 <script src="assets/bh-rail.js?v=3"></script>
-<script src="assets/bh-picker.js?v=10"></script>
+<script src="assets/bh-picker.js?v=11"></script>
 <script>
 (function(){
   /* ===== 입주청소 요금은 여기 한 곳에서만 수정하세요 ===== */
@@ -1591,8 +1591,8 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     return BHReserve({svc:'movein',py:st.mode==='oneroom'?12:st.py,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:hLab(clStart())+' 시작',body:window.__body.replace(/\n+※ 주방[^\n]*$/,'')});
   };
   window.__cal=BHPicker.mount({mode:'movein',daysAhead:90,days:$('days'),slots:$('slots'),status:$('cal-st'),onChange:function(d){$('f-date').value=d;noonSync();upd();}});
-  /* 12/20 대표: 계단청소만 있는 날은 청소 시작 낮 12시만 */
-  function noonSync(){var c=window.__cal,no=!!(c&&c.noonOnly&&$('f-date').value&&c.noonOnly($('f-date').value)),sel=$('cl-time');document.querySelectorAll('#clTimes .tm-c').forEach(function(b){var off=no&&b.dataset.v!=='12';b.disabled=off;if(off&&b.classList.contains('on')){b.classList.remove('on');sel.value='';}});var n=$('noonNote');if(!n){n=document.createElement('p');n.id='noonNote';n.style.cssText='margin:6px 2px 0;font-size:12.5px;font-weight:700;color:#0369a1';$('clTimes').after(n);}n.textContent=no?'이 날은 오전 일정이 있어 낮 12시부터 시작할 수 있어요.':'';}
+  /* 12/20 대표: 계단청소만 있는 날은 청소 시작 오후 1시만 (12/23: 시작 시간은 9시·13시 두 개) */
+  function noonSync(){var c=window.__cal,no=!!(c&&c.noonOnly&&$('f-date').value&&c.noonOnly($('f-date').value)),sel=$('cl-time');document.querySelectorAll('#clTimes .tm-c').forEach(function(b){var off=no&&b.dataset.v!=='13';b.disabled=off;if(off&&b.classList.contains('on')){b.classList.remove('on');sel.value='';}});var n=$('noonNote');if(!n){n=document.createElement('p');n.id='noonNote';n.style.cssText='margin:6px 2px 0;font-size:12.5px;font-weight:700;color:#0369a1';$('clTimes').after(n);}n.textContent=no?'이 날은 오전 일정이 있어 오후 1시만 시작할 수 있어요.':'';}
   window.__noonSync=noonSync;
   upd();
   window.__mv={st:st,ROOMS:ROOMS};
