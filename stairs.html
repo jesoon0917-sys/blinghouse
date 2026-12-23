@@ -1035,6 +1035,16 @@ header .hd{flex-wrap:nowrap}
 </style>
 <style>.bh-blog-row{margin:22px auto 0;display:flex;justify-content:center;padding:0 16px}.bh-blog{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:16px 20px;border-radius:14px;background:#03c75a;color:#fff!important;font-weight:800;font-size:16.5px;line-height:1.35;text-align:left;text-decoration:none;box-shadow:0 6px 18px rgba(3,199,90,.28)}.bh-blog .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#03c75a;font-weight:900;font-size:16px}.bh-blog small{display:block;font-size:12.5px;font-weight:600;opacity:.92}</style>
 <link rel="stylesheet" href="assets/bh-fold.css?v=1" />
+<style>/* 12/23 대표: 블링하우스만의 특별 서비스 = 은은하게 반짝이는 별 */
+.star{display:inline-block;flex:none;position:relative;width:20px;height:20px;margin:0 6px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f59e0b' d='M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.900l-6.400 3.500L7 14.300l-5.300-5 7.200-.9z'/%3E%3C/svg%3E") center/contain no-repeat;animation:starGlow 2.4s ease-in-out infinite}
+.star::after{content:"";position:absolute;left:32%;top:36%;width:36%;height:36%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M12 0c.9 7.500 4.500 11.100 12 12-7.500.9-11.100 4.500-12 12-.9-7.500-4.500-11.100-12-12 7.500-.9 11.100-4.500 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;animation:starTwinkle 2.4s ease-in-out infinite}
+.ft .star,.star-n .star{margin-left:0}
+.star-n{font-size:15px;font-weight:700;color:#334155}
+.mf-in>.cmp+.star-n{margin-top:10px!important}
+@keyframes starGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(251,191,36,0))}50%{filter:drop-shadow(0 0 5px rgba(251,191,36,.95)) brightness(1.12)}}
+@keyframes starTwinkle{0%,25%,75%,100%{opacity:0}50%{opacity:1}}
+@media(max-width:620px){.star{width:18px;height:18px}.cmp-row .star{margin:0}}
+@media(prefers-reduced-motion:reduce){.star,.star::after{animation:none}}</style>
 <style>.ft{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5;border-top:2px solid var(--blue);word-break:keep-all}
 .ft th,.ft td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;color:#334155}
 .ft thead th{background:var(--blue-soft);color:var(--blue-d);font-weight:800}
@@ -1197,7 +1207,7 @@ header .hd{flex-wrap:nowrap}
       </div></div>
     </div>
     <div class="mf" id="process">
-      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="process-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13" r="3.2"/></svg><span><b>어떻게 작업하고 알려주나요?</b><small>매주 작업 순서, 카톡방 영상 보고</small></span><i aria-hidden="true"></i></button></h3>
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="process-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13" r="3.2"/></svg><span><b>어떻게 작업하고 알려주나요?<span class="star" aria-hidden="true"></span></b><small>매주 작업 순서, 카톡방 영상 보고</small></span><i aria-hidden="true"></i></button></h3>
       <div class="mf-p0" id="process-p" hidden="until-found"><div class="mf-in">
       <div class="proc tall pshort" style="--n:4;--nm:2">
       <div class="proc-card"><div class="slot"><img src="assets/images/s_s1.jpg" alt="현관 낙엽 쓸기와 물걸레 작업 과정" loading="lazy" /></div><div class="body"><div class="step">STEP 1 · 쓸기</div><h3>현관·계단 쓸기</h3><p>현관과 필로티의 낙엽·흙먼지부터 쓸어내고, 계단 위층에서 아래층으로 내려오며 쓸어냅니다.</p></div></div>
@@ -1215,7 +1225,7 @@ header .hd{flex-wrap:nowrap}
       </div></div>
     </div>
     <div class="mf" id="pest">
-      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="pest-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.500-7-9V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg><span><b>해충방제는 어떻게 하나요?</b><small>약제 2종을 계절에 맞춰 번갈아 사용</small></span><i aria-hidden="true"></i></button></h3>
+      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="pest-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.500-7-9V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg><span><b>해충방제는 어떻게 하나요?<span class="star" aria-hidden="true"></span></b><small>약제 2종을 계절에 맞춰 번갈아 사용</small></span><i aria-hidden="true"></i></button></h3>
       <div class="mf-p0" id="pest-p" hidden="until-found"><div class="mf-in">
       <p class="mf-p">한 가지 약만 계속 쓰면 해충에 내성이 생깁니다. 해충퇴치 교육을 이수한 대표가 실내용·실외용 약제를 구분하고, 계절에 맞춰 번갈아 도포합니다. (계단청소 월 +<span data-price="pest"></span>원 옵션)</p>
       <div class="pest"><div class="agent-grid">
@@ -1276,10 +1286,11 @@ header .hd{flex-wrap:nowrap}
       <div class="mf-p0" id="who-p" hidden="until-found"><div class="mf-in">
       <div class="cmp" role="table">
       <div class="cmp-row head" role="row"><span>구분</span><span>일반 청소 업체</span><span>블링하우스 (장안구 전문)</span></div>
-      <div class="cmp-row" role="row"><span>서비스 범위</span><span>청소만 진행 (방역·시설 별도)</span><span>청소 + 해충방제 <em>2 in 1</em></span></div>
-      <div class="cmp-row" role="row"><span>소통 방식</span><span>작업 후 문자 통보</span><span>건물별 단톡방 + 매주 영상·사진 보고</span></div>
-      <div class="cmp-row" role="row"><span>지역성</span><span>먼 거리 이동으로 방문 지연</span><span>장안구 집중 관리로 정해진 요일 방문</span></div>
+      <div class="cmp-row" role="row"><span>서비스 범위</span><span>청소만 진행 (방역·시설 별도)</span><span><span class="star" aria-hidden="true"></span>청소 + 해충방제 <em>2 in 1</em></span></div>
+      <div class="cmp-row" role="row"><span>소통 방식</span><span>작업 후 문자 통보</span><span><span class="star" aria-hidden="true"></span>건물별 단톡방 + 매주 영상·사진 보고</span></div>
+      <div class="cmp-row" role="row"><span>지역성</span><span>먼 거리 이동으로 방문 지연</span><span><span class="star" aria-hidden="true"></span>장안구 집중 관리로 정해진 요일 방문</span></div>
     </div>
+      <p class="star-n"><span class="star" aria-hidden="true"></span>별 표시는 블링하우스만의 특별 서비스예요</p>
       <ul class="mf-list"><li><b>승강기 유지보수 14년 경력</b><span>건물 동선과 구조를 잘 알아 공용부를 꼼꼼하게 관리합니다.</span></li><li><b>해충퇴치 교육 이수</b><span>현관·모서리·배수구 주변처럼 해충이 꼬이기 쉬운 곳을 먼저 살핍니다.</span></li><li><b>하청·알바 없이 대표가 직접</b><span>매주 같은 사람이 같은 기준으로 관리합니다.</span></li></ul>
       <h3 class="mf-sub">수원 장안구만 집중 관리해요</h3>
       <div class="dongs"><span>조원동</span><span>영화동</span><span>송죽동</span><span>정자동</span><span>율전동</span><span>천천동</span><span>파장동</span><span>연무동</span></div>
@@ -1295,7 +1306,7 @@ header .hd{flex-wrap:nowrap}
       <h3 class="mf-sub">빌라 승강기, 이런 점이 아쉽습니다</h3>
       <p class="mf-p">다세대 주택인 빌라의 승강기는 2~3년 차 주임급 매니저가 담당하는 경우가 많아, 전문적인 점검을 받기 어려운 편입니다.</p>
       <h3 class="mf-sub">서비스를 시작하면 이렇게 하려고 합니다</h3>
-      <table class="ft"><tbody><tr><th scope="row">방문</th><td><b>대표가 직접</b> 방문</td></tr><tr><th scope="row">점검</th><td>하나하나 꼼꼼하게 점검</td></tr><tr><th scope="row">보고</th><td><b>매달 점검 리포트</b> 제출</td></tr><tr><th scope="row">시작 시기</th><td>아직 준비 중 <small>(시작하면 이 자리에서 먼저 알려드릴게요)</small></td></tr></tbody></table>
+      <table class="ft"><tbody><tr><th scope="row">방문</th><td><span class="star" aria-hidden="true"></span><b>대표가 직접</b> 방문</td></tr><tr><th scope="row">점검</th><td>하나하나 꼼꼼하게 점검</td></tr><tr><th scope="row">보고</th><td><span class="star" aria-hidden="true"></span><b>매달 점검 리포트</b> 제출</td></tr><tr><th scope="row">시작 시기</th><td>아직 준비 중 <small>(시작하면 이 자리에서 먼저 알려드릴게요)</small></td></tr></tbody></table>
       <h3 class="mf-sub">현장팀장 시절 직접 작업한 사진</h3>
       <div class="lift-grid">
       <figure><img src="assets/images/lift_1.jpg" alt="승강기 조작반 배선 작업 현장" loading="lazy" /><figcaption>조작반 배선 작업</figcaption></figure>
