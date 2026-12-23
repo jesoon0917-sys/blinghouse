@@ -530,6 +530,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 <link rel="stylesheet" href="assets/bh-fold.css?v=1" />
+<style>.cases-open{margin-bottom:44px;scroll-margin-top:130px}.cases-open .slider{margin-top:0}.cases-open .res-grid{margin-top:18px}@media(max-width:760px){.cases-open{margin-bottom:30px;scroll-margin-top:120px}}</style>
 <style>
 /* 12/23 첫 화면 간격 */
 .hero{padding:44px 0 40px}
@@ -622,6 +623,15 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- 접이식 안내 (12/23 대표: 스크롤 줄이기). 새 내용은 섹션을 늘리지 말고 여기 칸 안에 넣기 -->
 <section class="mfs" aria-label="궁금한 내용 골라 보기">
   <div class="wrap">
+    <!-- 12/23 대표: 전후 사진·영상은 접지 않고 항상 보이게 -->
+    <div class="cases-open" id="cases">
+      <h2 class="mfs-t">청소 전후 사진과 영상</h2>
+      <div class="slider" id="resSlider"><div class="track"><figure class="slide"><img src="assets/images/why3_before_after.jpg" alt="세탁기 바깥 통 세척 전·후" loading="lazy" /><figcaption><small>WASHER</small><b>세탁기 바깥 통 세척 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/ac_fin_before_after.jpg" alt="벽걸이 냉각핀 세척 전·후" loading="lazy" /><figcaption><small>AIR CONDITIONER</small><b>벽걸이 냉각핀 세척 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/ac_fan_before_after.jpg" alt="스탠드 송풍팬 세척 전·후" loading="lazy" /><figcaption><small>AIR CONDITIONER</small><b>스탠드 송풍팬 세척 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/hero_drum_removed.jpg" alt="분리한 드럼 세탁조" loading="lazy" /><figcaption><small>DRUM</small><b>분리한 드럼 세탁조</b></figcaption></figure><figure class="slide"><img src="assets/images/result_drum_clean.jpg" alt="세척을 마친 드럼 세탁조" loading="lazy" /><figcaption><small>DRUM</small><b>세척을 마친 드럼 세탁조</b></figcaption></figure><figure class="slide"><img src="assets/images/result_outer_tub_clean.jpg" alt="물때를 걷어낸 바깥 통" loading="lazy" /><figcaption><small>OUTER TUB</small><b>물때를 걷어낸 바깥 통</b></figcaption></figure></div><button class="sl-btn prev" aria-label="이전">‹</button><button class="sl-btn next" aria-label="다음">›</button><div class="sl-dots"></div></div>
+    <div class="res-grid">
+      <div class="video"><iframe src="https://tv.naver.com/embed/90701262" title="블링하우스 작업 영상 1" allowfullscreen loading="lazy"></iframe></div>
+      <div class="video"><iframe src="https://tv.naver.com/embed/90701454" title="블링하우스 작업 영상 2" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    </div>
     <h2 class="mfs-t">궁금한 것만 눌러서 보세요</h2>
     <div class="mf" id="price">
       <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="price-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><circle cx="12" cy="12.5" r="2.6"/></svg><span><b>용량 관계없이 정찰제</b><small>세탁기 <span data-price="tong"></span>원~, 에어컨 <span data-price="acWall"></span>원~</small></span><i aria-hidden="true"></i></button></h3>
@@ -700,17 +710,6 @@ document.addEventListener('DOMContentLoaded',function(){
         </ol>
       </div>
     </div></div>
-      <button type="button" class="mf-x">접기</button>
-      </div></div>
-    </div>
-    <div class="mf" id="cases">
-      <h3 class="mf-h"><button type="button" aria-expanded="false" aria-controls="cases-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 5v14M6.5 15l2-3M15.5 9.5h2.5M15.5 13h2.5"/></svg><span><b>청소 전후 사진과 영상</b><small>실제 현장 사진, 작업 영상 2개</small></span><i aria-hidden="true"></i></button></h3>
-      <div class="mf-p0" id="cases-p" hidden="until-found"><div class="mf-in">
-      <div class="slider" id="resSlider"><div class="track"><figure class="slide"><img src="assets/images/why3_before_after.jpg" alt="세탁기 바깥 통 세척 전·후" loading="lazy" /><figcaption><small>WASHER</small><b>세탁기 바깥 통 세척 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/ac_fin_before_after.jpg" alt="벽걸이 냉각핀 세척 전·후" loading="lazy" /><figcaption><small>AIR CONDITIONER</small><b>벽걸이 냉각핀 세척 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/ac_fan_before_after.jpg" alt="스탠드 송풍팬 세척 전·후" loading="lazy" /><figcaption><small>AIR CONDITIONER</small><b>스탠드 송풍팬 세척 전·후</b></figcaption></figure><figure class="slide"><img src="assets/images/hero_drum_removed.jpg" alt="분리한 드럼 세탁조" loading="lazy" /><figcaption><small>DRUM</small><b>분리한 드럼 세탁조</b></figcaption></figure><figure class="slide"><img src="assets/images/result_drum_clean.jpg" alt="세척을 마친 드럼 세탁조" loading="lazy" /><figcaption><small>DRUM</small><b>세척을 마친 드럼 세탁조</b></figcaption></figure><figure class="slide"><img src="assets/images/result_outer_tub_clean.jpg" alt="물때를 걷어낸 바깥 통" loading="lazy" /><figcaption><small>OUTER TUB</small><b>물때를 걷어낸 바깥 통</b></figcaption></figure></div><button class="sl-btn prev" aria-label="이전">‹</button><button class="sl-btn next" aria-label="다음">›</button><div class="sl-dots"></div></div>
-    <div class="res-grid">
-      <div class="video"><iframe src="https://tv.naver.com/embed/90701262" title="블링하우스 작업 영상 1" allowfullscreen loading="lazy"></iframe></div>
-      <div class="video"><iframe src="https://tv.naver.com/embed/90701454" title="블링하우스 작업 영상 2" allowfullscreen loading="lazy"></iframe></div>
-    </div>
       <button type="button" class="mf-x">접기</button>
       </div></div>
     </div>
