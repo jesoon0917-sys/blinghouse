@@ -40,6 +40,21 @@
   function kst(d) { return new Date(d.getTime() + 9 * 3600000); }
   function keyOf(d) { var k = kst(d); return k.getUTCFullYear() + '-' + pad(k.getUTCMonth() + 1) + '-' + pad(k.getUTCDate()); }
   function at(k, min) { return new Date(k + 'T' + pad(Math.floor(min / 60)) + ':' + pad(min % 60) + ':00+09:00').getTime(); }
+  /* 12/23 대표: 보라색(알림용) 일정은 예약을 막지 않음. 앱스크립트가 보라색만 있는 시간을 알려 주면 '바쁨'에서 뺌. 못 읽으면 지금처럼 막음 */
+  var FREE = 'https://script.google.com/macros/s/AKfycbydQ3LwaH4uERY0RZJtDAztGpa1V2AEXrI3aiHN6e7buQrRhxAf2syHyAU2sbhM9L72/exec?free=1';
+  function loadFree() { return fetch(FREE).then(function (r) { return r.json(); }).then(function (j) { return j && j.ok && j.free || []; }).catch(function () { return []; }); }
+  function minus(list, free) {
+    free.forEach(function (f) {
+      var next = [];
+      list.forEach(function (b) {
+        if (f[1] <= b[0] || f[0] >= b[1]) { next.push(b); return; }
+        if (b[0] < f[0]) next.push([b[0], f[0]]);
+        if (b[1] > f[1]) next.push([f[1], b[1]]);
+      });
+      list = next;
+    });
+    return list;
+  }
   var busyP = null;
   function loadBusy() {
     if (!busyP) busyP = fetch(API, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
@@ -160,6 +175,7 @@
     loadBusy().then(function (b) {
       busy = b; loaded = true; if (o.status) o.status.textContent = '· 실시간 예약 현황 반영'; drawDays(); drawSlots();
       requestAnimationFrame(function () { jump(true); });
+      loadFree().then(function (f) { if (!f.length) return; busy = minus(b, f); drawDays(); drawSlots(); emit(); });
     }).catch(function () { if (o.status) o.status.textContent = '· 고르신 날짜는 대표가 확인 후 확정해 드려요'; requestAnimationFrame(function () { jump(true); }); });
     return {
       refresh: function () { drawDays(); drawSlots(); },
