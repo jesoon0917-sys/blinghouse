@@ -1069,7 +1069,7 @@ els.forEach(function(e){io.observe(e)});})();
   seg('cElev',function(v){st.elev=v==='1';});
   function stp(m,p,key,min,max){$(m).onclick=function(){if(st[key]>min){st[key]--;upd();}};$(p).onclick=function(){if(st[key]<max){st[key]++;upd();}};}
   stp('cPyM','cPyP','py',8,MV.maxPy+1);
-  stp('cFlM','cFlP','fl',1,15);
+  stp('cFlM','cFlP','fl',-1,15);
 
   var box=$('cAppl');
   GROUPS.forEach(function(g){
@@ -1099,6 +1099,8 @@ els.forEach(function(e){io.observe(e)});})();
 
   function big(){return st.mode==='py'&&st.py>MV.maxPy;}
   function mvBase(){if(!st.mv)return 0;if(st.mode==='oneroom')return MV.oneroom;if(big())return 0;return MV.base+Math.max(0,st.py-MV.basePy)*MV.perPy;}
+  function flLab(){return st.fl>0?st.fl+'층':'B'+(1-st.fl);} /* 12/23 대표: 지하층 선택 (0=B1, -1=B2), 양중비 없음 */
+  function isB(){return st.mv&&!st.elev&&st.fl<1;}
   function lift(){return st.mv&&!st.elev&&st.fl>=3?(st.fl-2)*MV.lift:0;}
   function cnt(){var n=0;ALL.forEach(function(it){n+=st.q[it.id];});return n;}
   function aSum(){var s=0;ALL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
@@ -1113,8 +1115,8 @@ els.forEach(function(e){io.observe(e)});})();
     $('cPy').textContent=pyLabel();$('cPyM').disabled=st.py<=8;$('cPyP').disabled=st.py>MV.maxPy;
     $('cPyHint').textContent=big()?'40평 이상은 현장을 보고 견적을 드려요.':(st.py<=MV.basePy?'12평 이하는 기본요금 ':'12평 140,000원 + 1평당 10,000원 = ')+won(mvBase());
     $('cFlRow').hidden=$('cFlHint').hidden=st.elev;
-    $('cFl').textContent=st.fl+'층';$('cFlM').disabled=st.fl<=1;$('cFlP').disabled=st.fl>=15;
-    $('cFlHint').textContent=lift()?'양중비 +'+won(lift())+' (3층부터 층마다 10,000원)':'1~2층은 양중비 없음';
+    $('cFl').textContent=flLab();$('cFlM').disabled=st.fl<=-1;$('cFlP').disabled=st.fl>=15;
+    $('cFlHint').textContent=lift()?'양중비 +'+won(lift())+' (3층부터 층마다 10,000원)':st.fl>0?'1~2층은 양중비 없음':'지하층은 양중비 없음';
     ALL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});
 
     var ul=$('cList');ul.innerHTML='';
@@ -1125,6 +1127,7 @@ els.forEach(function(e){io.observe(e)});})();
       li('입주청소 ('+lab+')',big()?'현장 견적':won(mvBase()));
       L.push('- 입주청소 ('+lab+'): '+(big()?'현장 견적':won(mvBase())));
       if(lift()){li('양중비 ('+st.fl+'층, 엘리베이터 없음)','+'+won(lift()));L.push('- 양중비 ('+st.fl+'층, 엘리베이터 없음): +'+won(lift()));}
+      if(isB()){li('층수 ('+flLab()+', 엘리베이터 없음)','양중비 없음');L.push('- 층수: '+flLab()+' (엘리베이터 없음)');}
     }
     ALL.forEach(function(it){var k=st.q[it.id];if(k){li(it.n+' × '+k,won(it.p*k));L.push('- '+it.n+' × '+k+' = '+won(it.p*k));}});
     if(disc()){li('🔥 가전 분해세척 함께 맡김 할인 ('+discLab()+')','-'+won(disc()),'disc');L.push('- 가전 분해세척 함께 맡김 할인 ('+discLab()+'): -'+won(disc()));}
@@ -1135,7 +1138,7 @@ els.forEach(function(e){io.observe(e)});})();
     $('cTot').textContent=tt;$('cMiniTot').textContent=tt;
     /* 12/20 대표: 문자는 일정 선택 페이지와 같은 구역 형식 (입주청소 / 가전케어 / 합계) */
     var mvS=mvBase()+lift(),apS=aSum()-disc(),T=['블링하우스 예상견적',''];
-    if(st.mv){T.push('■ 입주청소 요청');T.push((st.mode==='oneroom'?'원룸 정찰제':pyLabel())+' = '+(big()?'현장 견적':won(mvBase())));if(lift())T.push('양중비 ('+st.fl+'층, 엘리베이터 없음) = '+won(lift()));T.push('');if(!big())T.push('▶ 입주청소 소계: '+won(mvS),'');}
+    if(st.mv){T.push('■ 입주청소 요청');T.push((st.mode==='oneroom'?'원룸 정찰제':pyLabel())+' = '+(big()?'현장 견적':won(mvBase())));if(lift())T.push('양중비 ('+st.fl+'층, 엘리베이터 없음) = '+won(lift()));if(isB())T.push('층수: '+flLab()+' (엘리베이터 없음)');T.push('');if(!big())T.push('▶ 입주청소 소계: '+won(mvS),'');}
     if(cnt()){T.push('■ 가전케어'+(st.mv?' (함께 맡김)':''));ALL.forEach(function(it){var k=st.q[it.id];if(k)T.push('· '+it.n+' '+k+'대 = '+won(it.p*k));});if(disc())T.push('· 함께 맡김 할인 ('+discLab()+') = -'+won(disc()));T.push('');T.push('▶ 가전케어 소계: '+won(apS),'');}
     T.push('■ 합계');T.push('━━━━━━━━━━━━');
     if(st.mv&&cnt()&&!big()){T.push('입주청소 '+won(mvS));T.push('가전케어 '+won(apS));T.push('합계 예상 금액: '+tt+' (공급가액)');}else T.push('예상 금액: '+tt+' (공급가액)');
@@ -1147,7 +1150,7 @@ els.forEach(function(e){io.observe(e)});})();
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   $('cKakao').onclick=function(){
     if(!st.mv&&!cnt()){toast('입주청소나 가전을 먼저 골라 주세요');return;}
-    var mvR='',apR='',Q=window.__calcQ;[].forEach.call($('cList').children,function(li){var a=li.querySelector('span'),b=li.querySelector('b'),tx=a?a.textContent:'',r='<tr'+(li.className==='disc'?' class="dc"':'')+'><td>'+esc(tx.replace('🔥 ',''))+'</td><td class="v">'+esc(b?b.textContent:'')+'</td></tr>';if(/^(입주청소|양중비)/.test(tx))mvR+=r;else apR+=r;});
+    var mvR='',apR='',Q=window.__calcQ;[].forEach.call($('cList').children,function(li){var a=li.querySelector('span'),b=li.querySelector('b'),tx=a?a.textContent:'',r='<tr'+(li.className==='disc'?' class="dc"':'')+'><td>'+esc(tx.replace('🔥 ',''))+'</td><td class="v">'+esc(b?b.textContent:'')+'</td></tr>';if(/^(입주청소|양중비|층수)/.test(tx))mvR+=r;else apR+=r;});
     function wn(n){return n.toLocaleString('ko-KR')+'원';}
     var top=(Q.mv&&Q.n&&!Q.big)?'<div class="trow"><span>입주청소</span><b>'+wn(Q.mvS)+'</b></div><div class="trow"><span>가전케어</span><b>'+wn(Q.apS)+'</b></div><div class="trow g"><span>합계 예상 금액</span><b>'+esc(Q.tt)+'</b></div>':'<div class="trow g"><span>예상 금액</span><b>'+esc(Q.tt)+'</b></div>';
     var now=new Date(),ds=now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate();

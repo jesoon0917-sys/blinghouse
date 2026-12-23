@@ -1422,7 +1422,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   $('py').addEventListener('focus',function(){if(this.value==='0')this.value='';});
   $('py').addEventListener('blur',function(){if(this.value==='')this.value=st.py;});
   $('py').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,2);this.value=d;st.py=Math.min(80,parseInt(d||'0',10));st.pyAt=Date.now();st.py2=d.length>=2;upd();if(d.length>=2){var e=this;setTimeout(function(){e.blur();},250);}});
-  stepper('fl-m','fl-p',function(){return st.fl;},function(v){st.fl=v;},1,15);
+  stepper('fl-m','fl-p',function(){return st.fl;},function(v){st.fl=v;},-1,15);
   ROOMS.forEach(function(r){
     var row=document.createElement('div');row.className='item';
     row.innerHTML='<div class="tx"><b></b>'+(r.ext?'<div class="vx"><button type="button" data-x="확장">확장</button><button type="button" data-x="비확장">비확장</button></div>':'')+'</div>'+(r.no?'<button type="button" class="rm-no">없음</button>':'')+'<div class="step"><button type="button">−</button><span></span><button type="button">+</button></div>';
@@ -1460,6 +1460,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   function buildFee(){return $('f-build').checked?curvyPy()*P.build:0;}
   function buildExp(){return curvyPy()+'평 × '+won(P.build);}
   function baseLabel(){return st.mode==='oneroom'?'원룸 정찰제':st.house+' · '+st.py+'평';}
+  function flLab(){return st.fl>0?st.fl+'층':'B'+(1-st.fl);} /* 12/23 대표: 지하층 선택 (0=B1, -1=B2), 양중비 없음 */
   function liftFee(){return st.elev===false&&st.fl>=3?(st.fl-2)*P.lift:0;}
   function applCount(){var n=0;APPL.forEach(function(it){n+=st.q[it.id];});return n;}
   function applSum(){var s=0;APPL.forEach(function(it){s+=it.p*st.q[it.id];});return s;}
@@ -1483,7 +1484,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
     var mvRows=[],opRows=[],apRows=[];
     mvRows.push([st.mode==='oneroom'?'원룸 정찰제 (방 1개·12평 이하)':st.house+' · 분양 '+st.py+'평'+(st.py<=P.basePy?' (12평 이하 기본)':''),won(basePrice())]);
     mvRows.push(['공간 구조',roomsText()]);
-    mvRows.push(['엘리베이터',st.elev===null?'미선택':st.elev?'있음':'없음 ('+st.fl+'층)']);
+    mvRows.push(['엘리베이터',st.elev===null?'미선택':st.elev?'있음':'없음 ('+flLab()+')']);
     if(liftFee())mvRows.push(['양중비 ('+(st.fl-2)+'층 × '+won(P.lift)+')','+'+won(liftFee())]);
     if(buildFee())opRows.push(['시공청소 ('+buildExp()+')','+'+won(buildFee())]);
     if(curvyFee())opRows.push(['프리미엄 컬비 ('+curvyPy()+'평 × 7,000원)','+'+won(curvyFee())]);
@@ -1519,7 +1520,7 @@ body:has(.bh-down.on) .bh-arrows{display:none}
   }
   function upd(){
     if(document.activeElement!==$('py'))$('py').value=st.py;$('py').classList.toggle('zero',!st.py);$('py-m').disabled=st.py<=0;$('py-price').textContent=st.py?won(basePrice())+(st.py<=P.basePy?' (기본요금)':''):'평수를 입력해 주세요 (+ 버튼 또는 숫자)';
-    $('fl').textContent=st.fl;$('fl-price').textContent=liftFee()?'+'+won(liftFee()):'1~2층은 양중비 없음';
+    $('fl').textContent=st.fl>0?st.fl:flLab();$('fl-price').textContent=liftFee()?'+'+won(liftFee()):st.fl>0?'1~2층은 양중비 없음':'지하층은 양중비 없음';
     APPL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});
     $('build-price').textContent=$('f-build').checked?'+'+won(buildFee())+' ('+buildExp()+')':'체크하면 1평당 '+won(P.build)+'이 더해져요';
     var total=basePrice()+buildFee()+curvyFee()+liftFee()+applSum()-applDisc();
