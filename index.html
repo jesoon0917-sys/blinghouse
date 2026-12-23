@@ -821,6 +821,14 @@ html{scroll-behavior:smooth}
       <div class="sec-hd"><h2>예상가격 알아보기</h2><p class="calc-sub">고르는 즉시 이 화면에서 금액이 계산돼요. 가전 분해세척을 2대 이상 함께 맡기시면 대당 1만원 할인돼요.</p></div>
       <div class="calc-grid ax">
         <div class="calc-l">
+          <div class="cc" id="cInfo">
+            <div class="cc-hd"><div><small><i>*</i> 표시는 꼭 적어 주세요</small><h3>고객 정보</h3></div></div>
+            <div class="ci">
+              <div><label for="f-name">성함 <i>*</i></label><input id="f-name" placeholder="홍길동" autocomplete="name" /></div>
+              <div><label for="f-tel">연락처 <i>*</i></label><input id="f-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" /></div>
+              <div class="w"><label for="f-area">방문 주소 <i>*</i></label><input id="f-area" placeholder="정자동 OO아파트 101동 1203호" /></div>
+            </div>
+          </div>
           <div class="cc">
             <div class="cc-hd"><div><small>입주 · 이사청소</small><h3>입주청소</h3></div>
               <div class="seg" id="cMv"><button type="button" data-v="1" class="on">포함</button><button type="button" data-v="0">안 함</button></div></div>
@@ -1064,6 +1072,13 @@ els.forEach(function(e){io.observe(e)});})();
   function discLab(){return '가전 '+cnt()+'대 × 10,000원';}
   function pyLabel(){return big()?'40평 이상':st.py+'평';}
 
+  /* 12/23 대표: 메인에도 고객 정보 칸 (성함·연락처·주소, 문자와 예상견적에 함께 들어감) */
+  var CF=[['성함','f-name'],['연락처','f-tel'],['주소','f-area']];
+  function cust(){return CF.map(function(c){return [c[0],$(c[1]).value.trim()];}).filter(function(c){return c[1];});}
+  function miss(){return CF.filter(function(c){var v=$(c[1]).value.trim();return c[1]==='f-tel'?!/^01[016789]\d{7,8}$/.test(v.replace(/\D/g,'')):!v;});}
+  $('f-tel').addEventListener('input',function(e){var d=e.target.value.replace(/[^0-9]/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);});
+  CF.forEach(function(c){['input','change'].forEach(function(ev){$(c[1]).addEventListener(ev,function(){this.classList.remove('bad');upd();});});});
+
   function upd(){
     $('cMvBody').classList.toggle('off',!st.mv);
     $('cPyRow').hidden=$('cPyHint').hidden=st.mode!=='py';
@@ -1092,12 +1107,13 @@ els.forEach(function(e){io.observe(e)});})();
     if(big()&&st.mv&&!cnt())tt='현장 견적';
     $('cTot').textContent=tt;$('cMiniTot').textContent=tt;
     /* 12/20 대표: 문자는 일정 선택 페이지와 같은 구역 형식 (입주청소 / 가전케어 / 합계) */
-    var mvS=mvBase()+lift(),apS=aSum()-disc(),T=['블링하우스 예상견적',''];
+    var mvS=mvBase()+lift(),apS=aSum()-disc(),C=cust(),T=['블링하우스 예상견적',''];
+    if(C.length){T.push('■ 고객 정보');C.forEach(function(c){T.push(c[0]+': '+c[1]);});T.push('');}
     if(st.mv){T.push('■ 입주청소 요청');T.push((st.mode==='oneroom'?'원룸 정찰제':pyLabel())+' = '+(big()?'현장 견적':won(mvBase())));if(lift())T.push('양중비 ('+st.fl+'층, 엘리베이터 없음) = '+won(lift()));if(isB())T.push('층수: '+flLab()+' (엘리베이터 없음)');T.push('');if(!big())T.push('▶ 입주청소 소계: '+won(mvS),'');}
     if(cnt()){T.push('■ 가전케어'+(st.mv?' (함께 맡김)':''));ALL.forEach(function(it){var k=st.q[it.id];if(k)T.push('· '+it.n+' '+k+'대 = '+won(it.p*k));});if(disc())T.push('· 함께 맡김 할인 ('+discLab()+') = -'+won(disc()));T.push('');T.push('▶ 가전케어 소계: '+won(apS),'');}
     T.push('■ 합계');T.push('━━━━━━━━━━━━');
     if(st.mv&&cnt()&&!big()){T.push('입주청소 '+won(mvS));T.push('가전케어 '+won(apS));T.push('합계 예상 금액: '+tt+' (공급가액)');}else T.push('예상 금액: '+tt+' (공급가액)');
-    T.push('━━━━━━━━━━━━','','※ 성함·주소·희망 날짜와 사진 함께 보내드려요');
+    T.push('━━━━━━━━━━━━','','※ 희망 날짜와 사진 함께 보내드려요');
     window.__calcText=T.join('\n');
     window.__calcQ={mvS:mvS,apS:apS,big:big(),mv:st.mv,n:cnt(),tt:tt};
   }
@@ -1105,15 +1121,17 @@ els.forEach(function(e){io.observe(e)});})();
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   $('cKakao').onclick=function(){
     if(!st.mv&&!cnt()){toast('입주청소나 가전을 먼저 골라 주세요');return;}
+    var ms=miss();if(ms.length){ms.forEach(function(c){$(c[1]).classList.add('bad');});toast(ms.map(function(c){return c[0];}).join(', ')+' 칸을 적어 주세요');$(ms[0][1]).focus();return;}
     var mvR='',apR='',Q=window.__calcQ;[].forEach.call($('cList').children,function(li){var a=li.querySelector('span'),b=li.querySelector('b'),tx=a?a.textContent:'',r='<tr'+(li.className==='disc'?' class="dc"':'')+'><td>'+esc(tx.replace('🔥 ',''))+'</td><td class="v">'+esc(b?b.textContent:'')+'</td></tr>';if(/^(입주청소|양중비|층수)/.test(tx))mvR+=r;else apR+=r;});
     function wn(n){return n.toLocaleString('ko-KR')+'원';}
     var top=(Q.mv&&Q.n&&!Q.big)?'<div class="trow"><span>입주청소</span><b>'+wn(Q.mvS)+'</b></div><div class="trow"><span>가전케어</span><b>'+wn(Q.apS)+'</b></div><div class="trow g"><span>합계 예상 금액</span><b>'+esc(Q.tt)+'</b></div>':'<div class="trow g"><span>예상 금액</span><b>'+esc(Q.tt)+'</b></div>';
     var now=new Date(),ds=now.getFullYear()+'.'+(now.getMonth()+1)+'.'+now.getDate();
     var w=document.createElement('div');w.className='bh-sheet';w.setAttribute('role','dialog');w.setAttribute('aria-label','예상견적');
     w.innerHTML='<div class="pp"><div class="ph"><b>🧾 블링하우스 예상견적</b><small>'+ds+' · 사진 확인 후 대표가 확정해 드려요</small></div><div class="pb"><div class="tot tsplit">'+top+'</div>'
+      +'<h4>고객 정보</h4><table>'+cust().map(function(c){return '<tr><td>'+c[0]+'</td><td class="v">'+esc(c[1])+'</td></tr>';}).join('')+'</table>'
       +(mvR?'<h4>입주청소 요청</h4><table>'+mvR+(Q.big?'':'<tr class="sub"><td>입주청소 소계</td><td class="v">'+wn(Q.mvS)+'</td></tr>')+'</table>':'')
       +(apR?'<h4 style="color:#0369a1">가전케어'+(Q.mv?' (함께 맡김)':'')+'</h4><table>'+apR+'<tr class="sub"><td>가전케어 소계</td><td class="v">'+wn(Q.apS)+'</td></tr></table>':'')
-      +'<ul class="nt"><li>함께 맡김 할인: 가전 분해세척 2대 이상 맡기시면 대당 1만원씩 할인돼요. (예: 3대 = 3만원 할인)</li><li>공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.</li><li>문자에 성함·주소·희망 날짜와 사진을 함께 보내 주시면 바로 안내드려요.</li></ul></div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 문자로 예상견적 요청</button></div></div>';
+      +'<ul class="nt"><li>함께 맡김 할인: 가전 분해세척 2대 이상 맡기시면 대당 1만원씩 할인돼요. (예: 3대 = 3만원 할인)</li><li>공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요.</li><li>문자에 희망 날짜와 사진을 함께 보내 주시면 바로 안내드려요.</li></ul></div><div class="pf"><button type="button" class="ed">수정하기</button><button type="button" class="go">💬 문자로 예상견적 요청</button></div></div>';
     document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on');});
     function close(){w.classList.remove('on');setTimeout(function(){w.remove();},300);}
     w.addEventListener('click',function(e){if(e.target===w)close();});
@@ -1131,9 +1149,19 @@ els.forEach(function(e){io.observe(e)});})();
 <script src="assets/bh-menu.js?v=2" defer></script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-guide.js?v=18"></script>
+<script>
+/* 손가락 안내: 고객 정보 칸이 화면에 보인 뒤 성함 → 연락처 → 주소, 다 적으면 사라짐 */
+(function(){var $=function(id){return document.getElementById(id);};if(!window.BHGuide||!$('cInfo'))return;
+  BHGuide({calc:$('cInfo'),step:function(){
+    if(!BHGuide.filled($('f-name'),2))return $('f-name');
+    if(!BHGuide.telOk($('f-tel')))return $('f-tel');
+    if(!BHGuide.filled($('f-area'),2))return $('f-area');
+    return null;}});
+})();
+</script>
 <link rel="stylesheet" href="assets/est-ax.css?v=1" />
 <link rel="stylesheet" href="assets/care-new.css?v=1" />
-<link rel="stylesheet" href="assets/nx-pages.css?v=1" />
+<link rel="stylesheet" href="assets/nx-pages.css?v=2" />
 <script>
 /* 라인 그림은 보일 때 한 번 그려짐 / 계산기 안에서는 옆에 금액 칸이 있어 아래 금액 바를 숨김(PC) */
 (function(){if(!window.IntersectionObserver)return;var f=document.querySelector('.hl-fig');
