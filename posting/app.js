@@ -214,11 +214,16 @@
       it.name = name; used[name] = it.file.size;
     });
   }
+  // 폴더 이름 앞에는 저장소가 오늘 날짜를 붙인다. 현장 이름에도 오늘 날짜를 적었으면 두 번 나오지 않게 뺀다
+  function noDate(t) {
+    var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }, today = p(d.getFullYear()) + p(d.getMonth() + 1) + p(d.getDate());
+    return t.indexOf(today) === 0 ? t.slice(6).trim() || t : t;
+  }
   async function run() {
     busy = true; keepOn(); show('send');
     ['retry', 'start', 'again'].forEach(function (x) { $(x).hidden = true; });
     $('st').textContent = '올리는 중입니다'; $('note').textContent = '다 올라갈 때까지 이 화면을 켜 두세요.';
-    var bad = null, info = { title: $('title').value.trim(), svc: document.querySelector('[name=svc]:checked').value, memo: $('memo').value };
+    var bad = null, info = { title: noDate($('title').value.trim()), svc: document.querySelector('[name=svc]:checked').value, memo: $('memo').value };
     try {
       if (!site) site = await again(function () { return call('open', { title: info.title }); });
       else site.files = (await again(function () { return call('files', { folder: site.id }); })).files;
