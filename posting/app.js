@@ -5,6 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var PART = 5 * 1024 * 1024;            // 조각 크기 (드라이브 규칙: 256KB의 배수)
   var WAITS = [1, 3, 8, 15, 30];         // 끊겼을 때 다시 해 보는 간격(초)
+  var CHAT = 'https://claude.ai/code/project/chan_01Da5UnVmMQX3pUGv2DmyJ5L';
   var LOCAL = location.hostname === 'localhost';
   var items = [], site = null, tries = 0, relay = false, busy = false, wake = null;
 
@@ -19,7 +20,13 @@
   show(api && K ? 'pick' : 'lock');
   $('grid').classList.add('empty');
 
-  function show(id) { ['pick', 'send', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); }
+  function show(id) { ['pick', 'send', 'sites', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); tabs(id === 'pick' || id === 'sites'); }
+  // 올리는 도중에는 위쪽 버튼을 숨긴다
+  function tabs(on) {
+    var make = !$('sites').hidden;
+    $('tabs').hidden = !on;
+    $('tabUp').toggleAttribute('aria-current', !make); $('tabMake').toggleAttribute('aria-current', make);
+  }
   function sleep(s) { return new Promise(function (r) { setTimeout(r, s * 1000); }); }
   function mb(n) { return n >= 1e6 ? Math.round(n / 1e6) + 'MB' : Math.max(1, Math.round(n / 1e3)) + 'KB'; }
   function fail(msg, fatal) { var e = new Error(msg); e.fatal = fatal; return e; }
@@ -225,23 +232,96 @@
     show('send'); $('st').textContent = title; $('note').textContent = note;
     ['retry', 'start', 'again'].forEach(function (x) { $(x).hidden = (buttons || []).indexOf(x) < 0; });
   }
+  var ended = false;
   function finished(folder, name, svc, end) {
-    screen('드라이브에 모두 저장했습니다', '버튼 하나로 글 3개와 나레이션 영상을 함께 만듭니다.', ['start', 'again']);
+    ended = true;
+    screen('드라이브에 모두 저장했습니다', '지금 만들어도 되고, 나중에 위쪽 "글 + 영상 만들기"에서 여러 현장을 한꺼번에 골라도 됩니다.', ['start', 'again']);
+    tabs(true);
     $('start').onclick = async function () {
       $('start').disabled = true; $('note').textContent = '신청하는 중입니다.';
-      try {
-        if ((await call('start', { folder: folder, svc: svc })).ok) {
-          $('st').textContent = '글과 영상 만들기를 신청했습니다'; $('note').textContent = '이 화면은 닫으셔도 됩니다. 진행 상황은 Claude에서 알려 드립니다.';
-          $('start').hidden = true; return;
-        }
-      } catch (e) { if (e.fatal) { $('note').textContent = e.message; return; } } finally { $('start').disabled = false; }
-      // 신청 열쇠가 아직 없거나 전송이 안 되면, 부탁할 말을 복사하고 Claude를 연다
-      $('note').textContent = '부탁할 말을 복사했습니다. Claude의 입력칸에 붙여 넣고 보내 주세요.';
-      var text = '포스팅 만들어. 드라이브 폴더: ' + name + ' (' + svc + ')\n' + end.link;
-      try { await navigator.clipboard.writeText(text); } catch (e) { $('note').textContent = '복사가 안 됐습니다. Claude에 이렇게 보내세요: ' + text; return; }
-      window.open(end.start, '_blank', 'noopener');
+      var r = await order([{ id: folder, name: name, svc: svc, link: end.link }]);
+      $('start').disabled = false; $('note').textContent = r.note;
+      if (r.ok) { $('st').textContent = '글과 영상 만들기를 신청했습니다'; $('start').hidden = true; }
     };
   }
+  // 고른 현장들의 글과 영상 만들기를 신청한다
+  async function order(list) {
+    try {
+      if ((await call('start', { folders: list.map(function (x) { return x.id; }) })).ok) return { ok: true, note: '이 화면은 닫으셔도 됩니다. 진행 상황은 Claude에서 알려 드립니다.' };
+    } catch (e) { if (e.fatal) return { note: e.message }; }
+    // 신청 열쇠가 아직 없거나 전송이 안 되면, 부탁할 말을 복사하고 Claude를 연다
+    var text = '포스팅 만들어. ' + (list.length > 1 ? list.length + '곳을 차례로. ' : '') + '드라이브 폴더:\n' + list.map(function (x) { return x.name + ' (' + x.svc + ') ' + (x.link || 'https://drive.google.com/drive/folders/' + x.id); }).join('\n');
+    try { await navigator.clipboard.writeText(text); } catch (e) { return { note: '복사가 안 됐습니다. Claude에 이렇게 보내세요: ' + text }; }
+    window.open(CHAT, '_blank', 'noopener');
+    return { note: '부탁할 말을 복사했습니다. Claude의 입력칸에 붙여 넣고 보내 주세요.' };
+  }
+
+  // 올려 둔 현장 목록에서 골라 신청하기
+  var STATE = { asked: '신청함', done: '다 만듦', part: '덜 올라감' }, picked = [], loading = 0;
+  async function openSites(note) {
+    var turn = ++loading;
+    show('sites'); picked = []; button();
+    $('siteNote').textContent = note || '올려 둔 현장을 불러오는 중입니다.';
+    try {
+      var list = (await again(function () { return call('list'); })).sites;
+      if (turn !== loading) return;
+      $('siteList').textContent = '';
+      list.forEach(function (x) {
+        var li = document.createElement('li'), la = document.createElement('label'), c = document.createElement('input'), d = document.createElement('div'), n = document.createElement('strong'), i = document.createElement('small'), b = document.createElement('b');
+        c.type = 'checkbox'; li.className = x.state;
+        c.onchange = function () { if (c.checked) picked.push(x); else picked.splice(picked.indexOf(x), 1); button(); };
+        n.textContent = x.name;
+        i.textContent = x.state === 'part' ? '사진이 아직 다 올라가지 않았습니다' : [x.svc, x.pics ? '사진 ' + x.pics + '장' : '', x.vids ? '영상 ' + x.vids + '개' : ''].filter(Boolean).join(', ');
+        b.textContent = STATE[x.state] || '';
+        d.append(n, i); la.append(c, d, b); li.appendChild(la); $('siteList').appendChild(li);
+      });
+      if (!note) $('siteNote').textContent = list.length ? '만들 현장을 체크해 주세요. 여러 곳을 고르면 하나씩 차례로 만듭니다.' : '아직 올려 둔 현장이 없습니다.';
+    } catch (e) { if (turn === loading) $('siteNote').textContent = '현장을 불러오지 못했습니다. 위쪽 버튼을 다시 눌러 주세요. (' + e.message + ')'; }
+  }
+  function button() {
+    var part = picked.some(function (x) { return x.state === 'part'; });
+    delete $('make').dataset.sure; delete $('del').dataset.sure;
+    $('keep').hidden = true; $('del').hidden = !picked.length; $('del').disabled = false; $('del').textContent = '삭제';
+    $('make').hidden = false; $('make').disabled = !picked.length || part;
+    $('make').textContent = !picked.length ? '현장을 골라 주세요' : part ? '덜 올라간 현장은 못 만듭니다' : picked.length + '곳 글 + 영상 만들기';
+  }
+  $('keep').onclick = function () { $('siteNote').textContent = ''; button(); };
+  // 삭제: 한 번 더 눌러야 드라이브 휴지통으로 옮긴다
+  $('del').onclick = async function () {
+    var list = picked.slice(), making = list.filter(function (x) { return x.state === 'asked'; });
+    if (making.length) { $('siteNote').textContent = making[0].name + ': 만드는 중이라 지울 수 없습니다. 체크를 풀어 주세요.'; return; }
+    if (!$('del').dataset.sure) {
+      $('del').dataset.sure = '1'; $('del').textContent = list.length + '곳 정말 삭제'; $('make').hidden = true; $('keep').hidden = false;
+      $('siteNote').textContent = '구글 드라이브에서도 지워집니다. 휴지통에 30일 동안 남아 있어 그 안에는 되살릴 수 있습니다.';
+      return;
+    }
+    $('keep').hidden = true; $('del').disabled = true; $('del').textContent = '삭제하는 중입니다';
+    var gone = 0, bad = '';
+    for (var i = 0; i < list.length; i++) {
+      try {
+        if ((await call('remove', { folder: list[i].id })).ok) {
+          gone++;
+          var job = worker && await Job.load();
+          if (job && job.folder === list[i].id) await Job.clear();
+        } else bad = list[i].name + ': 만드는 중이라 지우지 않았습니다.';
+      } catch (e) { bad = list[i].name + ': 지우지 못했습니다. (' + e.message + ')'; }
+    }
+    openSites((gone ? gone + '곳을 드라이브 휴지통으로 옮겼습니다. ' : '') + bad);
+  };
+  $('tabMake').onclick = function () { openSites(); };
+  $('tabUp').onclick = function () { loading++; if (ended) $('again').click(); else show('pick'); };
+  $('make').onclick = async function () {
+    var list = picked.slice().sort(function (a, b) { return a.made - b.made; });   // 먼저 올린 현장부터
+    var redo = list.filter(function (x) { return x.state; });
+    if (redo.length && !$('make').dataset.sure) {
+      $('make').dataset.sure = '1'; $('make').textContent = '그래도 다시 만들기';
+      $('siteNote').textContent = '이미 신청했거나 다 만든 현장이 ' + redo.length + '곳 들어 있습니다. 다시 만들려면 한 번 더 눌러 주세요.';
+      return;
+    }
+    $('make').disabled = true; $('make').textContent = '신청하는 중입니다';
+    var r = await order(list);
+    openSites((r.ok ? list.length + '곳을 신청했습니다. ' : '') + r.note);
+  };
 
   // 뒤에서 올리기: 크롬이 파일을 맡아 올리므로 전화가 오거나 다른 앱을 써도 계속된다 (Background Fetch)
   // 크롬은 사전 확인(CORS preflight)이 필요한 요청을 뒤에서 보내지 못한다. 그래서 PUT이 아니라 text/plain POST로 파일 하나를 통째로 보낸다
@@ -365,7 +445,7 @@
   };
   $('again').onclick = function () {
     if (worker) Job.clear();
-    items.forEach(function (it) { it.el.remove(); }); items = []; site = null; tries = 0;
+    items.forEach(function (it) { it.el.remove(); }); items = []; site = null; tries = 0; ended = false;
     $('list').textContent = ''; $('title').value = ''; $('memo').value = ''; count(); show('pick');
   };
   resume().catch(function () {});
