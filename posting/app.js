@@ -229,13 +229,15 @@
 
   // 이름이 같은데 내용이 다른 파일은 번호를 붙이고, 이미 올라간 파일은 건너뛴다
   function prepare(have) {
-    var used = {};
+    // 갤러리에서 다시 고르면 이름 앞의 긴 번호만 바뀌기도 한다. 뒤쪽 이름과 크기가 같으면 이미 올라간 사진으로 본다
+    var used = {}, tail = function (n) { return n.replace(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}-/, ''); };
     have.forEach(function (f) { used[f.name] = f.size; });
     items.forEach(function (it) {
       if (it.done) return;
       var dot = it.file.name.lastIndexOf('.'), base = dot > 0 ? it.file.name.slice(0, dot) : it.file.name, ext = dot > 0 ? it.file.name.slice(dot) : '';
       var name = it.file.name;
       for (var i = 2; name in used && used[name] !== it.file.size; i++) name = base + '_' + i + ext;
+      if (!(name in used)) { var twin = have.filter(function (f) { return f.size === it.file.size && f.name !== name && tail(f.name) === tail(it.file.name); })[0]; if (twin) name = twin.name; }
       if (name in used) { it.done = true; it.sent = it.file.size; }
       if (name !== it.name) { it.up = ''; it.seat = null; }
       it.name = name; used[name] = it.file.size;
@@ -274,6 +276,7 @@
     return { note: '부탁할 말을 복사했습니다. Claude의 입력칸에 붙여 넣고 보내 주세요.' };
   }
 
+  function about(x) { return [x.state === 'part' ? '마무리 전' : x.svc, x.pics ? '사진 ' + x.pics + '장' : '', x.vids ? '영상 ' + x.vids + '개' : ''].filter(Boolean).join(', '); }
   // 올려 둔 현장 목록에서 골라 신청하기
   var STATE = { asked: '신청함', done: '다 만듦', part: '덜 올라감' }, picked = [], loading = 0;
   async function openSites(note) {
@@ -289,7 +292,7 @@
         c.type = 'checkbox'; li.className = x.state;
         c.onchange = function () { if (c.checked) picked.push(x); else picked.splice(picked.indexOf(x), 1); button(); };
         n.textContent = x.name;
-        i.textContent = x.state === 'part' ? '아직 마무리하지 않은 현장입니다' : [x.svc, x.pics ? '사진 ' + x.pics + '장' : '', x.vids ? '영상 ' + x.vids + '개' : ''].filter(Boolean).join(', ');
+        i.textContent = about(x);
         b.textContent = STATE[x.state] || '';
         d.append(n, i); la.append(c, d, b); li.appendChild(la);
         if (x.state === 'part') { var m = document.createElement('button'); m.type = 'button'; m.textContent = '이어서 올리기, 마무리하기'; m.onclick = function () { if (site && site.id !== x.id) fresh(); openDrive(x); }; li.appendChild(m); }
@@ -411,13 +414,17 @@
     if (value) { all[id] = value; localStorage.setItem('bp_notes', JSON.stringify(all)); }
     return all[id] || {};
   }
+  function driveLink(id) {
+    var url = 'https://drive.google.com/drive/folders/' + id;
+    return /Android/.test(navigator.userAgent) ? url.replace('https', 'intent') + '#Intent;scheme=https;package=com.google.android.apps.docs;S.browser_fallback_url=' + encodeURIComponent(url) + ';end' : url;
+  }
   function openDrive(x) {
     site = { id: x.id, name: x.name };
-    var n = notes(x.id), url = 'https://drive.google.com/drive/folders/' + x.id;
+    var n = notes(x.id);
     show('drive'); tabs(true); scrollTo(0, 0);
     $('driveName').textContent = x.name; $('driveNote').textContent = '';
     document.querySelector('[name=dsvc][value="' + (n.svc || '가전케어') + '"]').checked = true;
-    $('driveGo').href = /Android/.test(navigator.userAgent) ? url.replace('https', 'intent') + '#Intent;scheme=https;package=com.google.android.apps.docs;S.browser_fallback_url=' + encodeURIComponent(url) + ';end' : url;
+    $('driveGo').href = driveLink(x.id);
     $('driveEnd').textContent = '다 올렸어요'; $('driveEnd').disabled = false; delete $('driveEnd').dataset.seen;
   }
   function kinds(list) {
@@ -505,14 +512,98 @@
     fresh(); ended = false;
     $('title').value = ''; $('memo').value = ''; count(); show('pick');
   };
+  // 폴더 관리 팝업: 앱이 만든 현장 폴더만 보이고, 고른 사진이나 현장을 드라이브 휴지통으로 옮긴다
+  var at = null, marked = [], view = 0, changed = false;
+  function foot() {
+    var sure = $('boxDel').dataset.sure;
+    $('boxFoot').hidden = !at; $('boxOpen').hidden = !!sure || marked.length > 0; $('boxKeep').hidden = !sure && !marked.length;
+    $('boxKeep').textContent = '그만두기'; $('boxDel').disabled = false; $('boxDel').textContent = (marked.length ? marked.length + '개 ' : '현장 ') + (sure ? '정말 삭제' : '삭제');
+  }
+  function unmark() { marked.forEach(function (m) { m.el.classList.remove('on'); m.el.setAttribute('aria-pressed', 'false'); }); marked = []; delete $('boxDel').dataset.sure; foot(); }
+  async function openBox(note) {
+    var turn = ++view;
+    at = null; marked = []; delete $('boxDel').dataset.sure; foot();
+    $('boxBack').hidden = true; $('boxName').textContent = '포스팅 폴더'; $('boxBody').className = ''; $('boxBody').textContent = '';
+    $('boxNote').textContent = note || '불러오는 중입니다.';
+    if (!$('boxPop').open) $('boxPop').showModal();
+    try {
+      var list = (await again(function () { return call('list'); })).sites;
+      if (turn !== view) return;
+      list.forEach(function (x) {
+        var b = document.createElement('button'), n = document.createElement('strong'), i = document.createElement('small');
+        b.type = 'button'; b.className = 'row'; n.textContent = x.name; i.textContent = [about(x), x.state === 'part' ? '' : STATE[x.state]].filter(Boolean).join(', ') || '비어 있음';
+        b.append(n, i); b.onclick = function () { openFolder(x); }; $('boxBody').appendChild(b);
+      });
+      if (!note) $('boxNote').textContent = list.length ? '포스팅 자료만 보입니다. 현장을 누르면 사진이 나옵니다.' : '아직 올려 둔 현장이 없습니다.';
+    } catch (e) { if (turn === view) $('boxNote').textContent = '불러오지 못했습니다. 닫았다가 다시 열어 주세요. (' + e.message + ')'; }
+  }
+  async function openFolder(x, note) {
+    var turn = ++view, n = 0, page = '';
+    at = x; marked = []; delete $('boxDel').dataset.sure; foot();
+    $('boxBack').hidden = false; $('boxName').textContent = x.name; $('boxOpen').href = driveLink(x.id);
+    $('boxBody').className = 'pics'; $('boxBody').textContent = ''; $('boxBody').scrollTop = 0; $('boxNote').textContent = note || '사진을 불러오는 중입니다.';
+    try {
+      do {
+        var r = await again(function () { return call('look', { folder: x.id, page: page }); });
+        if (turn !== view) return;
+        r.files.forEach(function (f) { $('boxBody').appendChild(tile(f)); });
+        n += r.files.length; page = r.next;
+      } while (page);
+      if (!note) $('boxNote').textContent = n ? '지울 사진을 눌러 고르세요. 모두 ' + n + '개입니다.' : '비어 있는 폴더입니다.';
+    } catch (e) { if (turn === view) $('boxNote').textContent = '불러오지 못했습니다. 다시 열어 주세요. (' + e.message + ')'; }
+  }
+  function tile(f) {
+    var b = document.createElement('button'), m = { id: f.id, el: b }, video = /^video/.test(f.mime);
+    b.type = 'button'; b.className = 't'; b.setAttribute('aria-label', f.name); b.setAttribute('aria-pressed', 'false');
+    if (f.thumb) { var i = new Image(); i.alt = ''; i.src = f.thumb; b.appendChild(i); }
+    if (video || !f.thumb) { var e = document.createElement('em'); e.textContent = (video ? '영상 ' : /pdf$/.test(f.mime) ? 'PDF ' : '') + mb(f.size); b.appendChild(e); }
+    b.onclick = function () {
+      var k = marked.indexOf(m), on = k < 0;
+      if (on) marked.push(m); else marked.splice(k, 1);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); delete $('boxDel').dataset.sure; foot();
+    };
+    return b;
+  }
+  $('box').onclick = function () { changed = false; openBox(); };
+  $('boxBack').onclick = function () { openBox(); };
+  $('boxClose').onclick = function () { $('boxPop').close(); };
+  $('boxPop').onclose = function () { view++; if (changed && !$('sites').hidden) openSites(); };
+  $('boxKeep').onclick = function () { $('boxNote').textContent = ''; unmark(); };
+  $('boxDel').onclick = async function () {
+    var x = at, ids = marked.map(function (m) { return m.id; }), b = $('boxDel'), turn = view;
+    if (x.state === 'asked') { $('boxNote').textContent = '글과 영상을 만드는 중이라 지금은 지울 수 없습니다.'; return; }
+    if (busy && site && site.id === x.id) { $('boxNote').textContent = '지금 올리고 있는 현장입니다. 다 올라간 뒤에 지워 주세요.'; return; }
+    if (!b.dataset.sure) { b.dataset.sure = '1'; foot(); $('boxNote').textContent = '구글 드라이브에서도 지워집니다. 휴지통에 30일 동안 남아 있어 그 안에는 되살릴 수 있습니다.'; return; }
+    b.disabled = true; b.textContent = '삭제하는 중입니다';
+    try {
+      var r = await call(ids.length ? 'drop' : 'remove', { folder: x.id, files: ids });
+      changed = true;
+      if (r.ok && !ids.length && site && site.id === x.id) fresh();
+      if (turn !== view) return;
+      if (!r.ok) { unmark(); $('boxNote').textContent = '글과 영상을 만드는 중이라 지우지 않았습니다.'; }
+      else if (ids.length) { x.pics = r.pics; x.vids = r.vids; openFolder(x, ids.length + '개를 드라이브 휴지통으로 옮겼습니다.'); }
+      else openBox(x.name + ': 드라이브 휴지통으로 옮겼습니다.');
+    } catch (e) { if (turn === view) { unmark(); $('boxNote').textContent = '지우지 못했습니다. 다시 눌러 주세요. (' + e.message + ')'; } }
+  };
+
   // 초기화: 화면을 새로 열면 올리던 것과 골라 둔 것이 모두 비워진다. 연결 정보와 드라이브는 그대로다
-  $('reset').hidden = !(api && K);
+  $('top').hidden = !(api && K);
   $('reset').onclick = function () { $('resetBox').showModal(); };
   $('resetGo').onclick = function () { busy = false; location.replace(location.pathname); };
   function fresh() {
     items.forEach(function (it) { it.el.remove(); }); items = []; site = null;
     $('list').textContent = ''; $('title').disabled = false; count();
   }
+  // 앱을 고친 뒤에도 휴대폰에 옛 화면이 남지 않게, 새 버전이 있으면 화면을 다시 연다. 올리는 중이거나 고른 것이 있으면 그대로 둔다
+  async function renew() {
+    if (LOCAL || document.hidden || busy || items.length) return;
+    var now = document.querySelector('script[src*="app.js"]').getAttribute('src');
+    try {
+      var html = await (await fetch(location.pathname, { cache: 'no-store' })).text();
+      if (html.indexOf('app.js?v=') > 0 && html.indexOf(now) < 0 && sessionStorage.getItem('bp_new') !== now && !busy && !items.length) { sessionStorage.setItem('bp_new', now); location.reload(); }
+    } catch (e) {}
+  }
+  renew(); document.addEventListener('visibilitychange', renew);
   // 예전 방식(뒤에서 올리기)이 남긴 것을 치운다. 그때 적은 서비스와 메모는 옮겨 둔다
   (async function () {
     if (!('serviceWorker' in navigator)) return;
