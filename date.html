@@ -163,7 +163,7 @@
   footer{text-align:center;font-size:12px;color:#8792a6;padding:20px 0}
   footer a{color:inherit}
 </style>
-<link rel="stylesheet" href="assets/date-ax.css?v=2" />
+<link rel="stylesheet" href="assets/date-ax.css?v=3" />
 <script src="assets/bh-img.js?v=1"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxtxdcth39");</script>
 </head>
@@ -279,7 +279,7 @@
 
 <div class="lay" id="opLay" hidden><div class="lay-in">
   <div class="lay-hd"><b>추가 작업 고르기</b><button type="button" id="opX" aria-label="닫기">✕</button></div>
-  <div class="lay-bd" id="opList"></div>
+  <div class="lay-bd op-play" id="opList"></div>
   <div class="lay-ft"><button type="button" class="go" id="opDone">✓ 선택 완료</button></div>
 </div></div>
 
@@ -428,16 +428,16 @@
   });
   window.ROOMS_READY=1;H.mode='';setMode('oneroom');
   function roomsText(){return ROOMS.map(function(r){return r.k+' '+(r.v||(r.none?'없음':0))+(r.x&&r.v?'('+r.x+')':'');}).join(' · ');}
-  var OPS=[['깊은 곰팡이 제거','mvi_mold.jpg','욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)','현장 확인 후 추가금','많이 선택'],
-    ['프리미엄 컬비 벽지청소','mvi_curvy.jpg','고가 프리미엄 장비 · 회전 노즐로 두드려 벽지 속 미세먼지까지 흡입 · 필터로 눈으로 확인 · 타업체보다 훨씬 저렴해요','평당 7,000원','가장 많이 선택'],
-    ['시공청소 포함','mvi_build.jpg','인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거','1평당 +5,000원',''],
-    ['복층 구조','mvi_duplex.jpg','복층·다락 공간 추가 청소','현장 확인 후 추가금',''],
-    ['추가 붙박이장','mvi_closet.jpg','기본 외 붙박이장 내부 청소','현장 확인 후 추가금',''],
-    ['통베란다','mvi_veranda.jpg','확장 안 된 넓은 통베란다','현장 확인 후 추가금','']];
+  var OPS=[['깊은 곰팡이 제거','<span class="mi" aria-hidden="true"><svg class="i1" viewBox="0 0 48 48"><path d="M6 6H42V42H6Z"/><path class="q" d="M18 6V42M30 6V42M6 18H42M6 30H42"/><circle class="d" style="--x:0.23" cx="11" cy="29.5" r="1.6"/><circle class="d" style="--x:0.31" cx="15" cy="31" r="1.1"/><circle class="d" style="--x:0.38" cx="18.4" cy="27" r="1.9"/><circle class="d" style="--x:0.37" cx="17.6" cy="33.5" r="1.3"/><circle class="d" style="--x:0.46" cx="22" cy="30.3" r="1.5"/><circle class="d" style="--x:0.54" cx="26" cy="29.3" r="1"/><circle class="d" style="--x:0.62" cx="30" cy="31.5" r="2"/><circle class="d" style="--x:0.62" cx="29.6" cy="26" r="1.2"/><circle class="d" style="--x:0.71" cx="34" cy="30" r="1.4"/><circle class="d" style="--x:0.79" cx="38" cy="29.4" r="1.1"/><g class="u"><path class="a w" d="M4 25.5h9v9H4z"/><path class="a" d="M4 28.5h9"/></g></svg></span>','욕실 실리콘·타일 줄눈·벽면에 깊이 밴 검은 곰팡이 · 약품 여러 차례 도포, 90% 이상 제거 (100% 복원은 어려울 수 있어요)','현장 확인 후 추가금','많이 선택'],
+    ['프리미엄 컬비 벽지청소','<span class="mi" aria-hidden="true"><svg class="i2" viewBox="0 0 48 48"><path d="M6 5V43"/><path class="q" d="M11 5V43M16 5V43"/><path class="w" d="M29 30h11a3 3 0 0 1 3 3v7H26v-7a3 3 0 0 1 3-3z"/><path d="M30 35h6"/><circle class="w" cx="31" cy="41" r="2.6"/><circle class="w" cx="39" cy="41" r="2.6"/><path class="hs" d="M35 30C35 20 41 17 36 11C33 8 30 11 28 14"/><g class="u"><path class="a w" d="M17 9h5v13h-5z"/><path class="a w" d="M22 13l6-1v6l-6 1"/><path class="a" d="M17 12h-2M17 15.500h-2M17 19h-2"/></g></svg></span>','고가 프리미엄 장비 · 회전 노즐로 두드려 벽지 속 미세먼지까지 흡입 · 필터로 눈으로 확인 · 타업체보다 훨씬 저렴해요','평당 7,000원','가장 많이 선택'],
+    ['시공청소 포함','<span class="mi" aria-hidden="true"><svg class="i3" viewBox="0 0 48 48"><path d="M5 42H43"/><path class="q" d="M23 7L29.500 42M21.500 25.500h5"/><path d="M6 42L17 7H23L12 42M14.8 14h6M12.6 21h6M10.4 28h6M8.2 35h6"/><path class="ds" d="M29 42c1-3 3-3.500 4-5.500c1.500 1 3 3 4 5.500z"/><g class="u"><path class="a" d="M41 9L37.500 30"/><path class="a w" d="M34.500 30l6.500 1l1 8.500l-10-1.500z"/><path class="a" d="M36.200 34v4.400M39 34.400v4.500"/></g></svg></span>','인테리어·리모델링 공사 후 시멘트 가루, 분진, 페인트·실리콘 잔여물 제거','1평당 +5,000원',''],
+    ['복층 구조','<span class="mi" aria-hidden="true"><svg class="i4" viewBox="0 0 48 48"><path d="M5 21L24 6L43 21"/><path d="M9 18V42H39V18"/><path d="M9 27H22"/><path class="q" d="M13 27v-4M17.500 27v-4M22 27v-4M12 23H22"/><path class="a sp" style="--d:0" d="M22.0 27.00h3.400v3.750"/><path class="a sp" style="--d:1" d="M25.4 30.75h3.400v3.750"/><path class="a sp" style="--d:2" d="M28.8 34.50h3.400v3.750"/><path class="a sp" style="--d:3" d="M32.2 38.25h3.400v3.750"/><path class="q" d="M27.500 17a2.500 2.500 0 1 1 5 0v4h-5z"/></svg></span>','복층·다락 공간 추가 청소','현장 확인 후 추가금',''],
+    ['추가 붙박이장','<span class="mi" aria-hidden="true"><svg class="i5" viewBox="0 0 48 48"><path d="M5 6H43V42H5Z"/><path d="M24 6V42"/><path d="M5 12.500h19"/><path d="M9 12.500v3M14 12.500v3M19 12.500v3"/><path class="q" d="M7.500 15.500h3.200v11H7.500zM12.500 15.500h3.200v14h-3.200zM17.500 15.500h3.200v9h-3.200z"/><path d="M5 33.500h19M5 37.800h19M13 35.700h3"/><path d="M24 15h19M24 24h19M24 33h19"/><path class="q" d="M28 24v-5h5v5M35 33v-4h5v4"/><g class="u"><path class="a w" d="M24 6H43V42H24Z"/><path class="a" d="M27.500 21v7"/></g></svg></span>','기본 외 붙박이장 내부 청소','현장 확인 후 추가금',''],
+    ['통베란다','<span class="mi" aria-hidden="true"><svg class="i6" viewBox="0 0 48 48"><path d="M5 6H43V32H5Z"/><path d="M17.700 6V32M30.300 6V32"/><path class="q" d="M8.500 18l5-8M21 20l6-10M34 20l5-8"/><path d="M5 23H43"/><path class="q" d="M9 23v9M13.500 23v9M22 23v9M26 23v9M34.500 23v9M39 23v9"/><path d="M5 32L2.500 42H45.500L43 32"/><path class="a wv" d="M8 37.500C14 40 18 35 24 37.500S35 40 40 37.500"/></svg></span>','확장 안 된 넓은 통베란다','현장 확인 후 추가금','']];
   OPS.forEach(function(o){
     var b=document.createElement('button');b.type='button';b.className='op';b.dataset.k=o[0];
-    b.innerHTML='<img alt="" loading="lazy"><span><b></b><small></small><em></em></span><span class="ck">+</span>';
-    b.querySelector('img').src='assets/images/'+o[1];b.querySelector('b').textContent=o[0];
+    b.innerHTML=o[1]+'<span><b></b><small></small><em></em></span><span class="ck">+</span>';
+    b.querySelector('b').textContent=o[0];
     if(o[4]){var h=document.createElement('i');h.className='hot';h.textContent=o[4];b.querySelector('b').appendChild(h);}
     b.querySelector('small').textContent=o[2];b.querySelector('em').textContent=o[3];b.querySelector('em').dataset.k=o[0];
     b.onclick=function(){var i=H.paid.indexOf(o[0]);if(i>-1)H.paid.splice(i,1);else H.paid.push(o[0]);opDraw();upd();};

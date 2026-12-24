@@ -773,7 +773,7 @@ html{scroll-behavior:smooth}
 
 <script src="assets/bh-img.js?v=1"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxtxdcth39");</script>
-<link rel="stylesheet" href="assets/nx-motion.css?v=4" />
+<link rel="stylesheet" href="assets/nx-motion.css?v=5" />
 <script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo');</script>
 </head>
 <body data-clarity-mask="true" data-theme="main" class="nx nx-main">
@@ -844,6 +844,7 @@ html{scroll-behavior:smooth}
               <div><label for="f-tel">연락처 <i>*</i></label><input id="f-tel" type="tel" inputmode="numeric" placeholder="010-1234-1234" maxlength="13" autocomplete="tel" /></div>
               <div class="w"><label for="f-area">방문 주소 <i>*</i></label><input id="f-area" placeholder="정자동 OO아파트 101동 1203호" /></div>
             </div>
+            <a class="apnx" href="#cApplBox"><span class="im" aria-hidden="true"><img src="assets/images/p_tong.jpg" alt="" /><img src="assets/images/p_drum.jpg" alt="" /><img src="assets/images/p_ac_wall.jpg" alt="" /></span><span class="tx"><b data-ap>아래에서 가전 분해세척도 고를 수 있어요</b><small>세탁기·건조기·에어컨 · 2대 이상이면 대당 1만원 할인</small></span><em data-apb>가전 고르기</em></a>
           </div>
           <div class="cc">
             <div class="cc-hd"><div><small>입주 · 이사청소</small><h3>입주청소</h3></div>
@@ -857,7 +858,7 @@ html{scroll-behavior:smooth}
               <p class="hint" id="cFlHint" hidden></p>
             </div>
           </div>
-          <div class="cc">
+          <div class="cc" id="cApplBox">
             <div class="cc-hd"><div><small>세탁기 · 건조기 · 에어컨 · 공기청정기</small><h3>가전 분해세척</h3></div></div>
             <div class="deal-lg"><span class="sale-bd" aria-label="할인행사중"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="100.0,50.0 93.3,57.6 97.0,67.1 88.1,72.0 88.3,82.1 78.3,83.7 75.0,93.3 65.0,91.3 58.7,99.2 50.0,94.0 41.3,99.2 35.0,91.3 25.0,93.3 21.7,83.7 11.7,82.1 11.9,72.0 3.0,67.1 6.7,57.6 0.0,50.0 6.7,42.4 3.0,32.9 11.9,28.0 11.7,17.9 21.7,16.3 25.0,6.7 35.0,8.7 41.3,0.8 50.0,6.0 58.7,0.8 65.0,8.7 75.0,6.7 78.3,16.3 88.3,17.9 88.1,28.0 97.0,32.9 93.3,42.4" fill="#ffe066"/><circle cx="50" cy="50" r="38" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3 3"/></svg><em><b>할인</b>행사중</em></span><span class="lgb">LG전자 세척매니저 출신 대표가 직접</span><strong>입주청소 고객 <u>파격할인</u></strong><span class="dl">가전 분해세척 2대 이상 맡기시면 <b>대당 1만원 할인</b></span><small>2대 2만원 · 3대 3만원 · 4대 4만원 할인</small></div>
             <div id="cAppl"></div>
@@ -867,6 +868,7 @@ html{scroll-behavior:smooth}
         <aside class="calc-r" id="cSum" aria-live="polite">
           <p class="sum-t">내 예상 금액</p>
           <ul id="cList"></ul>
+          <a class="apnx-s" href="#cApplBox"><span>가전 분해세척<small data-aps>아직 안 고르셨어요</small></span><em data-apb>가전 고르기</em></a>
           <div class="sum-tot"><span>예상 금액</span><b id="cTot">0원</b></div>
           <p class="sum-note">공급가액 기준이에요. 카드·현금영수증은 10%가 더해져요. 정확한 금액은 사진 확인 후 대표가 직접 안내드려요.</p>
           <button type="button" class="sum-kakao" id="cKakao">이 견적 문자로 보내기</button>
@@ -1103,7 +1105,7 @@ els.forEach(function(e){io.observe(e)});})();
     $('cFlRow').hidden=$('cFlHint').hidden=st.elev;
     $('cFl').textContent=flLab();$('cFlM').disabled=st.fl<=-1;$('cFlP').disabled=st.fl>=15;
     $('cFlHint').textContent=lift()?'양중비 +'+won(lift())+' (3층부터 층마다 10,000원)':st.fl>0?'1~2층은 양중비 없음':'지하층은 양중비 없음';
-    ALL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});
+    ALL.forEach(function(it){var k=st.q[it.id];it.el.q.textContent=k;it.el.mi.disabled=!k;it.el.r.classList.toggle('on',k>0);});if(window.__apNx)window.__apNx(ALL.reduce(function(n,it){return n+st.q[it.id];},0));
 
     var ul=$('cList');ul.innerHTML='';
     function li(a,b,c){var e=document.createElement('li');if(c)e.className=c;var x=document.createElement('span');x.textContent=a;e.appendChild(x);if(b){var y=document.createElement('b');y.textContent=b;e.appendChild(y);}ul.appendChild(e);}
@@ -1185,6 +1187,6 @@ els.forEach(function(e){io.observe(e)});})();
   new IntersectionObserver(function(e){document.body.classList.toggle('nx-calc',e[0].isIntersecting);},{rootMargin:'-45% 0px -45% 0px'}).observe(document.getElementById('calc'));
 })();
 </script>
-<script src="assets/nx-motion.js?v=4"></script>
+<script src="assets/nx-motion.js?v=5"></script>
 </body>
 </html>

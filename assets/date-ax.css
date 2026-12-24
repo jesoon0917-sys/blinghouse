@@ -122,3 +122,21 @@
 .nd .it .pr{margin-bottom:6px}
 }
 .nd .op.on .ck{color:#fff}
+/* 8. 추가 작업 아이콘 (12/24 대표 '싼마이'): 무지개색 그림 대신 얇은 선 + 파란 부품. 한 개씩 차례로 움직임, 고르면 파란 바탕 */
+.mi{display:block;flex:none;width:72px;height:72px;padding:9px;border-radius:12px;background:#f1f4f7;transition:background-color .25s}
+.mi svg{display:block;width:100%;height:100%;overflow:hidden;fill:none;stroke:#0a1317;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.mi .q{stroke:#9aa7b3;stroke-width:1.2}.mi .a{stroke:#0064e0;stroke-width:1.7}.mi .w{fill:#fff}.mi .d{fill:#0a1317;stroke:none}.mi .ds{fill:#cfd7de}
+.op.on .mi{background:#e5f0fd}
+.oi-t .mi{display:inline-block;width:48px;height:48px;padding:7px;border-radius:8px;vertical-align:middle;margin-right:10px}
+.op-play .mi :is(.u,.d,.ds,.sp,.wv){animation:0s cubic-bezier(.5,0,.2,1) var(--t,0s) infinite both;animation-duration:9s}
+.op-play .op:nth-child(2){--t:1.4s}.op-play .op:nth-child(3){--t:2.8s}.op-play .op:nth-child(4){--t:4.2s}.op-play .op:nth-child(5){--t:5.6s}.op-play .op:nth-child(6){--t:7s}
+.op-play .i1 .u{animation-name:i1u}@keyframes i1u{0%,3%{transform:none}18%,60%{transform:translateX(31px)}72%,100%{transform:none}}
+.op-play .i1 .d{animation-name:i1d;animation-delay:calc(var(--t,0s) + var(--x)*1.3s)}@keyframes i1d{0%,4%{opacity:1}6%,70%{opacity:0}82%,100%{opacity:1}}
+.op-play .i2 .u{animation-name:i2u}@keyframes i2u{0%,3%,22%,100%{transform:none}8%{transform:translateY(8px)}12%{transform:translateY(-2px)}17%{transform:translateY(8px)}}
+.op-play .i3 .u{animation-name:i3u;transform-origin:41px 9px}@keyframes i3u{0%,3%,22%,100%{transform:none}7%{transform:rotate(13deg)}11%{transform:rotate(-3deg)}16%{transform:rotate(13deg)}}
+.op-play .i3 .ds{animation-name:i3d;transform-origin:33px 42px}@keyframes i3d{0%,5%{transform:none;opacity:1}18%,66%{transform:scale(.1);opacity:0}78%,100%{transform:none;opacity:1}}
+.op-play .i4 .sp{stroke-dasharray:8;animation-name:i4s;animation-delay:calc(var(--t,0s) + var(--d)*.22s)}@keyframes i4s{0%{stroke-dashoffset:0}2%{stroke-dashoffset:8}8%,100%{stroke-dashoffset:0}}
+.op-play .i5 .u{animation-name:i5u}@keyframes i5u{0%,3%,26%,100%{transform:none}10%,19%{transform:translateX(-19px)}}
+.op-play .i6 .wv{stroke-dasharray:36;animation-name:i6w}@keyframes i6w{0%,1%{stroke-dashoffset:0}3%{stroke-dashoffset:36}17%,100%{stroke-dashoffset:0}}
+@media(max-width:860px){.mi{width:60px;height:60px;padding:7px}.oi-t .mi{width:42px;height:42px;padding:6px}}
+.nd .op .hot{background:#0a1317}@media(prefers-reduced-motion:reduce){.op-play .mi *{animation:none!important}}

@@ -828,7 +828,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
 </style>
 <script src="assets/bh-img.js?v=1"></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxtxdcth39");</script>
-<link rel="stylesheet" href="assets/nx-motion.css?v=4" />
+<link rel="stylesheet" href="assets/nx-motion.css?v=5" />
 <script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo');</script>
 </head>
 <body data-clarity-mask="true" data-theme="movein" class="nx">
@@ -1055,6 +1055,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     <label for="f-area">방문 주소 <span class="req">*</span></label>
     <input id="f-area" placeholder="정자동 OO아파트 101동 1203호" />
     </div></div>
+    <a class="apnx" href="#fd-appl"><span class="im" aria-hidden="true"><img src="assets/images/p_tong.jpg" alt="" /><img src="assets/images/p_drum.jpg" alt="" /><img src="assets/images/p_ac_wall.jpg" alt="" /></span><span class="tx"><b data-ap>아래에서 가전 분해세척도 고를 수 있어요</b><small>세탁기·건조기·에어컨 · 2대 이상이면 대당 1만원 할인</small></span><em data-apb>가전 고르기</em></a>
     <div class="fg f2"><div class="fc">
     <label>집 정보 <span class="req">*</span> <small style="color:var(--sub);font-weight:600">(평수·엘리베이터)</small></label>
     <div class="card in-card" id="houseBox">
@@ -1140,7 +1141,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     <li>짐이 있는 집은 진행하지 않아요(빈집 이사·입주청소만). 심한 오염은 사진 확인 후 안내드려요. 주말·공휴일 추가 요금은 없어요.</li>
   </ul>
 </div>
-<aside class="nx-est-s" aria-label="예상 금액"><div class="sum"><ul id="sum"></ul></div>
+<aside class="nx-est-s" aria-label="예상 금액"><div class="sum"><ul id="sum"></ul><a class="apnx-s" href="#fd-appl"><span>② 가전 분해세척<small data-aps>아직 안 고르셨어요</small></span><em data-apb>가전 고르기</em></a></div>
 <div class="bar"><div class="bar-in">
   <div class="tot">
     <div><small id="t-label">예상 금액 (공급가액)</small><div class="won" id="t-won">0원</div></div>
@@ -1479,7 +1480,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     window.__body=text(grand);
     if($('fs-rooms'))$('fs-rooms').textContent=roomsText();
     if($('fs-paid')){var pn=[];document.querySelectorAll('#paidBox .op2.on b').forEach(function(b){pn.push(b.firstChild.textContent.trim());});$('fs-paid').innerHTML=pn.length?'선택: '+pn.join(', '):'<em>곰팡이·컬비 등 6가지</em> · 눌러서 보기';}
-    if($('applDone')){$('applDone').textContent=applCount()?'✓ 선택 완료 · 예상견적 보기':'가전 필요없음 · 예상견적 보기';$('applDone').classList.toggle('sel',applCount()>0);}
+    if(window.__apNx)window.__apNx(applCount());if($('applDone')){$('applDone').textContent=applCount()?'✓ 선택 완료 · 예상견적 보기':'가전 필요없음 · 예상견적 보기';$('applDone').classList.toggle('sel',applCount()>0);}
     if($('applNone')){$('applNone').textContent=applCount()?'✓ 선택 완료 · 예상견적 보기':'필요없음';$('applNone').classList.toggle('sel',applCount()>0);}
     if($('fs-appl'))$('fs-appl').innerHTML=applCount()?'가전 '+applCount()+'대 선택'+(applDisc()?' · -'+won(applDisc())+' 할인':' · 2대부터 대당 1만원 할인'):'<em>🔥 2대 이상 대당 1만원 할인</em>';
     $('cl-lab').textContent=$('cl-time').value?clLab().replace('시간 ',''):'시간 선택';
@@ -1819,6 +1820,6 @@ body.bh-sheet-on .bh-finger{display:none!important}
 /* 평수별 요금표는 PRICE 값으로 계산 */
 document.querySelectorAll('[data-py]').forEach(function(e){e.textContent=(PRICE.minFee+Math.max(0,e.dataset.py-PRICE.basePy)*PRICE.perPy).toLocaleString('ko-KR');});
 </script>
-<script src="assets/nx-motion.js?v=4"></script>
+<script src="assets/nx-motion.js?v=5"></script>
 </body>
 </html>

@@ -49,3 +49,6 @@
 })();
 /* 추가 작업 아이콘: 카드가 보이는 동안만 한 개씩 움직임 */
 (function(){var b=document.getElementById('paidBox');if(b&&document.documentElement.classList.contains('mo'))new IntersectionObserver(function(e){b.classList.toggle('op-play',e[e.length-1].isIntersecting);},{threshold:.15}).observe(b);})();
+/* 고객 정보 아래 가전 안내: 고른 대수 표시 */
+window.__apNx=function(n){var s=function(q,a){[].forEach.call(document.querySelectorAll(q),function(e){if(e.textContent!==a)e.textContent=a;});};
+  s('[data-ap]',n?'가전 분해세척 '+n+'대를 함께 고르셨어요':'아래에서 가전 분해세척도 고를 수 있어요');s('[data-aps]',n?n+'대 골랐어요':'아직 안 고르셨어요');s('[data-apb]',n?'바꾸기':'가전 고르기');};
