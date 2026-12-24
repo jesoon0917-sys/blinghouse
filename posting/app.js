@@ -347,7 +347,7 @@
     } catch (e) { if (turn === loading) $('siteNote').textContent = '현장을 불러오지 못했습니다. 위쪽 버튼을 다시 눌러 주세요. (' + e.message + ')'; }
   }
   // 완성본: 영상과 썸네일을 휴대폰에 저장하고, 문구를 복사한다
-  var PIECE = 4 * 1024 * 1024, shown = 0;
+  var PIECE = 4 * 1024 * 1024, HUGE = 5e8, shown = 0;
   async function openOut(x) {
     var turn = ++shown;
     show('out'); scrollTo(0, 0);
@@ -380,14 +380,17 @@
       b.disabled = true; busy = true; keepOn();
       try {
         ready = ready || grab(f, function (n) { b.textContent = '받는 중 ' + Math.floor(n / f.size * 100) + '%'; });
-        var a = document.createElement('a'), blob = await ready;
-        a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+        save(f, await ready);
         b.textContent = '저장했습니다 (한 번 더 받기)';
       } catch (e) { ready = null; b.textContent = '받지 못했습니다. 다시 누르기'; $('outNote').textContent = e.message; }
       b.disabled = false; busy = false; if (wake) wake.release();
     };
     return box;
+  }
+  function save(f, blob) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 300000);
   }
   // 파일을 조각으로 나눠 네 개씩 받고, 크기가 맞는지 확인한다
   async function grab(f, onp) {
@@ -558,16 +561,18 @@
     $('title').value = ''; $('memo').value = ''; count(); show('pick');
   };
   // 폴더 관리 팝업: 앱이 만든 현장 폴더만 보이고, 고른 사진이나 현장을 드라이브 휴지통으로 옮긴다
-  var at = null, marked = [], view = 0, changed = false;
+  var at = null, marked = [], tiles = [], view = 0, changed = false, taking = false;
   function foot() {
     var sure = $('boxDel').dataset.sure;
     $('boxFoot').hidden = !at; $('boxOpen').hidden = !!sure || marked.length > 0; $('boxKeep').hidden = !sure && !marked.length;
+    $('boxAll').hidden = !at || !tiles.length || !!sure || marked.length === tiles.length;
+    $('boxGet').hidden = !!sure || !marked.length; $('boxGet').disabled = taking; $('boxGet').textContent = taking ? '받는 중' : marked.length + '개 받기';
     $('boxKeep').textContent = '그만두기'; $('boxDel').disabled = false; $('boxDel').textContent = (marked.length ? marked.length + '개 ' : '현장 ') + (sure ? '정말 삭제' : '삭제');
   }
   function unmark() { marked.forEach(function (m) { m.el.classList.remove('on'); m.el.setAttribute('aria-pressed', 'false'); }); marked = []; delete $('boxDel').dataset.sure; foot(); }
   async function openBox(note) {
     var turn = ++view;
-    at = null; marked = []; delete $('boxDel').dataset.sure; foot();
+    at = null; marked = []; tiles = []; delete $('boxDel').dataset.sure; foot();
     $('boxBack').hidden = true; $('boxName').textContent = '포스팅 폴더'; $('boxBody').className = ''; $('boxBody').textContent = '';
     $('boxNote').textContent = note || '불러오는 중입니다.';
     if (!$('boxPop').open) $('boxPop').showModal();
@@ -584,7 +589,7 @@
   }
   async function openFolder(x, note) {
     var turn = ++view, n = 0, page = '';
-    at = x; marked = []; delete $('boxDel').dataset.sure; foot();
+    at = x; marked = []; tiles = []; delete $('boxDel').dataset.sure; foot();
     $('boxBack').hidden = false; $('boxName').textContent = x.name; $('boxOpen').href = driveLink(x.id);
     $('boxBody').className = 'pics'; $('boxBody').textContent = ''; $('boxBody').scrollTop = 0; $('boxNote').textContent = note || '사진을 불러오는 중입니다.';
     try {
@@ -592,16 +597,18 @@
         var r = await again(function () { return call('look', { folder: x.id, page: page }); });
         if (turn !== view) return;
         r.files.forEach(function (f) { $('boxBody').appendChild(tile(f)); });
-        n += r.files.length; page = r.next;
+        n += r.files.length; page = r.next; foot();
       } while (page);
-      if (!note) $('boxNote').textContent = n ? '지울 사진을 눌러 고르세요. 모두 ' + n + '개입니다.' : '비어 있는 폴더입니다.';
+      if (!note) $('boxNote').textContent = n ? '받거나 지울 것을 눌러 고르세요. 모두 ' + n + '개입니다.' : '비어 있는 폴더입니다.';
     } catch (e) { if (turn === view) $('boxNote').textContent = '불러오지 못했습니다. 다시 열어 주세요. (' + e.message + ')'; }
   }
   function tile(f) {
-    var b = document.createElement('button'), m = { id: f.id, el: b }, video = /^video/.test(f.mime);
+    var b = document.createElement('button'), m = { id: f.id, el: b, file: f }, video = /^video/.test(f.mime);
     b.type = 'button'; b.className = 't'; b.setAttribute('aria-label', f.name); b.setAttribute('aria-pressed', 'false');
     if (f.thumb) { var i = new Image(); i.alt = ''; i.src = f.thumb; b.appendChild(i); }
-    if (video || !f.thumb) { var e = document.createElement('em'); e.textContent = (video ? '영상 ' : /pdf$/.test(f.mime) ? 'PDF ' : '') + mb(f.size); b.appendChild(e); }
+    else { var s = document.createElement('span'); s.textContent = f.name; b.appendChild(s); }
+    tiles.push(m);
+    if (video || !f.thumb) { var e = document.createElement('em'); e.textContent = (video ? '영상 ' : /pdf$/.test(f.mime) ? 'PDF ' : /zip/.test(f.mime) ? '압축 ' : '') + mb(f.size); b.appendChild(e); }
     b.onclick = function () {
       var k = marked.indexOf(m), on = k < 0;
       if (on) marked.push(m); else marked.splice(k, 1);
@@ -614,6 +621,68 @@
   $('boxClose').onclick = function () { $('boxPop').close(); };
   $('boxPop').onclose = function () { view++; if (changed && !$('sites').hidden) openSites(); };
   $('boxKeep').onclick = function () { $('boxNote').textContent = ''; unmark(); };
+  $('boxAll').onclick = function () { tiles.forEach(function (m) { if (marked.indexOf(m) < 0) m.el.click(); }); };
+  // 여러 파일을 압축파일 하나로 묶는다 (줄이지 않고 담기만 한다)
+  var CRC = null;
+  function crc(u) {
+    if (!CRC) { CRC = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1; CRC[n] = c; } }
+    for (var r = -1, i = 0; i < u.length; i++) r = CRC[(r ^ u[i]) & 255] ^ r >>> 8;
+    return ~r >>> 0;
+  }
+  async function pack(got) {
+    var body = [], tail = [], at = 0, size = 0, seen = {}, d = new Date();
+    var time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, day = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate();
+    for (var i = 0; i < got.length; i++) {
+      var name = got[i].name, dot = name.lastIndexOf('.'), k = 2;
+      while (seen[name]) name = dot > 0 ? got[i].name.slice(0, dot) + '_' + k++ + got[i].name.slice(dot) : got[i].name + '_' + k++;
+      seen[name] = 1;
+      var label = new TextEncoder().encode(name), sum = crc(new Uint8Array(await got[i].blob.arrayBuffer())), n = got[i].blob.size;
+      var a = new DataView(new ArrayBuffer(30)), z = new DataView(new ArrayBuffer(46));
+      a.setUint32(0, 0x04034b50, true); z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true);
+      [[a, 4], [z, 6]].forEach(function (x) {
+        var v = x[0], o = x[1];
+        v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 6, time, true); v.setUint16(o + 8, day, true);
+        v.setUint32(o + 10, sum, true); v.setUint32(o + 14, n, true); v.setUint32(o + 18, n, true); v.setUint16(o + 22, label.length, true);
+      });
+      z.setUint32(42, at, true);
+      body.push(a, label, got[i].blob); tail.push(z, label); at += 30 + label.length + n; size += 46 + label.length;
+    }
+    var e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, got.length, true); e.setUint16(10, got.length, true); e.setUint32(12, size, true); e.setUint32(16, at, true);
+    return new Blob(body.concat(tail, e), { type: 'application/zip' });
+  }
+  // 고른 파일을 휴대폰에 저장한다. 작은 것은 네 개씩, 큰 것은 하나씩 받는다
+  // 크롬은 한 번에 10개까지만 저장해 주고 나머지는 버리므로, 10개가 넘으면 압축파일 하나로 묶어 저장한다
+  $('boxGet').onclick = async function () {
+    var turn = view, was = busy, title = at.name, got = [], huge = marked.filter(function (m) { return m.file.size > HUGE; }), list = marked.filter(function (m) { return m.file.size <= HUGE; });
+    var say = function (t) { if (turn === view) $('boxNote').textContent = t; };
+    var tooBig = huge.length ? ' 500MB가 넘는 ' + huge.length + '개는 드라이브 앱 열기로 받아 주세요.' : '';
+    if (!list.length) { unmark(); say(tooBig.trim()); return; }
+    var all = list.reduce(function (n, m) { return n + m.file.size; }, 0), sum = {}, done = 0, bad = [];
+    var one = list.length > 10;
+    if (one && all > 2 * HUGE) { say('고른 것이 1GB가 넘습니다. 나눠서 고르시거나 드라이브 앱 열기로 받아 주세요.'); return; }
+    var tell = function () { var n = 0; for (var k in sum) n += sum[k]; say('받는 중입니다. ' + list.length + '개 중 ' + done + '개, ' + Math.floor(n / all * 100) + '%. 이 화면을 켜 두세요.' + (list.length > 1 && !one ? ' 여러 파일을 받겠냐고 물으면 허용을 눌러 주세요.' : '')); };
+    async function take(m) {
+      try {
+        var blob = await grab(m.file, function (n) { sum[m.id] = n; tell(); });
+        if (one) got.push({ name: m.file.name, blob: blob }); else save(m.file, blob);
+        done++; tell();
+        if (turn === view && marked.indexOf(m) >= 0) m.el.click();
+      } catch (e) { bad.push(m); }
+    }
+    var small = list.filter(function (m) { return m.file.size <= PIECE; }), big = list.filter(function (m) { return m.file.size > PIECE; });
+    async function work() { while (small.length) await take(small.shift()); }
+    taking = busy = true; keepOn(); foot(); tell();
+    await Promise.all([work(), work(), work(), work()]);
+    while (big.length) await take(big.shift());
+    if (got.length) {
+      say('압축파일 하나로 묶는 중입니다.');
+      try { save({ name: title + '.zip' }, await pack(got)); } catch (e) { done = 0; bad = list; }
+    }
+    taking = false; busy = was; if (wake && !was) wake.release();
+    foot();
+    say((done ? done + (one ? '개를 압축파일 하나로 저장했습니다.' : '개를 저장했습니다.') + ' 내 파일 앱의 다운로드 폴더에 있습니다.' : '') + (bad.length ? ' ' + bad.length + '개는 받지 못했습니다. 받기를 다시 눌러 주세요.' : '') + tooBig);
+  };
   $('boxDel').onclick = async function () {
     var x = at, ids = marked.map(function (m) { return m.id; }), b = $('boxDel'), turn = view;
     if (x.state === 'asked') { $('boxNote').textContent = '글과 영상을 만드는 중이라 지금은 지울 수 없습니다.'; return; }
