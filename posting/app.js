@@ -286,7 +286,7 @@
       if (bg.result) { over = true; clearInterval(timer); settle(job); return; }
       if (document.hidden || !navigator.onLine) { moved = Date.now(); return; }
       // 크롬이 맡아 놓고 보내지 않을 때가 있다. 화면을 보고 있는데 한참 그대로면 이 화면에서 직접 올린다
-      if (items.length && Date.now() - moved > (LOCAL ? 4000 : 40000)) {
+      if (items.length && Date.now() - moved > (LOCAL ? 4000 : seen > 0 ? 45000 : 25000)) {
         over = true; clearInterval(timer); tries = 2;
         bg.abort().catch(function () {}).then(function () { settle(job); });
       }
