@@ -76,18 +76,27 @@
     var old = localStorage.getItem('bp_push') || '';
     if (old !== s.endpoint) { await again(function () { return call('push', { sub: s.toJSON(), old: old }); }); localStorage.setItem('bp_push', s.endpoint); }
   }
-  if (api && K && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) {
-    if (Notification.permission === 'granted') ring().catch(function () { $('bell').hidden = false; });
-    else $('bell').hidden = false;
+  var canRing = api && K && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function rung() { $('bell').textContent = '알림 켜짐'; if ($('bellBox').open) $('bellBox').close(); setTimeout(function () { $('bell').hidden = true; }, 4000); }
+  // 휴대폰 설정에서 알림을 켜고 돌아오면 바로 이어서 켠다
+  function checkBell() {
+    if (!canRing || document.hidden || $('bell').disabled) return;
+    if (Notification.permission !== 'granted') { $('bell').hidden = false; return; }
+    if (!localStorage.getItem('bp_push')) $('bell').hidden = false;
+    ring().then(function () { if (!$('bell').hidden) rung(); }, function () { $('bell').hidden = false; });
   }
+  checkBell(); document.addEventListener('visibilitychange', checkBell);
   $('bell').onclick = async function () {
-    var b = $('bell'); b.disabled = true;
+    var b = $('bell'), help = function (t) { $('bellNote').textContent = t || ''; if (!$('bellBox').open) $('bellBox').showModal(); };
+    b.disabled = true; b.textContent = '허용을 눌러 주세요';
+    // 크롬이 허용 창을 조용히 막으면 아무 답도 오지 않는다. 그때는 설정에서 켜는 길을 알려 준다
+    var slow = setTimeout(function () { if (!document.hidden && Notification.permission !== 'granted') help('휴대폰이 묻는 창이 보이면, 확인을 누르고 그 창에서 허용을 눌러 주세요.'); b.disabled = false; b.textContent = '허용 알림 켜기'; }, LOCAL ? 700 : 6000);
     try {
-      var p = await Notification.requestPermission();
-      if (p === 'denied') b.textContent = '휴대폰 설정에서 알림이 막혀 있음';
-      else if (p === 'granted') { b.textContent = '켜는 중'; await ring(); b.textContent = '알림 켜짐'; setTimeout(function () { b.hidden = true; }, 4000); return; }
-    } catch (e) { b.textContent = '안 켜짐, 다시 누르기'; }
-    b.disabled = false;
+      var p = await Notification.requestPermission(); clearTimeout(slow);
+      if (p === 'granted') { b.textContent = '켜는 중'; await ring(); b.disabled = false; rung(); return; }
+      help();
+    } catch (e) { clearTimeout(slow); help('알림을 켜지 못했습니다. (' + e.message + ')'); }
+    b.disabled = false; b.textContent = '허용 알림 켜기';
   };
 
   // 고르기
