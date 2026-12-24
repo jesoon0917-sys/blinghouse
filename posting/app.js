@@ -24,7 +24,7 @@
   // 올리는 도중에는 위쪽 버튼을 숨긴다
   function tabs(on) {
     var make = !$('sites').hidden;
-    $('tabs').hidden = !on; $('pcAny').hidden = !on || !$('pc').hidden;
+    $('tabs').hidden = !on; $('pcRow').hidden = !on || !$('pc').hidden;
     $('tabUp').toggleAttribute('aria-current', !make); $('tabMake').toggleAttribute('aria-current', make);
   }
   function sleep(s) { return new Promise(function (r) { setTimeout(r, s * 1000); }); }
@@ -57,15 +57,38 @@
     if (!api || !K || document.hidden) return;
     try {
       var n = (await call('notice')).notice;
-      $('pc').hidden = !n; $('pcAny').hidden = !!n || $('tabs').hidden;   // 안내에 같은 버튼이 있으니 하나만 보인다
+      $('pc').hidden = !n; $('pcRow').hidden = !!n || $('tabs').hidden;   // 안내에 같은 버튼이 있으니 하나만 보인다
       if (n) $('pcText').textContent = n.text;
+      if (!n && bell) (await bell.getNotifications()).forEach(function (x) { x.close(); });   // 끝난 안내의 알림은 치운다
       if (navigator.setAppBadge) { if (n) navigator.setAppBadge(1); else navigator.clearAppBadge(); }
     } catch (e) {}
   }
   look(); setInterval(look, LOCAL ? 500 : 20000);
   // 안드로이드에서는 크롬 원격 데스크톱 앱을 바로 연다. 앱이 없으면 같은 기능의 웹 화면이 열린다
   if (/Android/.test(navigator.userAgent)) $('pcOpen').href = $('pcAny').href = 'intent://remotedesktop.google.com/access#Intent;scheme=https;package=com.google.chromeremotedesktop;S.browser_fallback_url=' + encodeURIComponent('https://remotedesktop.google.com/access') + ';end';
-  $('pcDone').onclick = async function () { $('pc').hidden = true; $('pcAny').hidden = $('tabs').hidden; try { await call('clear'); } catch (e) {} };
+  $('pcDone').onclick = async function () { $('pc').hidden = true; $('pcRow').hidden = $('tabs').hidden; try { await call('clear'); } catch (e) {} };
+
+  // 허용 알림: 한 번 켜 두면 앱을 닫아도 휴대폰 알림이 온다. 받는 주소는 바뀔 수 있어 앱을 열 때마다 맞춘다
+  var PUSH = 'BIrzHMXHUFU8kWq45iOu720801bFwkqshab7lxhAwI1ApXKbGFfMI1E_QtQN77ToJlx0THME-hl5Xw5J-ByHZlU', bell = null;
+  async function ring() {
+    bell = await navigator.serviceWorker.register('sw.js'); bell = await navigator.serviceWorker.ready;
+    var s = await bell.pushManager.getSubscription() || await bell.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: PUSH });
+    var old = localStorage.getItem('bp_push') || '';
+    if (old !== s.endpoint) { await again(function () { return call('push', { sub: s.toJSON(), old: old }); }); localStorage.setItem('bp_push', s.endpoint); }
+  }
+  if (api && K && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) {
+    if (Notification.permission === 'granted') ring().catch(function () { $('bell').hidden = false; });
+    else $('bell').hidden = false;
+  }
+  $('bell').onclick = async function () {
+    var b = $('bell'); b.disabled = true;
+    try {
+      var p = await Notification.requestPermission();
+      if (p === 'denied') b.textContent = '휴대폰 설정에서 알림이 막혀 있음';
+      else if (p === 'granted') { b.textContent = '켜는 중'; await ring(); b.textContent = '알림 켜짐'; setTimeout(function () { b.hidden = true; }, 4000); return; }
+    } catch (e) { b.textContent = '안 켜짐, 다시 누르기'; }
+    b.disabled = false;
+  };
 
   // 고르기
   function same(a, b) { return a.name === b.name && a.size === b.size; }
@@ -604,13 +627,12 @@
     } catch (e) {}
   }
   renew(); document.addEventListener('visibilitychange', renew);
-  // 예전 방식(뒤에서 올리기)이 남긴 것을 치운다. 그때 적은 서비스와 메모는 옮겨 둔다
+  // 예전 방식(뒤에서 올리기)이 남긴 것을 치운다. 서비스 워커는 이제 알림에만 쓴다. 그때 적은 서비스와 메모는 옮겨 둔다
   (async function () {
     if (!('serviceWorker' in navigator)) return;
     var regs = await navigator.serviceWorker.getRegistrations();
     for (var i = 0; i < regs.length; i++) {
       if (regs[i].backgroundFetch) for (var ids = await regs[i].backgroundFetch.getIds(); ids.length;) { var g = await regs[i].backgroundFetch.get(ids.pop()); if (g) await g.abort(); }
-      await regs[i].unregister();
     }
     if (!window.caches || !(await caches.has('bp-job'))) return;
     var old = await (await caches.open('bp-job')).match('/posting/job'), job = old && await old.json();
