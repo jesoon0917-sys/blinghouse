@@ -1,5 +1,5 @@
-/* 단계별 계산기 시험판 (12/24 대표: 다 입력하면 다음 칸이 스르륵 올라오는 방식) */
-#fd-info,#paidDone,#applDone,.appl-down,.nx-est-m>.apnx,.wzp .op-hd{display:none!important}
+/* 단계별 계산기 (movein·index, 12/24 대표: 다 입력하면 다음 칸이 스르륵 올라오는 방식) */
+.wz-on #fd-info,.wz-on #paidDone,.wz-on #applDone,.wz-on .appl-down,.wzp .op-hd{display:none!important}
 .wz{--e:cubic-bezier(.22,1,.36,1);scroll-margin-top:90px}
 .wz-t{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 14px!important;padding:0;list-style:none}
 .wz-t button{width:100%;padding:0 0 4px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#66747f;text-align:left;cursor:pointer;letter-spacing:-.02em;white-space:nowrap}
@@ -40,3 +40,6 @@ body.wz-in .wz-b{transform:none}body.bh-typing .wz-b,body.bh-sheet-on .wz-b{tran
 .wz~.notes{margin-bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){.wzp,.wzp *,.wz-d button,.bh-sheet .pp{animation:none!important;transition:none!important}}
+/* 메인 */
+.nx .wzp .ci{padding-top:0}.wzp #cMvBody .row:first-child{border-top:0}
+@media(max-width:860px){body.nx-main.wz-in .calc-mini,body.nx-main.wz-in .float{display:none!important}.nx-main .wz-b .am b{overflow:hidden;text-overflow:ellipsis}}

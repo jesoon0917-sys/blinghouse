@@ -1170,7 +1170,8 @@ els.forEach(function(e){io.observe(e)});})();
 <script>
 /* 손가락 안내: 고객 정보 칸이 화면에 보인 뒤 성함 → 연락처 → 주소, 다 적으면 사라짐 */
 (function(){var $=function(id){return document.getElementById(id);};if(!window.BHGuide||!$('cInfo'))return;
-  BHGuide({calc:$('cInfo'),step:function(){
+  BHGuide({calc:$('calc'),step:function(){
+    if(window.__wzStep)return window.__wzStep();
     if(!BHGuide.filled($('f-name'),2))return $('f-name');
     if(!BHGuide.telOk($('f-tel')))return $('f-tel');
     if(!BHGuide.filled($('f-area'),2))return $('f-area');
@@ -1187,6 +1188,8 @@ els.forEach(function(e){io.observe(e)});})();
   new IntersectionObserver(function(e){document.body.classList.toggle('nx-calc',e[0].isIntersecting);},{rootMargin:'-45% 0px -45% 0px'}).observe(document.getElementById('calc'));
 })();
 </script>
+<link rel="stylesheet" href="assets/wz.css?v=2" />
 <script src="assets/nx-motion.js?v=6"></script>
+<script src="assets/wz.js?v=2"></script>
 </body>
 </html>

@@ -830,6 +830,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxtxdcth39");</script>
 <link rel="stylesheet" href="assets/nx-motion.css?v=6" />
 <script>if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo');</script>
+<link rel="stylesheet" href="assets/wz.css?v=2" />
 </head>
 <body data-clarity-mask="true" data-theme="movein" class="nx">
 
@@ -1698,7 +1699,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
   function lay(el){var L=el?el.closest('#clTimes,#dt-mv,#elev,#py-row,#rooms,#dt-cl,#fd-paid,#fd-appl'):null;if(L!==layNow){if(layNow)layNow.classList.remove('bh-lay');layNow=L;if(L)L.classList.add('bh-lay');}return el;}
   function hoDone(){return /\d호\s*$/.test($('f-area').value);}
   $('f-area').addEventListener('input',function(){var a=this;setTimeout(function(){if(hoDone()&&document.activeElement===a)a.blur();},700);});
-  BHGuide({calc:$('calc'),step:function(){return lay(stepEl());}});
+  BHGuide({calc:$('calc'),step:function(){return window.__wzStep?lay(window.__wzStep()):null;}});
   function stepEl(){
     if(!BHGuide.filled($('f-name'),2))return $('f-name');
     if(!BHGuide.telOk($('f-tel'))&&!$('f-area').value.trim())return $('f-tel');
@@ -1821,5 +1822,6 @@ body.bh-sheet-on .bh-finger{display:none!important}
 document.querySelectorAll('[data-py]').forEach(function(e){e.textContent=(PRICE.minFee+Math.max(0,e.dataset.py-PRICE.basePy)*PRICE.perPy).toLocaleString('ko-KR');});
 </script>
 <script src="assets/nx-motion.js?v=6"></script>
+<script src="assets/wz.js?v=2"></script>
 </body>
 </html>
