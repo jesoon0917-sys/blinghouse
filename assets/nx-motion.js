@@ -41,7 +41,7 @@
   [].forEach.call(document.querySelectorAll('.zf,.pl,.ws'),function(f){
     var own=!f.classList.contains('pl'),drawn=false;if(own)f.classList.add('wait');
     new IntersectionObserver(function(e){var on=e[e.length-1].isIntersecting;
-      if(on&&!drawn){drawn=true;requestAnimationFrame(function(){requestAnimationFrame(function(){f.classList.remove('wait');});});setTimeout(function(){f.dataset.ok=1;if(f.dataset.on)f.classList.add('play');},1400);}
+      if(on&&!drawn){drawn=true;requestAnimationFrame(function(){requestAnimationFrame(function(){f.classList.remove('wait');});});setTimeout(function(){f.dataset.ok=1;if(f.dataset.on)f.classList.add('play');},f.classList.contains('iso')?2100:1400);}
       if(on)f.dataset.on=1;else delete f.dataset.on;
       f.classList.toggle('play',!!(on&&f.dataset.ok));
     },{threshold:.35}).observe(f);
