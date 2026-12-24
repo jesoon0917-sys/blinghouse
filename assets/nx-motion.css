@@ -1,0 +1,92 @@
+/* 모션 (12/24 대표 '디테일한 모션그래픽, 고급진 느낌'). 움직임은 html.mo 일 때만. 휴대폰 '동작 줄이기' 설정이면 멈춘 화면으로 나옴 */
+:root{--mo:cubic-bezier(.22,1,.36,1)}
+/* 1. 첫 화면: 뿌연 유리를 한 번 닦아내면 사진이 맑아짐 */
+.mo-ph{position:relative;overflow:hidden;grid-column:3/-1}
+.nx-hero .mo-ph img{width:100%}
+.mo-fog,.mo-edge{display:none}
+.nx-hero h1 .ln{display:block}.nx-hero h1 i{font-style:normal;display:block}
+@property --w{syntax:'<percentage>';inherits:true;initial-value:-30%}
+.mo .mo-fog,.mo .mo-edge{display:block;position:absolute;inset:0;pointer-events:none}
+.mo .mo-ph{--w:-30%;animation:moWipe 2.5s .4s cubic-bezier(.6,.02,.2,1) forwards}
+.mo .mo-fog{background:rgba(196,204,208,.46);-webkit-backdrop-filter:blur(13px) saturate(.35) contrast(.85);backdrop-filter:blur(13px) saturate(.35) contrast(.85);-webkit-mask:linear-gradient(104deg,transparent var(--w),#000 calc(var(--w) + 14%));mask:linear-gradient(104deg,transparent var(--w),#000 calc(var(--w) + 14%))}
+.mo .mo-edge{background:linear-gradient(104deg,transparent calc(var(--w) - 5%),rgba(255,255,255,.62) calc(var(--w) + 1%),transparent calc(var(--w) + 5%))}
+@keyframes moWipe{to{--w:118%}}
+.mo .mo-ph img{animation:moSettle 2.8s .1s var(--mo) both;will-change:transform}
+@keyframes moSettle{from{scale:1.09}to{scale:1}}
+.mo .nx-hero h1 .ln{overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.mo .nx-hero h1 i{animation:moRise 1.15s var(--mo) both}
+.mo .nx-hero h1 .ln:nth-child(1) i{animation-delay:.3s}.mo .nx-hero h1 .ln:nth-child(2) i{animation-delay:.44s}
+@keyframes moRise{from{transform:translateY(108%)}to{transform:none}}
+.mo .nx-hero-t>:not(h1){animation:moIn .9s var(--mo) both}
+.mo .nx-hero-t>p{animation-delay:.75s}.mo .nx-hero-t>.nx-act{animation-delay:.9s}.mo .nx-hero-t>.nx-sms{animation-delay:1.02s}
+@keyframes moIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:1081px){.nx-hero h1:has(.ln){font-size:clamp(38px,3.5vw,50px)}.nx-hero h1 .ln{white-space:nowrap}}
+@media(max-width:560px){.nx-hero h1:has(.ln){font-size:clamp(30px,9vw,38px)}.nx-hero h1 .ln{white-space:nowrap}}
+/* 2. 요금표: 줄이 그어지며 숫자가 올라감 */
+.mo .nx-price tr{position:relative}
+.mo .nx-price table.wait th,.mo .nx-price table.wait td{opacity:0}
+.mo .nx-price table.go th,.mo .nx-price table.go td{animation:moFade .7s calc(var(--i)*75ms) var(--mo) both}
+@keyframes moFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 3. 하루 한 집: 사진이 화면 가득 커지고 세 약속이 차례로 켜짐 */
+.mo-day{background:#0a1317;color:#fff}
+.mo-stick{position:relative;overflow:hidden;min-height:620px;display:flex;align-items:flex-end}
+.mo-pic{position:absolute;inset:0}
+.mo-pic img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;display:block}
+.mo-pic::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(5,12,18,.93),rgba(5,12,18,.74) 38%,rgba(5,12,18,.3) 72%,rgba(5,12,18,.12));opacity:var(--dim,1)}
+.mo-txt{position:relative;width:100%;padding-top:72px;padding-bottom:72px}
+.mo-day h2{font-size:clamp(36px,6vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.mo-day dl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px;padding-top:26px}
+.mo-line{position:absolute;left:0;top:0;height:2px;width:100%;background:rgba(255,255,255,.26)}
+.mo-line::after{content:'';position:absolute;inset:0;background:#fff;transform:scaleX(var(--l,1));transform-origin:0 50%}
+.mo-day dt{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.mo-day dd{margin-top:8px;font-size:16.5px;line-height:1.6;color:#dbe3e9}
+.mo .mo-day{height:230vh}
+.mo .mo-stick{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.mo .mo-pic{clip-path:inset(calc((1 - var(--e,0))*15%) calc((1 - var(--e,0))*17%) round calc((1 - var(--e,0))*14px))}
+.mo .mo-pic img{transform:scale(calc(1.16 - var(--e,0)*.16));will-change:transform}
+.mo .mo-day dl>div{opacity:.24;transform:translateY(10px);transition:opacity .7s var(--mo),transform .7s var(--mo)}
+.mo .mo-day dl>div.lit{opacity:1;transform:none}
+body.mo-in .bh-side2,body.mo-in .bh-gauge{opacity:0!important;pointer-events:none}
+body.mo-in :is(.dock,.est-pc){transform:translateY(130%)!important;pointer-events:none}
+.mo :is(.dock,.est-pc){transition:transform .55s var(--mo)}
+.mo .bh-side2{transition:opacity .35s}
+/* 4. 전후 비교 */
+.cmps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
+.cmp{position:relative;aspect-ratio:597/796;overflow:hidden;border-radius:8px;--x:50%;touch-action:pan-y;background:#dfe5eb}
+.cmp .a,.cmp .b{position:absolute;inset:0;overflow:hidden}
+.cmp img{position:absolute;top:0;height:100%;width:201%;max-width:none;display:block}
+.cmp .b img{right:0}.cmp .a img{left:0}
+.cmp .a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .cmp-bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .cmp-bar svg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;padding:10px;border-radius:50%;background:#fff;fill:none;stroke:#0a1317;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 2px 10px rgba(10,19,23,.28);transition:scale .3s var(--mo)}
+.cmp:active .cmp-bar svg{scale:.88}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid #0064e0;outline-offset:3px}
+.cmps figcaption{margin-top:10px;font-size:16px;font-weight:600;color:var(--ink)}
+/* 5. 가전 사진: 덮개가 열리듯 드러남 */
+.nx-work-g figure{overflow:hidden}
+.mo .nx-work-g img{transition:clip-path 1.2s var(--mo),scale 1.5s var(--mo);transition-delay:calc(var(--i)*130ms)}
+.mo .nx-work-g.wait img{clip-path:inset(0 0 100% 0 round 8px);scale:1.12}
+.mo .nx-work-g img{clip-path:inset(0 round 8px)}
+/* 6. 접이식 칸, 금액, 버튼 */
+.mo .mf-p0:not([hidden])>.mf-in{animation:moOpen .55s var(--mo)}
+@keyframes moOpen{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.mo .mo-tick{animation:moTick .5s var(--mo)}
+@keyframes moTick{from{opacity:.15;transform:translateY(.35em)}to{opacity:1;transform:none}}
+.mo :is(.nx-b1,.nx-b2){transition:background-color .25s,scale .25s var(--mo)}.mo :is(.nx-b1,.nx-b2):active{scale:.97}
+@media(max-width:860px){
+.mo-ph{order:-1}
+.mo .mo-day{height:210vh}
+.mo-txt{padding-top:84px;padding-bottom:56px}
+.mo-day h2{font-size:clamp(38px,11.4vw,52px)}
+.mo-day dl{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:28px;padding:0 0 0 20px}
+.mo-line{width:2px;height:100%}.mo-line::after{transform:scaleY(var(--l,1));transform-origin:50% 0}
+.mo-day dt{font-size:18px}.mo-day dd{font-size:15.5px;margin-top:3px}
+.mo-pic img{object-position:27% 50%}
+.mo .mo-pic{clip-path:inset(calc((1 - var(--e,0))*16%) calc((1 - var(--e,0))*8%) round calc((1 - var(--e,0))*14px))}
+.cmps{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;margin-top:20px}
+.cmps figcaption{font-size:14.5px;margin-top:8px}
+}
+.cmp::before,.cmp::after{position:absolute;bottom:10px;z-index:1;padding:3px 10px;border-radius:6px;background:rgba(10,19,23,.78);color:#fff;font-size:14px;font-weight:700;pointer-events:none}
+.cmp::before{content:'전';left:10px}.cmp::after{content:'후';right:10px;background:#0064e0}
+.mo-day dd{text-wrap:balance;word-break:keep-all}
