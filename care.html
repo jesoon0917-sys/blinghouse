@@ -1140,6 +1140,8 @@ document.querySelectorAll('.pslide').forEach(function(box){
   ['f-name','f-tel','f-area'].forEach(function(id){$(id).addEventListener('input',function(){this.classList.remove('bad');});$(id).addEventListener('change',function(){this.classList.remove('bad');});});
   $('b-kakao').onclick=function(){
     if(block())return;
+    /* 12/24 대표: 직렬(2단 적재·워시타워)을 고르면 견적서 전에 리프트 설명 한 번 더 */
+    if(window.BHLift&&BHLift({one:qty.stack1,both:qty.stack2,next:function(){$('b-kakao').onclick();}}))return;
     /* 12/23 대표: 문자 대신 바로 캘린더에 등록 */
     function reserve(){return BHReserve({svc:'care',name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),date:$('f-date').value,time:BHPicker.span($('f-time').value,window.__need),body:window.__body.replace(/\n※ 제품 사진[^\n]*$/,'')});}
     var d=$('f-date').value,tm=$('f-time').value,m=$('f-memo').value.trim(),cu=[['성함',$('f-name').value.trim()],['연락처',$('f-tel').value.trim()||'-'],['방문 주소',$('f-area').value.trim()],['희망 일정',d?d.replace(/-/g,'.')+(tm?' '+tm:''):'(미선택)']];
@@ -1225,6 +1227,7 @@ document.querySelectorAll('.pslide').forEach(function(box){
 </script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-sheet.js?v=5"></script>
+<script src="assets/bh-lift.js?v=1"></script>
 <script>
 /* 12/17 대표: 계산기 2단 적재 카드의 리프트 안내를 누르면 위 리프터 설명을 세로형 작은 창으로 */
 window.bhLiftPop=function(){var sec=document.getElementById('stack');if(!sec)return;

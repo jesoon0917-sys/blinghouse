@@ -292,6 +292,7 @@
 <script src="assets/bh-book.js?v=2"></script>
 <script src="assets/bh-sms.js?v=4"></script>
 <script src="assets/bh-sheet.js?v=5"></script>
+<script src="assets/bh-lift.js?v=1"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
@@ -546,6 +547,8 @@
       if(!st.caDate){calCa.flag('days');return toast('방문 날짜를 골라 주세요');}
       if(!st.caTime){calCa.flag('slots');return toast('방문 시간대를 골라 주세요');}
     }
+    /* 12/24 대표: 직렬(2단 적재·워시타워)을 고르면 견적서 전에 리프트 설명 한 번 더 */
+    if(window.BHLift&&BHLift({one:qty[IT.wa[4][0]]||0,both:qty[IT.wa[5][0]]||0,next:function(){$('go').click();}}))return;
     var b=body();
     function send(){
       if(window.BHBook)BHBook({svc:st.svc,py:st.svc==='movein'?(H.mode==='oneroom'?12:H.py):0,name:$('f-name').value.trim(),tel:$('f-tel').value.trim(),area:$('f-area').value.trim(),

@@ -1140,6 +1140,8 @@ els.forEach(function(e){io.observe(e)});})();
   $('cKakao').onclick=function(){
     if(!st.mv&&!cnt()){toast('입주청소나 가전을 먼저 골라 주세요');return;}
     var ms=miss();if(ms.length){ms.forEach(function(c){$(c[1]).classList.add('bad');});toast(ms.map(function(c){return c[0];}).join(', ')+' 칸을 적어 주세요');$(ms[0][1]).focus();return;}
+    /* 12/24 대표: 직렬(2단 적재·워시타워)을 고르면 견적서 전에 리프트 설명 한 번 더 */
+    if(window.BHLift&&BHLift({one:st.q.stack1,both:st.q.stack2,next:function(){$('cKakao').onclick();}}))return;
     var mvR='',apR='',Q=window.__calcQ;[].forEach.call($('cList').children,function(li){var a=li.querySelector('span'),b=li.querySelector('b'),tx=a?a.textContent:'',r='<tr'+(li.className==='disc'?' class="dc"':'')+'><td>'+esc(tx.replace('🔥 ',''))+'</td><td class="v">'+esc(b?b.textContent:'')+'</td></tr>';if(/^(입주청소|양중비|층수)/.test(tx))mvR+=r;else apR+=r;});
     function wn(n){return n.toLocaleString('ko-KR')+'원';}
     var top=(Q.mv&&Q.n&&!Q.big)?'<div class="trow"><span>입주청소</span><b>'+wn(Q.mvS)+'</b></div><div class="trow"><span>가전케어</span><b>'+wn(Q.apS)+'</b></div><div class="trow g"><span>합계 예상 금액</span><b>'+esc(Q.tt)+'</b></div>':'<div class="trow g"><span>예상 금액</span><b>'+esc(Q.tt)+'</b></div>';
@@ -1166,6 +1168,7 @@ els.forEach(function(e){io.observe(e)});})();
 <script src="assets/hero-video.js"></script>
 <script src="assets/bh-menu.js?v=2" defer></script>
 <script src="assets/bh-sms.js?v=4"></script>
+<script src="assets/bh-lift.js?v=1"></script>
 <script src="assets/bh-guide.js?v=20"></script>
 <script>
 /* 손가락 안내: 고객 정보 칸이 화면에 보인 뒤 성함 → 연락처 → 주소, 다 적으면 사라짐 */
