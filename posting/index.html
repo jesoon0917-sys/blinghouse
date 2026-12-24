@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="/favicon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="app.css?v=7">
 </head>
 <body>
 <header><img src="/favicon-192.png" alt="" width="32" height="32"><b>블링 포스팅</b></header>
@@ -65,11 +65,18 @@
   <div class="bot two"><button id="keep" class="ghost" hidden>그만두기</button><button id="del" class="ghost" hidden>삭제</button><button id="make" disabled>현장을 골라 주세요</button></div>
 </main>
 
+<main id="out" hidden>
+  <h1 id="outName"></h1>
+  <p class="sub" id="outNote" role="status"></p>
+  <div id="outList"></div>
+  <div class="bot"><button id="outBack" class="ghost">현장 목록으로</button></div>
+</main>
+
 <main id="lock" hidden>
   <h1>아직 연결되지 않은 휴대폰입니다</h1>
   <p class="sub">받으신 연결 주소를 이 휴대폰에서 한 번 열어 주세요.</p>
 </main>
-<script src="job.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="job.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

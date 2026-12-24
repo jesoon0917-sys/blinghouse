@@ -20,7 +20,7 @@
   show(api && K ? 'pick' : 'lock');
   $('grid').classList.add('empty');
 
-  function show(id) { ['pick', 'send', 'sites', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); tabs(id === 'pick' || id === 'sites'); }
+  function show(id) { ['pick', 'send', 'sites', 'out', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); tabs(id === 'pick' || id === 'sites'); }
   // 올리는 도중에는 위쪽 버튼을 숨긴다
   function tabs(on) {
     var make = !$('sites').hidden;
@@ -273,11 +273,73 @@
         n.textContent = x.name;
         i.textContent = x.state === 'part' ? '사진이 아직 다 올라가지 않았습니다' : [x.svc, x.pics ? '사진 ' + x.pics + '장' : '', x.vids ? '영상 ' + x.vids + '개' : ''].filter(Boolean).join(', ');
         b.textContent = STATE[x.state] || '';
-        d.append(n, i); la.append(c, d, b); li.appendChild(la); $('siteList').appendChild(li);
+        d.append(n, i); la.append(c, d, b); li.appendChild(la);
+        if (x.out) { var o = document.createElement('button'); o.type = 'button'; o.textContent = '완성된 영상 받기'; o.onclick = function () { openOut(x); }; li.appendChild(o); } $('siteList').appendChild(li);
       });
       if (!note) $('siteNote').textContent = list.length ? '만들 현장을 체크해 주세요. 여러 곳을 고르면 하나씩 차례로 만듭니다.' : '아직 올려 둔 현장이 없습니다.';
     } catch (e) { if (turn === loading) $('siteNote').textContent = '현장을 불러오지 못했습니다. 위쪽 버튼을 다시 눌러 주세요. (' + e.message + ')'; }
   }
+  // 완성본: 영상과 썸네일을 휴대폰에 저장하고, 문구를 복사한다
+  var PIECE = 4 * 1024 * 1024, shown = 0;
+  async function openOut(x) {
+    var turn = ++shown;
+    show('out'); scrollTo(0, 0);
+    $('outName').textContent = x.name; $('outList').textContent = ''; $('outNote').textContent = '완성본을 불러오는 중입니다.';
+    try {
+      var rank = function (f) { return /^video/.test(f.mime) ? 0 : /^image/.test(f.mime) ? 1 : 2; };
+      var files = (await again(function () { return call('results', { folder: x.id }); })).files.sort(function (a, b) { return rank(a) - rank(b) || a.name.localeCompare(b.name); });
+      if (turn !== shown) return;
+      $('outNote').textContent = files.length ? '받은 파일은 휴대폰의 "다운로드"에 저장됩니다.' : '아직 완성본이 없습니다.';
+      files.forEach(function (f) { $('outList').appendChild(outCard(f, turn)); });
+    } catch (e) { if (turn === shown) $('outNote').textContent = '완성본을 불러오지 못했습니다. 목록으로 돌아가 다시 눌러 주세요. (' + e.message + ')'; }
+  }
+  function outCard(f, turn) {
+    var box = document.createElement('div'), h = document.createElement('h2'), b = document.createElement('button'), ready = null;
+    box.className = 'res'; b.type = 'button'; h.textContent = f.name.replace(/\.\w+$/, ''); box.appendChild(h);
+    if (f.text !== undefined) {
+      var p = document.createElement('p'); p.textContent = f.text.trim();
+      b.textContent = '문구 복사';
+      b.onclick = async function () { try { await navigator.clipboard.writeText(f.text.trim()); b.textContent = '복사했습니다'; } catch (e) { b.textContent = '글을 길게 눌러 복사해 주세요'; } };
+      box.append(p, b); return box;
+    }
+    var label = (/^video/.test(f.mime) ? '영상' : '그림') + ' 받기 (' + mb(f.size) + ')';
+    b.textContent = label; box.appendChild(b);
+    // 작은 그림은 미리 받아서 보여 준다
+    if (/^image/.test(f.mime) && f.size < 3e6) {
+      ready = grab(f, function () {});
+      ready.then(function (blob) { if (turn !== shown) return; var i = new Image(); i.alt = ''; i.src = URL.createObjectURL(blob); box.insertBefore(i, b); }, function () { ready = null; });
+    }
+    b.onclick = async function () {
+      b.disabled = true; busy = true; keepOn();
+      try {
+        ready = ready || grab(f, function (n) { b.textContent = '받는 중 ' + Math.floor(n / f.size * 100) + '%'; });
+        var a = document.createElement('a'), blob = await ready;
+        a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+        b.textContent = '저장했습니다 (한 번 더 받기)';
+      } catch (e) { ready = null; b.textContent = '받지 못했습니다. 다시 누르기'; $('outNote').textContent = e.message; }
+      b.disabled = false; busy = false; if (wake) wake.release();
+    };
+    return box;
+  }
+  // 파일을 조각으로 나눠 네 개씩 받고, 크기가 맞는지 확인한다
+  async function grab(f, onp) {
+    var n = Math.ceil(f.size / PIECE), parts = [], got = 0, next = 0;
+    async function work() {
+      for (var i; (i = next++) < n;) {
+        var from = i * PIECE, r = await again(function () { return call('piece', { file: f.id, from: from, to: Math.min(from + PIECE, f.size) - 1 }); });
+        var s = atob(r.data), u = new Uint8Array(s.length);
+        for (var k = 0; k < s.length; k++) u[k] = s.charCodeAt(k);
+        parts[i] = u; got += u.length; onp(got);
+      }
+    }
+    await Promise.all([work(), work(), work(), work()]);
+    var blob = new Blob(parts, { type: f.mime });
+    if (blob.size !== f.size) throw fail('파일이 덜 받아졌습니다');
+    return blob;
+  }
+  $('outBack').onclick = function () { shown++; openSites(); };
+
   function button() {
     var part = picked.some(function (x) { return x.state === 'part'; });
     delete $('make').dataset.sure; delete $('del').dataset.sure;
