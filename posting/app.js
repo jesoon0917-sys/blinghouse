@@ -6,7 +6,7 @@
   var PART = 5 * 1024 * 1024;            // 조각 크기 (드라이브 규칙: 256KB의 배수)
   var WAITS = [1, 3, 8, 15, 30];         // 끊겼을 때 다시 해 보는 간격(초)
   var LOCAL = location.hostname === 'localhost';
-  var items = [], site = null, relay = false, busy = false, wake = null;
+  var items = [], site = null, tries = 0, relay = false, busy = false, wake = null;
 
   // 연결 정보
   var h = new URLSearchParams(location.hash.slice(1));
@@ -219,17 +219,117 @@
     var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }, today = p(d.getFullYear()) + p(d.getMonth() + 1) + p(d.getDate());
     return t.indexOf(today) === 0 ? t.slice(6).trim() || t : t;
   }
+  function screen(title, note, buttons) {
+    show('send'); $('st').textContent = title; $('note').textContent = note;
+    ['retry', 'start', 'again'].forEach(function (x) { $(x).hidden = (buttons || []).indexOf(x) < 0; });
+  }
+  function finished(folder, name, svc, end) {
+    screen('드라이브에 모두 저장했습니다', '버튼 하나로 글 3개와 나레이션 영상을 함께 만듭니다.', ['start', 'again']);
+    $('start').onclick = async function () {
+      $('start').disabled = true; $('note').textContent = '신청하는 중입니다.';
+      try {
+        if ((await call('start', { folder: folder, svc: svc })).ok) {
+          $('st').textContent = '글과 영상 만들기를 신청했습니다'; $('note').textContent = '이 화면은 닫으셔도 됩니다. 진행 상황은 Claude에서 알려 드립니다.';
+          $('start').hidden = true; return;
+        }
+      } catch (e) { if (e.fatal) { $('note').textContent = e.message; return; } } finally { $('start').disabled = false; }
+      // 신청 열쇠가 아직 없거나 전송이 안 되면, 부탁할 말을 복사하고 Claude를 연다
+      $('note').textContent = '부탁할 말을 복사했습니다. Claude의 입력칸에 붙여 넣고 보내 주세요.';
+      var text = '포스팅 만들어. 드라이브 폴더: ' + name + ' (' + svc + ')\n' + end.link;
+      try { await navigator.clipboard.writeText(text); } catch (e) { $('note').textContent = '복사가 안 됐습니다. Claude에 이렇게 보내세요: ' + text; return; }
+      window.open(end.start, '_blank', 'noopener');
+    };
+  }
+
+  // 뒤에서 올리기: 크롬이 파일을 맡아 올리므로 전화가 오거나 다른 앱을 써도 계속된다 (Background Fetch)
+  // 크롬은 사전 확인(CORS preflight)이 필요한 요청을 뒤에서 보내지 못한다. 그래서 PUT이 아니라 text/plain POST로 파일 하나를 통째로 보낸다
+  var worker = 'serviceWorker' in navigator && 'BackgroundFetchManager' in window ? navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }) : null;
+  if (worker) worker.catch(function () { worker = null; });
+  async function handOver(q, info) {
+    var w = await worker;
+    for (var i = 0; i < q.length; i += 40) {
+      var part = q.slice(i, i + 40), got = await again(function () {
+        return call('sessions', { folder: site.id, files: part.map(function (it) { return { name: it.name, size: it.file.size, mime: it.mime, time: it.file.lastModified }; }) });
+      });
+      part.forEach(function (it, n) { it.up = got.urls[n]; });
+    }
+    var job = { id: 'bp-' + Date.now(), api: api, key: K, folder: site.id, name: site.name, svc: info.svc, memo: info.memo, state: 'up',
+      files: items.map(function (it) { return { name: it.name, size: it.file.size }; }), before: items.reduce(function (n, it) { return n + (it.done ? it.file.size : 0); }, 0) };
+    await Job.save(job);
+    try {
+      var bg = await w.backgroundFetch.fetch(job.id, q.map(function (it) {
+        return new Request(it.up, { method: 'POST', body: it.file.slice(0, it.file.size, 'text/plain'), credentials: 'omit' });
+      }), { title: '블링 포스팅: ' + site.name, icons: [{ src: '/favicon-192.png', sizes: '192x192', type: 'image/png' }] });
+    } catch (e) { await Job.clear(); throw e; }
+    follow(job, bg);
+  }
+  function follow(job, bg) {
+    var all = job.files.reduce(function (n, f) { return n + f.size; }, 0);
+    function draw() {
+      var sent = Math.min(all, job.before + bg.uploaded);
+      $('bar').style.transform = 'scaleX(' + (all ? sent / all : 0) + ')';
+      $('prog').textContent = job.files.length + '개, ' + mb(all) + ' 중 ' + mb(sent) + ' 올림';
+    }
+    $('list').textContent = '';
+    screen('뒤에서 올리는 중입니다', '이제 다른 앱을 쓰거나 전화를 받으셔도 계속 올라갑니다. 진행 상황은 휴대폰 알림에도 나옵니다.');
+    draw();
+    var over = false, check = function () {
+      draw();
+      if (bg.result && !over) { over = true; settle(job); }
+    };
+    bg.addEventListener('progress', check); check();
+  }
+  // 올리기가 끝났거나 멈춘 뒤, 드라이브에 실제로 들어온 것을 확인한다
+  async function settle(job) {
+    if (job.state !== 'done') {
+      screen('확인하는 중입니다', '드라이브에 모두 들어왔는지 보고 있습니다.');
+      try { await again(function () { return Job.settle(job); }); }
+      catch (e) {
+        screen('아직 확인하지 못했습니다', '인터넷을 확인하고 다시 눌러 주세요. (' + e.message + ')', ['retry']);
+        $('retry').textContent = '다시 확인'; $('retry').onclick = function () { settle(job); };
+        return;
+      }
+    }
+    site = { id: job.folder, name: job.name };
+    $('bar').style.transform = 'scaleX(' + (job.state === 'done' ? 1 : (job.files.length - job.missing) / job.files.length) + ')';
+    $('prog').textContent = job.files.length + '개 중 ' + (job.files.length - (job.missing || 0)) + '개 저장됨';
+    if (job.state === 'done') { finished(job.folder, job.name, job.svc, job); return; }
+    // 고른 파일을 아직 들고 있으면 알아서 이어 올린다. 두 번 멈추면 화면에서 직접 올리는 방식으로 바꾼다
+    if (items.length && tries < 3) { tries++; run(); return; }
+    screen('잠시 멈췄습니다', items.length ? '저장된 것은 그대로 있습니다. 빠진 것만 이어서 올립니다.' : '저장된 것은 그대로 있습니다. 같은 사진과 영상을 다시 고르시면 빠진 ' + job.missing + '개만 올립니다.', ['retry', 'again']);
+    $('retry').textContent = items.length ? '이어서 올리기' : '다시 고르기';
+    $('retry').onclick = function () {
+      if (items.length) { tries = 0; run(); return; }
+      $('title').value = job.name; $('memo').value = job.memo;
+      document.querySelector('[name=svc][value="' + job.svc + '"]').checked = true;
+      show('pick');
+    };
+  }
+  async function resume() {
+    if (!worker || !api || !K) return;
+    var job = await Job.load();
+    if (!job) return;
+    var bg = await (await worker).backgroundFetch.get(job.id);
+    if (bg && !bg.result) follow(job, bg); else settle(job);
+  }
+
   async function run() {
-    busy = true; keepOn(); show('send');
-    ['retry', 'start', 'again'].forEach(function (x) { $(x).hidden = true; });
-    $('st').textContent = '올리는 중입니다'; $('note').textContent = '다 올라갈 때까지 이 화면을 켜 두세요.';
+    busy = true; keepOn();
+    screen('올릴 준비를 하고 있습니다', '잠시만 이 화면을 켜 두세요.');
+    $('retry').textContent = '이어서 올리기'; $('retry').onclick = run;
     var bad = null, info = { title: noDate($('title').value.trim()), svc: document.querySelector('[name=svc]:checked').value, memo: $('memo').value };
     try {
       if (!site) site = await again(function () { return call('open', { title: info.title }); });
       else site.files = (await again(function () { return call('files', { folder: site.id }); })).files;
       prepare(site.files);
       items.forEach(function (it) { it.err = false; }); paint();
-      var q = items.filter(function (it) { return !it.done; }), work = async function () {
+      var q = items.filter(function (it) { return !it.done; });
+      if (worker && q.length && tries < 2) {
+        try { await handOver(q, info); busy = false; if (wake) wake.release(); return; }
+        catch (e) { if (e.fatal) throw e; console.log('뒤에서 올리기 안 됨: ' + e.message); }
+      }
+      screen('올리는 중입니다', '다 올라갈 때까지 이 화면을 켜 두세요.');
+      var work = async function () {
         for (var it; (it = q.shift());) {
           try { await sendOne(it); } catch (e) { it.err = true; bad = e; }
           paint();
@@ -238,31 +338,21 @@
       await Promise.all([work(), work(), work()]);
       if (!bad) {
         var end = await again(function () { return call('finish', { folder: site.id, svc: info.svc, memo: info.memo }); });
-        $('st').textContent = '드라이브에 모두 저장했습니다';
-        $('note').textContent = '버튼을 누르면 부탁할 말이 복사되고 Claude가 열립니다. 붙여 넣고 보내세요.';
-        $('start').hidden = $('again').hidden = false;
-        $('start').onclick = async function () {
-          var text = '포스팅 만들어. 드라이브 폴더: ' + site.name + ' (' + info.svc + ')\n' + end.link;
-          try { await navigator.clipboard.writeText(text); } catch (e) { $('note').textContent = '복사가 안 됐습니다. Claude에 이렇게 보내세요: ' + text; return; }
-          window.open(end.start, '_blank', 'noopener');
-        };
+        finished(site.id, site.name, info.svc, end);
       }
     } catch (e) { bad = e; }
     busy = false; if (wake) wake.release();
-    if (bad) {
-      $('st').textContent = '잠시 멈췄습니다';
-      $('note').textContent = '저장된 것은 그대로 있습니다. 인터넷을 확인하고 이어서 올려 주세요. (' + bad.message + ')';
-      $('retry').hidden = false;
-    }
+    if (bad) screen('잠시 멈췄습니다', '저장된 것은 그대로 있습니다. 인터넷을 확인하고 이어서 올려 주세요. (' + bad.message + ')', ['retry']);
   }
   $('go').onclick = function () {
     if (!$('title').value.trim()) { $('hint').textContent = '현장 이름을 적어 주세요.'; $('title').focus(); return; }
     if (!items.length) { $('hint').textContent = '사진이나 영상을 골라 주세요.'; return; }
     run();
   };
-  $('retry').onclick = run;
   $('again').onclick = function () {
-    items.forEach(function (it) { it.el.remove(); }); items = []; site = null;
+    if (worker) Job.clear();
+    items.forEach(function (it) { it.el.remove(); }); items = []; site = null; tries = 0;
     $('list').textContent = ''; $('title').value = ''; $('memo').value = ''; count(); show('pick');
   };
+  resume().catch(function () {});
 })();
