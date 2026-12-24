@@ -46,6 +46,7 @@ h1{font-size:24px;font-weight:750;line-height:1.35;letter-spacing:-.01em}
 #drive ol{margin:14px 0 20px;padding-left:22px;font-size:17px;line-height:1.55}#drive ol li{display:list-item;border:0;padding:5px 0;font-size:inherit}#drive ol b{color:inherit;white-space:normal}
 #drive .btn{display:block;text-align:center;text-decoration:none;padding:19px;border-radius:16px;font-size:19px;font-weight:700;line-height:1.2;background:var(--blue);color:#fff}#driveHere{margin-top:10px;font-size:17px;padding:16px}#drive .seg{margin:0}#driveNote:empty{display:none}#driveEnd{background:var(--ink)}
 #pc{background:#fff4d6;border-radius:16px;padding:16px;margin-bottom:18px;display:grid;gap:6px;font-size:16px;line-height:1.5;color:#4a3300}#pc b{font-size:20px}#pc .btn,#pc button{display:block;text-align:center;text-decoration:none;margin-top:8px;padding:15px;border-radius:16px;font-size:17px;font-weight:700;line-height:1.2;background:#4a3300;color:#fff}#pc button.ghost{margin-top:2px;background:none;border:1.5px solid #4a3300;color:#4a3300}
+#pcAny{display:block;text-align:center;text-decoration:none;margin-bottom:16px;padding:14px;border-radius:14px;font-size:16px;font-weight:650;line-height:1.2;border:1.5px solid var(--line);color:var(--ink)}
 #count{margin:12px 0}
 details{margin-bottom:20px}summary{font-size:16px;font-weight:600;color:var(--blue);padding:12px 0;cursor:pointer}
 .line{display:block;position:relative;border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:600;font-size:16px}

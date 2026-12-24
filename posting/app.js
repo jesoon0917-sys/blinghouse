@@ -24,7 +24,7 @@
   // 올리는 도중에는 위쪽 버튼을 숨긴다
   function tabs(on) {
     var make = !$('sites').hidden;
-    $('tabs').hidden = !on;
+    $('tabs').hidden = !on; $('pcAny').hidden = !on || !$('pc').hidden;
     $('tabUp').toggleAttribute('aria-current', !make); $('tabMake').toggleAttribute('aria-current', make);
   }
   function sleep(s) { return new Promise(function (r) { setTimeout(r, s * 1000); }); }
@@ -57,15 +57,15 @@
     if (!api || !K || document.hidden) return;
     try {
       var n = (await call('notice')).notice;
-      $('pc').hidden = !n;
+      $('pc').hidden = !n; $('pcAny').hidden = !!n || $('tabs').hidden;   // 안내에 같은 버튼이 있으니 하나만 보인다
       if (n) $('pcText').textContent = n.text;
       if (navigator.setAppBadge) { if (n) navigator.setAppBadge(1); else navigator.clearAppBadge(); }
     } catch (e) {}
   }
   look(); setInterval(look, LOCAL ? 500 : 20000);
   // 안드로이드에서는 크롬 원격 데스크톱 앱을 바로 연다. 앱이 없으면 같은 기능의 웹 화면이 열린다
-  if (/Android/.test(navigator.userAgent)) $('pcOpen').href = 'intent://remotedesktop.google.com/access#Intent;scheme=https;package=com.google.chromeremotedesktop;S.browser_fallback_url=' + encodeURIComponent('https://remotedesktop.google.com/access') + ';end';
-  $('pcDone').onclick = async function () { $('pc').hidden = true; try { await call('clear'); } catch (e) {} };
+  if (/Android/.test(navigator.userAgent)) $('pcOpen').href = $('pcAny').href = 'intent://remotedesktop.google.com/access#Intent;scheme=https;package=com.google.chromeremotedesktop;S.browser_fallback_url=' + encodeURIComponent('https://remotedesktop.google.com/access') + ';end';
+  $('pcDone').onclick = async function () { $('pc').hidden = true; $('pcAny').hidden = $('tabs').hidden; try { await call('clear'); } catch (e) {} };
 
   // 고르기
   function same(a, b) { return a.name === b.name && a.size === b.size; }
