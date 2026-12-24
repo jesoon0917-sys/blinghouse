@@ -53,6 +53,16 @@
   }
 
   // PC 화면 확인 안내: 화면이 보이는 동안 10초마다 물어본다
+  // Claude 주간 사용량은 일요일 오전 7시(한국 시각)에 초기화된다. 퍼센트는 이 앱이 읽을 수 없어 Claude 화면을 열어 본다
+  var RESET_HOUR = 7;
+  function untilReset() {
+    var k = new Date(Date.now() + 9 * 3600000), end = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + (7 - k.getUTCDay()) % 7, RESET_HOUR);
+    if (end <= k.getTime()) end += 7 * 86400000;
+    var m = Math.ceil((end - k.getTime()) / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+    $('use').hidden = !api || !K;
+    $('useNote').textContent = '일요일 ' + (RESET_HOUR < 12 ? '오전 ' : '오후 ') + (RESET_HOUR % 12 || 12) + '시 초기화까지 ' + (d ? d + '일 ' + h + '시간' : h ? h + '시간 ' + m % 60 + '분' : m + '분');
+  }
+  untilReset(); setInterval(untilReset, 60000); document.addEventListener('visibilitychange', untilReset);
   async function look() {
     if (!api || !K || document.hidden) return;
     try {
