@@ -56,11 +56,13 @@
   async function look() {
     if (!api || !K || document.hidden) return;
     try {
-      var n = (await call('notice')).notice;
-      $('pc').hidden = $('dot').hidden = !n;   // 허용을 기다리는 동안 구글 데스크톱 버튼에 빨간 점
+      var r = await call('notice'), n = r.notice, c = r.claude;
+      $('pc').hidden = $('dot').hidden = !n;   // 허용을 기다리는 동안 누를 버튼에 빨간 점
       if (n) $('pcText').textContent = n.text;
-      if (!n && bell) (await bell.getNotifications()).forEach(function (x) { x.close(); });   // 끝난 안내의 알림은 치운다
-      if (navigator.setAppBadge) { if (n) navigator.setAppBadge(1); else navigator.clearAppBadge(); }
+      $('claBox').hidden = $('cla').hidden = !c;
+      if (c) $('claText').textContent = c.text.replace('[Claude] ', '');
+      if (bell) (await bell.getNotifications()).forEach(function (x) { if (!(x.tag === 'claude' ? c : n)) x.close(); });   // 끝난 안내의 알림은 치운다
+      if (navigator.setAppBadge) { if (n || c) navigator.setAppBadge((n ? 1 : 0) + (c ? 1 : 0)); else navigator.clearAppBadge(); }
     } catch (e) {}
   }
   look(); setInterval(look, LOCAL ? 500 : 10000);
@@ -68,6 +70,7 @@
   if (/Android/.test(navigator.userAgent)) $('pcOpen').href = $('pcAny').href = 'intent://remotedesktop.google.com/access#Intent;scheme=https;package=com.google.chromeremotedesktop;S.browser_fallback_url=' + encodeURIComponent('https://remotedesktop.google.com/access') + ';end';
   $('pcDone').onclick = async function () { $('pc').hidden = $('dot').hidden = true; try { await call('clear'); } catch (e) {} };
 
+  $('claDone').onclick = async function () { $('claBox').hidden = $('cla').hidden = true; try { await call('clear', { kind: 'claude' }); } catch (e) {} };
   // 허용 알림: 한 번 켜 두면 앱을 닫아도 휴대폰 알림이 온다. 받는 주소는 바뀔 수 있어 앱을 열 때마다 맞춘다
   var PUSH = 'BIrzHMXHUFU8kWq45iOu720801bFwkqshab7lxhAwI1ApXKbGFfMI1E_QtQN77ToJlx0THME-hl5Xw5J-ByHZlU', bell = null;
   async function ring() {

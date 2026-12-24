@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="/favicon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body>
 <header><img src="/favicon-192.png" alt="" width="32" height="32"><b>블링 포스팅</b><span class="top" id="top" hidden><button type="button" id="box">폴더</button><button type="button" id="reset">초기화</button></span></header>
@@ -20,9 +20,16 @@
   <button type="button" id="tabMake">글 + 영상 만들기</button>
 </nav>
 
-<div id="pcRow" hidden><a class="btn" id="pcAny" href="https://remotedesktop.google.com/access">구글 데스크톱 열기<i id="dot" role="img" aria-label="허용을 기다리고 있습니다" hidden></i></a><button type="button" id="bell" hidden>허용 알림 켜기</button></div>
+<div id="pcRow" hidden><a class="btn" id="pcAny" href="https://remotedesktop.google.com/access">구글 데스크톱 열기<i id="dot" class="dot" role="img" aria-label="허용을 기다리고 있습니다" hidden></i></a><a class="btn" id="cla" href="https://claude.ai/code/project/chan_01Da5UnVmMQX3pUGv2DmyJ5L" target="_blank" rel="noopener" hidden>Claude 열기<i class="dot"></i></a><button type="button" id="bell" hidden>허용 알림 켜기</button></div>
 
-<section id="pc" role="alert" hidden>
+<section id="claBox" class="ask" role="alert" hidden>
+  <b>Claude 앱 허용</b>
+  <p id="claText"></p>
+  <p>위의 Claude 열기를 눌러 허용한 뒤 돌아와 주세요.</p>
+  <button type="button" id="claDone" class="ghost">허용 눌렀어요</button>
+</section>
+
+<section id="pc" class="ask" role="alert" hidden>
   <b>PC 화면 확인</b>
   <p id="pcText"></p>
   <p>PC에 접속해 허용을 누른 뒤 이 화면으로 돌아와 주세요.</p>
@@ -123,6 +130,6 @@
   <h1>아직 연결되지 않은 휴대폰입니다</h1>
   <p class="sub">받으신 연결 주소를 이 휴대폰에서 한 번 열어 주세요.</p>
 </main>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
