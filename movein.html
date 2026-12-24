@@ -1322,6 +1322,9 @@ body.bh-sheet-on .bh-finger{display:none!important}
     {id:'drum',n:'드럼세탁기 단독·병렬',p:130000,img:'p_drum.jpg'},
     {id:'builtin',n:'빌트인 세탁기 (9kg)',p:120000,img:'p_builtin.jpg'},
     {id:'dryer',n:'건조기 단독·병렬',p:130000,img:'p_dryer_side.jpg'},
+    /* 12/24 대표: 직렬도 가전케어와 같은 가격 */
+    {id:'stack1',n:'2단 적재·워시타워 1대',note:'드럼 또는 건조기 중 1대 (리프트 작업)',p:170000,img:'p_stack_drum.jpg'},
+    {id:'stack2',n:'2단 적재·워시타워 둘 다',note:'드럼+건조기 함께 (리프트 80,000원 할인)',p:260000,img:'p_washtower.jpg'},
     {id:'acwall',n:'벽걸이 에어컨',p:80000,img:'p_ac_wall.jpg'},
     {id:'acstand',n:'스탠드 에어컨',p:120000,img:'p_ac_stand.jpg'},
     {id:'ac1way',n:'천장형 1way (가정용)',p:90000,img:'ac_ceiling_1way.jpg'},
@@ -1466,7 +1469,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
     if(vat)li('카드·현금영수증 10%','+'+won(grand-total));
     li('예상 금액',won(grand),'tot2');
     var nm=function(v){return v.toLocaleString('ko-KR');},dc=applDisc(),sub=total+dc;
-    var SN={tong:'통돌이',drum:'드럼',builtin:'빌트인',dryer:'건조기',acwall:'벽걸이',acstand:'스탠드',ac1way:'천장형',puri1:'퓨리케어'};
+    var SN={tong:'통돌이',drum:'드럼',builtin:'빌트인',dryer:'건조기',stack1:'2단 적재 1대',stack2:'2단 적재 둘 다',acwall:'벽걸이',acstand:'스탠드',ac1way:'천장형',puri1:'퓨리케어'};
     var fx=(st.mode==='oneroom'?'원룸':st.py?st.py+'평':'평수 미입력 기본')+' '+nm(basePrice());
     if(buildFee())fx+=' + 시공청소('+curvyPy()+'평×'+nm(P.build)+') '+nm(buildFee());
     if(curvyFee())fx+=' + 컬비('+curvyPy()+'평×7,000) '+nm(curvyFee());
@@ -1728,6 +1731,8 @@ body.bh-sheet-on .bh-finger{display:none!important}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function row(a,b,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+esc(a)+'</td><td'+(b!==undefined?' class="v"':'')+'>'+(b!==undefined?esc(b):'')+'</td></tr>';}
   function open(){
+    /* 12/24 대표: 직렬(2단 적재·워시타워)을 고르면 견적서 전에 리프트 설명 한 번 더 */
+    var LQ=window.__mv.st.q;if(window.BHLift&&BHLift({one:LQ.stack1,both:LQ.stack2,next:open}))return;
     if(window.__sheetHit)window.__sheetHit();
     var Q=window.__mvq(),X=window.__mvx;
     function tb(rows){return '<table>'+rows.map(function(r){return row(r[0],r[1],r[2]);}).join('')+'</table>';}
@@ -1822,6 +1827,7 @@ body.bh-sheet-on .bh-finger{display:none!important}
 document.querySelectorAll('[data-py]').forEach(function(e){e.textContent=(PRICE.minFee+Math.max(0,e.dataset.py-PRICE.basePy)*PRICE.perPy).toLocaleString('ko-KR');});
 </script>
 <script src="assets/nx-motion.js?v=6"></script>
+<script src="assets/bh-lift.js?v=1"></script>
 <script src="assets/wz.js?v=2"></script>
 </body>
 </html>
