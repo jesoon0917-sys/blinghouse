@@ -24,7 +24,7 @@
   // 올리는 도중에는 위쪽 버튼을 숨긴다
   function tabs(on) {
     var make = !$('sites').hidden;
-    $('tabs').hidden = !on; $('pcRow').hidden = !on;
+    $('tabs').hidden = !on;
     $('tabUp').toggleAttribute('aria-current', !make); $('tabMake').toggleAttribute('aria-current', make);
   }
   function sleep(s) { return new Promise(function (r) { setTimeout(r, s * 1000); }); }
@@ -57,7 +57,7 @@
     if (!api || !K || document.hidden) return;
     try {
       var n = (await call('notice')).notice;
-      $('pc').hidden = !n; $('pcAny').hidden = !!n;   // 안내에 같은 버튼이 있으니 하나만 보인다. 알림 켜기는 그대로 둔다
+      $('pc').hidden = !n;
       if (n) $('pcText').textContent = n.text;
       if (!n && bell) (await bell.getNotifications()).forEach(function (x) { x.close(); });   // 끝난 안내의 알림은 치운다
       if (navigator.setAppBadge) { if (n) navigator.setAppBadge(1); else navigator.clearAppBadge(); }
@@ -66,7 +66,7 @@
   look(); setInterval(look, LOCAL ? 500 : 20000);
   // 안드로이드에서는 크롬 원격 데스크톱 앱을 바로 연다. 앱이 없으면 같은 기능의 웹 화면이 열린다
   if (/Android/.test(navigator.userAgent)) $('pcOpen').href = $('pcAny').href = 'intent://remotedesktop.google.com/access#Intent;scheme=https;package=com.google.chromeremotedesktop;S.browser_fallback_url=' + encodeURIComponent('https://remotedesktop.google.com/access') + ';end';
-  $('pcDone').onclick = async function () { $('pc').hidden = true; $('pcAny').hidden = false; try { await call('clear'); } catch (e) {} };
+  $('pcDone').onclick = async function () { $('pc').hidden = true; try { await call('clear'); } catch (e) {} };
 
   // 허용 알림: 한 번 켜 두면 앱을 닫아도 휴대폰 알림이 온다. 받는 주소는 바뀔 수 있어 앱을 열 때마다 맞춘다
   var PUSH = 'BIrzHMXHUFU8kWq45iOu720801bFwkqshab7lxhAwI1ApXKbGFfMI1E_QtQN77ToJlx0THME-hl5Xw5J-ByHZlU', bell = null;
@@ -619,7 +619,7 @@
   };
 
   // 초기화: 화면을 새로 열면 올리던 것과 골라 둔 것이 모두 비워진다. 연결 정보와 드라이브는 그대로다
-  $('top').hidden = !(api && K);
+  $('top').hidden = $('pcRow').hidden = !(api && K);   // 구글 데스크톱 버튼은 어느 화면에서나 보인다
   $('reset').onclick = function () { $('resetBox').showModal(); };
   $('resetGo').onclick = function () { busy = false; location.replace(location.pathname); };
   function fresh() {

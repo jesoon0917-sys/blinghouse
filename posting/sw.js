@@ -3,7 +3,7 @@ self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener('push', function (e) {
   e.waitUntil(self.registration.showNotification('PC에서 허용이 필요합니다', {
-    body: (e.data ? e.data.text() : '') + '\n누르면 "원격으로 PC 열기"가 나옵니다.', icon: '/favicon-192.png',
+    body: (e.data ? e.data.text() : '') + '\n누르면 "구글 데스크톱 열기" 버튼이 나옵니다.', icon: '/favicon-192.png',
     tag: 'pc', renotify: true, requireInteraction: true, vibrate: [300, 150, 300]
   }));
 });
