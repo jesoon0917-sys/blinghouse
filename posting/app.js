@@ -3,11 +3,11 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var PART = 5 * 1024 * 1024;            // 조각 크기 (드라이브 규칙: 256KB의 배수)
+  var PART = 16 * 1024 * 1024, RELAY = 5 * 1024 * 1024;   // 조각 크기 (드라이브 규칙: 256KB의 배수). 뒤의 것은 저장소를 거쳐 보낼 때
   var WAITS = [1, 3, 8, 15, 30];         // 끊겼을 때 다시 해 보는 간격(초)
   var CHAT = 'https://claude.ai/code/project/chan_01Da5UnVmMQX3pUGv2DmyJ5L';
   var LOCAL = location.hostname === 'localhost';
-  var items = [], site = null, tries = 0, relay = false, busy = false, wake = null;
+  var items = [], site = null, relay = false, direct = false, busy = false, wake = null;
 
   // 연결 정보
   var h = new URLSearchParams(location.hash.slice(1));
@@ -20,7 +20,7 @@
   show(api && K ? 'pick' : 'lock');
   $('grid').classList.add('empty');
 
-  function show(id) { ['pick', 'send', 'sites', 'out', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); tabs(id === 'pick' || id === 'sites'); }
+  function show(id) { ['pick', 'drive', 'send', 'sites', 'out', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); tabs(id === 'pick' || id === 'sites'); }
   // 올리는 도중에는 위쪽 버튼을 숨긴다
   function tabs(on) {
     var make = !$('sites').hidden;
@@ -43,7 +43,10 @@
   async function again(fn) {
     for (var i = 0; ; i++) {
       try { return await fn(); } catch (e) {
-        if (e.fatal || i >= WAITS.length) throw e;
+        if (e.fatal) throw e;
+        // 다른 앱을 보고 있거나 인터넷이 없으면, 돌아올 때까지 기다렸다가 처음부터 다시 센다
+        if (document.hidden || !navigator.onLine) { while (document.hidden || !navigator.onLine) await sleep(LOCAL ? 0.05 : 1); i = -1; continue; }
+        if (i >= WAITS.length) throw e;
         await sleep(LOCAL ? 0.05 : WAITS[i]);
       }
     }
@@ -147,34 +150,49 @@
     });
   }
   async function sendPart(it, from) {
-    var size = it.file.size, to = Math.min(from + PART, size), blob = it.file.slice(from, to), r;
+    var size = it.file.size, to = Math.min(from + (relay ? RELAY : PART), size), blob = it.file.slice(from, to), r;
     if (!relay) {
       try {
         var c = await xhrPut(it.up, blob, 'bytes ' + from + '-' + (to - 1) + '/' + size, function (n) { it.sent = from + Math.min(n, to - from); paint(); });
-        if (c === 200 || c === 201) return { done: true };
-        if (c === 308) return { next: to };
+        if (c === 200 || c === 201) { direct = true; return { done: true }; }
+        if (c === 308) { direct = true; return { next: to }; }
       } catch (e) { it.misses = (it.misses || 0) + 1; }
+      // 휴대폰이 고른 파일을 더 읽게 해 주지 않으면, 몇 번을 다시 보내도 소용이 없다
+      try { await it.file.slice(from, from + 1).arrayBuffer(); } catch (e) { it.lost = true; throw fail('휴대폰이 파일을 놓쳤습니다', true); }
       // 응답을 못 읽었어도 실제로는 들어갔을 수 있으니 저장소에 물어본다
       r = await call('status', { url: it.up, size: size });
       if (r.done || r.next > from) return r;
-      if (it.misses >= 2) relay = true;   // 바로 보내기가 안 되는 환경이면 저장소를 거쳐 보낸다
+      if (it.misses >= 2 && !direct) { relay = true; return r; }   // 바로 보내기가 한 번도 안 된 환경이면 저장소를 거쳐 보낸다 (느림)
       if (r.gone) return r;
       throw fail('연결이 끊겼습니다');
     }
     return call('chunk', { url: it.up, size: size, from: from, data: await b64(blob) });
   }
+  // 올릴 자리를 40개씩 한꺼번에 만든다. 하나씩 만들면 사진마다 2초씩 더 걸린다
+  function seats(q) {
+    var need = q.filter(function (it) { return !it.up; });
+    for (var i = 0; i < need.length; i += 40) (function (part) {
+      var got = again(function () {
+        return call('sessions', { folder: site.id, files: part.map(function (it) { return { name: it.name, size: it.file.size, mime: it.mime, time: it.file.lastModified }; }) });
+      });
+      got.catch(function () {});
+      part.forEach(function (it, n) { it.seat = got.then(function (r) { return r.urls[n]; }); it.seat.catch(function () {}); });
+    })(need.slice(i, i + 40));
+  }
   async function sendOne(it) {
     var pos = 0;
     if (it.up) {
-      var s = await again(function () { return call('status', { url: it.up, size: it.file.size }); });
-      if (s.done) { it.done = true; it.sent = it.file.size; return; }
-      if (s.gone) it.up = ''; else pos = s.next;
+      try {
+        var s = await again(function () { return call('status', { url: it.up, size: it.file.size }); });
+        if (s.done) { it.done = true; it.sent = it.file.size; return; }
+        if (s.gone) it.up = ''; else pos = s.next;
+      } catch (e) { it.up = ''; }
     }
     for (var starts = 0; !it.done;) {
       if (!it.up) {
         if (++starts > 3) throw fail('드라이브가 파일을 받지 않습니다');
-        it.up = (await again(function () { return call('session', { folder: site.id, name: it.name, size: it.file.size, mime: it.mime, time: it.file.lastModified }); })).url;
-        pos = 0;
+        if (!it.seat) seats([it]);
+        var seat = it.seat; it.seat = null; it.up = await seat; pos = 0;
       }
       var r = await again(function () { return sendPart(it, pos); });
       if (r.done) it.done = true; else if (r.gone) it.up = ''; else pos = r.next;
@@ -219,7 +237,7 @@
       var name = it.file.name;
       for (var i = 2; name in used && used[name] !== it.file.size; i++) name = base + '_' + i + ext;
       if (name in used) { it.done = true; it.sent = it.file.size; }
-      if (name !== it.name) it.up = '';
+      if (name !== it.name) { it.up = ''; it.seat = null; }
       it.name = name; used[name] = it.file.size;
     });
   }
@@ -230,7 +248,7 @@
   }
   function screen(title, note, buttons) {
     show('send'); $('st').textContent = title; $('note').textContent = note;
-    ['retry', 'start', 'again'].forEach(function (x) { $(x).hidden = (buttons || []).indexOf(x) < 0; });
+    ['retry', 'byDrive2', 'start', 'again'].forEach(function (x) { $(x).hidden = (buttons || []).indexOf(x) < 0; });
   }
   var ended = false;
   function finished(folder, name, svc, end) {
@@ -271,9 +289,10 @@
         c.type = 'checkbox'; li.className = x.state;
         c.onchange = function () { if (c.checked) picked.push(x); else picked.splice(picked.indexOf(x), 1); button(); };
         n.textContent = x.name;
-        i.textContent = x.state === 'part' ? '사진이 아직 다 올라가지 않았습니다' : [x.svc, x.pics ? '사진 ' + x.pics + '장' : '', x.vids ? '영상 ' + x.vids + '개' : ''].filter(Boolean).join(', ');
+        i.textContent = x.state === 'part' ? '아직 마무리하지 않은 현장입니다' : [x.svc, x.pics ? '사진 ' + x.pics + '장' : '', x.vids ? '영상 ' + x.vids + '개' : ''].filter(Boolean).join(', ');
         b.textContent = STATE[x.state] || '';
         d.append(n, i); la.append(c, d, b); li.appendChild(la);
+        if (x.state === 'part') { var m = document.createElement('button'); m.type = 'button'; m.textContent = '이어서 올리기, 마무리하기'; m.onclick = function () { if (site && site.id !== x.id) fresh(); openDrive(x); }; li.appendChild(m); }
         if (x.out) { var o = document.createElement('button'); o.type = 'button'; o.textContent = '완성된 영상 받기'; o.onclick = function () { openOut(x); }; li.appendChild(o); } $('siteList').appendChild(li);
       });
       if (!note) $('siteNote').textContent = list.length ? '만들 현장을 체크해 주세요. 여러 곳을 고르면 하나씩 차례로 만듭니다.' : '아직 올려 둔 현장이 없습니다.';
@@ -363,8 +382,7 @@
       try {
         if ((await call('remove', { folder: list[i].id })).ok) {
           gone++;
-          var job = worker && await Job.load();
-          if (job && job.folder === list[i].id) await Job.clear();
+          if (site && site.id === list[i].id) fresh();
         } else bad = list[i].name + ': 만드는 중이라 지우지 않았습니다.';
       } catch (e) { bad = list[i].name + ': 지우지 못했습니다. (' + e.message + ')'; }
     }
@@ -385,89 +403,59 @@
     openSites((r.ok ? list.length + '곳을 신청했습니다. ' : '') + r.note);
   };
 
-  // 뒤에서 올리기: 크롬이 파일을 맡아 올리므로 전화가 오거나 다른 앱을 써도 계속된다 (Background Fetch)
-  // 크롬은 사전 확인(CORS preflight)이 필요한 요청을 뒤에서 보내지 못한다. 그래서 PUT이 아니라 text/plain POST로 파일 하나를 통째로 보낸다
-  var worker = 'serviceWorker' in navigator && 'BackgroundFetchManager' in window ? navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }) : null;
-  if (worker) worker.catch(function () { worker = null; });
-  async function handOver(q, info) {
-    var w = await worker;
-    for (var i = 0; i < q.length; i += 40) {
-      var part = q.slice(i, i + 40), got = await again(function () {
-        return call('sessions', { folder: site.id, files: part.map(function (it) { return { name: it.name, size: it.file.size, mime: it.mime, time: it.file.lastModified }; }) });
-      });
-      part.forEach(function (it, n) { it.up = got.urls[n]; });
-    }
-    var job = { id: 'bp-' + Date.now(), api: api, key: K, folder: site.id, name: site.name, svc: info.svc, memo: info.memo, state: 'up',
-      files: items.map(function (it) { return { name: it.name, size: it.file.size }; }), before: items.reduce(function (n, it) { return n + (it.done ? it.file.size : 0); }, 0) };
-    await Job.save(job);
+  // 드라이브 앱으로 올리기: 크롬은 화면을 떠나면 올리기를 멈추지만(실제 휴대폰에서 확인), 드라이브 앱은 계속 올린다
+  // 현장마다 고른 서비스와 메모를 이 휴대폰에 적어 두었다가, 다 올렸을 때 현장정보로 남긴다
+  function notes(id, value) {
+    var all = {};
+    try { all = JSON.parse(localStorage.getItem('bp_notes')) || {}; } catch (e) {}
+    if (value) { all[id] = value; localStorage.setItem('bp_notes', JSON.stringify(all)); }
+    return all[id] || {};
+  }
+  function openDrive(x) {
+    site = { id: x.id, name: x.name };
+    var n = notes(x.id), url = 'https://drive.google.com/drive/folders/' + x.id;
+    show('drive'); tabs(true); scrollTo(0, 0);
+    $('driveName').textContent = x.name; $('driveNote').textContent = '';
+    document.querySelector('[name=dsvc][value="' + (n.svc || '가전케어') + '"]').checked = true;
+    $('driveGo').href = /Android/.test(navigator.userAgent) ? url.replace('https', 'intent') + '#Intent;scheme=https;package=com.google.android.apps.docs;S.browser_fallback_url=' + encodeURIComponent(url) + ';end' : url;
+    $('driveEnd').textContent = '다 올렸어요'; $('driveEnd').disabled = false; delete $('driveEnd').dataset.seen;
+  }
+  function kinds(list) {
+    var n = function (re) { return list.filter(function (f) { return re.test(f.mime); }).length; }, p = n(/^image/), v = n(/^video/), d = n(/pdf$/);
+    return [p ? '사진 ' + p + '장' : '', v ? '영상 ' + v + '개' : '', d ? 'PDF ' + d + '개' : ''].filter(Boolean).join(', ');
+  }
+  // 드라이브에 들어온 개수를 보여 주고, 맞는지 한 번 더 눌러 확인받는다. 그사이 개수가 바뀌면 다시 보여 준다
+  $('driveEnd').onclick = async function () {
+    var b = $('driveEnd'), seen = b.dataset.seen, at = site;
+    b.disabled = true; b.textContent = '확인하는 중입니다';
     try {
-      var bg = await w.backgroundFetch.fetch(job.id, q.map(function (it) {
-        return new Request(it.up, { method: 'POST', body: it.file.slice(0, it.file.size, 'text/plain'), credentials: 'omit' });
-      }), { title: '블링 포스팅: ' + site.name, icons: [{ src: '/favicon-192.png', sizes: '192x192', type: 'image/png' }] });
-    } catch (e) { await Job.clear(); throw e; }
-    follow(job, bg);
-  }
-  function follow(job, bg) {
-    var all = job.files.reduce(function (n, f) { return n + f.size; }, 0);
-    function draw() {
-      var sent = Math.min(all, job.before + bg.uploaded);
-      $('bar').style.transform = 'scaleX(' + (all ? sent / all : 0) + ')';
-      $('prog').textContent = job.files.length + '개, ' + mb(all) + ' 중 ' + mb(sent) + ' 올림';
-    }
-    $('list').textContent = '';
-    var over = false, seen = -1, moved = Date.now(), timer = setInterval(check, LOCAL ? 300 : 2000);
-    function check() {
-      if (over) return;
-      draw();
-      if (bg.uploaded !== seen) {
-        seen = bg.uploaded; moved = Date.now();
-        // 실제로 올라가기 시작한 것을 본 뒤에만 화면을 떠나도 된다고 말한다
-        if (seen > 0) screen('뒤에서 올리는 중입니다', '이제 다른 앱을 쓰거나 전화를 받으셔도 계속 올라갑니다. 진행 상황은 휴대폰 알림에도 나옵니다.');
-        else screen('올리기를 시작하는 중입니다', '올라가기 시작할 때까지 이 화면을 켜 두세요.');
+      var have = (await again(function () { return call('files', { folder: at.id }); })).files, text = kinds(have);
+      if (!text) { $('driveNote').textContent = '아직 들어온 사진이 없습니다. 드라이브 앱에서 올린 뒤 다시 눌러 주세요.'; b.textContent = '다 올렸어요'; }
+      else if (seen !== text) { $('driveNote').textContent = '지금 드라이브에 ' + text + '가 들어와 있습니다. 개수가 맞으면 한 번 더 누르고, 모자라면 잠시 뒤에 눌러 주세요.'; b.textContent = '네, 맞아요'; b.dataset.seen = text; }
+      else {
+        var svc = document.querySelector('[name=dsvc]:checked').value;
+        var end = await again(function () { return call('finish', { folder: at.id, svc: svc, memo: notes(at.id).memo || '' }); });
+        $('list').textContent = ''; $('bar').style.transform = 'scaleX(1)'; $('prog').textContent = text + ' 저장됨';
+        finished(at.id, at.name, svc, end);
       }
-      if (bg.result) { over = true; clearInterval(timer); settle(job); return; }
-      if (document.hidden || !navigator.onLine) { moved = Date.now(); return; }
-      // 크롬이 맡아 놓고 보내지 않을 때가 있다. 화면을 보고 있는데 한참 그대로면 이 화면에서 직접 올린다
-      if (items.length && Date.now() - moved > (LOCAL ? 4000 : seen > 0 ? 45000 : 25000)) {
-        over = true; clearInterval(timer); tries = 2;
-        bg.abort().catch(function () {}).then(function () { settle(job); });
-      }
-    }
-    bg.addEventListener('progress', check); check();
-  }
-  // 올리기가 끝났거나 멈춘 뒤, 드라이브에 실제로 들어온 것을 확인한다
-  async function settle(job) {
-    if (job.state !== 'done') {
-      screen('확인하는 중입니다', '드라이브에 모두 들어왔는지 보고 있습니다.');
-      try { await again(function () { return Job.settle(job); }); }
-      catch (e) {
-        screen('아직 확인하지 못했습니다', '인터넷을 확인하고 다시 눌러 주세요. (' + e.message + ')', ['retry']);
-        $('retry').textContent = '다시 확인'; $('retry').onclick = function () { settle(job); };
-        return;
-      }
-    }
-    site = { id: job.folder, name: job.name };
-    $('bar').style.transform = 'scaleX(' + (job.state === 'done' ? 1 : (job.files.length - job.missing) / job.files.length) + ')';
-    $('prog').textContent = job.files.length + '개 중 ' + (job.files.length - (job.missing || 0)) + '개 저장됨';
-    if (job.state === 'done') { finished(job.folder, job.name, job.svc, job); return; }
-    // 고른 파일을 아직 들고 있으면 알아서 이어 올린다. 두 번 멈추면 화면에서 직접 올리는 방식으로 바꾼다
-    if (items.length && tries < 3) { tries++; run(); return; }
-    screen('잠시 멈췄습니다', items.length ? '저장된 것은 그대로 있습니다. 빠진 것만 이어서 올립니다.' : '저장된 것은 그대로 있습니다. 같은 사진과 영상을 다시 고르시면 빠진 ' + job.missing + '개만 올립니다.', ['retry', 'again']);
-    $('retry').textContent = items.length ? '이어서 올리기' : '다시 고르기';
-    $('retry').onclick = function () {
-      if (items.length) { tries = 0; run(); return; }
-      $('title').value = job.name; $('memo').value = job.memo;
-      document.querySelector('[name=svc][value="' + job.svc + '"]').checked = true;
-      show('pick');
-    };
-  }
-  async function resume() {
-    if (!worker || !api || !K) return;
-    var job = await Job.load();
-    if (!job) return;
-    var bg = await (await worker).backgroundFetch.get(job.id);
-    if (bg && !bg.result) follow(job, bg); else settle(job);
-  }
+    } catch (e) { $('driveNote').textContent = '확인하지 못했습니다. 다시 눌러 주세요. (' + e.message + ')'; b.textContent = '다 올렸어요'; }
+    b.disabled = false;
+  };
+  $('driveHere').onclick = function () {
+    $('title').value = site.name.replace(/^\d{6} /, ''); $('title').disabled = true; $('memo').value = notes(site.id).memo || '';
+    document.querySelector('[name=svc][value="' + document.querySelector('[name=dsvc]:checked').value + '"]').checked = true;
+    show('pick');
+  };
+  $('byDrive').onclick = async function () {
+    if (!$('title').value.trim()) { $('hint').textContent = '현장 이름을 적어 주세요.'; $('title').focus(); return; }
+    var b = $('byDrive'); b.disabled = true; $('hint').textContent = '';
+    try {
+      if (!site) site = await again(function () { return call('open', { title: noDate($('title').value.trim()) }); });
+      notes(site.id, { svc: document.querySelector('[name=svc]:checked').value, memo: $('memo').value });
+      openDrive(site);
+    } catch (e) { $('hint').textContent = '폴더를 만들지 못했습니다. 다시 눌러 주세요. (' + e.message + ')'; }
+    b.disabled = false;
+  };
 
   async function run() {
     busy = true; keepOn();
@@ -477,38 +465,65 @@
     try {
       if (!site) site = await again(function () { return call('open', { title: info.title }); });
       else site.files = (await again(function () { return call('files', { folder: site.id }); })).files;
+      notes(site.id, { svc: info.svc, memo: info.memo });
       prepare(site.files);
-      items.forEach(function (it) { it.err = false; }); paint();
+      items.forEach(function (it) { it.err = false; it.misses = 0; }); paint();
       var q = items.filter(function (it) { return !it.done; });
-      if (worker && q.length && tries < 2) {
-        try { await handOver(q, info); busy = false; if (wake) wake.release(); return; }
-        catch (e) { if (e.fatal) throw e; console.log('뒤에서 올리기 안 됨: ' + e.message); }
-      }
-      screen('올리는 중입니다', '다 올라갈 때까지 이 화면을 켜 두세요.');
+      seats(q);
+      screen('올리는 중입니다', '이 화면을 켜 두세요. 다른 앱으로 가면 멈췄다가, 돌아오면 이어서 올라갑니다.');
       var work = async function () {
         for (var it; (it = q.shift());) {
-          try { await sendOne(it); } catch (e) { it.err = true; bad = e; }
+          try { await sendOne(it); } catch (e) { it.err = true; it.up = it.lost ? '' : it.up; bad = e; }
           paint();
         }
       };
-      await Promise.all([work(), work(), work()]);
+      await Promise.all([work(), work(), work(), work(), work(), work()]);
       if (!bad) {
         var end = await again(function () { return call('finish', { folder: site.id, svc: info.svc, memo: info.memo }); });
         finished(site.id, site.name, info.svc, end);
       }
     } catch (e) { bad = e; }
     busy = false; if (wake) wake.release();
-    if (bad) screen('잠시 멈췄습니다', '저장된 것은 그대로 있습니다. 인터넷을 확인하고 이어서 올려 주세요. (' + bad.message + ')', ['retry']);
+    if (!bad) return;
+    var lost = items.filter(function (it) { return it.lost; });
+    if (lost.length) {
+      screen('다시 골라 주세요', '저장된 것은 그대로 있습니다. 휴대폰이 고른 파일 ' + lost.length + '개를 놓쳐서, "멈춤"으로 나온 것만 다시 고르셔야 합니다.', ['retry', 'byDrive2']);
+      $('retry').textContent = '빠진 것 다시 고르기';
+      $('retry').onclick = function () {
+        lost.forEach(function (it) { it.el.remove(); items.splice(items.indexOf(it), 1); });
+        count(); $('title').disabled = true; show('pick');
+      };
+    } else screen('잠시 멈췄습니다', '저장된 것은 그대로 있습니다. 이어서 올리거나, 드라이브 앱으로 나머지를 올려 주세요. (' + bad.message + ')', ['retry'].concat(site ? ['byDrive2'] : []));
   }
+  $('byDrive2').onclick = function () { openDrive(site); };
   $('go').onclick = function () {
     if (!$('title').value.trim()) { $('hint').textContent = '현장 이름을 적어 주세요.'; $('title').focus(); return; }
     if (!items.length) { $('hint').textContent = '사진이나 영상을 골라 주세요.'; return; }
     run();
   };
   $('again').onclick = function () {
-    if (worker) Job.clear();
-    items.forEach(function (it) { it.el.remove(); }); items = []; site = null; tries = 0; ended = false;
-    $('list').textContent = ''; $('title').value = ''; $('memo').value = ''; count(); show('pick');
+    fresh(); ended = false;
+    $('title').value = ''; $('memo').value = ''; count(); show('pick');
   };
-  resume().catch(function () {});
+  // 초기화: 화면을 새로 열면 올리던 것과 골라 둔 것이 모두 비워진다. 연결 정보와 드라이브는 그대로다
+  $('reset').hidden = !(api && K);
+  $('reset').onclick = function () { $('resetBox').showModal(); };
+  $('resetGo').onclick = function () { busy = false; location.replace(location.pathname); };
+  function fresh() {
+    items.forEach(function (it) { it.el.remove(); }); items = []; site = null;
+    $('list').textContent = ''; $('title').disabled = false; count();
+  }
+  // 예전 방식(뒤에서 올리기)이 남긴 것을 치운다. 그때 적은 서비스와 메모는 옮겨 둔다
+  (async function () {
+    if (!('serviceWorker' in navigator)) return;
+    var regs = await navigator.serviceWorker.getRegistrations();
+    for (var i = 0; i < regs.length; i++) {
+      if (regs[i].backgroundFetch) for (var ids = await regs[i].backgroundFetch.getIds(); ids.length;) { var g = await regs[i].backgroundFetch.get(ids.pop()); if (g) await g.abort(); }
+      await regs[i].unregister();
+    }
+    if (!window.caches || !(await caches.has('bp-job'))) return;
+    var old = await (await caches.open('bp-job')).match('/posting/job'), job = old && await old.json();
+    if (job && job.folder && !notes(job.folder).svc) notes(job.folder, { svc: job.svc, memo: job.memo });
+    await caches.delete('bp-job');
+  })().catch(function () {});
 })();
