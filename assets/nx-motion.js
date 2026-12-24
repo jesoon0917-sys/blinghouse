@@ -2,7 +2,7 @@
 (function(){
   var mo=document.documentElement.classList.contains('mo'),$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
   /* 전후 비교: 손으로 밀기 (움직임 끔 설정에서도 작동) */
-  $('.cmp').forEach(function(c,k){
+  $('.bas').forEach(function(c,k){
     var r=c.querySelector('input'),used=false,set=function(v){c.style.setProperty('--x',v+'%');};
     r.addEventListener('input',function(){used=true;set(r.value);});
     set(50);if(!mo)return;
