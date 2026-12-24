@@ -53,6 +53,8 @@
     } catch (e) {}
   }
   look(); setInterval(look, LOCAL ? 500 : 20000);
+  // 안드로이드에서는 크롬 원격 데스크톱 앱을 바로 연다. 앱이 없으면 같은 기능의 웹 화면이 열린다
+  if (/Android/.test(navigator.userAgent)) $('pcOpen').href = 'intent://remotedesktop.google.com/access#Intent;scheme=https;package=com.google.chromeremotedesktop;S.browser_fallback_url=' + encodeURIComponent('https://remotedesktop.google.com/access') + ';end';
   $('pcDone').onclick = async function () { $('pc').hidden = true; try { await call('clear'); } catch (e) {} };
 
   // 고르기
@@ -271,12 +273,24 @@
       $('prog').textContent = job.files.length + '개, ' + mb(all) + ' 중 ' + mb(sent) + ' 올림';
     }
     $('list').textContent = '';
-    screen('뒤에서 올리는 중입니다', '이제 다른 앱을 쓰거나 전화를 받으셔도 계속 올라갑니다. 진행 상황은 휴대폰 알림에도 나옵니다.');
-    draw();
-    var over = false, check = function () {
+    var over = false, seen = -1, moved = Date.now(), timer = setInterval(check, LOCAL ? 300 : 2000);
+    function check() {
+      if (over) return;
       draw();
-      if (bg.result && !over) { over = true; settle(job); }
-    };
+      if (bg.uploaded !== seen) {
+        seen = bg.uploaded; moved = Date.now();
+        // 실제로 올라가기 시작한 것을 본 뒤에만 화면을 떠나도 된다고 말한다
+        if (seen > 0) screen('뒤에서 올리는 중입니다', '이제 다른 앱을 쓰거나 전화를 받으셔도 계속 올라갑니다. 진행 상황은 휴대폰 알림에도 나옵니다.');
+        else screen('올리기를 시작하는 중입니다', '올라가기 시작할 때까지 이 화면을 켜 두세요.');
+      }
+      if (bg.result) { over = true; clearInterval(timer); settle(job); return; }
+      if (document.hidden || !navigator.onLine) { moved = Date.now(); return; }
+      // 크롬이 맡아 놓고 보내지 않을 때가 있다. 화면을 보고 있는데 한참 그대로면 이 화면에서 직접 올린다
+      if (items.length && Date.now() - moved > (LOCAL ? 4000 : 40000)) {
+        over = true; clearInterval(timer); tries = 2;
+        bg.abort().catch(function () {}).then(function () { settle(job); });
+      }
+    }
     bg.addEventListener('progress', check); check();
   }
   // 올리기가 끝났거나 멈춘 뒤, 드라이브에 실제로 들어온 것을 확인한다
