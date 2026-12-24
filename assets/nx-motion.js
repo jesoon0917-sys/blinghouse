@@ -35,3 +35,17 @@
   ['t-won','cTot','stTot'].forEach(function(id){var el=document.getElementById(id);if(!el||!window.MutationObserver)return;var last=el.textContent;el.style.display='inline-block';
     new MutationObserver(function(){if(el.textContent===last)return;last=el.textContent;el.classList.remove('mo-tick');void el.offsetWidth;el.classList.add('mo-tick');}).observe(el,{childList:true,characterData:true,subtree:true});});
 })();
+/* 구역별 라인 그림: 화면에 들어오면 그려진 뒤 움직임 시작, 벗어나면 멈춤(배터리) */
+(function(){
+  if(!document.documentElement.classList.contains('mo'))return;
+  [].forEach.call(document.querySelectorAll('.zf,.pl,.ws'),function(f){
+    var own=!f.classList.contains('pl'),drawn=false;if(own)f.classList.add('wait');
+    new IntersectionObserver(function(e){var on=e[e.length-1].isIntersecting;
+      if(on&&!drawn){drawn=true;requestAnimationFrame(function(){requestAnimationFrame(function(){f.classList.remove('wait');});});setTimeout(function(){f.dataset.ok=1;if(f.dataset.on)f.classList.add('play');},1400);}
+      if(on)f.dataset.on=1;else delete f.dataset.on;
+      f.classList.toggle('play',!!(on&&f.dataset.ok));
+    },{threshold:.35}).observe(f);
+  });
+})();
+/* 추가 작업 아이콘: 카드가 보이는 동안만 한 개씩 움직임 */
+(function(){var b=document.getElementById('paidBox');if(b&&document.documentElement.classList.contains('mo'))new IntersectionObserver(function(e){b.classList.toggle('op-play',e[e.length-1].isIntersecting);},{threshold:.15}).observe(b);})();

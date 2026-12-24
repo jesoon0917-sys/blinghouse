@@ -90,3 +90,75 @@ body.mo-in :is(.dock,.est-pc){transform:translateY(130%)!important;pointer-event
 .cmp::before,.cmp::after{position:absolute;bottom:10px;z-index:1;padding:3px 10px;border-radius:6px;background:rgba(10,19,23,.78);color:#fff;font-size:14px;font-weight:700;pointer-events:none}
 .cmp::before{content:'전';left:10px}.cmp::after{content:'후';right:10px;background:#0064e0}
 .mo-day dd{text-wrap:balance;word-break:keep-all}
+/* 7. 구역별 라인 그림 (12/24 대표): 보이면 선이 그려지고, 그다음 부품이 분리되는 움직임이 8초마다 반복 */
+.mo-zone{padding:0 0 96px;background:#fff}
+.zg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin-top:34px}
+.zg figure{margin:0}
+.nx .zg .zf{--ax-body:#fff;--ax-ease:cubic-bezier(.24,1,.4,1);display:block;width:100%;height:auto;margin:0;padding:30px 12% 26px;background:#f1f4f7;border-radius:12px;stroke-width:1.15;overflow:hidden}
+.zg figcaption{margin-top:14px;font-size:17px;line-height:1.5;color:var(--sub)}
+.zg figcaption b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.zf .q{stroke:#b4bec8}.zf .in{fill:#e3e9ee}.zf .g{fill:rgba(255,255,255,.55)}.zf .t{stroke:#d3dbe2}
+.zf .du{fill:#7d6a55;stroke:none}.zf :is(.st,.wa,.ry,.wet){stroke:#0064e0;opacity:0}.zf .st{stroke-width:1.3}
+.zf .ry{stroke-width:1.5}.zf .wet{stroke-width:12;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.zf .f2,.zf .e{opacity:0}
+/* 선보다 면이 먼저 하얗게 보이지 않게 */
+.zf path[pathLength]{transition:stroke-dashoffset 1.1s ease-out,fill-opacity .6s .5s}.zf.wait path{fill-opacity:0}.zf .du{transition:opacity .5s .9s}.zf.wait .du{opacity:0}
+.hl-fig .rm{fill:#0064e0;stroke:none;opacity:0}
+.zf.play g,.zf.play path,.zf.play circle{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.5,0,.15,1);animation-fill-mode:both}
+.zf:not(.play) :is(g,.st,.wa,.du){animation:none}
+/* 주방 */
+.zk.play .tk{animation-name:zTk}@keyframes zTk{0%,8%,88%,100%{transform:none}18%,78%{transform:translate(-16px,13px)}}
+.zk.play .df{animation-name:zDf}@keyframes zDf{0%,18%,82%,100%{transform:none}30%,70%{transform:translate(-18px,14px)}}
+.zk.play .e{animation-name:zE}@keyframes zE{0%,18%{stroke-dashoffset:1;opacity:0}19%{opacity:1}30%,70%{stroke-dashoffset:0;opacity:1}81%{opacity:1;stroke-dashoffset:1}82%,100%{opacity:0;stroke-dashoffset:1}}
+.zk.play .f1{animation-name:zF1}@keyframes zF1{0%,30%,74%,100%{opacity:1}33%,71%{opacity:0}}
+.zk .f2{transform:translateY(74px) scaleY(.16)}
+.zk.play .f2{animation-name:zF2}@keyframes zF2{0%,31%{opacity:0;transform:translateY(73px) scaleY(.16)}33%{opacity:1}43%,62%{opacity:1;transform:translateY(78px) scaleY(.93)}71%{opacity:1;transform:translateY(73px) scaleY(.16)}73%,100%{opacity:0;transform:translateY(73px) scaleY(.16)}}
+.zk.play .st{animation-name:zSt;animation-delay:calc(var(--d)*.16s)}@keyframes zSt{0%,42%{opacity:0;transform:translateY(10px)}50%{opacity:.9}62%,100%{opacity:0;transform:translateY(-12px)}}
+/* 욕실 */
+.zb.play .t1{animation-name:zT1}@keyframes zT1{0%,10%,88%,100%{transform:none}24%,74%{transform:translateY(-48px)}}
+.zb.play .t2{animation-name:zT2}@keyframes zT2{0%,14%,86%,100%{transform:none}28%,72%{transform:translateY(-32px)}}
+.zb.play .t3{animation-name:zT3}@keyframes zT3{0%,18%,84%,100%{transform:none}32%,70%{transform:translateY(-15px)}}
+.zf .wa{stroke-dasharray:5 7;stroke-width:1.2}
+.zb.play .wa{animation-name:zWa,zWo;animation-duration:.9s,8s;animation-timing-function:linear,ease;animation-delay:calc(var(--d)*-.23s),0s}
+@keyframes zWa{to{stroke-dashoffset:-24}}@keyframes zWo{0%,30%{opacity:0}36%,68%{opacity:.8}76%,100%{opacity:0}}
+/* 창틀 */
+.zw.play .wl{animation-name:zWl}@keyframes zWl{0%,6%,92%,100%{transform:none}20%,80%{transform:translateX(112px)}}
+.zf .nz{opacity:0}
+.zw.play .nz{animation-name:zNz;animation-timing-function:linear}@keyframes zNz{0%,16%{opacity:0;transform:none}21%{opacity:1;transform:none}70%{opacity:1;transform:translateX(232px)}75%,100%{opacity:0;transform:translateX(236px)}}
+.zw.play .du{animation-name:zDu;animation-timing-function:linear;animation-duration:.45s;animation-iteration-count:1}
+.zw.play .du{animation:zDu 8s linear infinite both;animation-delay:calc(var(--x)*3.92s)}
+@keyframes zDu{0%,20%{opacity:1;transform:none}23%{opacity:0;transform:translate(-5px,-7px)}50%{opacity:0;transform:none}51%,100%{opacity:0}}
+.zw.play .st{animation-name:zPf;animation-duration:.7s;animation-delay:calc(var(--d)*-.35s)}@keyframes zPf{0%{opacity:0;transform:translate(6px,3px)}40%{opacity:1}100%{opacity:0;transform:translate(-5px,-4px)}}
+/* 방과 거실 */
+.zr.play .lc{animation-name:zLc}@keyframes zLc{0%,6%,40%,100%{transform:none}16%,28%{transform:translateY(34px)}}
+.zr.play .ry{animation-name:zRy}@keyframes zRy{0%,42%{opacity:0}48%,86%{opacity:.9}94%,100%{opacity:0}}
+.zr.play .mp{animation-name:zMp}@keyframes zMp{0%,38%{transform:none}66%{transform:translateX(196px)}88%,100%{transform:none}}
+.zr.play .wet{animation-name:zWet}@keyframes zWet{0%,39%{stroke-dashoffset:1;opacity:.13}66%{stroke-dashoffset:0;opacity:.13}84%{stroke-dashoffset:0;opacity:.13}98%,100%{stroke-dashoffset:0;opacity:0}}
+/* 평면도: 방마다 차례로 불이 들어옴 */
+.pl.play .rm{animation:zRm 8s calc(1.4s + var(--d)*2s) ease infinite}@keyframes zRm{0%,100%{opacity:0}7%,20%{opacity:.13}30%{opacity:0}}
+/* 가전 제목 옆 분해되는 세탁기 */
+.nx-work .nx-hd:has(.ws){display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:0 32px;align-items:center}
+.nx-work .nx-hd:has(.ws)>:not(.ws){grid-column:1}.nx-work .nx-hd .ws{--ax-body:#f1f4f7;--ax-accent:#0064e0;--ax-ease:cubic-bezier(.24,1,.4,1);grid-column:2;grid-row:1/3;width:190px;margin:0}
+@media(max-width:860px){
+.mo-zone{padding-bottom:48px}.zg{gap:24px;margin-top:20px;grid-template-columns:minmax(0,1fr)}
+.nx .zg .zf{padding:18px 8% 16px}.zg figcaption{font-size:15.5px;margin-top:10px}.zg figcaption b{font-size:19px}
+.nx-work .nx-hd:has(.ws){grid-template-columns:minmax(0,1fr) 104px;gap:0 12px}.nx-work .nx-hd .ws{width:104px;grid-row:1}.nx-work .nx-hd:has(.ws)>p{grid-column:1/-1}
+}
+/* 8. 추가 작업 아이콘 (12/24 대표 '싼마이'): 무지개색 그림 대신 얇은 선 + 파란 부품. 한 개씩 차례로 움직임, 고르면 파란 바탕 */
+.mi{display:block;flex:none;width:72px;height:72px;padding:9px;border-radius:12px;background:#f1f4f7;transition:background-color .25s}
+.mi svg{display:block;width:100%;height:100%;overflow:hidden;fill:none;stroke:#0a1317;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.mi .q{stroke:#9aa7b3;stroke-width:1.2}.mi .a{stroke:#0064e0;stroke-width:1.7}.mi .w{fill:#fff}.mi .d{fill:#0a1317;stroke:none}.mi .ds{fill:#cfd7de}
+.op2.on .mi{background:#e5f0fd}
+.oi-t .mi{display:inline-block;width:48px;height:48px;padding:7px;border-radius:8px;vertical-align:middle;margin-right:10px}
+#paidBox .hot{background:#0a1317;border-radius:4px;font-weight:700}
+.op-play .mi :is(.u,.d,.ds,.sp,.wv){animation:0s cubic-bezier(.5,0,.2,1) var(--t,0s) infinite both;animation-duration:9s}
+.op2:nth-of-type(2){--t:0s}.op-play .op2:nth-child(3){--t:1.4s}.op-play .op2:nth-child(4){--t:2.8s}.op-play .op2:nth-child(5){--t:4.2s}.op-play .op2:nth-child(6){--t:5.6s}.op-play .op2:nth-child(7){--t:7s}
+.op-play .i1 .u{animation-name:i1u}@keyframes i1u{0%,3%{transform:none}18%,60%{transform:translateX(31px)}72%,100%{transform:none}}
+.op-play .i1 .d{animation-name:i1d;animation-delay:calc(var(--t,0s) + var(--x)*1.3s)}@keyframes i1d{0%,4%{opacity:1}6%,70%{opacity:0}82%,100%{opacity:1}}
+.op-play .i2 .u{animation-name:i2u}@keyframes i2u{0%,3%,22%,100%{transform:none}8%{transform:translateY(8px)}12%{transform:translateY(-2px)}17%{transform:translateY(8px)}}
+.op-play .i3 .u{animation-name:i3u;transform-origin:41px 9px}@keyframes i3u{0%,3%,22%,100%{transform:none}7%{transform:rotate(13deg)}11%{transform:rotate(-3deg)}16%{transform:rotate(13deg)}}
+.op-play .i3 .ds{animation-name:i3d;transform-origin:33px 42px}@keyframes i3d{0%,5%{transform:none;opacity:1}18%,66%{transform:scale(.1);opacity:0}78%,100%{transform:none;opacity:1}}
+.op-play .i4 .sp{stroke-dasharray:8;animation-name:i4s;animation-delay:calc(var(--t,0s) + var(--d)*.22s)}@keyframes i4s{0%{stroke-dashoffset:0}2%{stroke-dashoffset:8}8%,100%{stroke-dashoffset:0}}
+.op-play .i5 .u{animation-name:i5u}@keyframes i5u{0%,3%,26%,100%{transform:none}10%,19%{transform:translateX(-19px)}}
+.op-play .i6 .wv{stroke-dasharray:36;animation-name:i6w}@keyframes i6w{0%,1%{stroke-dashoffset:0}3%{stroke-dashoffset:36}17%,100%{stroke-dashoffset:0}}
+@media(max-width:860px){.mi{width:60px;height:60px;padding:7px}.oi-t .mi{width:42px;height:42px;padding:6px}}
