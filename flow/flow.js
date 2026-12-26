@@ -188,15 +188,16 @@
   /* ── 광고비 ── */
   var PAID = ['dg-ad', 'nv-ad', 'gg-ad', 'yt-video', 'insta', 'print', 'site'];
   function cost(m) {
-    var r = range(), d1 = iso(r.a), d2 = iso(r.b - 1), list = pick(r.a, r.b), mine = costs.filter(function (c) { return c.day >= d1 && c.day <= d2 && (!st.ch || c.ch === st.ch); }), g = group(mine, function (c) { return c.ch + '\n' + c.name; });
+    var r = range(), d1 = iso(r.a), d2 = iso(r.b - 1), list = pick(r.a, r.b), old = false, mine = costs.filter(function (c) { return c.day >= d1 && c.day <= d2 && (!st.ch || c.ch === st.ch); }), g = group(mine, function (c) { return c.ch + '\n' + c.name; });
     var rows = Object.keys(g).map(function (k) {
-      var p = k.split('\n'), l = list.filter(function (v) { return v.c === p[0] && (!p[1] || v.d === p[1]); }), won = 0, click = 0;
-      g[k].forEach(function (c) { won += c.won; click += c.click; });
-      return { c: CH[p[0]] ? p[0] : 'site', name: p[1], won: won, click: click, n: l.length, q: l.filter(function (v) { return v.ask; }).length };
+      var p = k.split('\n'), l = list.filter(function (v) { return v.c === p[0] && (!p[1] || v.d === p[1]); }), won = 0, click = 0, inrec = 0;
+      /* 방문을 기록하기 전 날의 광고비는 견줄 방문이 없으므로 1건당 계산에서 뺌 */
+      g[k].forEach(function (c) { won += c.won; click += c.click; if (first && c.day >= iso(first)) inrec += c.won; else old = true; });
+      return { c: CH[p[0]] ? p[0] : 'site', name: p[1], won: won, inrec: inrec, click: click, n: l.length, q: l.filter(function (v) { return v.ask; }).length };
     }).sort(function (a, b) { return b.won - a.won; });
     var each = function (w, n) { return n ? num(w / n) + '원' : '-'; }, tot = rows.reduce(function (s, x) { return s + x.won; }, 0);
-    m.innerHTML = '<div class="stack"><section class="card"><h2>광고비와 성과<small>' + md(r.a) + ' ~ ' + md(r.b - 1) + ', 합계 ' + num(tot) + '원</small></h2><p class="note">방문 1건, 문의 1건을 얻는 데 든 돈이에요. 적을수록 잘되는 광고예요. 당근 비즈프로필로 보내는 광고는 홈페이지를 거치지 않아서 방문이 0으로 나와요.</p>'
-      + (rows.length ? '<div class="scroll"><table><thead><tr><th class="l">경로</th><th class="l">광고 이름</th><th>쓴 돈</th><th>광고 클릭</th><th>홈페이지 방문</th><th>방문 1건당</th><th>문의</th><th>문의 1건당</th></tr></thead><tbody>' + rows.map(function (x) { return '<tr><td class="l">' + chan(x.c) + '</td><td class="l wrap">' + (esc(x.name) || '-') + '</td><td><b>' + num(x.won) + '원</b></td><td>' + (x.click ? num(x.click) : '-') + '</td><td>' + x.n + '</td><td>' + each(x.won, x.n) + '</td><td>' + x.q + '</td><td><b>' + each(x.won, x.q) + '</b></td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">이 기간에 적은 광고비가 없어요. 아래에 적으면 계산돼요.</p>')
+    m.innerHTML = '<div class="stack"><section class="card"><h2>광고비와 성과<small>' + md(r.a) + ' ~ ' + md(r.b - 1) + ', 합계 ' + num(tot) + '원</small></h2><p class="note">방문 1건, 문의 1건을 얻는 데 든 돈이에요. 적을수록 잘되는 광고예요. 당근 비즈프로필로 보내는 광고는 홈페이지를 거치지 않아서 방문이 0으로 나와요.' + (old ? ' 방문 기록을 시작한 ' + (first ? md(first) : '날') + ' 전에 쓴 돈은 1건당 계산에서 뺐어요.' : '') + '</p>'
+      + (rows.length ? '<div class="scroll"><table><thead><tr><th class="l">경로</th><th class="l">광고 이름</th><th>쓴 돈</th><th>광고 클릭</th><th>홈페이지 방문</th><th>방문 1건당</th><th>문의</th><th>문의 1건당</th></tr></thead><tbody>' + rows.map(function (x) { return '<tr><td class="l">' + chan(x.c) + '</td><td class="l wrap">' + (esc(x.name) || '-') + '</td><td><b>' + num(x.won) + '원</b></td><td>' + (x.click ? num(x.click) : '-') + '</td><td>' + x.n + '</td><td>' + (x.inrec ? each(x.inrec, x.n) : '-') + '</td><td>' + x.q + '</td><td><b>' + (x.inrec ? each(x.inrec, x.q) : '-') + '</b></td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="empty">이 기간에 적은 광고비가 없어요. 아래에 적으면 계산돼요.</p>')
       + '</section><section class="card"><h2>광고비 적기</h2><form id="costForm"><label>날짜<input type="date" name="day" required value="' + iso(Date.now()) + '"></label><label>경로<select name="ch">' + PAID.map(function (c) { return '<option value="' + c + '">' + CH[c][1] + '</option>'; }).join('') + '</select></label><label>광고 이름<input name="name" maxlength="60" placeholder="링크 만들기의 이름과 같게"></label><label>쓴 돈(원)<input name="won" type="number" min="0" max="100000000" required></label><button class="btn">저장</button></form><p class="note">같은 날짜, 같은 광고를 다시 적으면 새 금액으로 바뀌어요. 0원으로 적으면 지워져요.</p></section></div>';
   }
 
