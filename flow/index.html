@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>블링하우스 유입경로</title>
+<!-- 대표 전용 화면. 비밀값은 이 파일에 없음: 열쇠는 대표 기기의 브라우저에만 저장, 방문 기록은 열쇠가 있어야 열림 -->
+<meta name="robots" content="noindex,nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://bh-flow.jesoon0917-c48.workers.dev; form-action 'none'; base-uri 'none'" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="flow.css?v=1" />
+</head>
+<body>
+<header class="top">
+  <h1>블링하우스 유입경로</h1>
+  <nav id="tabs" aria-label="화면 고르기">
+    <button data-t="home">한눈에</button>
+    <button data-t="detail">자세한 경로</button>
+    <button data-t="log">방문 기록</button>
+    <button data-t="cost">광고비</button>
+    <button data-t="link">링크 만들기</button>
+  </nav>
+  <p id="state" role="status"></p>
+</header>
+<div id="filters" class="filters" hidden>
+  <div class="seg" id="period" role="group" aria-label="기간"></div>
+  <span id="custom" class="custom" hidden><input type="date" id="d1" aria-label="시작 날짜" /> ~ <input type="date" id="d2" aria-label="끝 날짜" /></span>
+  <div class="seg" id="page" role="group" aria-label="페이지"></div>
+  <button id="only" class="only" hidden></button>
+</div>
+<main id="main"></main>
+<div id="tip" class="tip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>자바스크립트를 켜야 볼 수 있습니다.</noscript>
+<script src="rules.js?v=1"></script>
+<script src="flow.js?v=1"></script>
+</body>
+</html>
