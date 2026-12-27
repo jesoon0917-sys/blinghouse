@@ -98,3 +98,5 @@ label input,label select{display:block;margin-top:4px;min-height:42px;padding:0 
   .card{padding:12px}.bars button{grid-template-columns:128px 1fr 38px;min-height:34px}.legend button{min-height:34px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.own{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--paper)}

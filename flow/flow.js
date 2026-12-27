@@ -48,6 +48,8 @@
       if (m[2]) o.act[m[3]] = 1; else o.pages[m[3]] = 1;
     });
     o.c = CH[c.c] ? c.c : 'site'; o.d = c.d; o.g = CH[o.c][0];
+    /* 대표 기기(bh_me=1 표시). 목록에는 '대표접속'으로 보이고 숫자에는 안 들어감 */
+    o.own = /[?&]bh_me=1(&|$)/.test(v.qs || '');
     o.ask = o.act.tel || o.act.sms || o.act.book ? 1 : 0;
     return o;
   }
@@ -59,14 +61,20 @@
     });
     job.then(function (j) {
       if (j.error) throw new Error(j.error);
-      all = j.visits.map(prep); costs = j.costs; first = j.first; more = j.more; at = Date.now(); err = '';
-      /* 이 화면을 여는 기기는 대표 것이므로 처음 한 번 방문 세기에서 뺌 */
+      all = j.visits.map(prep); mark(); costs = j.costs; first = j.first; more = j.more; at = Date.now(); err = '';
+      /* 이 화면을 여는 기기는 대표 것이므로 처음 한 번 대표 기기로 정함 */
       try { if (!DEMO && localStorage.getItem('bh_me') === null) localStorage.setItem('bh_me', '1'); } catch (e) {}
     }).catch(function (e) { err = e.message === 'key' ? 'key' : '기록을 불러오지 못했어요. 인터넷을 확인하고 새로 고침을 눌러 주세요.'; })
       .then(function () { busy = false; if (!quiet || !document.activeElement || !/INPUT|SELECT/.test(document.activeElement.tagName)) draw(); else state(); });
   }
-  function pick(a, b) {
-    return all.filter(function (v) { return v.at >= a && v.at < b && (!st.page || v.pages[st.page]) && (!st.ch || v.c === st.ch) && (!st.grp || v.g === st.grp); });
+  /* 같은 기기 번호로 들어온 지난 방문도 대표접속으로. 이 기기가 대표 기기면 이 기기 번호도 */
+  function mark() {
+    var u = {}; all.forEach(function (v) { if (v.own) u[v.uid] = 1; });
+    try { if (!DEMO && localStorage.getItem('bh_me') === '1' && localStorage.getItem('bh_uid')) u[localStorage.getItem('bh_uid')] = 1; } catch (e) {}
+    all.forEach(function (v) { if (u[v.uid]) v.own = true; });
+  }
+  function pick(a, b, own) {
+    return all.filter(function (v) { return (own || !v.own) && v.at >= a && v.at < b && (!st.page || v.pages[st.page]) && (!st.ch || v.c === st.ch) && (!st.grp || v.g === st.grp); });
   }
   var val = function (list) { return st.metric === 'n' ? list.length : list.filter(function (v) { return v.ask; }).length; };
   function group(list, f) { var o = {}; list.forEach(function (v) { var x = f(v); (o[x] = o[x] || []).push(v); }); return o; }
@@ -176,12 +184,12 @@
   /* ── 방문 기록 ── */
   var shown = 100;
   function log(m) {
-    var r = range(), list = pick(r.a, r.b);
+    var r = range(), list = pick(r.a, r.b, true), own = list.filter(function (v) { return v.own; }).length;
     var device = function (ua) { return /iPhone|iPad/.test(ua) ? '아이폰' : /Android/.test(ua) ? '안드로이드' : /Windows|Macintosh|Linux/.test(ua) ? 'PC' : '-'; };
-    m.innerHTML = '<section class="card"><h2>방문 한 건씩 보기<small>최근 순</small></h2><p class="note">고객 이름과 연락처는 기록하지 않아요. "다시 옴"은 같은 기기로 전에도 들어온 방문이에요.</p>' + (list.length ? '<div class="scroll"><table><thead><tr><th class="l">시각</th><th class="l">경로</th><th class="l">광고 이름·검색어·앱</th><th class="l">본 순서</th><th class="l">누른 것</th><th>머문 시간</th><th class="l">기기</th></tr></thead><tbody>'
+    m.innerHTML = '<section class="card"><h2>방문 한 건씩 보기<small>최근 순</small></h2><p class="note">고객 이름과 연락처는 기록하지 않아요. "다시 옴"은 같은 기기로 전에도 들어온 방문이에요.' + (own ? ' 대표접속 ' + own + '건은 여기에만 보이고 방문과 문의 숫자에는 넣지 않아요.' : '') + '</p>' + (list.length ? '<div class="scroll"><table><thead><tr><th class="l">시각</th><th class="l">경로</th><th class="l">광고 이름·검색어·앱</th><th class="l">본 순서</th><th class="l">누른 것</th><th>머문 시간</th><th class="l">기기</th></tr></thead><tbody>'
       + list.slice(0, shown).map(function (v) {
         var d = kst(v.at), seen = [], acts = {}; v.steps.forEach(function (s) { if (s[2]) acts[s[1]] = 1; else if (seen[seen.length - 1] !== s[1]) seen.push(s[1]); });
-        return '<tr><td class="l">' + md(v.at) + ' (' + WD[d.getUTCDay()] + ') ' + two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()) + '</td><td class="l">' + chan(v.c) + '</td><td class="l wrap">' + (esc(v.d) || '<span class="sub">-</span>') + '</td><td class="l wrap">' + seen.join(' › ') + '</td><td class="l">' + (Object.keys(acts).map(function (a) { return '<span class="tag">' + a + '</span>'; }).join('') || '<span class="sub">-</span>') + '</td><td>' + span(v.ms) + '</td><td class="l">' + device(v.ua) + (v.again ? ' <span class="sub">다시 옴</span>' : '') + '</td></tr>';
+        return '<tr><td class="l">' + md(v.at) + ' (' + WD[d.getUTCDay()] + ') ' + two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()) + '</td><td class="l">' + (v.own ? '<b class="own">대표접속</b>' : chan(v.c)) + '</td><td class="l wrap">' + (v.own ? '<span class="sub">' + esc(CH[v.c][1] + (v.d ? ' · ' + v.d : '')) + '</span>' : esc(v.d) || '<span class="sub">-</span>') + '</td><td class="l wrap">' + seen.join(' › ') + '</td><td class="l">' + (Object.keys(acts).map(function (a) { return '<span class="tag">' + a + '</span>'; }).join('') || '<span class="sub">-</span>') + '</td><td>' + span(v.ms) + '</td><td class="l">' + device(v.ua) + (v.again ? ' <span class="sub">다시 옴</span>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>' + (list.length > shown ? '<p class="empty"><button class="btn l" id="moreLog">' + (list.length - shown) + '건 더 보기</button></p>' : '') : none(list)) + '</section>';
   }
 
@@ -208,7 +216,7 @@
     var me = false; try { me = localStorage.getItem('bh_me') === '1'; } catch (e) {}
     m.innerHTML = '<div class="stack"><section class="card"><h2>표시가 붙은 링크 만들기</h2><p class="note">링크를 올릴 곳을 고르면 주소가 나와요. 이 주소로 들어온 방문은 어디서 왔는지 정확히 나뉘어요. 광고는 광고마다 이름을 다르게 적어 주세요.</p><form id="linkForm"><label>올릴 곳<select name="ch">'
       + Object.keys(CH).filter(function (c) { return CH[c][2]; }).map(function (c) { return '<option value="' + c + '"' + (c === lk.ch ? ' selected' : '') + '>' + CH[c][1] + '</option>'; }).join('') + '</select></label><label>열릴 페이지<select name="page">' + Object.keys(PAGES).map(function (p) { return '<option value="' + p + '"' + (p === lk.page ? ' selected' : '') + '>' + PAGES[p] + '</option>'; }).join('') + '</select></label><label>이름 (안 적어도 됨)<input name="name" maxlength="40" value="' + esc(lk.name) + '" placeholder="예: 세탁기영상"></label></form><div class="out"><code id="url"></code><button class="btn" data-copy="url">복사</button></div><p class="note" id="where"></p></section>'
-      + '<section class="card"><h2>곳마다 쓸 주소</h2><div class="scroll"><table><tbody>' + Object.keys(CH).filter(function (c) { return CH[c][2]; }).map(function (c) { return '<tr><td class="l">' + chan(c) + '</td><td class="l wrap sub">' + CH[c][2] + '</td><td class="l">https://blinghouse.kr/?f=' + c + '</td><td><button class="btn s l" data-copy="https://blinghouse.kr/?f=' + c + '">복사</button></td></tr>'; }).join('') + '</tbody></table></div><label class="chk"><input type="checkbox" id="me"' + (me ? ' checked' : '') + '> 이 기기로 들어간 방문은 세지 않기 (시험해 볼 때만 끄세요)</label></section></div>';
+      + '<section class="card"><h2>곳마다 쓸 주소</h2><div class="scroll"><table><tbody>' + Object.keys(CH).filter(function (c) { return CH[c][2]; }).map(function (c) { return '<tr><td class="l">' + chan(c) + '</td><td class="l wrap sub">' + CH[c][2] + '</td><td class="l">https://blinghouse.kr/?f=' + c + '</td><td><button class="btn s l" data-copy="https://blinghouse.kr/?f=' + c + '">복사</button></td></tr>'; }).join('') + '</tbody></table></div><label class="chk"><input type="checkbox" id="me"' + (me ? ' checked' : '') + '> 이 기기는 대표접속으로 표시하고 숫자에서 빼기 (시험해 볼 때만 끄세요)</label></section></div>';
     showUrl();
   }
   function showUrl() { $('url').textContent = url(); $('where').textContent = CH[lk.ch][2] + ' 넣으세요.'; }
@@ -260,7 +268,7 @@
   document.addEventListener('input', function (e) { var f = e.target.form; if (f && f.id === 'linkForm') { lk = { ch: f.ch.value, page: f.page.value, name: f.name.value }; showUrl(); } });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'd1' || e.target.id === 'd2') load();
-    if (e.target.id === 'me') { try { localStorage.setItem('bh_me', e.target.checked ? '1' : '0'); } catch (x) {} toast(e.target.checked ? '이 기기는 세지 않아요' : '이 기기도 세어요. 시험이 끝나면 다시 켜 주세요'); }
+    if (e.target.id === 'me') { try { localStorage.setItem('bh_me', e.target.checked ? '1' : '0'); } catch (x) {} toast(e.target.checked ? '이 기기는 대표접속으로 표시해요' : '이 기기도 세어요. 시험이 끝나면 다시 켜 주세요'); }
   });
   document.addEventListener('submit', function (e) {
     e.preventDefault(); var f = e.target, v = new FormData(f);

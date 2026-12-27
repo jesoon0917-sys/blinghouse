@@ -3,7 +3,7 @@
 (function (w, d) {
   try {
     if (w.karrotPixel || location.hostname !== 'blinghouse.kr' || navigator.webdriver) return;
-    if (localStorage.getItem('bh_me') === '1') return; /* 대표 기기는 세지 않음 */
+    if (/^[12]$/.test(localStorage.getItem('bh_me'))) return; /* 대표 기기와 클로드 전용 크롬은 세지 않음 */
     var k = { stub: true, queue: [] };
     k.init = function () { k.queue.push(['init', arguments, Date.now()]); };
     k.track = function () { k.queue.push(['track', arguments, Date.now()]); };
