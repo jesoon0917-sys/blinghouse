@@ -100,3 +100,5 @@ label input,label select{display:block;margin-top:4px;min-height:42px;padding:0 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .own{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--paper)}
+.help{margin:12px 20px 0;padding:12px 16px;border-radius:12px;background:var(--on);color:var(--onink);font-weight:600}
+.big #install{width:100%;order:-1;min-height:56px;font-size:18px}

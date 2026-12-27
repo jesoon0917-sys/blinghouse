@@ -1,0 +1,16 @@
+{
+  "name": "블링하우스 유입경로",
+  "short_name": "유입경로",
+  "id": "/flow/",
+  "start_url": "/flow/",
+  "scope": "/flow/",
+  "display": "standalone",
+  "lang": "ko",
+  "background_color": "#ffffff",
+  "theme_color": "#f1f4f9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
