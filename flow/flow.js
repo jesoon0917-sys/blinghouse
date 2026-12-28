@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var API = 'https://bh-flow.jesoon0917-c48.workers.dev', R = window.FlowRules, CH = R.CH, HOUR = 3600000, DAY = 24 * HOUR, KST = 9 * HOUR;
-  var PAGES = { main: '메인', movein: '입주청소', care: '가전케어', stairs: '계단청소', date: '날짜 예약', reserve: '예약 안내' };
+  var PAGES = { main: '메인', movein: '입주청소', care: '가전케어', stairs: '계단청소', date: '날짜 예약', reserve: '예약 안내', price: '요금 안내', faq: '자주 묻는 질문', about: '대표 소개' };
   var ACT = { tel: '전화', sms: '문자', book: '예약신청', chat: 'AI 상담', calc: '견적 계산' };
   var WD = '일월화수목금토';
   var GN = {}; R.GROUPS.forEach(function (g) { GN[g[0]] = g[1]; });
