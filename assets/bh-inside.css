@@ -1,0 +1,31 @@
+/* 요금표 속 보기: 제품별 입체 그림 2개 (2026-12-27) */
+.bi-go{display:flex;align-items:center;gap:12px;width:100%;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.bi-go img{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover;background:#0b2748}
+.bi-go span{min-width:0}
+.bi-go small{display:block;margin-top:1px;font-size:13px;font-weight:600;color:#0064e0;white-space:nowrap}
+.bi-go:hover small{text-decoration:underline}
+.bi{grid-column:1/-1;min-width:0;scroll-margin-top:120px}
+.bi-h{font-size:clamp(23px,2.3vw,30px);font-weight:800;line-height:1.3;letter-spacing:-.03em}
+.bi-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 16px}
+.bi-tabs button{min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.02em;cursor:pointer}
+.bi-tabs button[aria-selected=true]{background:#0b2748;border-color:#0b2748;color:#fff}
+.bi-go:focus-visible,.bi-tabs button:focus-visible,.bi-row:focus-visible{outline:3px solid #0064e0;outline-offset:2px}
+.bi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bi-p[hidden]{display:none}
+.bi-row figure{margin:0;min-width:0}
+.bi-row video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:16px;background:#0b2748}
+.bi-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:14px;font-size:16px;color:var(--sub)}
+.bi-f b{color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:860px){
+.bi{scroll-margin-top:112px}
+.bi-tabs{gap:6px;margin:14px 0 12px}
+.bi-tabs button{min-height:50px;padding:6px 2px;font-size:15px;border-radius:10px}
+.bi-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bi-row::-webkit-scrollbar{display:none}
+.bi-row figure{flex:0 0 93%;scroll-snap-align:start}
+.bi-row figure:last-child{scroll-snap-align:end}
+.bi-row video{border-radius:14px}
+.bi-f{margin-top:10px;font-size:15px}
+.bi-go{gap:9px;padding:5px 0}.bi-go img{width:38px;height:38px;border-radius:9px}
+}
+.bi-n{white-space:nowrap;margin-right:8px}
