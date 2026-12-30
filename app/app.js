@@ -173,7 +173,8 @@
     $('count').textContent = a.length ? a.join(', ') + ' (' + mb(size) + ')' : '';
     $('grid').classList.toggle('empty', !items.length); $('hint').textContent = '';
   }
-  ['media', 'pdf'].forEach(function (id) { $(id).onchange = function () { addFiles(this.files); this.value = ''; }; });
+  // 안드로이드 사진 고르기 창은 한 번에 100개까지만 골라진다. many는 PDF도 받는다고 적어 두어 개수 제한이 없는 파일 고르기 창이 열리게 한다
+  ['media', 'many', 'pdf'].forEach(function (id) { $(id).onchange = function () { var n = this.files.length; addFiles(this.files); this.value = ''; $('more').hidden = id !== 'media' || n < 100; }; });
 
   // 올리기
   function xhrPut(url, blob, range, onp) {
@@ -216,13 +217,15 @@
   // 올릴 자리를 40개씩 한꺼번에 만든다. 하나씩 만들면 사진마다 2초씩 더 걸린다
   function seats(q) {
     var need = q.filter(function (it) { return !it.up; });
-    for (var i = 0; i < need.length; i += 40) (function (part) {
-      var got = again(function () {
+    // 수백 개여도 저장소가 거절하지 않게, 묶음을 네 줄로 나눠 차례로 부탁한다
+    var lanes = [0, 0, 0, 0].map(function () { return Promise.resolve(); });
+    for (var i = 0; i < need.length; i += 40) (function (part, l) {
+      var got = lanes[l].then(function () { return again(function () {
         return call('sessions', { folder: site.id, files: part.map(function (it) { return { name: it.name, size: it.file.size, mime: it.mime, time: it.file.lastModified }; }) });
-      });
-      got.catch(function () {});
+      }); });
+      lanes[l] = got.catch(function () {});
       part.forEach(function (it, n) { it.seat = got.then(function (r) { return r.urls[n]; }); it.seat.catch(function () {}); });
-    })(need.slice(i, i + 40));
+    })(need.slice(i, i + 40), i / 40 % 4);
   }
   async function sendOne(it) {
     var pos = 0;

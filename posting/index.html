@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="/favicon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=18">
+<link rel="stylesheet" href="app.css?v=19">
 </head>
 <body>
 <header><img src="/favicon-192.png" alt="" width="32" height="32"><b>블링 포스팅</b><span class="top" id="top" hidden><button type="button" id="box">폴더</button><button type="button" id="reset">초기화</button></span></header>
@@ -49,7 +49,9 @@
   <div class="grid" id="grid">
     <label class="add" id="add"><input id="media" type="file" accept="image/*,video/*" multiple><b>+</b><span>사진, 영상 고르기</span></label>
   </div>
+  <label class="line many"><input id="many" type="file" accept="image/*,video/*,application/pdf" multiple>100개 넘게 한 번에 고르기</label>
   <p id="count" class="sub"></p>
+  <p id="more" class="sub" role="status" hidden>휴대폰 사진첩은 한 번에 100개까지만 골라집니다. 더 있으면 위의 + 를 다시 눌러 이어서 고르세요. 고른 것은 그대로 남습니다.</p>
   <details><summary>메모, PDF 추가</summary>
     <label class="f">메모<textarea id="memo" rows="3" maxlength="2000" placeholder="글에 꼭 넣을 내용"></textarea></label>
     <label class="line"><input id="pdf" type="file" accept="application/pdf" multiple>PDF 고르기</label>
@@ -133,6 +135,6 @@
   <h1>아직 연결되지 않은 휴대폰입니다</h1>
   <p class="sub">받으신 연결 주소를 이 휴대폰에서 한 번 열어 주세요.</p>
 </main>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
