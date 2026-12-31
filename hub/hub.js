@@ -139,7 +139,7 @@
   var pick = null;   // 고른 날. 없으면 앞으로 전부
   function dayRow(e) {
     var b = el('button', { type: 'button', className: 'ev', onclick: function () { eventSheet(e); } }, el('time', { textContent: e.allDay ? '종일' : clock(startOf(e)) }),
-      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.source, e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e));
+      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.source, picsOf(e).length ? '사진 ' + picsOf(e).length : '', e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e));
     b.style.setProperty('--c', e.color); return b;
   }
   function dots(e) { return e.sms.length ? all('span', { className: 'dots' }, [6, 1, 2, 3, 4].map(function (n) { var m = e.sms.filter(function (x) { return x.n === n && !x.who; })[0]; return m && n < 5 ? el('i', { className: 'd-' + m.c, title: STAGE[n] + ' ' + m.t, textContent: m.c === 'ok' || m.c === 'wait' ? '✓' : n }) : null; })) : null; }
@@ -169,9 +169,57 @@
       all('div', { className: 'calls' }, e.people.map(function (p) { return el('a', { className: 'btn', href: 'tel:' + p.phone, textContent: '전화 ' + (p.name || '고객') + ' ' + phone(p.phone) }); }).concat(
         e.people.length ? el('button', { type: 'button', className: 'ghost', textContent: '이 고객에게 문자', onclick: function () { who = e.id; sheet.close(); go('sms'); } }) : null,
         e.place ? el('a', { className: 'btn', href: mapUrl(e.place), target: '_blank', rel: 'noopener', textContent: '지도에서 보기' }) : null)),
-      e.desc ? el('p', { className: 'body', textContent: e.desc }) : null,
+      photos(e),
+      e.desc ? callable(e.desc) : null,
       e.sms.length ? all('div', { className: 'smsl' }, [el('h2', { textContent: '문자' })].concat(e.sms.map(function (m) { return smsRow({ e: e, m: m }, true); }))) : null,
       e.url ? el('a', { className: 'btn', href: e.url, target: '_blank', rel: 'noopener', textContent: '구글 캘린더에서 열기' }) : null]);
+  }
+
+  // 일정 내용에 적힌 전화번호도 누르면 바로 통화 앱이 열린다
+  function callable(text) {
+    return all('p', { className: 'body' }, text.split(/(01[016789][-. ]?\d{3,4}[-. ]?\d{4})/).map(function (x, i) { return i % 2 ? el('a', { href: 'tel:' + x.replace(/\D/g, ''), textContent: x }) : x; }));
+  }
+  /* 고객이 보낸 사진: 파일은 드라이브의 상황판 폴더에, 어느 예약 것인지는 config/pic-<일정>에 둔다 */
+  function picsOf(e) { var n = conf('pic-' + e.id).files || []; return n.filter(function (id) { return D.data.media[id]; }); }
+  function photos(e) {
+    var L = picsOf(e), note = el('p', { className: 'sub say1', role: 'status' }), sure = false;
+    if (!D.data || !/^[\w-]{1,70}$/.test(e.id) || (!e.people.length && !L.length)) return null;
+    var input = el('input', { type: 'file', accept: 'image/*', multiple: true, onchange: function () { addPics(e, Array.from(input.files), note, label); } }), label = el('label', { className: 'addpic' }, input, L.length ? '사진 더 넣기' : '고객 사진 넣기');
+    return all('div', { className: 'cust' }, [L.length ? el('h2', { textContent: '고객 사진 ' + L.length }) : null,
+      L.length ? all('div', { className: 'shelf' }, L.map(function (id, i) { var m = D.data.media[id]; return el('button', { type: 'button', className: 'ph', ariaLabel: '고객 사진 ' + (i + 1) + ' 크게 보기', onclick: function () { D.open({ m: m, name: '고객 사진 ' + (i + 1) }); } }, D.pic(m)); })) : null,
+      label, L.length ? el('button', { type: 'button', className: 'link1', textContent: '마지막 사진 빼기', onclick: function () {
+        if (!sure) { sure = true; this.textContent = '한 번 더 누르면 뺍니다'; return; }
+        this.disabled = true; keepPics(e, L.slice(0, -1), []).then(function () { eventSheet(e); }, function (x) { note.textContent = '빼지 못했습니다. (' + x.message + ')'; });
+      } }) : null, note]);
+  }
+  async function keepPics(e, ids, docs) {
+    var d = { files: ids };
+    await B.again(function () { return B.call('boardPut', { docs: docs.concat({ p: 'config/pic-' + e.id, d: d }) }); });
+    docs.forEach(function (x) { D.data.media[x.p.slice(6)] = x.d; }); D.data.config['pic-' + e.id] = d;
+  }
+  // 휴대폰 사진은 커서 긴 쪽을 1600으로 줄여 올린다
+  async function small(f) {
+    try {
+      var b = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = el('canvas', { width: Math.round(b.width * k), height: Math.round(b.height * k) });
+      c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+      return await new Promise(function (ok, no) { c.toBlob(function (x) { if (x) ok(x); else no(); }, 'image/jpeg', 0.85); });
+    } catch (x) { return f; }
+  }
+  async function addPics(e, files, note, label) {
+    if (!files.length) return;
+    label.hidden = true; var docs = [], failed = '';
+    for (var i = 0; i < files.length; i++) {
+      note.textContent = '사진 넣는 중 ' + (i + 1) + ' / ' + files.length + ', 화면을 켜 두세요.';
+      try {
+        var b = await small(files[i]), id = 'ph-' + Date.now().toString(36) + '-' + i + Math.random().toString(36).slice(2, 8), mime = b.type || 'image/jpeg', name = id + '.jpg';
+        var url = (await B.again(function () { return B.call('boardSeat', { name: name, size: b.size, mime: mime }); })).url;
+        var r = await fetch(url, { method: 'PUT', body: b }), j = await r.json(); if (!j.id) throw new Error(r.status);
+        docs.push({ p: 'media/' + id, d: { f: j.id, n: name, size: b.size, mime: mime } });
+      } catch (x) { failed = x.message; }
+    }
+    try { if (docs.length) await keepPics(e, picsOf(e).concat(docs.map(function (x) { return x.p.slice(6); })), docs); } catch (x) { failed = x.message; docs = []; }
+    if (docs.length && sheet.open && sheet.contains(note)) { eventSheet(e); note = sheet.querySelector('.cust .say1'); }
+    if (failed && note) { note.textContent = (files.length - docs.length) + '장을 넣지 못했습니다. 다시 골라 주세요. (' + failed + ')'; label.hidden = false; }
   }
 
   /* 예정 문자 */

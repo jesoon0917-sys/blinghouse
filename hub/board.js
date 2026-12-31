@@ -224,7 +224,7 @@
   window.BlingBoard = {
     el: el, all: all, when: when, tile: tile, ask1: ask1, pic: pic, bar: bar, COLOR: COLOR, STEP: STEP, CATS: CATS,
     get data() { return data; }, get flow() { return flow; }, get note() { return note; },
-    areas: areas, items: items, needs: needs, gone: gone, catOf: catOf, mark: mark,
+    areas: areas, items: items, needs: needs, gone: gone, catOf: catOf, mark: mark, open: open,
     draw: function () { if (film.open) film.close(); drawn = ''; draw(); }, refresh: function () { return Promise.all([load(true), visits()]); }
   };
   if (data) setup();
