@@ -65,7 +65,9 @@
     var out = [];
     events().forEach(function (e) {
       if (endOf(e) < Date.now()) return;
-      e.sms.forEach(function (m) { if (m.c === 'plan' || m.hand) out.push({ e: e, m: m }); });
+      // 확정 문자가 이미 나간 분에게 신청 확인이나 입금 안내를 다시 보내라고 하지 않는다
+      function sure(m) { return m.n !== 6 && m.n !== 1 ? false : e.sms.some(function (x) { return x.n === 2 && x.who === m.who && (x.c === 'ok' || x.c === 'wait'); }); }
+      e.sms.forEach(function (m) { if ((m.c === 'plan' || m.hand) && !sure(m)) out.push({ e: e, m: m }); });
     });
     return out;
   }
