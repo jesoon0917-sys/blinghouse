@@ -159,7 +159,7 @@
   var pick = null;   // 고른 날. 없으면 앞으로 전부
   function dayRow(e) {
     var b = el('button', { type: 'button', className: 'ev', onclick: function () { eventSheet(e); } }, el('time', { textContent: e.allDay ? '종일' : clock(startOf(e)) }),
-      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.source, picsOf(e).length ? '사진 ' + picsOf(e).length : '', e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e));
+      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.kind === '취소' ? '취소됨' : '', e.source, picsOf(e).length ? '사진 ' + picsOf(e).length : '', e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e));
     b.style.setProperty('--c', e.color); return b;
   }
   function dots(e) { return e.sms.length ? all('span', { className: 'dots' }, [6, 1, 2, 3, 4].map(function (n) { var m = e.sms.filter(function (x) { return x.n === n && !x.who; })[0]; return m && n < 5 ? el('i', { className: 'd-' + m.c, title: STAGE[n] + ' ' + m.t, textContent: m.c === 'ok' || m.c === 'wait' ? '✓' : n }) : null; })) : null; }
