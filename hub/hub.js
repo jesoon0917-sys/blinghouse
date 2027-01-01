@@ -155,11 +155,45 @@
       all('div', { className: 'balls' }, BALLS.map(ball)));
   }
 
+  /* 접수한 곳과 작업 종류 아이콘. 일정에 적힌 글에서만 읽고, 안 적힌 것은 지어내지 않는다 */
+  var M = {
+    bubble: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/>',
+    carrot: '<path d="M5 19.500c0-5 3-10 7-11.500 2 .5 3.500 2 4 4-1.500 4-6 7.500-11 7.500zM14 9.500c0-2.500 1-4.500 3-5.500M14.500 10c2-1.500 4-2 5.500-1.500M9 13.500l1.800 1.500"/>',
+    web: P.web, naver: '<path d="M7.500 18V6l9 12V6"/>', search: '<path d="M5 6l3 12 4-10 4 10 3-12"/>',
+    top: '<rect x="5" y="3.500" width="14" height="17" rx="2.500"/><path d="M5 9h14"/><ellipse cx="12" cy="6.300" rx="3.500" ry="1"/><path d="M9 14.500c1-1 2-1 3 0s2 1 3 0"/>',
+    drum: '<rect x="4.500" y="3.500" width="15" height="17" rx="2.500"/><circle cx="12" cy="13.500" r="4.300"/><path d="M7.500 6.500h2M14.500 6.500h2"/>',
+    dry: '<path d="M12 3.500v2.500M12 18v2.500M3.500 12H6M18 12h2.500M6 6l1.700 1.700M16.300 16.300L18 18M18 6l-1.700 1.700M7.700 16.300L6 18"/><circle cx="12" cy="12" r="3.500"/>',
+    air: '<rect x="3.500" y="5" width="17" height="7" rx="2"/><path d="M6.500 9.500h11M8 15v2.500M12 15v4M16 15v2.500"/>',
+    house: P.room, big: '<path d="M4 20.500h16M6 20.500V5.500l7-2v17M13 9h5v11.500M8.800 8.500h1.500M8.800 12h1.500M8.800 15.500h1.500M15.500 12.500v0M15.500 16v0"/>',
+    stairs: '<path d="M4 18.500h5v-4h5v-4h6v8z"/>', high: '<path d="M3.500 20.500v-3.500h3.400v-3.400h3.400v-3.400h3.400V6.800h3.400V3.500h3.400v17z"/>', tool: '<path d="M7 20.500V11l2-3h6l2 3v9.500zM10 8V4h5M15 4l3 1.500"/>'
+  };
+  var FROM = [[/숨고/, '숨고', 'bubble', '#6d3df2'], [/당근/, '당근', 'carrot', '#c65200'], [/톡톡/, '톡톡', 'bubble', '#0a9d4e'], [/카카오/, '카카오', 'bubble', '#8a6400'], [/네이버/, '네이버', 'naver', '#0a9d4e'], [/홈페이지/, '홈페이지', 'web', '#1769e0']];
+  function marks(e) {
+    if (e.kind === '알림' || e.kind === '개인') return null;
+    var out = [], src = e.source || '', text = [e.work, e.title].join(' '), m;
+    var f = FROM.filter(function (x) { return x[0].test(src); })[0]; if (f) out.push(f.slice(1)); else if (src) out.push([src.slice(0, 8), 'bubble', '#51607d']);
+    var desc = e.desc.split('\n').filter(function (l) { return !/주소|희망|연락처|금액|총액|메모/.test(l); }).join(' ');
+    if (e.svc === '계단' || /계단\s*청소/.test(text)) {
+      m = (text + ' ' + desc).match(/(\d{1,2})\s*층/);
+      out.push(!m ? ['계단청소', 'stairs', '#5b6b88'] : +m[1] >= 5 ? ['계단 ' + m[1] + '층', 'high', '#c81e1e'] : ['계단 ' + m[1] + '층', 'stairs', '#a06000']);
+    } else if (e.svc === '입주' || /입주\s*청소|이사\s*청소/.test(text)) {
+      m = (desc.match(/분양\s*(\d{1,3}(?:\.\d+)?)\s*평/) || (text + ' ' + desc).match(/(\d{1,3}(?:\.\d+)?)\s*평/));
+      out.push(!m ? ['입주청소', 'house', '#5b6b88'] : +m[1] > 20 ? ['입주 ' + m[1] + '평', 'big', '#b0125b'] : ['입주 ' + m[1] + '평', 'house', '#0b7f86']);
+    } else {
+      [[/통돌이/, '통돌이', 'top', '#0079b8'], [/드럼/, '드럼', 'drum', '#3a3fc4'], [/빌트인/, '빌트인', 'drum', '#3a3fc4'], [/건조기/, '건조기', 'dry', '#d63a10'], [/에어컨/, '에어컨', 'air', '#0c7a6b']].forEach(function (x) { if (x[0].test(text)) out.push(x.slice(1)); });
+      if (!out.some(function (x) { return /top|drum|dry|air/.test(x[1]); }) && e.svc === '가전') out.push(['가전', 'tool', '#5b6b88']);
+    }
+    return out.length ? all('span', { className: 'marks' }, out.map(function (x) {
+      var i = el('i'), b = el('b', {}, i, x[0]); i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + M[x[1]] + '</svg>'; b.style.setProperty('--m', x[2]); return b;
+    })) : null;
+  }
+
   /* 스케줄 */
   var pick = null;   // 고른 날. 없으면 앞으로 전부
   function dayRow(e) {
+    var k0 = marks(e);
     var b = el('button', { type: 'button', className: 'ev', onclick: function () { eventSheet(e); } }, el('time', { textContent: e.allDay ? '종일' : clock(startOf(e)) }),
-      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.kind === '취소' ? '취소됨' : '', e.source, picsOf(e).length ? '사진 ' + picsOf(e).length : '', e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e));
+      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.kind === '취소' ? '취소됨' : '', k0 ? '' : e.source, picsOf(e).length ? '사진 ' + picsOf(e).length : '', e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e), k0);
     b.style.setProperty('--c', e.color); return b;
   }
   function dots(e) { return e.sms.length ? all('span', { className: 'dots' }, [6, 1, 2, 3, 4].map(function (n) { var m = e.sms.filter(function (x) { return x.n === n && !x.who; })[0]; return m && n < 5 ? el('i', { className: 'd-' + m.c, title: STAGE[n] + ' ' + m.t, textContent: m.c === 'ok' || m.c === 'wait' ? '✓' : n }) : null; })) : null; }
@@ -203,7 +237,7 @@
   function eventSheet(e) {
     var d = day0(startOf(e)), t = e.allDay ? '종일' : clock(startOf(e)) + ' ~ ' + clock(endOf(e));
     open((near(d) ? near(d) + ', ' : '') + md(d), [
-      el('p', { className: 'big', textContent: t }), el('p', { className: 'sub', textContent: e.title }),
+      el('p', { className: 'big', textContent: t }), marks(e), el('p', { className: 'sub', textContent: e.title }),
       all('div', { className: 'calls' }, e.people.map(function (p) { return el('a', { className: 'btn', href: 'tel:' + p.phone, textContent: '전화 ' + (p.name || '고객') + ' ' + phone(p.phone) }); }).concat(
         e.people.length ? el('button', { type: 'button', className: 'ghost', textContent: '이 고객에게 문자', onclick: function () { who = e.id; svc = e.svc === '입주' ? 'm' : 'g'; sheet.close(); go('sms'); } }) : null,
         e.place ? el('a', { className: 'btn', href: mapUrl(e.place), target: '_blank', rel: 'noopener', textContent: '지도에서 보기' }) : null)),

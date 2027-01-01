@@ -53,3 +53,5 @@ body.athome{background:linear-gradient(#eaf1ff,#f7f9fd 46%,#fff);background-atta
 .ft{display:grid;gap:8px}.ft .two{gap:8px}.ft button{font-size:16.5px;padding:17px 12px}.ft button:last-child{flex:1}.ft button.ghost:not(:last-child){flex:none;padding-inline:18px}.say1:empty{display:none}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.ball{transition:none}.ic.spin svg{animation:none}}
+/* 접수한 곳과 작업 종류 */
+.ev{flex-wrap:wrap}.marks{display:flex;flex-wrap:wrap;gap:6px 12px}.ev .marks{flex:1 0 100%}.marks b{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:750;color:var(--m);white-space:nowrap}.marks i{width:32px;height:32px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;flex:none}.marks svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
