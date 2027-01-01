@@ -22,7 +22,7 @@
   show(api && K ? 'home' : 'lock');
   $('grid').classList.add('empty');
 
-  function show(id) { ['home', 'hubview', 'board', 'pick', 'drive', 'send', 'sites', 'out', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); document.body.dataset.at = id; if (window.Hub) window.Hub.shown(id); }
+  function show(id) { ['home', 'hubview', 'board', 'pick', 'drive', 'send', 'sites', 'out', 'room', 'lock'].forEach(function (x) { $(x).hidden = x !== id; }); document.body.dataset.at = id; if (window.Hub) window.Hub.shown(id); }
   function sleep(s) { return new Promise(function (r) { setTimeout(r, s * 1000); }); }
   function mb(n) { return n >= 1e6 ? Math.round(n / 1e6) + 'MB' : Math.max(1, Math.round(n / 1e3)) + 'KB'; }
   function fail(msg, fatal) { var e = new Error(msg); e.fatal = fatal; return e; }

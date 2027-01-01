@@ -395,6 +395,26 @@
       group('그 밖', [link('Claude 대화', 'https://claude.ai/code/project/chan_01Da5UnVmMQX3pUGv2DmyJ5L'), link('문자 화면', NOTIFY + '/m'), link('구글 캘린더', 'https://calendar.google.com/'), el('button', { type: 'button', className: 'ghost', textContent: '올리던 것 초기화', onclick: function () { B.reset(); } })])];
   }
 
+  /* 방배치 프로그램: 누르면 바로 이 안에서 열린다. 프로그램 파일(room.txt, room.json)에는 실제 단지 배치가 없고,
+     그것은 연결된 휴대폰에서만 상황판 자료(config/room)로 받아 프로그램에 끼워 넣는다 */
+  var ROOM_V = 1, roomGot = null, roomTry = 0;
+  async function openRoom() {
+    var box = $('room'), n = ++roomTry; B.show('room');
+    box.replaceChildren(el('p', { className: 'sub', textContent: '여는 중입니다' }));
+    try {
+      if (!roomGot) roomGot = await Promise.all(['room.txt', 'room.json'].map(async function (f) { var r = await fetch(f + '?v=' + ROOM_V); if (!r.ok) throw new Error(f); return f === 'room.txt' ? r.text() : r.json(); }));
+      if (!conf('room').homes && !B.demo) await D.refresh();
+      var c = conf('room'), apts = JSON.parse(JSON.stringify(roomGot[1]));
+      JSON.parse(c.rows || '[]').forEach(function (r) { var l = ((apts[r[0]] || {})[r[1]] || {})[r[2]]; if (l && l[r[3]]) l[r[3]][2] = r[4]; });
+      if (n !== roomTry || at() !== 'room') return;
+      window.HubRoom = { homes: JSON.parse(c.homes || '[]'), apts: apts };
+      box.replaceChildren(el('iframe', { title: '방배치 프로그램', srcdoc: roomGot[0] }));
+    } catch (e) {
+      roomGot = null; if (n !== roomTry) return;
+      box.replaceChildren(el('p', { className: 'sub', textContent: '방배치 프로그램을 열지 못했습니다. 인터넷 연결을 확인한 뒤 오른쪽 위의 새로고침을 눌러 주세요.' }));
+    }
+  }
+
   /* 화면 이동. 휴대폰의 뒤로 가기가 그대로 통한다 */
   var DRAW = { plan: drawPlan, sms: drawSms, next: drawNext, doing: drawDoing, done: drawDone, flow: drawFlow, web: drawWeb, more: drawMore }, was = null;
   function at() { return location.hash.slice(1); }
@@ -407,13 +427,14 @@
     var h = at(), y = was === h ? scrollY : 0;
     document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
     if (h === 'media') { location.replace('#cat-video'); return; }
-    if (h === 'room') { location.replace('#cat-room'); return; }
+    if (was === 'room' && h !== 'room') $('room').replaceChildren();
     if (was !== h) { B.leave(); if (h !== 'plan') pick = null; if (!h) tab = 'now'; }
     was = h; $('barName').textContent = title(h);
     document.body.classList.toggle('athome', !h);
     if (!h) { B.show('home'); drawHome(); }
     else if (h === 'up') B.upload();
     else if (h === 'make') B.sites();
+    else if (h === 'room') openRoom();
     else if (DRAW[h]) { B.show('hubview'); draw(); }
     else { $('board').className = /^cat-/.test(h) ? 'cat' : ''; B.show('board'); D.draw(); }
     scrollTo(0, y); if (h === 'plan' && tab === 'past') loadOld(); if (!h || h === 'plan' || h === 'next' || h === 'sms') loadCal();
@@ -423,7 +444,7 @@
   function paint() { if (!at()) drawHome(); else if (DRAW[at()] && at() !== 'more' && !(document.activeElement && /SELECT|TEXTAREA|INPUT/.test(document.activeElement.tagName))) { var s = view.querySelector('.strip,.months'), l = s ? s.scrollLeft : 0; draw(); s = view.querySelector('.strip,.months'); if (s) s.scrollLeft = l; } }
   async function reload() {
     var b = document.querySelectorAll('.ic'); b.forEach(function (x) { x.classList.add('spin'); });
-    if (at() === 'make') B.sites(); else await Promise.all([D.refresh(), loadCal(true), at() === 'plan' && tab === 'past' ? loadOld(true) : null]);
+    if (at() === 'make') B.sites(); else if (at() === 'room') { await D.refresh(); await openRoom(); } else await Promise.all([D.refresh(), loadCal(true), at() === 'plan' && tab === 'past' ? loadOld(true) : null]);
     b.forEach(function (x) { x.classList.remove('spin'); }); document.querySelectorAll('.ic.spin').forEach(function (x) { x.classList.remove('spin'); });
   }
   window.Hub = { shown: function () {} };
