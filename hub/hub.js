@@ -193,7 +193,7 @@
   function dayRow(e) {
     var k0 = marks(e);
     var b = el('button', { type: 'button', className: 'ev', onclick: function () { eventSheet(e); } }, el('time', { textContent: e.allDay ? '종일' : clock(startOf(e)) }),
-      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.kind === '취소' ? '취소됨' : '', k0 ? '' : e.source, picsOf(e).length ? '사진 ' + picsOf(e).length : '', e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e), k0);
+      el('span', {}, el('strong', { textContent: e.short }), el('small', { textContent: [e.kind === '취소' ? '취소됨' : '', k0 ? '' : e.source, picsOf(e).length ? '사진 ' + picsOf(e).length : '', planOf(e) ? '평면도' : '', e.place].filter(Boolean).join(', ') || { 알림: '알림', 개인: '개인 일정' }[e.kind] || e.kind })), dots(e), k0);
     b.style.setProperty('--c', e.color); return b;
   }
   function dots(e) { return e.sms.length ? all('span', { className: 'dots' }, [6, 1, 2, 3, 4].map(function (n) { var m = e.sms.filter(function (x) { return x.n === n && !x.who; })[0]; return m && n < 5 ? el('i', { className: 'd-' + m.c, title: STAGE[n] + ' ' + m.t, textContent: m.c === 'ok' || m.c === 'wait' ? '✓' : n }) : null; })) : null; }
@@ -241,10 +241,25 @@
       all('div', { className: 'calls' }, e.people.map(function (p) { return el('a', { className: 'btn', href: 'tel:' + p.phone, textContent: '전화 ' + (p.name || '고객') + ' ' + phone(p.phone) }); }).concat(
         e.people.length ? el('button', { type: 'button', className: 'ghost', textContent: '이 고객에게 문자', onclick: function () { who = e.id; svc = e.svc === '입주' ? 'm' : 'g'; sheet.close(); go('sms'); } }) : null,
         e.place ? el('a', { className: 'btn', href: mapUrl(e.place), target: '_blank', rel: 'noopener', textContent: '지도에서 보기' }) : null)),
-      photos(e),
-      e.desc ? callable(e.desc) : null,
+      planView(e), photos(e),
+      e.desc ? callable(e.desc.replace(PLAN, '').trim()) : null,
       e.sms.length ? all('div', { className: 'smsl' }, [el('h2', { textContent: '문자' })].concat(e.sms.map(function (m) { return smsRow({ e: e, m: m }, true); }))) : null,
       e.url ? el('a', { className: 'btn', href: e.url, target: '_blank', rel: 'noopener', textContent: '구글 캘린더에서 열기' }) : null]);
+  }
+
+  /* 고객이 예약 페이지에서 고른 집 평면도. 일정 내용의 "평면도: 이름 / 방 이름들 / 글자" 줄을 읽어 그린다 */
+  var PLAN = /(?:^|\n)[^\S\n]*평면도:[^\S\n]*([^\n\/]*)\/([^\n\/]*)\/[^\S\n]*(P[A-Za-z]{10,})[^\S\n]*(?=\n|$)/;
+  function planOf(e) { var m = PLAN.exec(e.desc || ''); return m ? { name: m[1].trim(), names: m[2].trim(), code: m[3] } : null; }
+  function planView(e) {
+    var p = planOf(e); if (!p) return null;
+    var box = el('div', { className: 'planv' }, el('p', { className: 'sub', textContent: '평면도를 여는 중입니다' })), big = el('button', { type: 'button', className: 'ghost', textContent: '평면도 크게 보기', onclick: function () {
+      var on = box.classList.toggle('bigv'); big.textContent = on ? '작게 보기' : '평면도 크게 보기'; } });
+    roomFile('room.txt').then(function (t) {
+      window.HubRoom = { homes: [], apts: {} };
+      var v = JSON.stringify({ code: p.code, names: p.names }).replace(/</g, '\\u003c');
+      box.replaceChildren(el('iframe', { title: '고객이 고른 집 평면도', tabIndex: -1, srcdoc: t.replace('<script>', function () { return '<script>window.PLAN_VIEW=' + v + '</' + 'script><script>'; }) }));
+    }).catch(function () { box.replaceChildren(el('p', { className: 'sub', textContent: '평면도를 열지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.' })); });
+    return el('div', { className: 'cust' }, el('h2', { textContent: '고객이 고른 집 평면도' }), el('p', { className: 'sub', textContent: p.name }), box, big);
   }
 
   // 일정 내용에 적힌 전화번호도 누르면 바로 통화 앱이 열린다
@@ -431,12 +446,13 @@
 
   /* 방배치 프로그램: 누르면 바로 이 안에서 열린다. 프로그램 파일(room.txt, room.json)에는 실제 단지 배치가 없고,
      그것은 연결된 휴대폰에서만 상황판 자료(config/room)로 받아 프로그램에 끼워 넣는다 */
-  var ROOM_V = 4, roomGot = null, roomTry = 0;
+  var ROOM_V = 5, roomGot = null, roomTry = 0;
+  async function roomFile(f) { var r = await fetch(f + '?v=' + ROOM_V); if (!r.ok) throw new Error(f); return f === 'room.txt' ? r.text() : r.json(); }
   async function openRoom() {
     var box = $('room'), n = ++roomTry; B.show('room');
     box.replaceChildren(el('p', { className: 'sub', textContent: '여는 중입니다' }));
     try {
-      if (!roomGot) roomGot = await Promise.all(['room.txt', 'room.json'].map(async function (f) { var r = await fetch(f + '?v=' + ROOM_V); if (!r.ok) throw new Error(f); return f === 'room.txt' ? r.text() : r.json(); }));
+      if (!roomGot) roomGot = await Promise.all(['room.txt', 'room.json'].map(roomFile));
       if (!conf('room').homes && !B.demo) await D.refresh();
       var c = conf('room'), apts = JSON.parse(JSON.stringify(roomGot[1]));
       JSON.parse(c.rows || '[]').forEach(function (r) { var l = ((apts[r[0]] || {})[r[1]] || {})[r[2]]; if (l && l[r[3]]) l[r[3]][2] = r[4]; });
