@@ -431,7 +431,7 @@
 
   /* 방배치 프로그램: 누르면 바로 이 안에서 열린다. 프로그램 파일(room.txt, room.json)에는 실제 단지 배치가 없고,
      그것은 연결된 휴대폰에서만 상황판 자료(config/room)로 받아 프로그램에 끼워 넣는다 */
-  var ROOM_V = 1, roomGot = null, roomTry = 0;
+  var ROOM_V = 2, roomGot = null, roomTry = 0;
   async function openRoom() {
     var box = $('room'), n = ++roomTry; B.show('room');
     box.replaceChildren(el('p', { className: 'sub', textContent: '여는 중입니다' }));
