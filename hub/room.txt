@@ -67,7 +67,7 @@ main{grid-area:board;position:relative;background:var(--board);overflow:hidden}
 .tools button{background:#fff;color:#10262c;border:0;padding:0 11px}
 .tools button:disabled{opacity:.6}
 #lockbar{position:absolute;z-index:3;left:12px;bottom:10px;display:flex;background:#fff;border-radius:8px;padding:3px;box-shadow:0 2px 10px #0006}#lockbar button{display:flex;align-items:center;gap:6px;min-height:44px;border:0;border-radius:6px;background:none;color:#4a5f66;padding:0 14px;font-weight:700}#lockbar button[aria-pressed=true]{background:#10262c;color:#fff}#lockbar #unlock[aria-pressed=true]{background:#1d6b3a}#lockbar svg{width:18px;height:18px}#lockbar button:focus-visible{outline:3px solid #e8431f}
-#acover{display:none}.locked #acover{display:grid;gap:10px;justify-items:center;text-align:center;padding:28px 20px}#acover b{font-size:20px}#acover p{margin:0;color:var(--dim)}#acover button{background:#1d6b3a;border-color:#1d6b3a;color:#fff;font-weight:700;padding:0 20px;min-height:50px}.locked aside>:not(#acover){display:none}.locked #board{cursor:default}.locked #undos{display:none}
+.view #board{touch-action:pan-y}.view.near #board{touch-action:none}#acover{display:none}.locked #acover{display:grid;gap:10px;justify-items:center;text-align:center;padding:28px 20px}#acover b{font-size:20px}#acover p{margin:0;color:var(--dim)}#acover button{background:#1d6b3a;border-color:#1d6b3a;color:#fff;font-weight:700;padding:0 20px;min-height:50px}.locked aside>:not(#acover){display:none}.locked #board{cursor:default}.locked #undos{display:none}
 main{display:flex;flex-direction:column}#stage{position:relative;flex:1;min-height:0;overflow:hidden}
 #hd{display:flex;align-items:stretch;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);min-height:76px}#hd>div{flex:1;min-width:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:7px 4px;gap:1px;line-height:1.35}#hd b{font-size:20px;font-weight:700}#h-t{font-size:16px}#h-k{font-size:14px;color:var(--dim);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}#hd .real{background:#1d6b3a;color:#fff;font-weight:700;font-size:13px;border-radius:4px;padding:1px 8px}#hd .like{border:1px solid var(--line);border-radius:4px;padding:0 7px;font-size:13px}
 #hd>button{flex:none;width:56px;border:0;border-radius:0;background:none;font-size:38px;line-height:1;padding:0 0 6px;color:var(--ink)}#hd>button:hover{background:var(--soft)}#hd>button[hidden]{display:block;visibility:hidden}
@@ -113,7 +113,7 @@ aside{border:0;border-top:1px solid var(--line)}h1{display:none}#plans{flex:1 1 
 <div id="sugg" hidden></div>
 </form>
 <aside>
-<div id="acover"><b>잠겨 있습니다</b><p id="lockp">손이 닿아도 도면이 바뀌지 않습니다.</p><button id="unlock2">해제하고 고치기</button></div>
+<div id="acover"><b>잠겨 있습니다</b><p id="lockp">두 손가락으로 벌리면 가로세로 길이가 나옵니다.</p><button id="unlock2">해제하고 고치기</button></div>
 <nav role="tablist"><button id="t-room" role="tab">방</button><button id="t-item" role="tab">문과 구조물</button></nav>
 <section id="pick" hidden>
 <label>고른 것<input id="iname" maxlength="20"></label>
@@ -394,12 +394,14 @@ function draw(s,full){ // s = 화면 점/cm
   h+=`<g data-i="${esc(o.id)}"><g transform="translate(${o.x} ${o.y}) rotate(${o.r})"><rect x="${-o.w/2-pw}" y="${-o.h/2-pad}" width="${o.w+2*pw}" height="${o.h+2*pad}" fill="transparent"/><g transform="scale(${o.f&1?-1:1} ${o.f&2?-1:1})">${WALL.includes(o.k)?gap(o,o.k=='door'||o.k=='open'?T:TO):sym(o.k,o.w,o.h)}</g>${bad[o.id]&&!full?`<rect x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" fill="none" stroke="${HOT}" stroke-width="${px(2.5)}" stroke-dasharray="${px(7)} ${px(5)}"/>`:''}</g>`;
   if(o.k!='chair'&&!WALL.includes(o.k)&&(I==o||!FIX.includes(o.k)&&([...o.n].length*f*.95<(b.X-b.x)*1.05&&b.Y-b.y>f*1.2)))h+=txt(o.x,o.y,o.n,`pointer-events="none" ${halo('#fff')}`);
   h+='</g>'}
- for(const r of P.rooms){if(I&&home(P,I)==r&&!WALL.includes(I.k))continue;const W=r.w*s,H=r.h*s,a=k=>`data-d="${k}" data-r="${esc(r.id)}" style="cursor:text"`;
-  if(W>34)h+=pill(r.x+r.w/2,r.y+px(13),fmt(r.w),a('w'));
-  if(H>70)h+=`<g transform="translate(${r.x+px(13)} ${r.y+r.h/2+(H<130?px(12):0)}) rotate(-90)">${pill(0,0,fmt(r.h),a('h'))}</g>`;
-  if(H>50&&[...r.n].length*13<W)h+=txt(r.x+r.w/2,r.y+px(34),r.n,`pointer-events="none" ${halo(FLOOR[r.t]||FLOOR.방)}`);
-  const m=r.w*r.h/1e4,a1=m.toFixed(1)+'㎡',a2=pyeong(m)+'평',o=`pointer-events="none" ${halo(FLOOR[r.t]||FLOOR.방)}`,free=W-(H>70?56:10);
-  if(H>78&&free>(a1+a2).length*8+6)h+=txt(r.x+r.w/2,r.y+px(51),a1+' '+a2,o);else if(H>92&&free>a1.length*8-4)h+=txt(r.x+r.w/2,r.y+px(51),a1,o)+txt(r.x+r.w/2,r.y+px(67),a2,o)}
+ // 평소에는 구획 이름만, 크게 볼 때와 고치는 방에는 가로세로 길이도
+ const near2=full||big();
+ for(const r of P.rooms){if(I&&home(P,I)==r&&!WALL.includes(I.k))continue;const W=r.w*s,H=r.h*s,a=k=>`data-d="${k}" data-r="${esc(r.id)}" style="cursor:text"`,dim=near2||R==r,w=dim&&W>40&&H>24,v=dim&&H>46&&W>(w?50:24);
+  const x=r.x+r.w/2+(v&&W<130?px(9):0),y=r.y+r.h/2+(w&&H<110?px(10):0),RW=W-(v?W<130?28:52:6),RH=H-(w?H<110?26:50:6),c=t=>[...t].reduce((a,z)=>a+(z==' '?.3:/[0-9]/.test(z)?.58:.95),0),two=r.n.includes(' ')?r.n.split(' '):[...r.n].length>3?[r.n.slice(0,Math.ceil(r.n.length/2)),r.n.slice(Math.ceil(r.n.length/2))]:null;
+  let got=0;for(const[l,q]of[14.5,12.5,10.5,9].flatMap(q=>[[[r.n],q],...(two?[[two,q]]:[])]))if(Math.max(...l.map(c))*q<RW&&l.length*q*1.15<RH){l.forEach((t,i)=>{h+=txt(x,y+px((i-(l.length-1)/2)*q*1.15),t,`pointer-events="none" ${halo(FLOOR[r.t]||FLOOR.방)}`).replace(/font-size="[^"]*"/,`font-size="${px(q)}"`)});got=1;break}
+  if(!got&&H>W&&W>13)for(const q of[12,10,9])if(c(r.n)*q<RH&&q*1.1<RW){h+=`<g transform="translate(${x} ${y}) rotate(90)">${txt(0,0,r.n,`pointer-events="none" ${halo(FLOOR[r.t]||FLOOR.방)}`).replace(/font-size="[^"]*"/,`font-size="${px(q)}"`)}</g>`;break}
+  if(w)h+=pill(r.x+r.w/2,r.y+px(14),fmt(r.w),a('w'));
+  if(v)h+=`<g transform="translate(${r.x+px(14)} ${r.y+r.h/2+(w&&H<110?px(12):0)}) rotate(-90)">${pill(0,0,fmt(r.h),a('h'))}</g>`}
  if(full)return h;
  const knob=(x,y,k)=>`<g data-h="${k}" style="cursor:${k=='rot'?'grab':'pointer'}"><circle cx="${x}" cy="${y}" r="${px(17)}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${px(8)}" fill="${k=='rot'?HOT:'#fff'}" stroke="${k=='rot'?'#fff':HOT}" stroke-width="${px(3)}"/></g>`;
  const knobs=(x,y,w,H)=>(w*s>70?knob(x+w/2,y+H,'s')+knob(x+w/2,y,'n'):'')+(H*s>70?knob(x+w,y+H/2,'e')+knob(x,y+H/2,'w'):'')+knob(x+w,y+H,'se');
@@ -415,11 +417,14 @@ function gap(o,t){const w=o.w,x=-w/2,S=`stroke="${INK}" stroke-width="2"`,R=(a,b
  if(o.k=='entry')return`<rect x="${x}" y="${-t/2-1}" width="${w}" height="${t+2}" fill="#c9341a"/><g pointer-events="none"><path d="M-15 -94H15V-54H34L0 -18L-34 -54H-15Z" fill="${HOT}" stroke="#fff" stroke-width="5"/></g>`;
  if(o.k=='slide')return R(x,-t/2,w,t,'#fff')+R(x,-t/2,w*.54,t/2,'#9fc9dd')+R(x+w*.46,0,w*.54,t/2,'#cbe6f2');
  return R(x,-t/2,w,t,'#dff4ff')+`<path d="M${x} 0H${-x}" ${S}/>`}
-function paint(){if(!P)return;const w=board.clientWidth,h=board.clientHeight;if(!w||!h)return;board.setAttribute('viewBox',`${V.x} ${V.y} ${w/V.s} ${h/V.s}`);board.innerHTML=draw(V.s);spin();
+let fitS=0;const big=()=>V.s>fitS*1.2;
+function paint(){if(!P)return;const w=board.clientWidth,h=board.clientHeight;if(!w||!h)return;board.setAttribute('viewBox',`${V.x} ${V.y} ${w/V.s} ${h/V.s}`);board.innerHTML=draw(V.s);spin();document.body.classList.toggle('near',big());
  head()}
 function extent(){const b=[...P.rooms.map(r=>({x:r.x,y:r.y,X:r.x+r.w,Y:r.y+r.h})),...P.items.map(o=>{const q=bbox(o),m=o.k=='entry'?95:0;return{x:q.x-m,y:q.y-m,X:q.X+m,Y:q.Y+m}})];if(!b.length)return{x:0,y:0,X:400,Y:400};return{x:Math.min(...b.map(q=>q.x)),y:Math.min(...b.map(q=>q.y)),X:Math.max(...b.map(q=>q.X)),Y:Math.max(...b.map(q=>q.Y))}}
-function fit(){if(!P)return;const w=board.clientWidth,h=board.clientHeight,e=extent(),t=window.PLAN_VIEW?8:lock&&$('ext').hidden?16:58,m=w<601?12:22,b=window.PLAN_VIEW?8:66;if(!w||!h)return;V.s=Math.max(.05,Math.min((w-2*m)/(e.X-e.x),(h-t-b)/(e.Y-e.y),2));V.x=(e.x+e.X)/2-w/V.s/2;V.y=e.y-(t+((h-t-b)-(e.Y-e.y)*V.s)/2)/V.s;paint()}
-function zoom(k,cx=board.clientWidth/2,cy=board.clientHeight/2){const s=Math.max(.05,Math.min(6,V.s*k)),X=V.x+cx/V.s,Y=V.y+cy/V.s;V={s,x:X-cx/s,y:Y-cy/s};paint()}
+function fit(){if(!P)return;const w=board.clientWidth,h=board.clientHeight,e=extent(),t=window.PLAN_VIEW?8:lock&&$('ext').hidden?16:58,m=w<601?12:22,b=window.PLAN_VIEW?8:66;if(!w||!h)return;V.s=Math.max(.05,Math.min((w-2*m)/(e.X-e.x),(h-t-b)/(e.Y-e.y),2));V.x=(e.x+e.X)/2-w/V.s/2;V.y=e.y-(t+((h-t-b)-(e.Y-e.y)*V.s)/2)/V.s;fitS=V.s;paint()}
+// 잠긴 채로 크게 볼 때 도면이 화면 밖으로 사라지지 않게
+function hold(){const w=board.clientWidth/V.s,h=board.clientHeight/V.s,e=extent(),c=(v,a,b,n)=>b-a<n?(a+b-n)/2:Math.max(a-n*.15,Math.min(b-n*.85,v));V.x=c(V.x,e.x,e.X,w);V.y=c(V.y,e.y,e.Y,h)}
+function zoom(k,cx=board.clientWidth/2,cy=board.clientHeight/2){const s=Math.max(.05,Math.min(6,V.s*k)),X=V.x+cx/V.s,Y=V.y+cy/V.s;V={s,x:X-cx/s,y:Y-cy/s};if(lock){if(s<=fitS*1.02)return fit();hold()}paint()}
 
 /* ---------- 옆 칸 ---------- */
 const dimBox=(id,k,name)=>`<div class="dim"><span id="l-${id}-${k}">${name} (<span class="u">${unit}</span>)</span><div class="step"><button data-st="${id},${k},-10" aria-label="${name} 줄이기">−</button><input id="d-${id}-${k}" data-dim="${id},${k}" inputmode="decimal" autocomplete="off" aria-labelledby="l-${id}-${k}"><button data-st="${id},${k},10" aria-label="${name} 늘리기">+</button></div></div>`;
@@ -497,10 +502,16 @@ function up(e){if(!pts.delete(e.pointerId)||!drag)return;const d=drag;if(d.m=='p
  if(!d.moved){if(d.dim){pick('r',d.dim[0]);const f=$(`d-${d.dim[0]}-${d.dim[1]}`);f.focus();f.select()}else if(d.m=='item')pick('i',d.id);else if(d.tap)pick(...d.tap);if(later){const l=later;later=null;merge(l)}return}
  if(d.m!='pan'){remember(d.base);touched();ui()}if(later){const l=later;later=null;merge(l)}}
 board.addEventListener('pointerup',up);board.addEventListener('pointercancel',up);
-board.addEventListener('wheel',e=>{e.preventDefault();if(lock)return;const b=board.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.deltaMode?.03:.0012)),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+board.addEventListener('wheel',e=>{e.preventDefault();const b=board.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.deltaMode?.03:.0012)),e.clientX-b.left,e.clientY-b.top)},{passive:false});
 
-let sw=null;board.addEventListener('pointerdown',e=>{if(!lock||!P||e.button>0)return;if(sw){sw=null;return}sw={p:e.pointerId,x:e.clientX,y:e.clientY};try{board.setPointerCapture(e.pointerId)}catch{}});
-board.addEventListener('pointerup',e=>{const q=sw;sw=null;if(!q||q.p!=e.pointerId||!lock)return;const x=e.clientX-q.x,y=e.clientY-q.y;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4)slide(x<0?1:-1)});board.addEventListener('pointercancel',()=>sw=null);
+// 잠긴 채로: 두 손가락은 크게 보기, 크게 본 뒤 한 손가락은 도면 옮겨 보기, 처음 크기에서는 좌우로 밀어 다른 평면도
+let sw=null;const lp=new Map(),mid=()=>{const[a,b]=[...lp.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+board.addEventListener('pointerdown',e=>{if(!lock||!P||e.button>0)return;if(e.isPrimary)lp.clear();lp.set(e.pointerId,[e.clientX,e.clientY]);try{board.setPointerCapture(e.pointerId)}catch{}
+ sw=lp.size==1?{x:e.clientX,y:e.clientY,v:{...V},pan:big()}:lp.size==2?{two:mid()}:null});
+board.addEventListener('pointermove',e=>{if(!lock||!sw||!lp.has(e.pointerId))return;lp.set(e.pointerId,[e.clientX,e.clientY]);
+ if(sw.two){if(lp.size<2)return;const m=mid(),q=sw.two,t=board.getBoundingClientRect();V.x-=(m.x-q.x)/V.s;V.y-=(m.y-q.y)/V.s;sw.two=m;zoom(m.d/q.d,m.x-t.left,m.y-t.top)}
+ else if(sw.pan&&(sw.go||Math.hypot(e.clientX-sw.x,e.clientY-sw.y)>8)){sw.go=1;V.x=sw.v.x-(e.clientX-sw.x)/V.s;V.y=sw.v.y-(e.clientY-sw.y)/V.s;hold();paint()}});
+board.addEventListener('pointerup',e=>{const q=sw;if(!lp.delete(e.pointerId)||!lock)return;if(!q||q.two||q.pan){if(!lp.size||q?.pan)sw=null;return}sw=null;const x=e.clientX-q.x,y=e.clientY-q.y;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4)slide(x<0?1:-1)});board.addEventListener('pointercancel',e=>{lp.delete(e.pointerId);sw=null});
 
 /* ---------- 단추 ---------- */
 $('kinds').innerHTML=Object.entries(KINDS).map(([c,l])=>`<h2>${c}</h2><div class="kinds">${l.map(([g,k,d,z])=>{const[,w,h]=z[d],door=k=='door',H=door?w+h:h,m=Math.max(w/58,H/42)*1.06;return`<button data-add="${g}"><svg viewBox="${-29*m} ${-21*m-(door?w/2:0)} ${58*m} ${42*m}" aria-hidden="true">${sym(k,w,h)}</svg><span>${g}</span><small data-size="${w},${h}"></small></button>`}).join('')}</div>`).join('');
@@ -627,7 +638,7 @@ let seen=[];function aptOf(){if(!APTS.length)return null;if(P.apt){const k=P.apt
 const tyName=t=>{t=t.replace(/(\d) (?=[A-Z])/g,'$1');return/타입$/.test(t)?t:t+'타입'};
 function head(){const a=aptOf(),T=a?typesOf(a):[],at=a?myAt(a):-1,many=T.length>1||T.length&&at<0,[x,y]=areaText();$('h-n').textContent=P.apt?P.apt[3]:P.name;$('h-t').textContent=P.apt?[`${P.py}평형${P.ty?' '+tyName(P.ty):''}`,x.replace(/\((.*)\)/,(m)=>m.replace(/ /g,'\u00a0'))].join(', '):[x,y].filter(Boolean).join(', ');
  $('h-k').innerHTML=P.apt?`<span class="${P.real?'real':'like'}">${P.real?'✅ 실제 평면도':'비슷한 모양, 실제 아님'}</span>${P.real&&HOMES.find(h=>h.id==P.b?.id)?.src==7?'<span>확장형 도면</span>':''}${P.ed?'<span>고친 도면</span>':''}${many?`<span>${at<0?`실제 평면도 ${T.length}가지 있음`:`${at+1} / ${T.length}`}</span>`:''}`:P.name=='예시 집'?'위에서 아파트 이름을 찾아 주세요':P.on?'확장형':'';
- $('prev').hidden=$('next').hidden=!many;const e=!!(P.b&&P.b.src!=7&&halfExt(P.b.r));if($('ext').hidden==e){$('ext').hidden=!e}$('ext0').setAttribute('aria-pressed',!P.on);$('ext1').setAttribute('aria-pressed',!!P.on);$('lockp').textContent=many?'도면을 좌우로 밀면 같은 단지의 다른 평면도가 나옵니다.':'손이 닿아도 도면이 바뀌지 않습니다.'}
+ $('prev').hidden=$('next').hidden=!many;const e=!!(P.b&&P.b.src!=7&&halfExt(P.b.r));if($('ext').hidden==e){$('ext').hidden=!e}$('ext0').setAttribute('aria-pressed',!P.on);$('ext1').setAttribute('aria-pressed',!!P.on);$('lockp').textContent=many?'좌우로 밀면 다른 평면도, 두 손가락으로 벌리면 가로세로 길이가 나옵니다.':'두 손가락으로 벌리면 가로세로 길이가 나옵니다.'}
 function slide(d){const a=aptOf();if(!a)return;const T=typesOf(a),at=myAt(a);if(!T.length||T.length<2&&at>=0)return;const t=T[at<0?(d>0?0:T.length-1):(at+d+T.length)%T.length],h=realOf(t)||similar(t[1],a[4])[0];setHome(mirror?flip(h):h,a,t,d)}
 function setExt(y){ext=y;const a=aptOf(),t=myType(a);if(!P.b)return;setHome({...P.b,b0:{r:P.b.r,e:P.b.e||undefined,name:P.b.name}},t?a:null,t||null)}
 let placeName='';

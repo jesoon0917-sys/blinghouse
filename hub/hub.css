@@ -55,4 +55,4 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #8fb
 @media (prefers-reduced-motion:reduce){.ball{transition:none}.ic.spin svg{animation:none}}
 /* 접수한 곳과 작업 종류 */
 .ev{flex-wrap:wrap}.marks{display:flex;flex-wrap:wrap;gap:6px 12px}.ev .marks{flex:1 0 100%}.marks b{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:750;color:var(--m);white-space:nowrap}.marks i{width:32px;height:32px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;flex:none}.marks svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.planv{height:330px;border-radius:18px;overflow:hidden;background:#1d4652}.planv iframe{border:0;width:100%;height:100%;display:block;pointer-events:none}.planv .sub{padding:14px;color:#fff}.planv.bigv{height:min(78vh,760px)}
+.planv{height:330px;border-radius:18px;overflow:hidden;background:#1d4652}.planv iframe{border:0;width:100%;height:100%;display:block;pointer-events:none}.planv .sub{padding:14px;color:#fff}.planv.bigv iframe{pointer-events:auto}.planv.bigv{height:min(78vh,760px)}

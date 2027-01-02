@@ -253,13 +253,14 @@
   function planView(e) {
     var p = planOf(e); if (!p) return null;
     var box = el('div', { className: 'planv' }, el('p', { className: 'sub', textContent: '평면도를 여는 중입니다' })), big = el('button', { type: 'button', className: 'ghost', textContent: '평면도 크게 보기', onclick: function () {
-      var on = box.classList.toggle('bigv'); big.textContent = on ? '작게 보기' : '평면도 크게 보기'; } });
+      var on = box.classList.toggle('bigv'); tip.hidden = !on; big.textContent = on ? '작게 보기' : '평면도 크게 보기'; } });
+    var tip = el('p', { className: 'sub', hidden: true, textContent: '도면을 두 손가락으로 벌리면 가로세로 길이가 나옵니다.' });
     roomFile('room.txt').then(function (t) {
       window.HubRoom = { homes: [], apts: {} };
       var v = JSON.stringify({ code: p.code, names: p.names }).replace(/</g, '\\u003c');
       box.replaceChildren(el('iframe', { title: '고객이 고른 집 평면도', tabIndex: -1, srcdoc: t.replace('<script>', function () { return '<script>window.PLAN_VIEW=' + v + '</' + 'script><script>'; }) }));
     }).catch(function () { box.replaceChildren(el('p', { className: 'sub', textContent: '평면도를 열지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.' })); });
-    return el('div', { className: 'cust' }, el('h2', { textContent: '고객이 고른 집 평면도' }), el('p', { className: 'sub', textContent: p.name }), box, big);
+    return el('div', { className: 'cust' }, el('h2', { textContent: '고객이 고른 집 평면도' }), el('p', { className: 'sub', textContent: p.name }), box, big, tip);
   }
 
   // 일정 내용에 적힌 전화번호도 누르면 바로 통화 앱이 열린다
@@ -446,7 +447,7 @@
 
   /* 방배치 프로그램: 누르면 바로 이 안에서 열린다. 프로그램 파일(room.txt, room.json)에는 실제 단지 배치가 없고,
      그것은 연결된 휴대폰에서만 상황판 자료(config/room)로 받아 프로그램에 끼워 넣는다 */
-  var ROOM_V = 6, roomGot = null, roomTry = 0;
+  var ROOM_V = 7, roomGot = null, roomTry = 0;
   async function roomFile(f) { var r = await fetch(f + '?v=' + ROOM_V); if (!r.ok) throw new Error(f); return f === 'room.txt' ? r.text() : r.json(); }
   async function openRoom() {
     var box = $('room'), n = ++roomTry; B.show('room');
