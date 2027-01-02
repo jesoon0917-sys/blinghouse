@@ -24,7 +24,7 @@
     ['plan', '스케줄', 'cal', '#e5252a'], ['sms', '문자\n보내기', 'sms', '#f97a00'], ['next', '예정 문자', 'clock', '#e0a800'],
     ['up', '사진\n올리기', 'up', '#0a84ff'], ['make', '글·영상\n만들기', 'pen', '#2b50d8'], ['media', '영상·자료', 'film', '#7a3ff2'],
     ['flow', '유입경로', 'flow', '#12a150'], ['doing', '진행\n중인 일', 'run', '#0097a7'], ['done', '처리한 일', 'done', '#5a6b86'],
-    ['room', '가상\n인테리어', 'room', '#c2410c'], ['web', '홈페이지', 'web', '#d6246e'], ['more', '바로가기', 'more', '#101a33']
+    ['room', '집 평면도\n선택', 'room', '#c2410c'], ['web', '홈페이지', 'web', '#d6246e'], ['more', '바로가기', 'more', '#101a33']
   ];
   var NAME = { todo: '내가 할 일', visits: '유입경로 자세히' };
   BALLS.forEach(function (b) { NAME[b[0]] = b[1].replace('\n', ' '); });
@@ -431,7 +431,7 @@
 
   /* 방배치 프로그램: 누르면 바로 이 안에서 열린다. 프로그램 파일(room.txt, room.json)에는 실제 단지 배치가 없고,
      그것은 연결된 휴대폰에서만 상황판 자료(config/room)로 받아 프로그램에 끼워 넣는다 */
-  var ROOM_V = 2, roomGot = null, roomTry = 0;
+  var ROOM_V = 3, roomGot = null, roomTry = 0;
   async function openRoom() {
     var box = $('room'), n = ++roomTry; B.show('room');
     box.replaceChildren(el('p', { className: 'sub', textContent: '여는 중입니다' }));
@@ -442,10 +442,10 @@
       JSON.parse(c.rows || '[]').forEach(function (r) { var l = ((apts[r[0]] || {})[r[1]] || {})[r[2]]; if (l && l[r[3]]) l[r[3]][2] = r[4]; });
       if (n !== roomTry || at() !== 'room') return;
       window.HubRoom = { homes: JSON.parse(c.homes || '[]'), apts: apts };
-      box.replaceChildren(el('iframe', { title: '방배치 프로그램', srcdoc: roomGot[0] }));
+      box.replaceChildren(el('iframe', { title: '집 평면도 선택', srcdoc: roomGot[0] }));
     } catch (e) {
       roomGot = null; if (n !== roomTry) return;
-      box.replaceChildren(el('p', { className: 'sub', textContent: '방배치 프로그램을 열지 못했습니다. 인터넷 연결을 확인한 뒤 오른쪽 위의 새로고침을 눌러 주세요.' }));
+      box.replaceChildren(el('p', { className: 'sub', textContent: '집 평면도를 열지 못했습니다. 인터넷 연결을 확인한 뒤 오른쪽 위의 새로고침을 눌러 주세요.' }));
     }
   }
 

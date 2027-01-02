@@ -9,7 +9,7 @@
     { id: 'video', name: '영상', areas: ['kling', 'gemini-video', 'higgs', 'youtube', 'video-archive'] },
     { id: 'posting', name: '포스팅', areas: ['blog', 'clip', 'comment'] },
     { id: 'flow', name: '유입경로', areas: ['flow', 'naver', 'daangn'] },
-    { id: 'room', name: '방배치 프로그램', areas: ['room-plan'] },
+    { id: 'room', name: '집 평면도 선택', areas: ['room-plan'] },
     { id: 'etc', name: '그 밖의 일', areas: ['chat', 'etc'] }
   ];
   var STEP = { done: '끝남', doing: '하는 중', wait: '대표님 답', todo: '다음' };
